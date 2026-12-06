@@ -22,8 +22,10 @@ release:
   dry_run: false
 
 deploy:
-  host: 211.115.222.251
-  port: 10022
+  # The private address and independently verified public SSH host key are
+  # environment variables in the master-only docs-production environment.
+  host: ""
+  port: 22
   user: root
   path: /usr/share/nginx/html
   dry_run: true
