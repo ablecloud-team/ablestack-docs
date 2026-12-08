@@ -42,7 +42,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory diplo-preview
 
 [다운로드한 미리보기](http://127.0.0.1:8080/latest/)를 엽니다. GitHub는 미리보기 산출물을 하루 동안 보관합니다. 포크 PR의 실행에 승인이 필요한 경우 원본 저장소의 쓰기 권한자가 PR 화면에서 승인합니다.
 
-Codex 자동 리뷰는 원본 저장소에 쓰기 또는 관리자 권한이 있는 사람이 [Codex 설정](https://chatgpt.com/codex/settings/code-review)에서 저장소를 연결하고 **Review code → Automatic review**를 활성화합니다. 저장소별 리뷰 기준은 [AGENTS.md](AGENTS.md)에 있습니다. 연결이 끝나면 PR에 `@codex review`를 댓글로 남겨 개별 리뷰도 요청할 수 있습니다.
+Codex 자동 리뷰는 원본 저장소에 쓰기 또는 관리자 권한이 있는 사람이 [Codex 설정](https://chatgpt.com/settings/code-review)에서 저장소를 연결하고 **Review code → Automatic review**를 활성화합니다. 저장소별 리뷰 기준은 [AGENTS.md](AGENTS.md)에 있습니다. 연결이 끝나면 PR에 `@codex review`를 댓글로 남겨 개별 리뷰도 요청할 수 있습니다.
 
 ## 운영 Nginx에 배포하기
 
