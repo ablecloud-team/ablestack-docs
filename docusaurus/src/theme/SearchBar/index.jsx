@@ -1,11 +1,16 @@
 import React, {useEffect, useRef, useState} from 'react';
 
+function searchKey(value) {
+  return value.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]+/gu, '');
+}
+
 function rankByHeading(hits, query) {
   const phrase = query.trim().toLowerCase();
   const terms = phrase.split(/\s+/u);
   const score = ({title = ''}) => {
     const heading = title.toLowerCase();
-    return (heading.includes(phrase) ? 3 : 0) + terms.filter(term => heading.includes(term)).length;
+    const exact = searchKey(heading) === searchKey(phrase);
+    return (exact ? 7 : searchKey(heading).includes(searchKey(phrase)) ? 4 : 0) + terms.filter(term => heading.includes(term)).length;
   };
   const unique = [...new Map(hits.map(hit => [hit.url, hit])).values()];
   return unique.sort((a, b) => score(b) - score(a)).slice(0, 8);
@@ -15,6 +20,7 @@ export default function SearchBar() {
   const dialog = useRef(null);
   const input = useRef(null);
   const search = useRef(null);
+  const bookTitles = useRef(null);
   const [query, setQuery] = useState('');
   const [matches, setMatches] = useState([]);
   const [status, setStatus] = useState('');
@@ -47,12 +53,15 @@ export default function SearchBar() {
     const timer = setTimeout(async () => {
       try {
         search.current ??= window.loadMoldSearch();
-        const pagefind = await search.current;
+        bookTitles.current ??= fetch('/guide-search-titles.json').then(response => response.ok ? response.json() : []).catch(() => []);
+        const [pagefind, titles] = await Promise.all([search.current, bookTitles.current]);
         const response = await pagefind.search(query.trim());
         const pages = await Promise.all(response.results.slice(0, 8).map(({data}) => data()));
         if (cancelled) return;
         const hits = pages.flatMap(page => page.sub_results?.length ? page.sub_results : [{...page, title: page.meta.title}]);
-        const results = rankByHeading(hits, query);
+        const key = searchKey(query);
+        const titlesFound = key ? titles.filter(({title, label}) => searchKey(title).includes(key) || searchKey(label).includes(key)) : [];
+        const results = rankByHeading([...hits, ...titlesFound], query);
         setMatches(results);
         setStatus(results.length ? `검색 결과 ${results.length}개` : '검색 결과가 없습니다.');
       } catch {

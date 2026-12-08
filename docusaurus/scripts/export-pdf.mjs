@@ -1,26 +1,40 @@
+import {constants} from 'node:fs';
 import {copyFile, mkdir, stat} from 'node:fs/promises';
-import {join} from 'node:path';
+import {dirname, join} from 'node:path';
 import {launchBrowser} from './browser.mjs';
-import {builtSite, diploPath, guidePath, previewOrigin, project} from './guide-paths.mjs';
+import {adminPages, currentPath, legacyPath} from './catalog.mjs';
+import {builtSite, guidePath, previewOrigin, project} from './guide-paths.mjs';
 
 const output = join(project, 'output', 'pdf');
-const published = join(builtSite, guidePath, 'index.pdf');
-await stat(join(builtSite, guidePath, 'index.html'));
-await mkdir(output, {recursive: true});
+const origin = process.env.DOCS_PREVIEW_URL ?? previewOrigin;
+const jobs = Number(process.env.DOCS_PDF_WORKERS ?? 4);
+if (!Number.isInteger(jobs) || jobs < 1 || jobs > 8) throw new Error('DOCS_PDF_WORKERS must be between 1 and 8.');
+const queue = adminPages.filter(entry => !process.argv.includes('--quick') || currentPath(entry.path) === guidePath);
 const browser = await launchBrowser();
-try {
-  const page = await browser.newPage();
-  const response = await page.goto(new URL(guidePath, process.env.DOCS_PREVIEW_URL ?? previewOrigin).href);
-  if (!response?.ok()) throw new Error(`문서 요청 실패 (${response?.status() ?? 'HTTP 응답 없음'})`);
-  await page.locator('article h1#mold').waitFor();
-  await page.locator('.guide-figure img').evaluateAll(async images => {
+const failures = [];
+let written = 0;
+
+async function exportGuide(page, route) {
+  const published = join(builtSite, currentPath(route), 'index.pdf');
+  await stat(join(dirname(published), 'index.html'));
+  const response = await page.goto(new URL(currentPath(route), origin).href, {waitUntil: 'domcontentloaded', timeout: 60000});
+  if (!response?.ok()) throw new Error(`HTTP ${response?.status() ?? 0}`);
+  await page.locator('article h1').waitFor();
+  await page.locator('article img').evaluateAll(async images => {
     await Promise.all(images.map(image => {
       image.loading = 'eager';
       return image.decode();
     }));
   });
-  await page.locator('.guide-image-link').evaluateAll(links => links.forEach(link => link.removeAttribute('href')));
-  await page.emulateMedia({media: 'print'});
+  await page.locator('article a').evaluateAll(links => {
+    for (const link of links) {
+      if (link.matches('.guide-image-link, .admin-inline-image')) {
+        link.removeAttribute('href');
+      } else if (link.getAttribute('href')?.startsWith('/latest/')) {
+        link.href = `https://docs.ablecloud.io/4.0%20Diplo/${link.getAttribute('href').slice('/latest/'.length)}`;
+      }
+    }
+  });
   await page.evaluate(() => document.fonts.ready);
   await page.pdf({
     path: published,
@@ -32,10 +46,36 @@ try {
     displayHeaderFooter: true,
     headerTemplate: '<span></span>',
     footerTemplate: '<div style="width:100%;padding:0 14mm;box-sizing:border-box;font:9px Arial;color:#52617a;text-align:right">ABLESTACK 4.0 Diplo &nbsp;·&nbsp; <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+    timeout: 90000,
   });
-  await copyFile(published, join(builtSite, diploPath, 'index.pdf'));
-  await copyFile(published, join(output, 'ablestack-diplo-mold-quick-guide.pdf'));
-  console.log('Diplo Mold 퀵 가이드 PDF 생성 완료');
+  await copyFile(published, join(builtSite, legacyPath(route), 'index.pdf'), constants.COPYFILE_FICLONE);
+  const standalone = join(output, `${route.slice(0, -1)}.pdf`);
+  await mkdir(dirname(standalone), {recursive: true});
+  await copyFile(published, standalone, constants.COPYFILE_FICLONE);
+  if (currentPath(route) === guidePath) await copyFile(published, join(output, 'ablestack-diplo-mold-quick-guide.pdf'));
+}
+
+try {
+  await Promise.all(Array.from({length: Math.min(jobs, queue.length)}, async () => {
+    const page = await browser.newPage({viewport: {width: 1280, height: 900}});
+    await page.emulateMedia({media: 'print'});
+    try {
+      while (queue.length) {
+        const {path} = queue.shift();
+        try {
+          await exportGuide(page, path);
+          written++;
+          if (written % 20 === 0) console.log(`${written} PDF files generated`);
+        } catch (error) {
+          failures.push(`${path} ${error.message.split('\n')[0]}`);
+        }
+      }
+    } finally {
+      await page.close();
+    }
+  }));
 } finally {
   await browser.close();
 }
+if (failures.length) throw new Error(`PDF ${failures.length} failures:\n${failures.join('\n')}`);
+console.log(`${written} Diplo PDF files generated at both URLs`);

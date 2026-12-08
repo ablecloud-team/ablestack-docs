@@ -1,0 +1,452 @@
+{
+  "/admin-guide/cube/cube-admin-guide-ablestack-hci/": {
+    "file": "cube-admin-guide-ablestack-hci.png",
+    "alt": "Cube ABLESTACK 메뉴 위치",
+    "caption": "Cube ABLESTACK · 메뉴 위치"
+  },
+  "/admin-guide/cube/cube-admin-guide-ablestack-vm/": {
+    "file": "cube-admin-guide-ablestack-hci.png",
+    "alt": "Cube ABLESTACK 메뉴 위치",
+    "caption": "Cube ABLESTACK · 메뉴 위치"
+  },
+  "/admin-guide/cube/cube-admin-guide-account/": {
+    "file": "cube-admin-guide-account.png",
+    "alt": "Cube 계정 메뉴 위치",
+    "caption": "Cube 계정 · 메뉴 위치"
+  },
+  "/admin-guide/cube/cube-admin-guide-application/": {
+    "file": "cube-admin-guide-application.png",
+    "alt": "Cube 응용프로그램 메뉴 위치",
+    "caption": "Cube 응용프로그램 · 메뉴 위치"
+  },
+  "/admin-guide/cube/cube-admin-guide-diagnostic-report/": {
+    "file": "cube-admin-guide-diagnostic-report.png",
+    "alt": "Cube 진단 보고서 메뉴 위치",
+    "caption": "Cube 진단 보고서 · 메뉴 위치"
+  },
+  "/admin-guide/cube/cube-admin-guide-kernel-dump/": {
+    "file": "cube-admin-guide-kernel-dump.png",
+    "alt": "Cube 커널 덤프 메뉴 위치",
+    "caption": "Cube 커널 덤프 · 메뉴 위치"
+  },
+  "/admin-guide/cube/cube-admin-guide-networking/": {
+    "file": "cube-admin-guide-networking.png",
+    "alt": "Cube 네트워킹 메뉴 위치",
+    "caption": "Cube 네트워킹 · 메뉴 위치"
+  },
+  "/admin-guide/cube/cube-admin-guide-outline/": {
+    "file": "cube-admin-guide-outline.png",
+    "alt": "Cube 개요 메뉴 위치",
+    "caption": "Cube 개요 · 메뉴 위치"
+  },
+  "/admin-guide/cube/cube-admin-guide-record/": {
+    "file": "cube-admin-guide-record.png",
+    "alt": "Cube 기록 메뉴 위치",
+    "caption": "Cube 기록 · 메뉴 위치"
+  },
+  "/admin-guide/cube/cube-admin-guide-repository/": {
+    "file": "cube-admin-guide-repository.png",
+    "alt": "Cube 저장소 메뉴 위치",
+    "caption": "Cube 저장소 · 메뉴 위치"
+  },
+  "/admin-guide/cube/cube-admin-guide-selinux/": {
+    "file": "cube-admin-guide-selinux.png",
+    "alt": "Cube SELinux 메뉴 위치",
+    "caption": "Cube SELinux · 메뉴 위치"
+  },
+  "/admin-guide/cube/cube-admin-guide-service/": {
+    "file": "cube-admin-guide-service.png",
+    "alt": "Cube 서비스 메뉴 위치",
+    "caption": "Cube 서비스 · 메뉴 위치"
+  },
+  "/admin-guide/cube/cube-admin-guide-software-updates/": {
+    "file": "cube-admin-guide-software-updates.png",
+    "alt": "Cube 소프트웨어 최신화 메뉴 위치",
+    "caption": "Cube 소프트웨어 최신화 · 메뉴 위치"
+  },
+  "/admin-guide/cube/cube-admin-guide-terminal/": {
+    "file": "cube-admin-guide-terminal.png",
+    "alt": "Cube 터미널 메뉴 위치",
+    "caption": "Cube 터미널 · 메뉴 위치"
+  },
+  "/admin-guide/mold/mold-admin-guide-accounts/": {
+    "file": "mold-admin-guide-accounts.png",
+    "alt": "Mold 계정 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 계정 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-automation-controller-templates/": {
+    "file": "mold-admin-guide-automation-controller-templates.png",
+    "alt": "Mold 컨트롤러 템플릿 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 컨트롤러 템플릿 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-automation-controller/": {
+    "file": "mold-admin-guide-automation-controller.png",
+    "alt": "Mold 오토메이션 컨트롤러 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 오토메이션 컨트롤러 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-automation-deployed-packages/": {
+    "file": "mold-admin-guide-automation-deployed-packages.png",
+    "alt": "Mold 배포된 패키지 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 배포된 패키지 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-compute-affinity-group/": {
+    "file": "mold-admin-guide-compute-affinity-group.png",
+    "alt": "Mold Affinity 그룹 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold Affinity 그룹 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-compute-autoscale/": {
+    "file": "mold-admin-guide-compute-autoscale.png",
+    "alt": "Mold 오토스케일 VM 그룹 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 오토스케일 VM 그룹 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-compute-kubernetes/": {
+    "file": "mold-admin-guide-compute-kubernetes.png",
+    "alt": "Mold 쿠버네티스 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 쿠버네티스 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-compute-sshkeypairs/": {
+    "file": "mold-admin-guide-compute-sshkeypairs.png",
+    "alt": "Mold SSH 키 쌍 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold SSH 키 쌍 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-compute-userdata/": {
+    "file": "mold-admin-guide-compute-userdata.png",
+    "alt": "Mold 사용자 데이터 라이브러리 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 사용자 데이터 라이브러리 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-compute-vm-group/": {
+    "file": "mold-admin-guide-compute-vm-group.png",
+    "alt": "Mold 가상머신 그룹 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 가상머신 그룹 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-compute-vm-snapshots/": {
+    "file": "mold-admin-guide-compute-vm-snapshots.png",
+    "alt": "Mold VM 스냅샷 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold VM 스냅샷 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-compute-vm/": {
+    "file": "mold-admin-guide-compute-vm.png",
+    "alt": "Mold 가상머신 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 가상머신 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-configration-backup-repository/": {
+    "file": "mold-admin-guide-configration-backup-repository.png",
+    "alt": "Mold 백업 저장소 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 백업 저장소 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-configration-global-settings/": {
+    "file": "mold-admin-guide-configration-global-settings.png",
+    "alt": "Mold 글로벌 설정 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 글로벌 설정 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-configration-guest-os-hypervisor-mapping/": {
+    "file": "mold-admin-guide-configration-guest-os-hypervisor-mapping.png",
+    "alt": "Mold 게스트 OS 매핑 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 게스트 OS 매핑 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-configration-guest-os/": {
+    "file": "mold-admin-guide-configration-guest-os.png",
+    "alt": "Mold 게스트 OS 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 게스트 OS · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-configration-hypervisor-capability/": {
+    "file": "mold-admin-guide-configration-hypervisor-capability.png",
+    "alt": "Mold 하이퍼바이저 기능 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 하이퍼바이저 기능 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-configration-ldap/": {
+    "file": "mold-admin-guide-configration-ldap.png",
+    "alt": "Mold LDAP 구성 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold LDAP 구성 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-configration-oauth/": {
+    "file": "mold-admin-guide-configration-oauth.png",
+    "alt": "Mold OAuth 구성 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold OAuth 구성 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-dashboard/": {
+    "file": "mold-admin-guide-dashboard.png",
+    "alt": "Mold 대시보드 메뉴 위치",
+    "caption": "Mold 대시보드 · 메뉴 위치"
+  },
+  "/admin-guide/mold/mold-admin-guide-domains/": {
+    "file": "mold-admin-guide-domains.png",
+    "alt": "Mold 도메인 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 도메인 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-events/": {
+    "file": "mold-admin-guide-events.png",
+    "alt": "Mold 이벤트 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 이벤트 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-image-iso/": {
+    "file": "mold-admin-guide-image-iso.png",
+    "alt": "Mold ISO 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold ISO · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-image-kubernetes-iso/": {
+    "file": "mold-admin-guide-image-kubernetes-iso.png",
+    "alt": "Mold 쿠버네티스 ISO 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 쿠버네티스 ISO · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-image-template/": {
+    "file": "mold-admin-guide-image-template.png",
+    "alt": "Mold 템플릿 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 템플릿 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-alerts/": {
+    "file": "mold-admin-guide-infrastructure-alerts.png",
+    "alt": "Mold 경보 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 경보 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-clusters/": {
+    "file": "mold-admin-guide-infrastructure-clusters.png",
+    "alt": "Mold 클러스터 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 클러스터 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-cpu-sockets/": {
+    "file": "mold-admin-guide-infrastructure-cpu-sockets.png",
+    "alt": "Mold CPU 소켓 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold CPU 소켓 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-db-usage-server/": {
+    "file": "mold-admin-guide-infrastructure-db-usage-server.png",
+    "alt": "Mold DB/Usage 서버 메뉴 위치",
+    "caption": "Mold DB/Usage 서버 · 메뉴 위치"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-hosts/": {
+    "file": "mold-admin-guide-infrastructure-hosts.png",
+    "alt": "Mold 호스트 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 호스트 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-internal-lb/": {
+    "file": "mold-admin-guide-infrastructure-internal-lb.png",
+    "alt": "Mold 내부 LB 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 내부 LB · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-management-server/": {
+    "file": "mold-admin-guide-infrastructure-management-server.png",
+    "alt": "Mold 관리 서버 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 관리 서버 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-object-storage/": {
+    "file": "mold-admin-guide-infrastructure-object-storage.png",
+    "alt": "Mold 오브젝트 스토리지 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 오브젝트 스토리지 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-pods/": {
+    "file": "mold-admin-guide-infrastructure-pods.png",
+    "alt": "Mold Pod 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold Pod · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-primary-storage/": {
+    "file": "mold-admin-guide-infrastructure-primary-storage.png",
+    "alt": "Mold 기본 스토리지 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 기본 스토리지 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-secondary-storage/": {
+    "file": "mold-admin-guide-infrastructure-secondary-storage.png",
+    "alt": "Mold 2차 스토리지 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 2차 스토리지 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-summary/": {
+    "file": "mold-admin-guide-infrastructure-summary.png",
+    "alt": "Mold 요약 메뉴 위치",
+    "caption": "Mold 요약 · 메뉴 위치"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-system-vms/": {
+    "file": "mold-admin-guide-infrastructure-system-vms.png",
+    "alt": "Mold 시스템 VM 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 시스템 VM · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-virtual-routers/": {
+    "file": "mold-admin-guide-infrastructure-virtual-routers.png",
+    "alt": "Mold 가상 라우터 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 가상 라우터 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-infrastructure-zones/": {
+    "file": "mold-admin-guide-infrastructure-zones.png",
+    "alt": "Mold Zone 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold Zone · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-network-as-numbers/": {
+    "file": "mold-admin-guide-network-as-numbers.png",
+    "alt": "Mold AS 번호 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold AS 번호 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-network-guest-networks/": {
+    "file": "mold-admin-guide-network-guest-networks.png",
+    "alt": "Mold 가상머신용 네트워크 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 가상머신용 네트워크 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-network-guest-vlan/": {
+    "file": "mold-admin-guide-network-guest-vlan.png",
+    "alt": "Mold 게스트 VLAN 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 게스트 VLAN · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-network-ipv4-subnets/": {
+    "file": "mold-admin-guide-network-ipv4-subnets.png",
+    "alt": "Mold IPv4 서브넷 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold IPv4 서브넷 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-network-public-ip/": {
+    "file": "mold-admin-guide-network-public-ip.png",
+    "alt": "Mold Public IP 주소 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold Public IP 주소 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-network-security-group/": {
+    "file": "mold-admin-guide-network-security-group.png",
+    "alt": "Mold 보안그룹 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 보안그룹 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-network-sitetosite-vpn/": {
+    "file": "mold-admin-guide-network-sitetosite-vpn.png",
+    "alt": "Mold 사이트간 사설네트워크(VPN) 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 사이트간 사설네트워크(VPN) · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-network-vnf/": {
+    "file": "mold-admin-guide-network-vnf.png",
+    "alt": "Mold VNF 기기 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold VNF 기기 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-network-vpc/": {
+    "file": "mold-admin-guide-network-vpc.png",
+    "alt": "Mold VPC 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold VPC · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-network-vpn-customer-gateway/": {
+    "file": "mold-admin-guide-network-vpn-customer-gateway.png",
+    "alt": "Mold VPN 고객 게이트웨이 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold VPN 고객 게이트웨이 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-network-vpn-users/": {
+    "file": "mold-admin-guide-network-vpn-users.png",
+    "alt": "Mold VPN 사용자 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold VPN 사용자 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-offerings-backup-offerings/": {
+    "file": "mold-admin-guide-offerings-backup-offerings.png",
+    "alt": "Mold 백업 오퍼링 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 백업 오퍼링 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-offerings-compute-offerings/": {
+    "file": "mold-admin-guide-offerings-compute-offerings.png",
+    "alt": "Mold 컴퓨트 오퍼링 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 컴퓨트 오퍼링 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-offerings-disk-offerings/": {
+    "file": "mold-admin-guide-offerings-disk-offerings.png",
+    "alt": "Mold 디스크 오퍼링 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 디스크 오퍼링 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-offerings-network-offerings/": {
+    "file": "mold-admin-guide-offerings-network-offerings.png",
+    "alt": "Mold 네트워크 오퍼링 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 네트워크 오퍼링 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-offerings-system-offerings/": {
+    "file": "mold-admin-guide-offerings-system-offerings.png",
+    "alt": "Mold 시스템 오퍼링 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 시스템 오퍼링 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-offerings-vpc-offerings/": {
+    "file": "mold-admin-guide-offerings-vpc-offerings.png",
+    "alt": "Mold VPC 오퍼링 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold VPC 오퍼링 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-projects/": {
+    "file": "mold-admin-guide-projects.png",
+    "alt": "Mold 프로젝트 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 프로젝트 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-roles/": {
+    "file": "mold-admin-guide-roles.png",
+    "alt": "Mold 역할 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 역할 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-storage-backup/": {
+    "file": "mold-admin-guide-storage-backup.png",
+    "alt": "Mold 백업 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 백업 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-storage-bucket/": {
+    "file": "mold-admin-guide-storage-bucket.png",
+    "alt": "Mold 버킷 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 버킷 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-storage-shared-file-system/": {
+    "file": "mold-admin-guide-storage-shared-file-system.png",
+    "alt": "Mold 공유 파일 시스템 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 공유 파일 시스템 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-storage-snapshot/": {
+    "file": "mold-admin-guide-storage-snapshot.png",
+    "alt": "Mold 스냅샷 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 스냅샷 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-storage-volume/": {
+    "file": "mold-admin-guide-storage-volume.png",
+    "alt": "Mold 볼륨 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 볼륨 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-tools-comments/": {
+    "file": "mold-admin-guide-tools-comments.png",
+    "alt": "Mold 코멘트 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 코멘트 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-tools-import-data-volumes/": {
+    "file": "mold-admin-guide-tools-import-export-instances.png",
+    "alt": "Mold 인스턴스-볼륨 가져오기 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 인스턴스-볼륨 가져오기 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-tools-import-export-instances/": {
+    "file": "mold-admin-guide-tools-import-export-instances.png",
+    "alt": "Mold 인스턴스-볼륨 가져오기 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold 인스턴스-볼륨 가져오기 · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/admin-guide/mold/mold-admin-guide-tools-usage/": {
+    "file": "mold-admin-guide-tools-usage.png",
+    "alt": "Mold 사용량 메뉴 위치",
+    "caption": "Mold 사용량 · 메뉴 위치"
+  },
+  "/admin-guide/mold/mold-admin-guide-tools-webhooks/": {
+    "file": "mold-admin-guide-tools-webhooks.png",
+    "alt": "Mold Webhooks 목록 상단의 메뉴와 열 머리글",
+    "caption": "Mold Webhooks · 목록 상단의 메뉴와 열 머리글"
+  },
+  "/administration/wall/alerting/": {
+    "file": "alerting.png",
+    "alt": "Wall Alert rules 페이지 제목",
+    "caption": "Wall Alert rules · 페이지 제목"
+  },
+  "/administration/wall/create/": {
+    "file": "userinterface-guide.png",
+    "alt": "Wall Dashboards 페이지 제목",
+    "caption": "Wall Dashboards · 페이지 제목"
+  },
+  "/administration/wall/dashboard-search/": {
+    "file": "userinterface-guide.png",
+    "alt": "Wall Dashboards 페이지 제목",
+    "caption": "Wall Dashboards · 페이지 제목"
+  },
+  "/administration/wall/dashboard/": {
+    "file": "userinterface-guide.png",
+    "alt": "Wall Dashboards 페이지 제목",
+    "caption": "Wall Dashboards · 페이지 제목"
+  },
+  "/administration/wall/explore/": {
+    "file": "explore.png",
+    "alt": "Wall Explore 페이지 제목",
+    "caption": "Wall Explore · 페이지 제목"
+  },
+  "/administration/wall/preferences/": {
+    "file": "preferences.png",
+    "alt": "Wall Profile 페이지 제목",
+    "caption": "Wall Profile · 페이지 제목"
+  },
+  "/administration/wall/userinterface-guide/": {
+    "file": "userinterface-guide.png",
+    "alt": "Wall Dashboards 페이지 제목",
+    "caption": "Wall Dashboards · 페이지 제목"
+  }
+}

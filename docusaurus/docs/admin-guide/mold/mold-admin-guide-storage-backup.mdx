@@ -1,0 +1,44 @@
+---
+title: "백업"
+slug: /admin-guide/mold/mold-admin-guide-storage-backup
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage, CurrentCapture} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"백업"} product={"Mold 가이드"} anchor={"_1"} />
+
+<CurrentCapture route={"/admin-guide/mold/mold-admin-guide-storage-backup/"} />
+
+## 개요 {/* #_2 */}
+
+<p>사용자가 3<sup>rd</sup> party 백업 솔루션을 통해 Guest Instance(가상머신)를 백업하고 복구할 수 있는 기능을 제공합니다.</p>
+
+<p>VMware with Veeam Backup, KVM with DELL EMC Networker, KVM with NAS, KVM with Commvault 백업 솔루션을 지원합니다.</p>
+
+## 백업 목록 조회 {/* #_3 */}
+
+<ol> <li>모든 백업의 목록을 확인하는 화면입니다. 생성된 백업 목록을 확인하거나 정보를 확인할 수 있습니다.. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/backup/backup-dashboard.png"} alt={"백업 목록 조회"} /></li> </ol>
+
+## 백업 생성 {/* #_4 */}
+
+<ol> <li>백업 생성은 해당 가상머신의 상세 페이지에서 <strong>백업 시작</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/backup/backup-create-01.png"} alt={"백업 시작 버튼"} /></li> <li>백업 시작 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/backup/backup-create-02.png"} alt={"백업 시작"} /></li> <li>생성된 백업은 스토리지의 백업 목록에서 확인하실 수 있습니다.</li> </ol>
+
+## 백업 삭제 {/* #_5 */}
+
+<ol> <li>백업 상세 오른쪽 상단의 백업 삭제 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/backup/backup-delete-01.png"} alt={"백업 삭제 버튼"} /></li> <li>백업 삭제 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/backup/backup-delete-02.png"} alt={"백업 삭제"} /></li> </ol>
+
+<div className={"admonition warning"}> <p className={"admonition-title"}>Warning</p> <ul> <li>강제: 체크 시 백업 체인을 삭제하지만, 가상머신의 백업 오퍼링은 유지합니다.</li> </ul> </div>
+
+## 가상머신 백업 복원 {/* #_6 */}
+
+<ol> <li>백업 상세 오른쪽 상단의 가상머신 백업 복원 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/backup/backup-restore-01.png"} alt={"가상머신 백업 복원 버튼"} /></li> <li> <p>가상머신 백업 복원 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/backup/backup-restore-02.png"} alt={"가상머신 백업 복원"} /></p> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>가상머신 백업 복원할 경우, 가상머신의 상태가 <strong>정지 중</strong> 이어야 실행됩니다.</p> </div> </li> </ol>
+
+## 백업 볼륨 복원 및 연결 {/* #_7 */}
+
+<ol> <li>백업 상세 오른쪽 상단의 백업 볼륨 복원 및 연결버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/backup/backup-restore-attach-01.png"} alt={"백업 볼륨 복원 및 연결 버튼"} /></li> <li> <p>백업 볼륨 복원 및 연결 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/backup/backup-restore-attach-02.png"} alt={"백업 볼륨 복원 및 연결"} /></p> <ul> <li><strong>볼륨:</strong> 복원할 볼륨을 선택합니다.</li> <li><strong>VM:</strong> 복원된 볼륨을 연결할 가상머신을 선택합니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>글로벌 설정의 backup.enable.attach.detach.of.volumes 항목이 활성화 되어있어야 해당 기능 사용이 가능하며, 복원된 볼륨은 해당 가상머신의 데이터 디스크로 연결됩니다.</p> </div> </li> </ol>
+
+## 가상머신에 백업 오퍼링 제거 {/* #_8 */}
+
+<ol> <li>백업 상세 오른쪽 상단의 가상머신에 백업 오퍼링 제거 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/backup/backup-offering-remove-01.png"} alt={"가상머신에 백업 오퍼링 제거 버튼"} /></li> <li> <p>가상머신에 백업 오퍼링 제거 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/backup/backup-offering-remove-02.png"} alt={"가상머신에 백업 오퍼링 제거"} /></p> <div className={"admonition danger"}> <p className={"admonition-title"}>Danger</p> <p>가상머신에 백업 오퍼링을 제거할 경우 해당 가상머신에서 생성된 백업은 모두 삭제됩니다.</p> </div> </li> </ol>

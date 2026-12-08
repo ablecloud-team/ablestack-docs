@@ -1,0 +1,222 @@
+---
+title: "가상머신용 네트워크"
+slug: /admin-guide/mold/mold-admin-guide-network-guest-networks
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage, CurrentCapture} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"가상머신용 네트워크"} product={"Mold 가이드"} anchor={"_1"} />
+
+<CurrentCapture route={"/admin-guide/mold/mold-admin-guide-network-guest-networks/"} />
+
+## 개요 {/* #_2 */}
+
+<p>네트워크는 가상머신 간의 통신 및 외부 네트워크와의 연결을 관리하는 중요한 기능을 담당하며, 네트워크의 유형, IP 할당, 보안 설정 등을 통해 유연한 네트워크 환경을 제공합니다. 게스트용 네트워크 타입은 Isolated, L2, Shared 를 제공하고 있습니다.</p>
+
+## 목록 조회 {/* #_3 */}
+
+<ol> <li>가상머신용 네트워크 목록을 확인하는 화면입니다. 생성된 네트워크 목록을 확인하거나 네트워크 생성 버튼을 클릭하여 네크워크를 생성할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-list.png"} alt={"가상머신용 네트워크 목록 조회"} /></li> </ol>
+
+## 가상머신용 네트워크 추가 {/* #_4 */}
+
+<p>게스트용 네트워크 생성 용도에 따라 Isolated, L2, Shared를 선택하여 생성합니다. 네트워크 추가 버튼 클릭하여 새 네트워크 생성 화면을 호출합니다.</p>
+
+<ol> <li>네트워크 추가 버튼 클릭 <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-btn.png"} alt={"가상머신용 네트워크 추가 버튼"} /><ul> <li><strong>네트워크 추가</strong> 버튼을 클릭하여 네트워크 추가 화면을 호출합니다.</li> </ul> </li> </ol>
+
+### Isolated 생성 {/* #isolated */}
+
+<p>Isolated Network는 네트워크가 다른 네트워크와 격리되어 독립적으로 운영되는 방식입니다. 이 네트워크 타입에서는 가상머신이 서로 다른 네트워크에서 독립적으로 동작합니다.</p>
+
+<ol> <li> <p>Isolated 네트워크 생성 정보 입력 <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-isolated1.png"} alt={"Isolated 네트워크 생성1"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>설명:</strong> 설명을을 입력합니다.</li> <li><strong>소유자 유형:</strong> 소유자 유형을 선택합니다.<ul> <li>계정, 프로젝트중 선택</li> </ul> </li> <li><strong>도메인:</strong> 도메인을 선택합니다.</li> <li><strong>계정:</strong> 계정을 선택합니다.</li> <li><strong>네트워크 오퍼링:</strong> 네트워크 오퍼링을 선택합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-isolated2.png"} alt={"Isolated 네트워크 생성2"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 Isolated 네트워크를 생성합니다.</li> </ul> </li> </ol>
+
+### L2 생성 {/* #l2 */}
+
+<p>L2 Network는 물리적인 네트워크에서 Layer 2 (데이터 링크 계층) 기반으로 동작하는 네트워크입니다. 이 L2 네트워크를 통해 여러 가상 머신(VM)이 동일한 물리적 네트워크를 공유하게 됩니다. L2 네트워크는 가상화된 환경 내에서 VM들이 서로 연결될 수 있도록 하며, 실제 물리적인 네트워크의 스위칭 기능을 기반으로 합니다.</p>
+
+<ol> <li> <p>L2 네트워크 생성 정보 입력 <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-l2.png"} alt={"L2 네트워크 생성1"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>설명:</strong> 설명을 입력합니다.</li> <li><strong>Zone:</strong> Zone을 선택합니다.</li> <li><strong>소유자 유형:</strong> 소유자 유형을 선택합니다.<ul> <li>계정, 프로젝트중 선택</li> </ul> </li> <li><strong>도메인:</strong> 도메인을 선택합니다.</li> <li><strong>계정:</strong> 계정을 선택합니다.</li> <li><strong>네트워크 오퍼링:</strong> 네트워크 오퍼링을 선택합니다.</li> <li><strong>VLAN/VNI:</strong> VLAN/VNI를 입력합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 L2 네트워크를 생성합니다.</li> </ul> </li> </ol>
+
+### shared 생성 {/* #shared */}
+
+<p>Shared Network는 여러 사용자와 VM이 동일한 VLAN을 공유하는 네트워크 유형입니다. 이를 통해 여러 사용자가 동일한 네트워크 자원을 효율적으로 공유하며, 관리자는 네트워크 설정을 더 유연하게 관리할 수 있습니다.</p>
+
+<ol> <li> <p>Shared 네트워크 생성 정보 입력 <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-Shared1.png"} alt={"Shared 네트워크 생성1"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>설명:</strong> 설명을 입력합니다.</li> <li><strong>Zone:</strong> Zone을 선택합니다.</li> <li><strong>물리 네트워크:</strong> 물리 네트워크을 선택합니다.</li> <li><strong>VLAN/VNI:</strong> VLAN/VNI를 선택합니다.</li> <li><strong>네크워크 오퍼링:</strong> 네크워크 오퍼링을 선택합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-Shared2.png"} alt={"Shared 네트워크 생성1"} /></p> <ul> <li>구성에 따라 <strong>IPv4</strong> 를 설정합니다.</li> <li><strong>IPv4 게이트웨이:</strong> IPv4 게이트웨이를 입력합니다.</li> <li><strong>IPv4 넷마스크:</strong> IPv4 넷마스크를 입력합니다.</li> <li><strong>IPv4 시작 IP:</strong> IPv4 시작 IP를 입력합니다.</li> <li><strong>IPv4 종료 IP:</strong> IPv4 종료 IP를 입력합니다.</li> <li><strong>DNS 1:</strong> DNS 1을 입력합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 Shared 네트워크를 생성합니다.</li> </ul> </li> </ol>
+
+### 공유 파일 시스템 전용 네트워크 생성 {/* #_5 */}
+
+<p>공유 파일 시스템 환경에서 L2 네트워크를 생성할 때는 "with ConfigDrive" 로 되어 있는 L2 네트워크 오퍼링을 선택해야하며, 이를 통해 VM에 IP/게이트웨이/DNS 등의 네트워크 설정이 주입됩니다.</p>
+
+<ol> <li> <p>공유 파일 시스템 전용 네트워크 생성 정보 입력 <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-shared-filesystem.png"} alt={"공유 파일 시스템 전용 네트워크 생성"} /></p> <ul> <li><strong>L2</strong> 를 선택합니다.</li> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>설명:</strong> 설명을 입력합니다.</li> <li><strong>Zone:</strong> Zone을 선택합니다.</li> <li><strong>네트워크 오퍼링:</strong> <strong>기본 L2 VLAN 네트워크오퍼링(with CoinfigDrive)</strong> 를 선택합니다.</li> <li><strong>VLAN/VNI:</strong> VLAN을 입력합니다. (VLAN이 없을 시 <strong>untagged</strong> 를 입력합니다.)</li> <li><strong>확인</strong> 버튼을 클릭하여 공유 파일 시스템 전용 네트워크를 생성합니다.</li> </ul> </li> </ol>
+
+## 네트워크 업데이트 (Isolated) {/* #isolated_1 */}
+
+<ol> <li> <p>해당 네트워크의 정보를 업데이트합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-update-btn1.png"} alt={"isolated 네트워크 업데이트 버튼"} /></p> <ul> <li><strong>네트워크 업데이트</strong> 버튼을 클릭하여 네트워크 업데이트 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-update-btn2.png"} alt={"isolated 네트워크 업데이트 팝업"} /></p> <ul> <li>수정할 <strong>항목</strong> 을 입력합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 네트워크 업데이트 합니다.</li> </ul> </li> </ol>
+
+## 네트워크 재시작 (Isolated) {/* #isolated_2 */}
+
+<ol> <li> <p>Isolated 네트워크의 가상라우터를 재시작합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-vr-restart-btn1.png"} alt={"isolated 가상라우터 재시작 버튼"} /></p> <ul> <li><strong>네트워크 재시작</strong> 버튼을 클릭하여 네트워크 재시작 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-vr-restart-btn2.png"} alt={"isolated 가상라우터 재시작 팝업"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 네트워크 가상 라우터를 재시작합니다.</li> </ul> </li> </ol>
+
+## 네트워크 삭제 (Isolated) {/* #isolated_3 */}
+
+<ol> <li> <p>Isolated 네트워크를 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-delete-btn1.png"} alt={"isolated 네트워크 삭제 버튼"} /></p> <ul> <li><strong>네트워크 삭제</strong> 버튼을 클릭하여 네트워크 삭제 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-delete-btn2.png"} alt={"isolated 네트워크 삭제 팝업"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 네트워크를 삭제합니다.</li> </ul> </li> </ol>
+
+## 상세 탭 (Isolated) {/* #isolated_4 */}
+
+<ol> <li> <p>Isolated 네트워크에 대한 상세정보를 조회하는 화면입니다. 해당 네트워크의 이름, 아이디, 유형, 트래픽 유형, CIDR, 넷마스크, 게이트웨이, 영구적, 재시작 필요, Redundant 라우터, 네트워크 도메인, 기본 송신 정책, Zone, 계정, 도메인, DNS1, Public 인터페이스 MTU, Private 인터페이스 MTU 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-detail-tab.png"} alt={"isolated 상세 탭"} /></p> </li> </ol>
+
+## 송신 규칙 탭 (Isolated) {/* #isolated_5 */}
+
+<ol> <li> <p>Isolated 네트워크에 대한 송신 규칙을 조회 및 관리하는 화면입니다. Source CIDR, 목적지 CIDR, 프로토콜, 시작 포트, 종료 포트 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-egress-tab.png"} alt={"isolated 송신 규칙 추가"} /></p> </li> </ol>
+
+### 송신 규칙 추가 {/* #_6 */}
+
+<ol> <li> <p>송신 규칙을 추가하는 기능입니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-egress-add.png"} alt={"isolated 송신 규칙 삭제"} /></p> <ul> <li><strong>Source CIDR:</strong> Source CIDR를 입력합니다.</li> <li><strong>목적지 CIDR:</strong> 목적지 CIDR를 입력합니다.</li> <li><strong>프로토콜:</strong> 프로토콜을 입력합니다.</li> <li><strong>시작 포트:</strong> 시작 포트를 입력합니다.</li> <li><strong>종료 포트:</strong> 종료 포트를 입력합니다.</li> <li><strong>+ 추가</strong> 버튼을 클릭하여 송신 규칙을 추가합니다.</li> </ul> </li> </ol>
+
+### 송신 규칙 삭제 {/* #_7 */}
+
+<ol> <li> <p>송신 규칙을 삭제하는 기능입니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-egress-delete.png"} alt={"isolated 송신 규칙 탭"} /></p> <ul> <li><strong>삭제</strong> 버튼을 클릭하여 송신 규칙을 삭제합니다.</li> </ul> </li> </ol>
+
+## Public IP 주소 탭 (Isolated) {/* #public-ip-isolated */}
+
+<ol> <li> <p>Isolated 네트워크에 대한 Public IP 주소를 조회 및 관리하는 화면입니다. IP 주소, 상태, VM, 네트워크 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-public-ip-tab.png"} alt={"isolated public ip 규칙 탭"} /></p> </li> </ol>
+
+### 새 IP 주소 가져오기 {/* #ip */}
+
+<ol> <li> <p>Isolated 네트워크에 Public IP 주소를 추가할 수 있습니다. IP 주소를 클릭하여 Public IP 주소 상세에서 가상머신에 IP 주소를 Static Nat으로 가상머신에 제공할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-public-ip-add.png"} alt={"isolated 새 public ip 가져오기"} /></p> <ul> <li><strong>IP 주소:</strong> IP 주소를 입력합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 IP 주소를 추가합니다.</li> </ul> </li> </ol>
+
+### Public IP 주소 일괄 해제 {/* #public-ip */}
+
+<ol> <li> <p>Isolated 네트워크에 Public IP 주소를 해제할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-public-ip-delete.png"} alt={"isolated public ip 해제"} /></p> </li> <li> <p><strong>IP 주소 해제</strong> 버튼을 클릭하여 IP 주소를 해제합니다.</p> </li> </ol>
+
+## 가상 라우터 탭 (Isolated) {/* #isolated_6 */}
+
+<ol> <li> <p>Isolated 네트워크에 대한 가상 라우터를 조회하는 화면입니다. 해당 네트워크의 가상 라우터 이름, 상태, IP, 버전, 실행중인 호스트 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-vr-tab.png"} alt={"isolated 가상 라우터 탭"} /></p> </li> </ol>
+
+## VNF 기기 탭 (Isolated) {/* #vnf-isolated */}
+
+<ol> <li> <p>Isolated 네트워크에 대한 VNF 기기를 조회하는 화면입니다. 해당 네트워크의 연결된 VNF 기기의 이름, 상태, IP 주소, 템플릿, OS Display 명, 실행중인 호스트 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-vnf-tab.png"} alt={"isolated VNF 기기 탭"} /></p> </li> </ol>
+
+## 네트워크 권한 탭 (Isolated) {/* #isolated_7 */}
+
+<ol> <li> <p>Isolated 네트워크에 대한 네트워크 권한을 조회 및 관리하는 화면입니다. 해당 네트워크의 도메인, 계정, 프로젝트 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-permissions-tab.png"} alt={"isolated 네트워크 권한 탭"} /></p> </li> </ol>
+
+### 네트워크 권한 추가 {/* #_8 */}
+
+<ol> <li> <p>Isolated 네트워크의 네트워크 권한을 추가합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-permissions-add.png"} alt={"isolated 네트워크 권한 추가"} /></p> <ul> <li><strong>계정:</strong> 계정을 선택합니다.</li> <li><strong>프로젝트:</strong> 프로젝트를 선택합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 네트워크 권한을 추가합니다.</li> </ul> </li> </ol>
+
+### 네트워크 권한 삭제 {/* #_9 */}
+
+<ol> <li> <p>Isolated 네트워크의 네트워크 권한을 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-permissions-delete.png"} alt={"isolated 네트워크 권한 삭제"} /></p> <ul> <li><strong>네트워크 권한 삭제</strong> 버튼을 클릭하여 네트워크 권한을 삭제ㄹ합니다.</li> </ul> </li> </ol>
+
+### 네트워크 권한 재설정 {/* #_10 */}
+
+<ol> <li> <p>Isolated 네트워크의 네트워크 권한을 재설정합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-permissions-reset.png"} alt={"isolated 네트워크 권한 재설정"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 네트워크 권한을 재설정합니다.</li> </ul> </li> </ol>
+
+## 이벤트 탭 (Isolated) {/* #isolated_8 */}
+
+<ol> <li> <p>Isolated 네트워크에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 네트워크에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-events-tab.png"} alt={"isolated 이벤트 탭"} /></p> </li> </ol>
+
+## 코멘트 탭 (Isolated) {/* #isolated_9 */}
+
+<ol> <li> <p>Isolated 네트워크에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 네트워크에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-comments-tab.png"} alt={"isolated 코멘트 탭"} /></p> </li> </ol>
+
+## 네트워크 업데이트 (L2) {/* #l2_1 */}
+
+<ol> <li> <p>해당 네트워크의 정보를 업데이트합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-update-btn1.png"} alt={"l2 네트워크 업데이트 버튼"} /></p> <ul> <li><strong>네트워크 업데이트</strong> 버튼을 클릭하여 네트워크 업데이트 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-update-btn2.png"} alt={"l2 네트워크 업데이트 팝업"} /></p> <ul> <li>수정할 <strong>항목</strong> 을 입력합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 네트워크 업데이트 합니다.</li> </ul> </li> </ol>
+
+## 네트워크 삭제 (L2) {/* #l2_2 */}
+
+<ol> <li> <p>l2 네트워크를 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-delete-btn1.png"} alt={"l2 네트워크 삭제 버튼"} /></p> <ul> <li><strong>네트워크 삭제</strong> 버튼을 클릭하여 네트워크 삭제 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-delete-btn2.png"} alt={"l2 네트워크 삭제 팝업"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 네트워크를 삭제합니다.</li> </ul> </li> </ol>
+
+## 상세 탭 (L2) {/* #l2_3 */}
+
+<ol> <li> <p>L2 네트워크에 대한 상세정보를 조회하는 화면입니다. 해당 네트워크의 이름, 아이디, 유형, 트래픽 유형, 영구적, 재시작 필요, Redundant 라우터, Zone, 계정, 도메인, DNS1 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-detail-tab.png"} alt={"l2 상세 탭"} /></p> </li> </ol>
+
+## VNF 기기 탭 (L2) {/* #vnf-l2 */}
+
+<ol> <li> <p>L2 네트워크에 대한 VNF 기기를 조회하는 화면입니다. 해당 네트워크의 연결된 VNF 기기의 이름, 상태, IP 주소, 템플릿, OS Display 명, 실행중인 호스트 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-vnf-tab.png"} alt={"l2 VNF 기기 탭"} /></p> </li> </ol>
+
+## 네트워크 권한 탭 (L2) {/* #l2_4 */}
+
+<ol> <li> <p>L2 네트워크에 대한 네트워크 권한을 조회 및 관리하는 화면입니다. 해당 네트워크의 도메인, 계정, 프로젝트 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-permissions-tab.png"} alt={"l2 네트워크 권한 탭"} /></p> </li> </ol>
+
+### 네트워크 권한 추가 {/* #_11 */}
+
+<ol> <li> <p>L2 네트워크의 네트워크 권한을 추가합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-permissions-add.png"} alt={"l2 네트워크 권한 추가"} /></p> <ul> <li><strong>계정</strong> 을 선택합니다.</li> <li><strong>프로젝트</strong> 를 선택합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 네트워크 권한을 추가합니다.</li> </ul> </li> </ol>
+
+### 네트워크 권한 삭제 {/* #_12 */}
+
+<ol> <li> <p>L2 네트워크의 네트워크 권한을 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-permissions-delete.png"} alt={"l2 네트워크 권한 삭제"} /></p> <ul> <li><strong>네트워크 권한 삭제</strong> 버튼을 클릭하여 네트워크 권한을 삭제합니다.</li> </ul> </li> </ol>
+
+### 네트워크 권한 재설정 {/* #_13 */}
+
+<ol> <li> <p>L2 네트워크의 네트워크 권한을 재설정합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-permissions-reset.png"} alt={"l2 네트워크 권한 재설정"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 네트워크 권한을 재설정합니다.</li> </ul> </li> </ol>
+
+## 이벤트 탭 (L2) {/* #l2_5 */}
+
+<ol> <li> <p>L2 네트워크에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 네트워크에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-events-tab.png"} alt={"l2 이벤트 탭"} /></p> </li> </ol>
+
+## 코멘트 탭 (L2) {/* #l2_6 */}
+
+<ol> <li> <p>L2 네트워크에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 네트워크에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-comments-tab.png"} alt={"l2 코멘트 탭"} /></p> </li> </ol>
+
+## 네트워크 업데이트 (Shared) {/* #shared_1 */}
+
+<ol> <li> <p>해당 네트워크의 정보를 업데이트합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-update-btn1.png"} alt={"shared 네트워크 업데이트 버튼"} /></p> <ul> <li><strong>네트워크 업데이트</strong> 버튼을 클릭하여 네트워크 업데이트 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-update-btn2.png"} alt={"shared 네트워크 업데이트 팝업"} /></p> <ul> <li>수정할 <strong>항목</strong> 을 입력합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 네트워크 업데이트 합니다.</li> </ul> </li> </ol>
+
+## 네트워크 재시작 (Shared) {/* #shared_2 */}
+
+<ol> <li> <p>Isolated 네트워크의 가상라우터를 재시작합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-vr-restart-btn1.png"} alt={"shared 가상라우터 재시작 버튼"} /></p> <ul> <li><strong>네트워크 재시작</strong> 버튼을 클릭하여 네트워크 재시작 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-vr-restart-btn2.png"} alt={"shared 가상라우터 재시작 팝업"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 네트워크 가상 라우터를 재시작합니다.</li> </ul> </li> </ol>
+
+## 네트워크 삭제 (Shared) {/* #shared_3 */}
+
+<ol> <li> <p>Isolated 네트워크를 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-delete-btn1.png"} alt={"shared 네트워크 삭제 버튼"} /></p> <ul> <li><strong>네트워크 삭제</strong> 버튼을 클릭하여 네트워크 삭제 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-delete-btn2.png"} alt={"shared 네트워크 삭제 팝업"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 네트워크를 삭제합니다.</li> </ul> </li> </ol>
+
+## 상세 탭 (Shared) {/* #shared_4 */}
+
+<ol> <li> <p>Shared 네트워크에 대한 상세정보를 조회하는 화면입니다. 해당 네트워크의 이름, 아이디, 유형, 트래픽 유형, CIDR, 넷마스크, 게이트웨이, 영구적, 재시작 필요, Redundant 라우터, Zone, 도메인, DNS1, Public 인터페이스 MTU 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-detail-tab.png"} alt={"shared 상세 탭"} /></p> </li> </ol>
+
+## IP Addresses 탭 (Shared) {/* #ip-addresses-shared */}
+
+<ol> <li> <p>Shared 네트워크에 대한 IP Addresses를 조회 및 관리하는 화면입니다. IP 주소, 상태, VM, 네트워크 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-ip-addresses-tab.png"} alt={"shared public ip 규칙 탭"} /></p> </li> </ol>
+
+### Public IP 주소 일괄 해제 {/* #public-ip_1 */}
+
+<ol> <li> <p>Shared 네트워크에 Public IP 주소를 해제할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-public-ip-delete-btn1.png"} alt={"shared public ip 해제"} /></p> <ul> <li><strong>Public IP 주소 일괄 해제</strong> 버튼을 클릭하여 Public IP 주소 일괄 해제 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-public-ip-delete-btn2.png"} alt={"shared public ip 해제 팝업"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 네트워크 가상 라우터를 재시작합니다.</li> </ul> </li> </ol>
+
+## 가상 라우터 탭 (Shared) {/* #shared_5 */}
+
+<ol> <li> <p>Shared 네트워크에 대한 가상 라우터를 조회하는 화면입니다. 해당 네트워크의 가상 라우터 이름, 상태, IP, 버전, 실행중인 호스트 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-vr-tab.png"} alt={"shared 가상 라우터 탭"} /></p> </li> </ol>
+
+## VNF 기기 탭 (Shared) {/* #vnf-shared */}
+
+<ol> <li> <p>Shared 네트워크에 대한 VNF 기기를 조회하는 화면입니다. 해당 네트워크의 연결된 VNF 기기의 이름, 상태, IP 주소, 템플릿, OS Display 명, 실행중인 호스트 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-vnf-tab.png"} alt={"shared VNF 기기 탭"} /></p> </li> </ol>
+
+## 게스트 IP 주소 범위 탭(Shared) {/* #ip-shared */}
+
+<ol> <li> <p>Shared 네트워크에 대한 게스트 IP 주소 범위를 조회 및 관리하는 화면입니다. 해당 네트워크의 게스트 IP 주소 범위의 IPv4 사작 IP, IPv4 종료 IP, IPv6 사작 IP, IPv4 종료 IP, 게이트웨이, 넷마스크 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-guestip-range-tab.png"} alt={"shared 게스트 IP 주소 범위 탭"} /></p> </li> </ol>
+
+### IP 주소 범위 추가 {/* #ip_1 */}
+
+<ol> <li> <p>Shared 네트워크의 게스트 IP 주소 범위를 추가합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-guestip-range-add.png"} alt={"shared 게스트 IP 주소 범위 추가"} /></p> <ul> <li><strong>게이트웨이:</strong> 게이트웨이를 입력합니다.</li> <li><strong>넷마스크:</strong> 넷마스크를 입력합니다.</li> <li><strong>IPv4 시작 IP:</strong> IPv4 시작 IP를 입력합니다.</li> <li><strong>IPv4 종료 IP:</strong> IPv4 종료 IP를 입력합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 게스트 IP 주소 범위를 추가합니다.</li> </ul> </li> </ol>
+
+### IP 주소 범위 편집 {/* #ip_2 */}
+
+<ol> <li> <p>Shared 네트워크의 게스트 IP 주소 범위를 편집합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-guestip-range-update-btn1.png"} alt={"shared 게스트 IP 주소 범위 편집 버튼"} /></p> <ul> <li><strong>편집</strong> 버튼을 클릭하여 IP 범위 업데이트 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-guestip-range-update-btn2.png"} alt={"shared 게스트 IP 주소 범위 편집 버튼"} /></p> <ul> <li>수정할 <strong>항목</strong> 을 입력합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 IP 범위를 업데이트합니다.</li> </ul> </li> </ol>
+
+### IP 주소 범위 삭제 {/* #ip_3 */}
+
+<ol> <li> <p>Shared 네트워크의 게스트 IP 주소 범위를 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-guestip-range-delete-btn1.png"} alt={"shared 게스트 IP 주소 범위 삭제 버튼"} /></p> <ul> <li><strong>IP 주소 범위 삭제</strong> 버튼을 클릭하여 IP 범위 삭제 모달을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-guestip-range-delete-btn2.png"} alt={"shared 게스트 IP 주소 범위 삭제 버튼"} /></p> <ul> <li><strong>예</strong> 버튼을 클릭하여 IP 범위를 삭제합니다.</li> </ul> </li> </ol>
+
+## 이벤트 탭 (Shared) {/* #shared_6 */}
+
+<ol> <li> <p>Shared 네트워크에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 네트워크에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-events-tab.png"} alt={"shared 이벤트 탭"} /></p> </li> </ol>
+
+## 코멘트 탭 (Shared) {/* #shared_7 */}
+
+<ol> <li> <p>Shared 네트워크에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 네트워크에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-comments-tab.png"} alt={"shared 코멘트 탭"} /></p> </li> </ol>
+
+## 용어사전 {/* #_14 */}
+
+<ul> <li> <p>VNI</p> <ul> <li>VNI는 VXLAN (Virtual Extensible LAN) 에서 사용하는 개념으로, 물리적인 네트워크를 넘어서 여러 데이터센터나 네트워크 구간을 가상화하는 기술에서 사용됩니다. VXLAN은 대규모 데이터 센터나 클라우드 환경에서 여러 가상 네트워크를 확장하고 관리하는 데 사용됩니다.</li> </ul> </li> <li> <p>Public IP</p> <ul> <li>외부 접근 허용 목적으로 vm이나 로드 밸런서, 방화벽 등 외부에서 접근해야 하는 리소스에 대해 Public ip를 할당합니다.  클라우드 내의 VM이 외부 인터넷과 통신할 수 있게 하기 위해 사용됩니다.</li> </ul> </li> <li> <p>Source CIDR (출발지 CIDR)</p> <ul> <li>가상네트워크가 수신 받을 출발지 네트워크의 IP 범위를 정의합니다.</li> </ul> </li> <li> <p>목적지 CIDR</p> <ul> <li>가상네트워크가 송신할 목적지 네트워크의 IP 범위를 정의합니다.</li> </ul> </li> </ul>

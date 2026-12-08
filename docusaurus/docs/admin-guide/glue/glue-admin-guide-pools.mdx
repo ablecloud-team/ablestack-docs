@@ -1,0 +1,48 @@
+---
+title: "데이터 풀"
+slug: /admin-guide/glue/glue-admin-guide-pools
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage, CurrentCapture} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"데이터 풀"} product={"Glue 가이드"} anchor={"_1"} />
+
+<CurrentCapture route={"/admin-guide/glue/glue-admin-guide-pools/"} />
+
+## 개요 {/* #_2 */}
+
+<p>클러스터 내의 풀(Pool) 들에 대한 상태와 세부 정보를 시각적으로 확인하고 관리할 수 있는 기능입니다. Glue의 Pool은 데이터를 저장하기 위한 논리적 공간이며, 각 Pool은 특정한 CRUSH 규칙, 복제 방식, PG 개수 등을 관리할 수 있습니다.</p>
+
+## 목록 조회 {/* #_3 */}
+
+<ol> <li>데이터 풀 목록을 확인하는 화면입니다. 생성된 데이터 풀 목록을 확인하거나 데이터 풀 생성 버튼을 클릭하여 데이터 풀을 생성할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/pools/pools-list.png"} alt={"pools-list"} /></li> </ol>
+
+## 세부 설명 조회 {/* #_4 */}
+
+<ol> <li>데이터 풀의 세부 설명 정보를 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/pools/pools-detail-description-tab.png"} alt={"pools-detail-description-tab"} /></li> </ol>
+
+## 성능 세부정보 조회 {/* #_5 */}
+
+<ol> <li>데이터 풀의 성능 세부정보 정보를 대시보드로 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/pools/pools-detail-dashboard-tab.png"} alt={"pools-dashboard-tab"} /></li> </ol>
+
+## 설정 조회 {/* #_6 */}
+
+<ol> <li>데이터 풀의 설정 정보를 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/pools/pools-setting-tab.png"} alt={"pools-setting-tab"} /></li> </ol>
+
+## 생성 {/* #_7 */}
+
+<ol> <li> <p>생성 버튼을 클릭 하여 생성데이터 풀 화면을 호출합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/pools/pools-add-btn.png"} alt={"pools-add-btn"} /></p> </li> <li> <p>데이터 풀 생성을 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/pools/pools-add.png"} alt={"pools-add"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>데이터 풀 형태:</strong> 데이터 풀 형태를 선택합니다.</li> <li><strong>PG 오토스케일:</strong> PG 오토스케일을 선택합니다.</li> <li><strong>복제 크기:</strong> 복제 크기를 입력합니다. (기본은 2벌 복제 입니다.)</li> <li><strong>응용 프로그램:</strong> 응용 프로그램을 선택합니다.</li> <li><strong>크러쉬 룰셋:</strong> 크러쉬 룰셋을 선택합니다.</li> <li><strong>모드:</strong> 모드를 선택합니다.</li> <li>필요시 <strong>쿼터</strong> 를 설정합니다.</li> <li><strong>생성 데이터 풀</strong> 버튼을 클릭하여 데이터 풀을 생성합니다.</li> </ul> </li> </ol>
+
+## 편집 {/* #_8 */}
+
+<ol> <li> <p>선택한 데이터 풀의 정보를 편집합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/pools/pools-update-btn.png"} alt={"pools-update-btn"} /></p> <ul> <li>목록에서 편집할 데이터 풀을 선택합니다.</li> <li><strong>편집</strong> 버튼을 클릭하여 데이터풀 편집 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/pools/pools-update.png"} alt={"pools-update"} /></p> <ul> <li>수정할 <strong>항목</strong> 을 입력합니다.</li> <li><strong>편집 데이터 풀</strong> 버튼을 클릭하여 데이터 풀을 편집합니다.</li> </ul> </li> </ol>
+
+## 삭제 {/* #_9 */}
+
+<ol> <li> <p>선택한 데이터 풀을 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/pools/pools-delete-btn.png"} alt={"pools-delete-btn"} /></p> <ul> <li>목록에서 삭제할 데이터 풀을 선택합니다.</li> <li><strong>삭제</strong> 버튼을 클릭하여 Delete Pool 화면을 호출합니다.</li> </ul> </li> <li> <p>데이터 풀 삭제를 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/pools/pools-delete.png"} alt={"pools-delete"} /></p> <ul> <li><strong>예, 확실합니다.</strong> 를 체크 합니다.</li> <li><strong>Delete Pool</strong> 버튼을 클릭하여 데이터 풀을 삭제합니다.</li> </ul> </li> </ol>
+
+## 통합 성능 조회 {/* #_10 */}
+
+<ol> <li>데이터 풀의 통합 성능 정보를 대시보드로 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/pools/pools-integrated-dashboard-tab.png"} alt={"pools-integrated-dashboard-tab"} /></li> </ol>

@@ -15,6 +15,7 @@ export default {
   onBrokenAnchors: 'throw',
   i18n: {defaultLocale: 'ko', locales: ['ko']},
   noIndex: true,
+  staticDirectories: ['static', 'output/staged-admin-assets'],
   scripts: [{src: "/search-loader.js", defer: true}],
   presets: [
     ['classic', {
@@ -32,7 +33,7 @@ export default {
       items: [
         {href: 'https://docs.ablecloud.io/latest/architecture/architecture-overview/', label: '아키텍처', position: 'left'},
         {href: 'https://docs.ablecloud.io/latest/', label: '시작하기', position: 'left'},
-        {type: 'docSidebar', sidebarId: 'mold', label: '관리 가이드', position: 'left'},
+        {type: 'doc', docId: 'admin-index', label: '관리 가이드', position: 'left'},
         {type: 'search', position: 'right'},
       ],
     },

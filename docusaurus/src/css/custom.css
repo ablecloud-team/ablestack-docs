@@ -139,3 +139,37 @@ html { scroll-padding-top: calc(var(--ifm-navbar-height) + 18px); }
   tr { break-inside: avoid; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+.admin-guide-hero { padding-block: clamp(1.25rem, 3vw, 2rem); }
+.markdown .admin-guide-hero h1 { font-size: clamp(1.8rem, 3.7vw, 2.9rem); margin-bottom: 0; }
+.guide-directory-link { padding: 0.5rem; font-size: 0.84rem; font-weight: 680; }
+.admin-current-capture { margin-bottom: 1.9rem; }
+.admin-inline-image { display: inline-block; max-width: 100%; cursor: zoom-in; vertical-align: middle; }
+.admin-inline-image img { display: block; height: auto; max-width: 100%; border-radius: 10px; border: 1px solid var(--guide-border); }
+.admin-current-capture .admin-inline-image { display: block; }
+.admin-current-capture .admin-inline-image img { border: 0; border-radius: 0; }
+.markdown div.admonition { border: 1px solid #d7e1f6; background: #edf3fc; border-radius: 13px; padding: 0.8rem 1rem; margin-block: 1rem; }
+.markdown div.admonition:is(.warning,.waning,.danger,.important) { background: #fcf4e1; border-color: #edd9a4; }
+.markdown div.admonition:is(.check,.tip,.result) { background: #edf7f1; border-color: #cfebdb; }
+.markdown .admonition-title { color: var(--ifm-heading-color); font-weight: 730; margin-bottom: 0.25rem; }
+.markdown div.admonition > :last-child { margin-bottom: 0; }
+.markdown > table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; }
+.markdown .text-center { text-align: center; }
+.markdown .text-right { text-align: right; }
+.markdown .text-left { text-align: left; }
+.markdown .admin-directory { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0.8rem; list-style: none; padding: 0; }
+.markdown .admin-directory li { margin: 0; }
+.admin-directory a { display: grid; gap: 0.32rem; align-content: start; height: 100%; padding: 0.92rem 1rem; border-radius: 14px; border: 1px solid var(--guide-border); background: #fff; color: #283754; line-height: 1.55; }
+.admin-directory a:hover { background: #eef3fc; text-decoration: none; border-color: #8297c6; }
+.admin-directory a > span { font-size: 0.86rem; color: var(--guide-muted); }
+.admin-directory small { font-weight: 650; color: var(--ifm-color-primary); }
+@media (max-width: 510px) { .markdown .admin-directory { grid-template-columns: 1fr; } }
+@media print {
+  .markdown .admin-guide-hero h1 { font-size: 26pt; }
+  .markdown > table { display: table; width: 100%; overflow: visible; }
+  .markdown td, .markdown th { overflow-wrap: anywhere; }
+  .markdown > ol:has(.admin-inline-image), .markdown > ol:has(li:nth-child(5)), .markdown div.admonition:has(.admin-inline-image) { break-inside: auto; }
+  .admin-inline-image, .admin-inline-image img { break-inside: avoid; }
+  .admin-inline-image img { max-height: 92mm; object-fit: contain; }
+  .markdown pre { white-space: pre-wrap; overflow: visible; overflow-wrap: anywhere; }
+}

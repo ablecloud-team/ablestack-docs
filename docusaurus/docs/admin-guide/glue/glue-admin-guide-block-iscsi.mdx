@@ -1,0 +1,38 @@
+---
+title: "iSCSI"
+slug: /admin-guide/glue/glue-admin-guide-block-iscsi
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage, CurrentCapture} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"iSCSI"} product={"Glue 가이드"} anchor={"iscsi"} />
+
+<CurrentCapture route={"/admin-guide/glue/glue-admin-guide-block-iscsi/"} />
+
+## 개요 {/* #_1 */}
+
+<p>iSCSI는 RBD를 iSCSI 프로토콜로 외부 서버에 제공하기 위한 설정 기능입니다. 게이트웨이를 추가·관리하고 iSCSI 대상을 생성할 수 있으며, 인증 및 접근 제어도 지원합니다. 고가용성을 위해 다중 게이트웨이 구성이 권장됩니다.</p>
+
+## 개요 탭 {/* #_2 */}
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>iSCSI 서비스를 사용하기 위해서는 <strong>클러스터 &gt; 서비스</strong> 에서 iSCSI 서비스를 생성하야 합니다.</p> </div>
+
+<ol> <li> <p>iSCSI 서비스를 위한 게이트웨이 정보 및 이미지 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/block/iscsi/iscsi-overview.png"} alt={"iscsi-overview"} /></p> <ul> <li> <p>게이트웨이</p> <ul> <li>iSCSI 서비스를 제공하는 게이트웨이 정보를 확인할 수 있습니다.</li> <li>게이트웨이의 이름, 상태, 대상(타겟) 수, 세션 수를 확인 할 수 있습니다.</li> </ul> </li> <li> <p>이미지</p> <ul> <li>iSCSI 서비스를 제공하는 이미지 정보를 확인 할 수 있습니다.</li> <li>이미지의 데이터 풀, 이미지 명, 백스토어, 읽기 바이트, 쓰기 바이트, 읽기 Ops, 쓰기 Ops, A/O 이후를 확인할 수 있습니다.</li> </ul> </li> </ul> </li> </ol>
+
+## 대상 목록 조회 {/* #_3 */}
+
+<ol> <li>대상(타겟) 목록을 확인하는 화면입니다. 생성된 타겟 목록을 확인하거나 생성 버튼을 클릭하여 새로운 타겟을 생성할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/block/iscsi/iscsi-target-list.png"} alt={"iscsi-target-list"} /></li> </ol>
+
+## 생성 {/* #_4 */}
+
+<ol> <li> <p>생성 버튼을 클릭 하여 생성 타겟 화면을 호출합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/block/iscsi/iscsi-target-add-btn.png"} alt={"iscsi-target-add-btn"} /></p> </li> <li> <p>타겟 생성을 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/block/iscsi/iscsi-target-add.png"} alt={"iscsi-target-add"} /></p> <ul> <li><strong>타겟 IQN:</strong> 타겟 IQN을 입력합니다.</li> <li><strong>포털:</strong> 포털을 선택합니다.</li> <li><strong>이미지:</strong> 이미지를 선택합니다.</li> <li> <p>필요시 <strong>사용자, 비밀번호, 공동 사용자, 공통 암호</strong> 를 입력합니다.</p> <table> <thead> <tr> <th>항목</th> <th>방향</th> <th>설명</th> </tr> </thead> <tbody> <tr> <td>사용자/비밀번호</td> <td>클라이언트 → 서버</td> <td>클라이언트가 타겟 인증 시 사용</td> </tr> <tr> <td>공동 사용자/암호</td> <td>서버 → 클라이언트</td> <td>Mutual CHAP 사용 시, 서버도 클라이언트를 인증</td> </tr> </tbody> </table> </li> <li> <p><strong>생성 대상</strong> 버튼을 클릭하여 대상(타겟)을 생성합니다.</p> </li> </ul> </li> </ol>
+
+## 편집 {/* #_5 */}
+
+<ol> <li> <p>대상을 목록에서 선택 후 편집 버튼을 클릭 하여 편집 대상 화면을 호출합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/block/iscsi/iscsi-target-update-btn.png"} alt={"iscsi-target-update-btn"} /></p> </li> <li> <p>대상 편집을 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/block/iscsi/iscsi-target-update.png"} alt={"iscsi-target-update"} /></p> <ul> <li><strong>타겟 IQN:</strong> 타겟 IQN을 입력합니다.</li> <li><strong>포털:</strong> 포털을 선택합니다.</li> <li><strong>이미지:</strong> 이미지를 선택합니다.</li> <li> <p>필요시 <strong>사용자, 비밀번호, 공동 사용자, 공통 암호</strong> 를 입력합니다.</p> <table> <thead> <tr> <th>항목</th> <th>방향</th> <th>설명</th> </tr> </thead> <tbody> <tr> <td>사용자/비밀번호</td> <td>클라이언트 → 서버</td> <td>클라이언트가 타겟 인증 시 사용</td> </tr> <tr> <td>공동 사용자/암호</td> <td>서버 → 클라이언트</td> <td>Mutual CHAP 사용 시, 서버도 클라이언트를 인증</td> </tr> </tbody> </table> </li> <li> <p><strong>편집 대상</strong> 버튼을 클릭하여 대상(타겟)을 생성합니다.</p> </li> </ul> </li> </ol>
+
+## 삭제 {/* #_6 */}
+
+<ol> <li> <p>선택한 대상을 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/block/iscsi/iscsi-target-delete-btn.png"} alt={"iscsi-target-delete-btn"} /></p> <ul> <li>목록에서 삭제할 대상를 선택합니다.</li> <li><strong>삭제</strong> 버튼을 클릭하여 Delete iSCSI 타겟 화면을 호출합니다.</li> </ul> </li> <li> <p>RBD 이미지 삭제를 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/block/iscsi/iscsi-target-delete.png"} alt={"iscsi-target-delete"} /></p> <ul> <li><strong>예, 확실합니다.</strong> 를 체크 합니다.</li> <li><strong>Delete iSCSI 타겟</strong> 버튼을 클릭하여 대상을 삭제합니다.</li> </ul> </li> </ol>

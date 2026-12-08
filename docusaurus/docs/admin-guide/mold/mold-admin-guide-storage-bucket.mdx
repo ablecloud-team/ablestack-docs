@@ -1,0 +1,66 @@
+---
+title: "버킷"
+slug: /admin-guide/mold/mold-admin-guide-storage-bucket
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage, CurrentCapture} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"버킷"} product={"Mold 가이드"} anchor={"_1"} />
+
+<CurrentCapture route={"/admin-guide/mold/mold-admin-guide-storage-bucket/"} />
+
+<div className={"admonition check"}> <p className={"admonition-title"}>Check</p> <p>버킷을 생성하기 전에 반드시 확인하세요!</p> <ol> <li> <p>지원되는 개체 저장소 시스템이 설정되어 있어야 합니다.</p> </li> <li> <p>설정된 개체 저장소 시스템을 개체 저장소 풀에 추가해야 합니다.</p> </li> <li> <p>적절한 액세스 정책 및 권한을 사전에 구성하는 것이 좋습니다.</p> </li> </ol> <p><span>👉   🔗<a href={"/latest/admin-guide/mold/mold-admin-guide-infrastructure-object-storage/#_2"}>Object 스토리지 가이드</a></span></p> </div>
+
+## 개요 {/* #_2 */}
+
+<p>버킷은 개체(Object)를 저장하기 위한 논리적 컨테이너로, 개체 저장소에서 데이터를 효율적으로 관리하는 기본 단위입니다. 일반적인 파일 시스템과 달리, 개체 저장소에서는 데이터가 파일이 아닌 개체 단위로 저장됩니다. 즉, 각 개체는 메타데이터와 고유한 식별자를 가지며, 독립적으로 관리됩니다.</p>
+
+<p>버킷은 이미지, 동영상, 문서, 로그 파일 등 모든 유형의 데이터를 저장할 수 있으며, 대량의 데이터를 안정적으로 보관하는 데 적합합니다.</p>
+
+<p>또한, 버킷은 퍼블릭 또는 프라이빗으로 설정할 수 있어 보안 요구 사항에 따라 접근 권한을 조정할 수 있습니다. 기업 환경에서는 버킷을 활용하여 백업, 아카이빙, 빅데이터 분석 등 다양한 용도로 데이터를 저장하고 관리합니다. 이처럼, 버킷은 개체 저장소에서 데이터를 저장하고 조직화하는 핵심 요소로 작용합니다.</p>
+
+## 버킷 목록 조회 {/* #_3 */}
+
+<ol> <li> <p>모든 버킷 목록을 확인하는 화면입니다. 생성된 버킷 목록을 확인하거나 정보를 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-dashboard.png"} alt={"버킷 목록 조회"} /></p> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>프로젝트 버튼을 활성화할 때 해당 프로젝트에 대한 정보를 버킷 목록에서 확인할 수 있습니다.</p> </div> </li> </ol>
+
+## 버킷 만들기 {/* #_4 */}
+
+<ol> <li>스토리지의 버킷에서 상단의 버킷 만들기 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-create-01.png"} alt={"버킷 만들기 버튼"} /></li> <li>버킷 만들기 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-create-02.png"} alt={"버킷 만들기"} /><ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>Object 스토리지:</strong> Object 스토리지를 선택합니다.</li> <li><strong>할당량(GB):</strong> 할당량(GB)을 입력합니다.</li> <li><strong>버킷 정책:</strong> 버킷 정책을 선택합니다.</li> </ul> </li> </ol>
+
+## 버킷 삭제 {/* #_5 */}
+
+<ol> <li>버킷 상세 오른쪽 상단의 버킷 삭제 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-delete-01.png"} alt={"버킷 삭제 버튼"} /></li> <li>버킷 삭제 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-delete-02.png"} alt={"버킷 삭제"} /></li> </ol>
+
+## 버킷 업데이트 {/* #_6 */}
+
+<ol> <li>버킷 상세 오른쪽 상단의 버킷 업데이트 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-update-01.png"} alt={"버킷 업데이트 버튼"} /></li> <li>버킷 업데이트 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-update-02.png"} alt={"버킷 업데이트"} /><ul> <li><strong>할당량(GB):</strong> 할당량(GB)을 입력합니다.</li> <li><strong>버킷 정책:</strong> 버킷 정책을 선택합니다.</li> </ul> </li> </ol>
+
+### 삭제 {/* #_7 */}
+
+<ol> <li>업로드된 파일을 삭제할 수 있습니다. 삭제할 파일을 선택한 후 삭제 버튼을 클릭하면 해당 파일이 제거됩니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-browser-delete.png"} alt={"삭제"} /></li> </ol>
+
+## 버킷 상세 탭 {/* #_8 */}
+
+<ol> <li>버킷 목록 조회에서 확인하고 싶은 버킷 목록을 조회합니다. 버킷에 대한 상세 정보를 확인하는 화면입니다. 해당 버킷에 대한 크기, UUID, 이름 등 상세 정보를 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-detail-info.png"} alt={"버킷 상세 탭"} /></li> </ol>
+
+## 버킷 브라우저 탭 {/* #_9 */}
+
+<ol> <li>버킷에 대한 브라우저를 확인 및 관리하는 화면입니다. 해당 버킷에서 조회 및 관리할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-browser.png"} alt={"버킷 브라우저 탭"} /></li> </ol>
+
+### 업로드 {/* #_10 */}
+
+<ol> <li>해당 버킷에 객체 형태의 파일을 업로드할 수 있는 기능을 제공합니다. 업로드 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-browser-upload-01.png"} alt={"업로드 버튼"} /></li> <li>업로드 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-browser-upload-02.png"} alt={"업로드"} /></li> </ol>
+
+### 다운로드 {/* #_11 */}
+
+<ol> <li>업로드된 파일을 다운로드 할 수 있는 기능을 제공합니다. 해당 파일 이름을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-browser-download-01.png"} alt={"다운로드 버튼"} /></li> <li>파일 이름을 클릭한 화면입니다. Link를 클릭하여 다운로드 받으세요. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-browser-download-02.png"} alt={"다운로드"} /></li> </ol>
+
+## 버킷 이벤트 탭 {/* #_12 */}
+
+<ol> <li>버킷 목록 조회에서 확인하고 싶은 버킷 목록을 조회합니다. 버킷에 대한 이벤트 정보를 확인하는 화면입니다. 해당 버킷의 유형 및 생성일 등 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/bucket/bucket-event.png"} alt={"버킷 이벤트 탭"} /></li> </ol>
+
+## 용어사전 {/* #_13 */}
+
+<ul> <li> <p>암호화</p> <ul> <li>저장되는 데이터를 자동으로 암호화하여 보안성을 높이는 기능</li> </ul> </li> <li> <p>버전 관리</p> <ul> <li>동일한 객체 이름으로 파일을 덮어쓸 때, 이전 버전을 삭제하지 않고 모든 변경 이력을 저장하는 기능</li> </ul> </li> <li> <p>객체 잠금</p> <ul> <li>특정 객체를 일정 기간 동안 삭제하거나 변경할 수 없도록 보호하는 기능</li> </ul> </li> <li> <p>버킷 정책</p> <ul> <li>버킷에 저장된 객체에 접근할 수 있는 기본 접근 권한 수준을 설정하는 기능</li> </ul> </li> </ul>

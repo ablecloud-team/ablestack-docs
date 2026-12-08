@@ -1,0 +1,174 @@
+---
+title: "파일 시스템"
+slug: /admin-guide/glue/glue-admin-guide-file-systems
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage, CurrentCapture} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"파일 시스템"} product={"Glue 가이드"} anchor={"_1"} />
+
+<CurrentCapture route={"/admin-guide/glue/glue-admin-guide-file-systems/"} />
+
+## 개요 {/* #_2 */}
+
+<p>파일 시스템은 Glue에서 제공하는 POSIX 호환 분산 파일 시스템으로, 메타데이터 서버가 파일과 디렉터리를 관리하고 데이터는 RADOS에 저장됩니다. 확장성과 안정성이 뛰어나 다양한 대규모 환경에서 활용됩니다.</p>
+
+## 목록 조회 {/* #_3 */}
+
+<ol> <li> <p>File System 목록을 조회하고 관리하는 화면입니다.</p> <p>생성된 File System 목록을 확인하거나 생성 버튼을 클릭하여 새로운 File System을 생성할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-list.png"} alt={"fs-list"} /></p> </li> </ol>
+
+## 생성 {/* #_4 */}
+
+<ol> <li> <p>생성 버튼을 클릭 하여 생성 File System 화면을 호출합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-add-btn.png"} alt={"fs-add-btn"} /></p> </li> <li> <p>File System 생성을 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-add.png"} alt={"fs-add"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>배치:</strong> 배치 방식을 선택합니다.</li> <li><strong>호스트:</strong> 서비스를 배치할 호스트를 선택합니다.</li> <li><strong>생성 File System</strong> 버튼을 클릭하여  생성합니다.</li> </ul> </li> </ol>
+
+## 편집 {/* #_5 */}
+
+<ol> <li> <p>선택한 File System의 정보를 편집합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-update-btn.png"} alt={"fs-update-btn"} /></p> <ul> <li>목록에서 편집할 File System을 선택합니다.</li> <li><strong>편집</strong> 버튼을 클릭하여 편집 File System 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-update.png"} alt={"fs-update"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>편집 File System</strong> 버튼을 클릭하여 File System 수정합니다.</li> </ul> </li> </ol>
+
+## Authorize {/* #authorize */}
+
+<ol> <li> <p>선택한 File System의 접근 정보를 변경합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-authorize-btn.png"} alt={"fs-authorize-btn"} /></p> <ul> <li>목록에서 인증정보 변경할 File System을 선택합니다.</li> <li><strong>편집</strong> 버튼을 클릭하여 업데이트 Access 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-authorize.png"} alt={"fs-authorize"} /></p> <ul> <li><strong>User ID:</strong> User ID를 입력합니다.</li> <li><strong>Directory:</strong> Directory를 입력합니다.</li> <li>필요시 <strong>Permissons:</strong> 정보를 입력합니다.</li> <li><strong>편집</strong> 버튼을 클릭하여 접근 권한을 업데이트합니다.</li> </ul> </li> </ol>
+
+## Attach {/* #attach */}
+
+<ol> <li> <p>선택한 File System에 마운트 하는 방법을 확일할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-attach-btn.png"} alt={"fs-attach-btn"} /></p> <ul> <li>목록에서 마운트 방법을 확인할 File System을 선택합니다.</li> <li><strong>Attach</strong> 버튼을 클릭하여 Attach commands 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-attach.png"} alt={"fs-attach"} /></p> <ul> <li>커맨드를 확인합니다.</li> <li>확인후 <strong>Close</strong> 버튼을 클릭하여 창을 닫습니다.</li> </ul> </li> </ol>
+
+## 제거 {/* #_6 */}
+
+<ol> <li> <p>선택한 File System을 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-delete-btn.png"} alt={"fs-delete-btn"} /></p> <ul> <li>목록에서 제거할 File System을 선택합니다.</li> <li><strong>제거</strong> 버튼을 클릭하여 Remove File System 화면을 호출합니다.</li> </ul> </li> <li> <p>File System 제거를 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-delete.png"} alt={"fs-delete"} /></p> <ul> <li><strong>예, 확실합니다.</strong> 를 체크 합니다.</li> <li><strong>Remove File System</strong> 버튼을 클릭하여 File System을 제거합니다.</li> </ul> </li> </ol>
+
+## 세부 설명 조회 {/* #_7 */}
+
+<ol> <li> <p>File System의 세부 설명 정보를 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-detail-description-tab.png"} alt={"fs-detail-description-tab"} /></p> <ul> <li>순위 영역에서 File System 서비스를 실행중인 데몬 정보를 확인합니다.</li> <li>데이터 풀에서 사용량 정보를 확인할 수 있습니다.</li> <li>MDS 성능 카운트 정보를 시계열로 확인할 수 있습니다.</li> </ul> </li> </ol>
+
+## 디렉토리 {/* #_8 */}
+
+### 디렉토리 조회 {/* #_9 */}
+
+<ol> <li> <p>File System의 디렉토리 조회하고 관리할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-tab.png"} alt={"fs-dir-tab"} /></p> <ul> <li>디렉토리 구조를 확인하고 디렉트리를 조회하고 볼륨의 크기 및 파일수와 스냅샷 목록을 조회할 수 있습니다.</li> </ul> </li> </ol>
+
+### 최대 크기 설정 {/* #_10 */}
+
+<ol> <li> <p>선택한 File System의 디렉토리의 최대 크기를 설정합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-set-maxsize-btn.png"} alt={"fs-dir-set-maxsize-btn"} /></p> <ul> <li><strong>설정</strong> 설정 버튼을 클릭하여 설정 팝업을 호출합니다.</li> </ul> </li> <li> <p>File System 디렉토리의 최대 크기를 설정을 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-set-maxsize.png"} alt={"fs-dir-set-maxsize"} /></p> <ul> <li><strong>최대 크기:</strong> 최대 크기를 입력합니다.</li> <li><strong>저장 하기</strong> 버튼을 클릭하여 디렉토리에 최대 크기를 설정합니다.</li> </ul> </li> </ol>
+
+### 최대 크기 업데인트 {/* #_11 */}
+
+<ol> <li> <p>선택한 File System의 디렉토리의 최대 크기를 업데이트합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-update-maxsize-btn.png"} alt={"fs-dir-update-maxsize-btn"} /></p> <ul> <li><strong>업데이트</strong> 업데이트 버튼을 클릭하여 설정 팝업을 호출합니다.</li> </ul> </li> <li> <p>File System 디렉토리의 최대 크기를 업데이트를 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-update-maxsize.png"} alt={"fs-dir-update-maxsize"} /></p> <ul> <li><strong>최대 크기:</strong> 최대 크기를 입력합니다.</li> <li><strong>저장 하기</strong> 버튼을 클릭하여 디렉토리에 최대 크기를 업데이트합니다.</li> </ul> </li> </ol>
+
+### 최대 크기 설정 해제 {/* #_12 */}
+
+<ol> <li> <p>선택한 File System의 디렉토리의 최대 크기 설정을 해제합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-unset-maxsize-btn.png"} alt={"fs-dir-unset-maxsize-btn"} /></p> <ul> <li><strong>설정 해제</strong> 설정해제 버튼을 클릭하여 설정 해제 팝업을 호출합니다.</li> </ul> </li> <li> <p>File System 디렉토리의 최대 크기 설정 해제 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-unset-maxsize.png"} alt={"fs-dir-unset-maxsize"} /></p> <ul> <li><strong>설정 해제</strong> 버튼을 클릭하여 설정을 해제합니다.</li> </ul> </li> </ol>
+
+### 최대 파일 설정 {/* #_13 */}
+
+<ol> <li> <p>선택한 File System의 디렉토리의 최대 파일를 설정합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-set-maxfile-btn.png"} alt={"fs-dir-set-maxfile-btn"} /></p> <ul> <li><strong>설정</strong> 설정 버튼을 클릭하여 설정 팝업을 호출합니다.</li> </ul> </li> <li> <p>File System 디렉토리의 최대 파일 수 설정을 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-set-maxfile.png"} alt={"fs-dir-set-maxfile"} /></p> <ul> <li><strong>최대 파일:</strong> 최대 파일을 입력합니다.</li> <li><strong>저장 하기</strong> 버튼을 클릭하여 디렉토리에 최대 파일 수를 설정합니다.</li> </ul> </li> </ol>
+
+### 최대 파일 업데이트 {/* #_14 */}
+
+<ol> <li> <p>선택한 File System의 디렉토리의 최대 파일를 업데이트합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-update-maxfile-btn.png"} alt={"fs-dir-update-maxfile-btn"} /></p> <ul> <li><strong>업데이트</strong> 업데이트 버튼을 클릭하여 설정 팝업을 호출합니다.</li> </ul> </li> <li> <p>File System 디렉토리의 최대 파일 수 업데이트를 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-update-maxfile.png"} alt={"fs-dir-update-maxfile"} /></p> <ul> <li><strong>최대 파일:</strong> 최대 파일을 입력합니다.</li> <li><strong>저장 하기</strong> 버튼을 클릭하여 디렉토리에 최대 파일 수를 업데이트합니다.</li> </ul> </li> </ol>
+
+### 최대 크파일기 설정 해제 {/* #_15 */}
+
+<ol> <li> <p>선택한 File System의 디렉토리의 최대 파일 설정을 해제합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-unset-maxfile-btn.png"} alt={"fs-dir-unset-maxfile-btn"} /></p> <ul> <li><strong>설정 해제</strong> 설정해제 버튼을 클릭하여 설정 해제 팝업을 호출합니다.</li> </ul> </li> <li> <p>File System 디렉토리의 최대 파일 설정 해제 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-unset-maxfile.png"} alt={"fs-dir-unset-maxfile"} /></p> <ul> <li><strong>설정 해제</strong> 버튼을 클릭하여 설정을 해제합니다.</li> </ul> </li> </ol>
+
+### 스냅샷 생성 {/* #_16 */}
+
+<ol> <li> <p>선택한 File System의 디렉토리의 스냅샷을 생성합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-create-snap-btn.png"} alt={"fs-dir-create-snap-btn"} /></p> <ul> <li><strong>생성</strong> 생성 버튼을 클릭하여 스냅샷 생성 팝업을 호출합니다.</li> </ul> </li> <li> <p>File System 디렉토리의 스냅샷 생성 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-create-snap.png"} alt={"fs-dir-create-snap"} /></p> <ul> <li><strong>스냅샷 이름:</strong> 스냅샷 이름을 입력합니다.</li> <li><strong>스냅샷 생성</strong> 버튼을 클릭하여 디렉토리의 스냅샷을 생성합니다.</li> </ul> </li> </ol>
+
+### 스냅샷 삭제 {/* #_17 */}
+
+<ol> <li> <p>선택한 File System의 디렉토리의 스냅샷을 삭제합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-delete-snap-btn.png"} alt={"fs-dir-delete-snap-btn"} /></p> <ul> <li><strong>삭제</strong> 삭제 버튼을 클릭하여 Delete CephFs 스냅샷 팝업을 호출합니다.</li> </ul> </li> <li> <p>File System 디렉토리의 스냅샷 삭제 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-dir-delete-snap.png"} alt={"fs-dir-delete-snap"} /></p> <ul> <li><strong>Delete CephFs 스냅샷</strong> 버튼을 클릭하여 스냅샷을 삭제합니다.</li> </ul> </li> </ol>
+
+## Subvolumes {/* #subvolumes */}
+
+### Subvolume 조회 {/* #subvolume */}
+
+<ol> <li> <p>File System의 서브 볼륨을 조회할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-tab.png"} alt={"fs-subvol-tab"} /></p> <ul> <li>볼륨 그룹에 하위 서브볼륨을 확인할 수 있습니다.</li> </ul> </li> </ol>
+
+### 생성 {/* #_18 */}
+
+<ol> <li> <p>생성 버튼을 클릭 하여 생성 Subvolume 화면을 호출합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-btn.png"} alt={"fs-subvol-btn"} /></p> </li> <li> <p>Subvolume 생성을 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol.png"} alt={"fs-subvol"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>Subvolume group:</strong> Subvolume group을 선택합니다.</li> <li><strong>Size:</strong> Size를 입력합니다.</li> <li><strong>Pool:</strong> Pool을 선택합니다.</li> <li><strong>Mode:</strong> Mode를 체크합니다.</li> <li><strong>생성 Subvolume</strong> 버튼을 클릭하여 Subvolume을 생성합니다.</li> </ul> </li> </ol>
+
+### 편집 {/* #_19 */}
+
+<ol> <li> <p>선택한 Subvolume의 정보를 편집합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-update-btn.png"} alt={"fs-subvol-update-btn"} /></p> <ul> <li>목록에서 편집할 Subvolume을 선택합니다.</li> <li><strong>편집</strong> 버튼을 클릭하여 편집 Subvolume 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-update.png"} alt={"fs-subvol-update"} /></p> <ul> <li><strong>Size:</strong> Size를 입력합니다.</li> <li><strong>편집 Subvolume</strong> 버튼을 클릭하여 Subvolume을 편집합니다.</li> </ul> </li> </ol>
+
+### Attach {/* #attach_1 */}
+
+<ol> <li> <p>File System의 서브 볼륨을 연결 방법 팝업을 호출합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-attach-btn.png"} alt={"fs-subvol-attach-btn"} /></p> <ul> <li><strong>Attach</strong> 버튼을 클릭하여 Attach commands 화면을 호출합니다.</li> </ul> </li> <li> <p>File System의 서브 볼륨을 연결 방법을 확인합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-attach.png"} alt={"fs-subvol-attach"} /></p> <ul> <li>attach commands를 확인합니다.</li> <li><strong>Close</strong> 버튼을 클릭하여 Attach commands 화면을 닫습니다.</li> </ul> </li> </ol>
+
+### 제거 {/* #_20 */}
+
+<ol> <li> <p>선택한 Subvolume을 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-delete-btn.png"} alt={"fs-subvol-delete-btn"} /></p> <ul> <li>목록에서 제거할 Subvolume을 선택합니다.</li> <li><strong>제거</strong> 버튼을 클릭하여 Remove Subvolume 화면을 호출합니다.</li> </ul> </li> <li> <p>Subvolume 제거를 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-delete.png"} alt={"fs-subvol-delete"} /></p> <ul> <li><strong>Retain snapshots</strong> 를 체크 합니다.</li> <li><strong>예, 확실합니다.</strong> 를 체크 합니다.</li> <li><strong>Remove Subvolume</strong> 버튼을 클릭하여 Subvolume을 제거합니다.</li> </ul> </li> </ol>
+
+## Subvolume groups {/* #subvolume-groups */}
+
+### Subvolume groups 조회 {/* #subvolume-groups_1 */}
+
+<ol> <li> <p>File System의 Subvolume groups을 조회할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-group-tab.png"} alt={"fs-subvol-group-tab"} /></p> <ul> <li>서브 볼륨 그룹을 확인할 수 있습니다.</li> </ul> </li> </ol>
+
+### 생성 {/* #_21 */}
+
+<ol> <li> <p>생성 버튼을 클릭 하여 생성 Subvolume group 화면을 호출합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-group-btn.png"} alt={"fs-subvol-group-btn"} /></p> </li> <li> <p>Subvolume groups 생성을 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-group.png"} alt={"fs-subvol-group"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>Size:</strong> Size를 입력합니다.</li> <li><strong>Pool:</strong> Pool을 선택합니다.</li> <li><strong>Mode:</strong> Mode를 체크합니다.</li> <li><strong>생성 Subvolume group</strong> 버튼을 클릭하여 Subvolume group을 생성합니다.</li> </ul> </li> </ol>
+
+### 편집 {/* #_22 */}
+
+<ol> <li> <p>선택한 Subvolume group의 정보를 편집합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-update-btn.png"} alt={"fs-subvol-update-btn"} /></p> <ul> <li>목록에서 편집할 Subvolume group을 선택합니다.</li> <li><strong>편집</strong> 버튼을 클릭하여 편집 Subvolume 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-update.png"} alt={"fs-subvol-update"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>Size:</strong> Size를 입력합니다.</li> <li><strong>Pool:</strong> Pool을 선택합니다.</li> <li><strong>Mode:</strong> Mode를 체크합니다.</li> <li><strong>편집 Subvolume group</strong> 버튼을 클릭하여 Subvolume group을 편집합니다.</li> </ul> </li> </ol>
+
+### 제거 {/* #_23 */}
+
+<ol> <li> <p>선택한 Subvolume group을 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-delete-btn.png"} alt={"fs-subvol-delete-btn"} /></p> <ul> <li>목록에서 제거할 Subvolume group을 선택합니다.</li> <li><strong>제거</strong> 버튼을 클릭하여 Remove Subvolume group 화면을 호출합니다.</li> </ul> </li> <li> <p>Subvolume group 제거를 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-delete.png"} alt={"fs-subvol-delete"} /></p> <ul> <li><strong>예, 확실합니다.</strong> 를 체크 합니다.</li> <li><strong>Remove Subvolume group</strong> 버튼을 클릭하여 Subvolume group을 제거합니다.</li> </ul> </li> </ol>
+
+## 스냅샷 {/* #_24 */}
+
+### 스냅샷 조회 {/* #_25 */}
+
+<ol> <li> <p>File System의 서브볼륨의 스냅샷 목록을 조회할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-snap-tab.png"} alt={"fs-subvol-snap-tab"} /></p> <ul> <li>서브 볼륨 스냅샷을 확인할 수 있습니다.</li> </ul> </li> </ol>
+
+### 생성 {/* #_26 */}
+
+<ol> <li> <p>생성 버튼을 클릭 하여 생성 Snapshot 화면을 호출합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-snap-btn.png"} alt={"fs-subvol-snap-btn"} /></p> </li> <li> <p>Snapshot 생성을 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-snap.png"} alt={"fs-subvol-snap"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>Subvolume group:</strong> Subvolume group을 선택합니다.</li> <li><strong>Subvolume:</strong> Subvolume을 선택합니다.</li> <li><strong>생성 Snapshot</strong> 버튼을 클릭하여 Snapshot을 생성합니다.</li> </ul> </li> </ol>
+
+### Clone {/* #clone */}
+
+<ol> <li> <p>선택한 Snapshot을 복제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-clone-btn.png"} alt={"fs-subvol-clone-btn"} /></p> <ul> <li>목록에서 복제할 Snapshot을 선택합니다.</li> <li><strong>Clone</strong> 버튼을 클릭하여 Create clone 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-clone.png"} alt={"fs-subvol-clone"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>Group name:</strong> Group name을 선택합니다.</li> <li><strong>Create clone</strong> 버튼을 클릭하여 Create clone을 편집합니다.</li> </ul> </li> </ol>
+
+### 제거 {/* #_27 */}
+
+<ol> <li> <p>선택한 Snapshot을 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-snap-delete-btn.png"} alt={"fs-subvol-snap-delete-btn"} /></p> <ul> <li>목록에서 제거할 Snapshot을 선택합니다.</li> <li><strong>제거</strong> 버튼을 클릭하여 Delete Snapshot 화면을 호출합니다.</li> </ul> </li> <li> <p>Snapshot 제거를 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-subvol-snap-delete.png"} alt={"fs-subvol-snap-delete"} /></p> <ul> <li><strong>예, 확실합니다.</strong> 를 체크 합니다.</li> <li><strong>Delete Snapshot</strong> 버튼을 클릭하여 Snapshot을 제거합니다.</li> </ul> </li> </ol>
+
+## Snapshot schedules {/* #snapshot-schedules */}
+
+### 스냅샷 조회 {/* #_28 */}
+
+<ol> <li> <p>Snapshot schedules 목록을 조회할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-snap-schedules-tab.png"} alt={"fs-snap-schedules-tab"} /></p> <ul> <li>스냅샷 스케줄을 확인할 수 있습니다.</li> </ul> </li> </ol>
+
+### 생성 {/* #_29 */}
+
+<ol> <li> <p>생성 버튼을 클릭 하여 생성 Snapshot schedule 화면을 호출합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-snap-schedule-btn.png"} alt={"fs-snap-schedule-btn"} /></p> </li> <li> <p>Snapshot 생성을 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-snap-schedule.png"} alt={"fs-snap-schedule"} /></p> <ul> <li><strong>Directory:</strong> Directory를 선택합니다.</li> <li><strong>Start date:</strong> Start date를 선택합니다.</li> <li><strong>Start time:</strong> Start time을 선택합니다.</li> <li><strong>Schedule:</strong> 스케줄 정책을 선택합니다.</li> <li><strong>생성 Snapshot schedule</strong> 버튼을 클릭하여 Snapshot 스케줄을 생성합니다.</li> </ul> </li> </ol>
+
+### 편집 {/* #_30 */}
+
+<ol> <li> <p>선택한 Snapshot schedule의 정보를 편집합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-snap-schedule-update-btn.png"} alt={"fs-snap-schedule-update-btn"} /></p> <ul> <li>목록에서 편집할 Snapshot schedule을 선택합니다.</li> <li><strong>편집</strong> 버튼을 클릭하여 편집 Snapshot schedule 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-snap-schedule-update.png"} alt={"fs-snap-schedule-update"} /></p> <ul> <li><strong>add retention policy:</strong> 버튼을 클릭하여 추가 정책 설정을 활성화 합니다.</li> <li><strong>Retention policy</strong> 에 정책을 설정합니다.</li> <li><strong>편집 Snapshot schedule</strong> 버튼을 클릭하여 Snapshot schedule을 편집합니다.</li> </ul> </li> </ol>
+
+### 제거 {/* #_31 */}
+
+<ol> <li> <p>선택한 Snapshot schedule을 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-snap-schedule-delete-btn.png"} alt={"fs-snap-schedule-delete-btn"} /></p> <ul> <li>목록에서 제거할 Snapshot schedule을 선택합니다.</li> <li><strong>제거</strong> 버튼을 클릭하여 snapshot schedule 화면을 호출합니다.</li> </ul> </li> <li> <p>Snapshot schedule을 제거를 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-snap-schedule-delete.png"} alt={"fs-snap-schedule-delete"} /></p> <ul> <li><strong>예, 확실합니다.</strong> 를 체크 합니다.</li> <li><strong>Delete snapshot schedule</strong> 버튼을 클릭하여 Snapshot schedule을 제거합니다.</li> </ul> </li> </ol>
+
+### Deactivate {/* #deactivate */}
+
+<ol> <li> <p>선택한 snapshot schedule을 비활성화 합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-snap-schedule-deactivate-btn.png"} alt={"fs-snap-schedule-deactivate-btn"} /></p> <ul> <li>목록에서 비활성화할 Snapshot schedule을 선택합니다.</li> <li><strong>Deactivate</strong> 버튼을 클릭하여 Deactivate snapshot schedule 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-snap-schedule-deactivate.png"} alt={"fs-snap-schedule-deactivate"} /></p> <ul> <li><strong>예, 확실합니다.</strong> 를 체크 합니다.</li> <li><strong>Deactivate snapshot schedule</strong> 버튼을 클릭하여 Snapshot schedule을 비활성화합니다.</li> </ul> </li> </ol>
+
+### Activate {/* #activate */}
+
+<ol> <li> <p>선택한 snapshot schedule을 활성화 합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-snap-schedule-activate-btn.png"} alt={"fs-snap-schedule-activate-btn"} /></p> <ul> <li>목록에서 활성화할 Snapshot schedule을 선택합니다.</li> <li><strong>Activate</strong> 버튼을 클릭하여 Activate snapshot schedule 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-snap-schedule-activate.png"} alt={"fs-snap-schedule-activate"} /></p> <ul> <li><strong>예, 확실합니다.</strong> 를 체크 합니다.</li> <li><strong>Activate snapshot schedule</strong> 버튼을 클릭하여 Snapshot schedule을 활성화합니다.</li> </ul> </li> </ol>
+
+## 클라이언트 {/* #_32 */}
+
+<ol> <li> <p>파일 시스템에 연결된 클라이언트 목록을 조회할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/fs/fs-client-tab.png"} alt={"fs-client-tab"} /></p> <ul> <li>클라이언트 목록을 확인할 수 있습니다.</li> </ul> </li> </ol>
+
+## 성능 세부정보 조회 {/* #_33 */}
+
+<ol> <li>Glue FileSystem의 성능 세부정보 정보를 대시보드로 확인할 수 있습니다. </li> </ol>

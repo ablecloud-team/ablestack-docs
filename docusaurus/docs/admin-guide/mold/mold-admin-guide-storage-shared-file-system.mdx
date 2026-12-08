@@ -1,0 +1,98 @@
+---
+title: "공유 파일 시스템"
+slug: /admin-guide/mold/mold-admin-guide-storage-shared-file-system
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage, CurrentCapture} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"공유 파일 시스템"} product={"Mold 가이드"} anchor={"_1"} />
+
+<CurrentCapture route={"/admin-guide/mold/mold-admin-guide-storage-shared-file-system/"} />
+
+## 개요 {/* #_2 */}
+
+<p>NFS를 통해 마운트할 수 있는 관리 공유 파일 시스템을 설정할 수 있습니다. 사용자는 서비스 제공, 디스크 제공, 파일 시스템 형식 및 네트워크를 선택할 수 있습니다.</p>
+
+<p>공유 파일 시스템은 지정된 서비스 제공이 있는 인스턴스에 배포됩니다. 제공된 디스크 제공을 사용하여 데이터 볼륨이 생성되고 인스턴스에 연결됩니다. 사용자는 사용할 파일 시스템(XFS, EXT4)을 지정할 수 있습니다.</p>
+
+<p>파일 시스템은 데이터 볼륨에 생성되고 NFS를 통해 내보내집니다. 게스트 네트워크의 모든 인스턴스는 공유 파일 시스템을 마운트하고 읽고 쓸 수 있습니다.</p>
+
+## 공유 파일 시스템 목록 조회 {/* #_3 */}
+
+<ol> <li> <p>공유 파일 시스템 목록을 확인하는 화면입니다. 생성된 공유 파일 시스템 목록을 확인하거나 공유 파일 시스템 생성 버튼을 클릭하여 공유 파일 시스템을 생성하실 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-dashboard.png"} alt={"공유 파일 시스템 목록 조회"} /></p> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>매트릭 버튼을 활성화할 때 해당 디스크에 대한 상세 정보를 공유 파일 시스템 목록에서 확인할 수 있습니다.</p> <p>프로젝트 버튼을 활성화할 때 해당 프로젝트에 대한 정보를 공유 파일 시스템 목록에서 확인할 수 있습니다.</p> </div> </li> </ol>
+
+## 공유 파일 시스템 생성 {/* #_4 */}
+
+<ol> <li>스토리지의 공유 파일 시스템에 상단의 공유 파일 시스템 생성 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-create-01.png"} alt={"공유 파일 시스템 생성 버튼"} /></li> <li> <p>공유 파일 시스템 생성 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-create-02.png"} alt={"공유 파일 시스템 생성"} /></p> <ul> <li><strong>소유자 유형:</strong> 소유자 유형을 선택합니다.</li> <li><strong>도메인:</strong> 도메인을 선택합니다.</li> <li><strong>계정:</strong> 계정을 선택합니다.</li> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>설명:</strong> 설명을 입력합니다.</li> <li><strong>Zone:</strong> Zone을 선택합니다.</li> <li><strong>파일 시스템:</strong> 파일 시스템을 선택합니다.</li> <li><strong>네트워크:</strong> 네트워크를 선택합니다.</li> <li><strong>디스크 오퍼링:</strong> 디스크 오퍼링을 선택합니다.</li> <li><strong>크기:</strong> 크기를 입력합니다.</li> <li><strong>가상머신용 컴퓨트 오퍼링:</strong> 가상머신용 컴퓨트 오퍼링을 선택합니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>네트워크, 디스크 오퍼링, 가상머신용 컴퓨트 오퍼링 경우, 미리 사전에 생성되어 있어야 합니다.</p> <p><span>👉   🔗<a href={"/latest/admin-guide/mold/mold-admin-guide-network-guest-networks/#_5"}>네트워크 생성 가이드</a></span></p> <p><span>👉   🔗<a href={"/latest/admin-guide/mold/mold-admin-guide-offerings-disk-offerings/#_4"}>디스크 오퍼링 생성 가이드</a></span></p> <p><span>👉   🔗<a href={"/latest/admin-guide/mold/mold-admin-guide-offerings-compute-offerings/#_5"}>가상머신용 컴퓨트 오퍼링 생성 가이드</a></span></p> </div> </li> </ol>
+
+## 공유 파일 시스템 업데이트 {/* #_5 */}
+
+<ol> <li>공유 파일 시스템 상세 오른쪽 상단의 공유 파일 시스템 업데이트 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-update-01.png"} alt={"공유 파일 시스템 업데이트 버튼"} /></li> <li>공유 파일 시스템 업데이트 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-update-02.png"} alt={"공유 파일 시스템 업데이트"} /><ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>설명:</strong> 설명을 입력합니다.</li> </ul> </li> </ol>
+
+## 공유 파일 시스템 파기 {/* #_6 */}
+
+<ol> <li>공유 파일 시스템 상세 오른쪽 상단의 공유 파일 시스템 파기 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-destroy-01.png"} alt={"공유 파일 시스템 파기"} /></li> <li> <p>공유 파일 시스템 파기 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-destroy-02.png"} alt={"공유 파일 시스템 파기"} /></p> <div className={"admonition danger"}> <p className={"admonition-title"}>Danger</p> <p>공유 파일 시스템에서 작업한 모든 데이터가 삭제됩니다. 삭제 전에 반드시 다시 확인해 주세요!</p> </div> </li> </ol>
+
+### VM에 네트워크 추가 {/* #vm */}
+
+<ol> <li> <p>VM에 네트워크 추가 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-network-info-vm-network-add.png"} alt={"VM에 네트워크 추가"} /></p> <ul> <li><strong>네트워크:</strong> 네트워크를 선택합니다.</li> <li><strong>IP 주소:</strong> IP 주소를 입력합니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>해당 네트워크를 기본값으로 설정하면 최우선으로 사용됩니다.</p> </div> </li> </ol>
+
+### IP 주소 변경 {/* #ip */}
+
+<ol> <li>해당 네트워크의 <strong>+</strong> 버튼을 클릭하여 IP 주소 변경 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-network-info-ip-change-01.png"} alt={"IP 주소 변경 버튼"} /></li> <li>IP 주소 변경 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-network-info-ip-change-02.png"} alt={"IP 주소 변경"} /></li> </ol>
+
+### 보조 IP 편집 {/* #ip_1 */}
+
+<ol> <li>해당 네트워크의 <strong>+</strong> 버튼을 클릭하여 보조 IP 편집 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-network-info-ip-seconde-update-01.png"} alt={"보조 IP 편집 버튼"} /></li> <li>보조 IP 편집 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-network-info-ip-seconde-update-02.png"} alt={"보조 IP 편집"} /></li> </ol>
+
+## 공유 파일 시스템 시작 {/* #_7 */}
+
+<div className={"admonition check"}> <p className={"admonition-title"}>Check</p> <p>공유 파일 시스템이 <strong>정지된 상태</strong> 일 경우, 활성화됩니다.</p> </div>
+
+<ol> <li>공유 파일 시스템 상세 오른쪽 상단의 공유 파일 시스템 시작 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-start-01.png"} alt={"공유 파일 시스템 시작 버튼"} /></li> <li>공유 파일 시스템 시작 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-start-02.png"} alt={"공유 파일 시스템 시작"} /></li> </ol>
+
+## 공유 파일 시스템 중지 {/* #_8 */}
+
+<div className={"admonition check"}> <p className={"admonition-title"}>Check</p> <p>공유 파일 시스템이 <strong>실행중</strong> 일 경우, 활성화됩니다.</p> </div>
+
+<ol> <li>공유 파일 시스템 상세 오른쪽 상단의 공유 파일 시스템 중지 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-stop-01.png"} alt={"공유 파일 시스템 중지 버튼"} /></li> <li>공유 파일 시스템 중지 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-stop-02.png"} alt={"공유 파일 시스템 중지"} /></li> </ol>
+
+## 공유 파일 시스템 재시작 {/* #_9 */}
+
+<ol> <li>공유 파일 시스템 상세 오른쪽 상단의 공유 파일 시스템 재시작 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-restart-01.png"} alt={"공유 파일 시스템 재시작 버튼"} /></li> <li>공유 파일 시스템 재시작 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-restart-02.png"} alt={"공유 파일 시스템 재시작"} /></li> </ol>
+
+## 디스크 오퍼링 변경 {/* #_10 */}
+
+<ol> <li>공유 파일 시스템 상세 오른쪽 상단의 디스크 오퍼링 변경 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-disk-offering-change-01.png"} alt={"디스크 오퍼링 변경 버튼"} /></li> <li> <p>디스크 오퍼링 변경 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-disk-offering-change-02.png"} alt={"디스크 오퍼링 변경"} /></p> <ul> <li><strong>디스크 오퍼링:</strong> 디스크 오퍼링을 선택합니다.</li> <li><strong>크기:</strong> 를 입력합니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>고정 디스크 오퍼링을 선택할 시, 해당 크기는 오퍼링에서 고정으로 할당된 값으로 만들어 집니다.</p> <p><span>👉   🔗<a href={"/latest/admin-guide/mold/mold-admin-guide-offerings-disk-offerings/#_4"}>디스크 오퍼링 생성 가이드</a></span></p> </div> </li> </ol>
+
+## 서비스 오퍼링 변경 {/* #_11 */}
+
+<div className={"admonition check"}> <p className={"admonition-title"}>Check</p> <p>공유 파일 시스템이 <strong>정지된 상태</strong> 일 경우, 활성화됩니다.</p> </div>
+
+<ol> <li>공유 파일 시스템 상세 오른쪽 상단의 서비스 오퍼링 변경 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-service-offering-change-01.png"} alt={"서비스 오퍼링 변경 버튼"} /></li> <li>서비스 오퍼링 변경 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-service-offering-change-02.png"} alt={"서비스 오퍼링 변경"} /><ul> <li><strong>컴퓨트 오퍼링:</strong> 디스크 오퍼링을 선택합니다.</li> </ul> </li> </ol>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>서비스 오퍼링을 변경할 경우, 미리 사전에 생성되어 있어야 합니다.</p> <p><span>👉   🔗<a href={"/latest/admin-guide/mold/mold-admin-guide-offerings-compute-offerings/#_4"}>컴퓨트 오퍼링 생성 가이드</a></span></p> </div>
+
+## 공유 파일 시스템 상세 탭 {/* #_12 */}
+
+<ol> <li>공유 파일 시스템에 대한 상세 정보를 확인하는 화면입니다. 해당 공유 파일 시스템에 대한 크기, UUID, 이름 등 상세 정보를 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-detail-info.png"} alt={"공유 파일 시스템 상세 탭"} /></li> </ol>
+
+## 공유 파일 시스템 액세스 탭 {/* #_13 */}
+
+<ol> <li>공유 파일 시스템에 대한 액세스 정보를 확인하는 화면입니다. 해당 공유 파일 시스템에 대한 마운트 정보를 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-access-info.png"} alt={"공유 파일 시스템 액세스 탭"} /></li> </ol>
+
+## 공유 파일 시스템 네트워크 탭 {/* #_14 */}
+
+<ol> <li>공유 파일 시스템에 대한 네트워크 정보를 확인하는 화면입니다. 해당 공유 파일 시스템에 대한 네트워크 정보를 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-network-info.png"} alt={"공유 파일 시스템 네트워크 탭"} /></li> </ol>
+
+## 공유 파일 시스템 매트릭 탭 {/* #_15 */}
+
+<ol> <li> <p>공유 파일 시스템에 대한 매트릭 정보를 확인하는 화면입니다. 해당 공유 파일 시스템에 대한 CPU, Memory, Network 등 할당량 및 사용량을 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-metric-info-01.png"} alt={"공유 파일 시스템 매트릭 탭1"} /> <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-metric-info-02.png"} alt={"공유 파일 시스템 매트릭 탭2"} /></p> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>사용자가 원하는 시간과 단위 등을 커스터마이징 할 수 있습니다.</p> </div> </li> </ol>
+
+## 공유 파일 시스템 이벤트 탭 {/* #_16 */}
+
+<ol> <li>공유 파일 시스템에 대한 이벤트 정보를 확인하는 화면입니다. 해당 공유 파일 시스템에 대한 유형 및 생성일 등 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-event-info.png"} alt={"공유 파일 시스템 이벤트 탭"} /></li> </ol>
+
+## 용어사전 {/* #_17 */}

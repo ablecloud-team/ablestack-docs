@@ -1,0 +1,112 @@
+---
+title: "볼륨"
+slug: /admin-guide/mold/mold-admin-guide-storage-volume
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage, CurrentCapture} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"볼륨"} product={"Mold 가이드"} anchor={"_1"} />
+
+<CurrentCapture route={"/admin-guide/mold/mold-admin-guide-storage-volume/"} />
+
+## 개요 {/* #_2 */}
+
+<p>볼륨은 게스트 인스턴스에 스토리지를 제공하는 중요한 요소로, 운영 체제가 설치되는 루트 디스크뿐만 아니라 추가적인 데이터 디스크로도 활용될 수 있습니다.</p>
+
+<p>ABLESTACK은 이러한 추가 볼륨을 지원하여, 사용자가 필요에 따라 유연하게 스토리지를 확장할 수 있도록 합니다.</p>
+
+<p>이 문서에서는 볼륨의 생성, 관리, 확장 및 삭제 방법을 포함한 다양한 볼륨 관리 기능에 대해 자세히 설명합니다.</p>
+
+## 볼륨 목록 조회 {/* #_3 */}
+
+<ol> <li> <p>모든 볼륨의 목록을 확인하는 화면입니다. 생성된 볼륨 목록을 확인하거나 볼륨 추가 버튼을 클릭하여 볼륨을 추가하실 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-dashboard.png"} alt={"볼륨 목록 조회"} /></p> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>필터 버튼을 선택할 시, 모든 디스크에 대한 필터를 제한하여 볼륨 목록에서 확인할 수 있습니다.</p> <p>매트릭 버튼을 활성화할 때 해당 디스크에 대한 상세 정보를 볼륨 목록에서 확인할 수 있습니다.</p> <p>프로젝트 버튼을 활성화할 때 해당 프로젝트에 대한 정보를 볼륨 목록에서 확인할 수 있습니다.</p> </div> </li> </ol>
+
+## 볼륨 생성 {/* #_4 */}
+
+<ol> <li>스토리지의 볼륨에서 상단의 볼륨 생성 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-create-01.png"} alt={"볼륨 생성 버튼"} /></li> <li> <p>볼륨 생성 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-create-02.png"} alt={"볼륨 생성"} /></p> <ul> <li><strong>소유자 유형:</strong> 소유자 유형을 선택합니다.</li> <li><strong>도메인:</strong> 도메인을 선택합니다.</li> <li><strong>계정:</strong> 계정을 선택합니다.</li> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>Zone:</strong> Zone을 선택합니다.</li> <li><strong>디스크 오퍼링:</strong> 디스크 오퍼링을 선택합니다.</li> <li><strong>크기:</strong> 크기를 입력합니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>고정 디스크 오퍼링을 선택할 시, 해당 크기는 오퍼링에서 고정으로 할당된 값으로 만들어 집니다.</p> </div> </li> </ol>
+
+## 볼륨 삭제 {/* #_5 */}
+
+<div className={"admonition check"}> <p className={"admonition-title"}>Check</p> <p>해당 볼륨 삭제 버튼 활성화는 볼륨 목록의 상태에서 <strong>Allocate</strong> 일 경우에 활성화됩니다.</p> <p>또는, 가상머신을 삭제할 경우, 자동으로 삭제됩니다.</p> </div>
+
+<ol> <li>볼륨 상세 오른쪽 상단의 볼륨 삭제 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-delete-01.png"} alt={"볼륨 삭제 버튼"} /></li> <li>볼륨 삭제 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-delete-02.png"} alt={"볼륨 삭제"} /></li> </ol>
+
+## 편집 {/* #_6 */}
+
+<ol> <li>볼륨 상세 오른쪽 상단의 편집 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-edit-01.png"} alt={"편집 버튼"} /></li> <li>편집 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-edit-02.png"} alt={"편집"} /><ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> </ul> </li> </ol>
+
+## 로컬에서 볼륨 업로드 {/* #_7 */}
+
+<ol> <li>볼륨 생성 버튼 오른쪽 버튼 중 로컬에서 볼륨 업로드 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-local-upload-01.png"} alt={"로컬에서 볼륨 업로드 버튼"} /></li> <li> <p>로컬에서 볼륨 업로드 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-local-upload-02.png"} alt={"로컬에서 볼륨 업로드"} /></p> <ul> <li><strong>로컬 파일:</strong> 로컬 파일을 선택하여 로컬에서 볼륨 파일을 선택합니다.</li> <li><strong>Zone:</strong> Zone을 선택합니다.</li> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>디스크 오퍼링:</strong> 디스크 오퍼링을 미선택 및 선택합니다.</li> <li><strong>형식:</strong> 형식을 선택합니다.</li> <li><strong>도메인:</strong> 도메인을 선택합니다.</li> <li><strong>계정:</strong> 계정을 선택합니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>형식은 해당 디스크의 형식에 맞게 선택합니다.</p> <p>도메인 및 계정은 사용자 없이 최상단 계정 및 도메인을 사용하시면 공란을 선택합니다.</p> </div> </li> </ol>
+
+## URL에서 볼륨 업로드 {/* #url */}
+
+<ol> <li>볼륨 생성 버튼의 오른쪽 버튼 중 URL에서 볼륨 업로드 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-url-upload-01.png"} alt={"URL에서 볼륨 업로드 버튼"} /></li> <li> <p>URL에서 볼륨 업로드 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-url-upload-02.png"} alt={"URL에서 볼륨 업로드"} /></p> <ul> <li><strong>URL:</strong> URL을 입력합니다.</li> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>Zone:</strong> Zone을 선택합니다.</li> <li><strong>형식:</strong> 형식을 선택합니다.</li> <li><strong>디스크 오퍼링:</strong> 디스크 오퍼링을 미선택 및 선택합니다.</li> <li><strong>도메인:</strong> 도메인을 선택합니다.</li> <li><strong>계정:</strong> 계정을 선택합니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>형식은 해당 디스크의 형식에 맞게 선택합니다.</p> <p>도메인 및 계정은 사용자 없이 최상단 계정 및 도메인을 사용하시면 공란을 선택합니다.</p> </div> </li> </ol>
+
+## 디스크 연결 {/* #_8 */}
+
+<div className={"admonition check"}> <p className={"admonition-title"}>Check</p> <p>해당 디스크 연결 버튼 활성화는 볼륨 목록의 상태에서 <strong>Allocate</strong> 일 경우에 활성화됩니다.</p> </div>
+
+<ol> <li>볼륨 상세 오른쪽 상단의 디스크 연결 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-disk-connect-01.png"} alt={"디스크 연결 버튼 "} /></li> <li>디스크 연결 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-disk-connect-02.png"} alt={"디스크 연결"} /><ul> <li><strong>VM ID:</strong> VM ID를 선택합니다.</li> </ul> </li> </ol>
+
+## 디스크 분리 {/* #_9 */}
+
+<div className={"admonition check"}> <p className={"admonition-title"}>Check</p> <p>해당 디스크 분리 버튼 활성화는 볼륨 목록의 상태에서 <strong>Ready</strong> 일 경우에 활성화됩니다.</p> </div>
+
+<ol> <li>볼륨 상세 오른쪽 상단의 디스크 분리 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-disk-separate-01.png"} alt={"디스크 분리 버튼"} /></li> <li> <p>디스크 분리 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-disk-separate-02.png"} alt={"디스크 분리"} /></p> <div className={"admonition warning"}> <p className={"admonition-title"}>Warning</p> <p>사용 중인 데이터가 있을 경우, 분리 시 데이터 손실이나 시스템 오류가 발생할 위험이 큽니다. 반드시 확인 후 신중하게 디스크를 분리하세요.</p> </div> </li> </ol>
+
+## 볼륨 크기 변경 {/* #_10 */}
+
+<ol> <li>볼륨 상세 오른쪽 상단의 볼륨 크기 변경 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-size-change-01.png"} alt={"볼륨 크기 변경 버튼"} /></li> <li> <p>볼륨 크기 변경 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-size-change-02.png"} alt={"볼륨 크기 변경"} /></p> <ul> <li><strong>크기:</strong> 크기를 입력합니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>볼륨을 축소할 경우, 볼륨 축소 허용을 활성화합니다.</p> <p>볼륨을 다른 스토리지 풀로 자동 마이그레이션 할 경우 활성화합니다.</p> </div> </li> </ol>
+
+## 볼륨에 대한 디스크 오퍼링 변경 {/* #_11 */}
+
+<ol> <li>볼륨 상세 오른쪽 상단의 디스크 오퍼링 변경 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-disk-offering-change-01.png"} alt={"볼륨에 대한 디스크 오퍼링 변경 버튼"} /></li> <li> <p>볼륨에 대한 디스크 오퍼링 변경 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-disk-offering-change-02.png"} alt={"볼륨에 대한 디스크 오퍼링 변경"} /></p> <ul> <li><strong>디스크 오퍼링:</strong> 디스크 오퍼링을 선택합니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>볼륨을 축소할 경우, 볼륨 축소 허용을 활성화 합니다.</p> <p>볼륨을 다른 스토리지 풀로 자동 마이그레이션 할 경우 활성화합니다.</p> </div> </li> </ol>
+
+## 스냅샷 생성 {/* #_12 */}
+
+<div className={"admonition check"}> <p className={"admonition-title"}>Check</p> <p>해당 스냅샷 생성 버튼 활성화는 볼륨 목록의 상태에서 <strong>Ready</strong> 일 경우에 활성화됩니다.</p> </div>
+
+<ol> <li>볼륨 상세 오른쪽 상단의 스냅샷 생성 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-snapshot-create-01.png"} alt={"스냅샷 생성 버튼"} /></li> <li> <p>스냅샷 생성 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-snapshot-create-02.png"} alt={"스냅샷 생성"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>Zone:</strong> Zone을 선택합니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>비동기 작업을 원하시면, 비동기 작업을 활성화합니다.</p> <p>VM 일시정지를 원하시면, VM 일시정지를 활성화합니다.</p> </div> </li> </ol>
+
+## 정기 스냅샷 {/* #_13 */}
+
+<div className={"admonition check"}> <p className={"admonition-title"}>Check</p> <p>해당 정기 스냅샷 버튼 활성화는 볼륨 목록의 상태에서 <strong>Ready</strong> 일 경우에 활성화됩니다.</p> </div>
+
+<ol> <li>볼륨 상세 오른쪽 상단의 정기 스냅샷 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-regular-snapshot-01.png"} alt={"정기 스냅샷 버튼"} /></li> <li>정기 스냅샷 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-regular-snapshot-02.png"} alt={"정기 스냅샷"} /><ul> <li><strong>간격 유형:</strong> 간격 유형을 선택합니다.</li> <li><strong>시간:</strong> 시간을 입력합니다.</li> <li><strong>유지:</strong> 유지를 입력합니다.</li> <li><strong>시간대:</strong> 시간대를 입력합니다.</li> <li><strong>Zone:</strong> Zone을 선택합니다.</li> </ul> </li> <li>정기 스냅샷의 예약된 스냅샷을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-regular-snapshot-03.png"} alt={"예약된 스냅샷"} /></li> </ol>
+
+## 볼륨 마이그레이션 {/* #_14 */}
+
+<div className={"admonition check"}> <p className={"admonition-title"}>Check</p> <p>해당 볼륨 마이그레이션 버튼 활성화는 볼륨 목록의 상태에서 <strong>Ready</strong> 일 경우에 활성화됩니다.</p> </div>
+
+<ol> <li>볼륨 상세 오른쪽 상단의 볼륨 마이그레이션 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-migration-01.png"} alt={"볼륨 마이그레이션 버튼"} /></li> <li> <p>볼륨 마이그레이션 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-migration-02.png"} alt={"볼륨 마이그레이션"} /></p> <ul> <li>마이그레이션 할 <strong>기본 스토리지</strong> 를 선택합니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>디스크 오퍼링을 변경할 시, 체크합니다.</p> </div> </li> </ol>
+
+## 볼륨 다운로드 {/* #_15 */}
+
+<div className={"admonition check"}> <p className={"admonition-title"}>Check</p> <p>해당 볼륨 다운로드 버튼 활성화는 해당 볼륨을 가진 가상머신 상태에서 <strong>정지 중</strong> 일 경우에 활성화됩니다.</p> </div>
+
+<ol> <li>볼륨 상세 오른쪽 상단의 볼륨 다운로드 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-download-01.png"} alt={"볼륨 다운로드 버튼"} /></li> <li>볼륨 다운로드 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-download-02.png"} alt={"볼륨 다운로드"} /></li> </ol>
+
+## 볼륨으로 템플릿 생성 {/* #_16 */}
+
+<div className={"admonition check"}> <p className={"admonition-title"}>Check</p> <p>해당 볼륨 다운로드 버튼 활성화는 해당 볼륨을 가진 가상머신 상태에서 <strong>정지 중</strong> 일 경우에 활성화됩니다.</p> </div>
+
+<ol> <li>볼륨 상세 오른쪽 상단의 볼륨으로 템플릿 생성 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-template-create-01.png"} alt={"볼륨으로 템플릿 생성 버튼"} /></li> <li>볼륨으로 템플릿 생성 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-template-create-02.png"} alt={"볼륨으로 템플릿 생성"} /><ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>설명:</strong> 설명을 입력합니다.</li> <li><strong>OS 유형:</strong> OS 유형을 선택합니다.</li> <li><strong>동적으로 확장 가능:</strong> 동적으로 확장 가능을 활성화합니다.</li> <li><strong>HVM:</strong> HVM을 활성화합니다.</li> <li><strong>공개:</strong> 공개를 활성화합니다.</li> <li><strong>추천:</strong> 추천을 활성화합니다.</li> </ul> </li> </ol>
+
+## 볼륨 상세 탭 {/* #_17 */}
+
+<ol> <li>볼륨 목록 조회에서 확인하고 싶은 볼륨 목록을 조회합니다. 볼륨에 대한 상세 정보를 확인하는 화면입니다. 해당 볼륨에 대한 크기, UUID, 이름 등 상세 정보를 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-detail-info.png"} alt={"볼륨 상세 탭"} /></li> </ol>
+
+## 볼륨 이벤트 탭 {/* #_18 */}
+
+<ol> <li>볼륨 목록 조회에서 확인하고 싶은 볼륨 목록을 조회합니다. 볼륨과 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 볼륨에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-event-info.png"} alt={"볼륨 이벤트 탭"} /></li> </ol>
+
+## 볼륨 코멘트 탭 {/* #_19 */}
+
+<ol> <li>볼륨 목록 조회에서 확인하고 싶은 볼륨 목록을 조회합니다. 볼륨과 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 볼륨에 대한 코멘트 정보를 조회 및 관리할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/storage/volume/volume-coment-info.png"} alt={"볼륨 코멘트 탭"} /></li> </ol>
+
+## 용어 사전 {/* #_20 */}
+
+<ul> <li> <p>MD5 체크섬</p> <ul> <li>파일이나 데이터의 무결성을 확인하기 위한 해시 함수, 데이터 전송 중 손상 여부 확인 등</li> </ul> </li> <li> <p>비동기 백업</p> <ul> <li>데이터의 변경 사항을 즉시 백업하지 않고, 일정한 시간 간격이나 이벤트 발생 시점에 따라 지연되거나 독립적으로 백업하는 방식</li> </ul> </li> </ul>

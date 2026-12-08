@@ -1,0 +1,46 @@
+---
+title: "서비스"
+slug: /admin-guide/glue/glue-admin-guide-cluster-services
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage, CurrentCapture} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"서비스"} product={"Glue 가이드"} anchor={"_1"} />
+
+<CurrentCapture route={"/admin-guide/glue/glue-admin-guide-cluster-services/"} />
+
+## 개요 {/* #_2 */}
+
+<p>클러스터 내에서 실행 중인 모든 서비스(데몬)의 상태를 종합적으로 확인할 수 있는 영역입니다.</p>
+
+<p>이 메뉴를 통해 MON(Monitor), OSD(Object Storage Daemon), MGR(Manager), MDS(Metadata Server), RGW(RADOS Gateway) 등 다양한 구성 요소들의 상태, 호스트 정보, 버전, 상태 코드 등을 확인할 수 있습니다.</p>
+
+<p>각 서비스는 해당 호스트에 연결되어 있으며, 상태가 Running, Stopped, Error 등으로 표기 됩니다. 사용자는 서비스의 상태를 빠르게 파악하고 이상 징후 발생시 원인 분석의 출발점으로 활용할 수 있습니다. 또한 일부 서비스에 대해서는 재시작, 재배포 등의 관리 작업을 수행할 수 있어 클러스터 운영에 핵심적인 역할을 합니다.</p>
+
+<p>클러스터의 안정성과 서비스 가용성을 유지하기 위해 반드시 주기적으로 확인되어야 하는 중요한 항목입니다.</p>
+
+## 서비스 조회(Services) {/* #services */}
+
+<ol> <li>클러스터 내에서 실행 중인 모든 서비스의 상태와 배포 현황을 한눈에 확인할 수 있는 기능입니다. 서비스 이름, 배치, 상태 등을 확인 할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/cluster/service/glue-service-check.png"} alt={"서비스 조회"} /></li> </ol>
+
+## 데몬 탭(Daemons) {/* #daemons */}
+
+<ol> <li>해당 서비스가 실행 중인 호스트, 버전, 상태 등의 정보를 실시간으로 확인할 수 있습니다. 또한, 서비스를 <strong>Start</strong> , <strong>Stop</strong> , <strong>Restart</strong> , <strong>Redeploy</strong> 등의 동작으로 제어할 수 있는 기능을 제공합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/cluster/service/glue-service-daemon.png"} alt={"서비스 데몬"} /></li> </ol>
+
+## 이벤트 탭(Service Events) {/* #service-events */}
+
+<ol> <li>서비스의 실행 상태에서 발생하는 이벤트 로그를 통해 서비스의 동작 이력을 확인할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/cluster/service/glue-service-event.png"} alt={"서비스 이벤트"} /></li> </ol>
+
+## 생성(Create) {/* #create */}
+
+<ol> <li>서비스 열의 상단의 생성 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/cluster/service/glue-service-generation-1.png"} alt={"서비스 생성1"} /></li> <li> <p>생성 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/cluster/service/glue-service-generation-2.png"} alt={"서비스 생성2"} /></p> <ul> <li><strong>형태</strong> 의 <strong>서비스 타입</strong> 을 선택하세요. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/cluster/service/glue-service-generation-3.png"} alt={"서비스 생성3"} /></li> <li><strong>서비스 아이디(이름)</strong> 을 입력하세요.</li> <li><strong>생성 서비스</strong> 를 클릭하세요.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>각 서비스 타입마다 요구되는 정보가 상이합니다.</p> </div> </li> </ol>
+
+## 편집(Edit) {/* #edit */}
+
+<ol> <li>서비스 열의 상단의 편집 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/cluster/service/glue-service-update-1.png"} alt={"서비스 편집1"} /><ul> <li>편집할 서비스를 선택하세요.</li> </ul> </li> <li>편집 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/cluster/service/glue-service-update-2.png"} alt={"서비스 편집2"} /><ul> <li><strong>배치,개수</strong> 를 수정하세요.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>생성된 서비스의 <strong>형태 및 아이디</strong> 는 수정이 제한되어 있습니다. 변경이 필요하신 경우, 서비스를 삭제하신 후 새로 생성해 주시기 바랍니다.</p> </div> </li> </ol>
+
+## 제거(Delete) {/* #delete */}
+
+<ol> <li>서비스 열의 상단의 삭제 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/cluster/service/glue-service-delete-1.png"} alt={"서비스 삭제1"} /><ul> <li>삭제할 서비스를 선택하세요.</li> </ul> </li> <li>삭제 버튼을 클릭한 화면입니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/glue/cluster/service/glue-service-delete-2.png"} alt={"서비스 삭제2"} /><ul> <li>삭제 대상 서비스를 다시 한번 확인하신 후, <strong>예,확실합니다.</strong> 버튼을 클릭하여 삭제를 진행해 주세요.</li> <li><strong>Delete 서비스</strong> 를 클릭합니다.</li> </ul> </li> </ol>

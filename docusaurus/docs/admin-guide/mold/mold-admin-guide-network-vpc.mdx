@@ -1,0 +1,116 @@
+---
+title: "VPC"
+slug: /admin-guide/mold/mold-admin-guide-network-vpc
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage, CurrentCapture} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"VPC"} product={"Mold 가이드"} anchor={"vpc"} />
+
+<CurrentCapture route={"/admin-guide/mold/mold-admin-guide-network-vpc/"} />
+
+## 개요 {/* #_1 */}
+
+<p>VPC(Virtual Private Cloud)는 ABLESTACK 내에서 독립적이고 격리된 네트워크 영역입니다. VPC는 전통적인 물리적 네트워크처럼 구성할 수 있는 가상 네트워크 구조를 제공합니다. 이를 통해 원하는 IP 주소 범위 내에서 프라이빗 주소를 가진 인스턴스를 실행할 수 있습니다. 또한, VPC 내에서 네트워크 계층(Network Tiers)을 설정하여, IP 주소 범위에 따라 비슷한 종류의 인스턴스를 그룹화할 수 있습니다.</p>
+
+## 목록 조회 {/* #_2 */}
+
+<ol> <li>VPC 목록을 확인하는 화면입니다. 생성된 VPC 목록을 확인하거나 VPC 추가 버튼을 클릭하여 VPC를 생성할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-list.png"} alt={"vpc 목록 조회"} /></li> </ol>
+
+## VPC 추가 {/* #vpc_1 */}
+
+<ol> <li> <p>VPC 추가 버튼 클릭 하여 VPC 추가 팝업을 호출합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-add-btn.png"} alt={"vpc 추가 버튼"} /></p> </li> <li> <p>VPC 추가를 위한 항목을 입력합니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-add.png"} alt={"vpc 추가 버튼"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>설명:</strong> 설명을 입력합니다.</li> <li><strong>Zone:</strong> Zone을 선택합니다.</li> <li><strong>소유자 유형:</strong> 소유자 유형을 선택합니다.</li> <li><strong>도메인:</strong> 도메인을 선택합니다.</li> <li><strong>계정:</strong> 계정을 선택합니다.</li> <li><strong>CIDR:</strong> CIDR를 입력합니다.</li> <li><strong>VPC 오퍼링:</strong> VPC 오퍼링을 선택합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 VPC를 생성합니다.</li> </ul> </li> </ol>
+
+## 편집 {/* #_3 */}
+
+<ol> <li> <p>해당 VPC의 정보를 업데이트합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-update-btn1.png"} alt={"vpc 편집 버튼"} /></p> <ul> <li><strong>편집</strong> 버튼을 클릭하여 VPC 편집 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-update-btn2.png"} alt={"vpc 편집 팝업"} /></p> <ul> <li>수정할 <strong>항목</strong> 을 입력합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 VPC를 편집 합니다.</li> </ul> </li> </ol>
+
+## VPC 재시작 {/* #vpc_2 */}
+
+<ol> <li> <p>VPC를 재시작합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-restart-btn1.png"} alt={"vpc 재시작 버튼"} /></p> <ul> <li><strong>VPC 재시작</strong> 버튼을 클릭하여 VPC 재시작 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-restart-btn2.png"} alt={"vpc 재시작 팝업"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 VPC을 재시작합니다.</li> </ul> </li> </ol>
+
+## VPC 삭제 {/* #vpc_3 */}
+
+<ol> <li> <p>VPC를 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-delete-btn1.png"} alt={"vpc 삭제 버튼"} /></p> <ul> <li><strong>VPC 삭제</strong> 버튼을 클릭하여 VPC 삭제 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-delete-btn2.png"} alt={"vpc 삭제 팝업"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 VPC을 삭제합니다.</li> </ul> </li> </ol>
+
+## 상세 탭 {/* #_4 */}
+
+<ol> <li> <p>VPC에 대한 상세정보를 조회하는 화면입니다. 해당 VPC의 이름, 아이디, 설명, CIDR, 네트워크 도메인, Redundant VPC, 재시작 필요, Zone, 계정, 도메인, Public 인터페이스 MTU 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-detail-tab.png"} alt={"vpc 상세 탭"} /></p> </li> </ol>
+
+## 네트워크 탭 {/* #_5 */}
+
+<ol> <li> <p>VPC에 대한 서브 네트워크를 조회 및 관리하는 화면입니다. 해당 네트워크의 서브넷 이름, 상태, CIDR, ACL 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-network-tab.png"} alt={"네트워크 탭"} /></p> </li> </ol>
+
+### 새 서브넷 추가 {/* #_6 */}
+
+<ol> <li> <p>VPC의 새 서브넷 추가 버튼을 클릭하여 새 서브넷 추가 화면으로 이동합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-network-add-btn.png"} alt={"VPC 새 서브넷 추가 버튼"} /></p> </li> <li> <p>VPC의 새 서브넷 추가 버튼을 클릭하여 새 서브넷 추가 화면으로 이동합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-network-add.png"} alt={"VPC 새 서브넷 추가 화면"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>네트워크 오퍼링:</strong> 네트워크 오퍼링을 선택합니다.</li> <li><strong>게이트웨이:</strong> 게이트웨이를 입력합니다.</li> <li><strong>넷마스크:</strong> 넷마스크를 입력합니다.</li> <li><strong>ACL:</strong> ACL을 입력합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 새 서브넷을 추가합니다.</li> </ul> </li> </ol>
+
+### 새 서브넷 가상머신 추가 {/* #_7 */}
+
+<ol> <li> <p>가상머신 추가 버튼을 클릭하여 가상머신 생성 화면으로 이동</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add-btn.png"} alt={"VPC 새 서브넷 가상머신 추가 버튼"} /></p> </li> <li> <p>가상머신 생성에 필요한 값을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add1.png"} alt={"VPC 새 서브넷 가상머신 추가1"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>소유자 유형:</strong> 소유자 유형을 선택합니다.</li> <li><strong>도메인:</strong> 도메인을 선택합니다.</li> <li><strong>계정:</strong> 계정을 선택합니다.</li> <li><strong>Zone:</strong> Zone을 선택합니다.</li> <li><strong>Pod:</strong> Pod를 선택합니다.</li> <li><strong>클러스터:</strong> 클러스터를 선택합니다.</li> <li><strong>호스트:</strong> 호스트를 선택합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add2.png"} alt={"VPC 새 서브넷 가상머신 추가2"} /></p> <ul> <li><strong>템플릿:</strong> 템플릿을 선택합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add3.png"} alt={"VPC 새 서브넷 가상머신 추가3"} /></p> <ul> <li><strong>컴퓨트 오퍼링:</strong> 컴퓨트 오퍼링을 선택합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add4.png"} alt={"VPC 새 서브넷 가상머신 추가4"} /></p> <ul> <li><strong>데이터 디스크:</strong> 데이터 디스크를 선택합니다.</li> <li><strong>네트워크:</strong> 네트워크를 선택합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add5.png"} alt={"VPC 새 서브넷 가상머신 추가5"} /></p> <ul> <li><strong>SSH 키 쌍:</strong> SSH 키 쌍을 선택합니다. (필요시)</li> <li><strong>부팅 유형:</strong> 부팅 유형을 선택합니다.</li> <li><strong>부팅 모드:</strong> 부팅 모드를 선택합니다.</li> <li><strong>TPM 활성화:</strong> TPM 활성화를 선택합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add6.png"} alt={"VPC 새 서브넷 가상머신 추가6"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다</li> <li><strong>VM 시작</strong> 버튼을 클릭하여 새 서브넷에 가상머신을 추가합니다.</li> </ul> </li> </ol>
+
+### 내부 LB 추가 {/* #lb */}
+
+<ol> <li> <p>VPC의 새 서브넷에 내부 LB 추가 버튼을 클릭하여 내부 LB 추가 화면을 호출합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-subnet-lb-add-btn.png"} alt={"VPC 내부 LB 추가 버튼"} /></p> </li> <li> <p>내부 LB 추가에 필요한 값을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-subnet-lb-add.png"} alt={"VPC 내부 LB 추가 화면"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>설명:</strong> 설명을 입력합니다.</li> <li><strong>Source IP 주소:</strong> Source IP 주소를 입력합니다.</li> <li><strong>Source 포트:</strong> Source 포트를 입력합니다.</li> <li><strong>가상머신 포트:</strong> 가상머신 포트를 입력합니다.</li> <li><strong>알고리즘:</strong> 알고리즘을 선택합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 내부 LB 추가합니다.</li> </ul> </li> </ol>
+
+## Public IP 주소 탭 {/* #public-ip */}
+
+<ol> <li> <p>VPC에 대한 서브 네트워크를 조회 및 관리하는 화면입니다. 해당 Public IP 주소의 서브넷 이름, 상태, CIDR, ACL 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-public-ip-tab.png"} alt={"Public IP 주소 탭"} /></p> </li> </ol>
+
+### 새 IP 주소 가져오기 {/* #ip */}
+
+<ol> <li> <p>새 IP 주소 가져오기 버튼을 클릭하여 새 IP 주소 가져오기 화면으로 이동</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-public-ip-add-btn.png"} alt={"새 IP 주소 가져오기 버튼"} /></p> </li> <li> <p>새 IP 주소 가져오기에 필요한 값을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-public-ip-add.png"} alt={"새 IP 주소 가져오기"} /></p> <ul> <li><strong>IP 주소:</strong> IP 주소를 선택합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 새 IP 주소 가져오기로 Public IP를 추가합니다.</li> </ul> </li> </ol>
+
+## 사설 게이트웨이 탭 {/* #_8 */}
+
+<ol> <li> <p>VPC에 네트워크 사설 게이트웨이를 조회 및 관리하는 화면입니다. 해당 Network 사설 게이트웨이 목록의 IP, 상태, 게이트웨이, 넷마스크, VLAN/VNI 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-private-gateway-tab.png"} alt={"사설 게이트웨이 탭"} /></p> </li> </ol>
+
+### 사설 게이트웨이 추가 {/* #_9 */}
+
+<ol> <li> <p>사설 게이트웨이 추가 버튼을 클릭하여 사설 게이트웨이 추가하기 화면으로 이동</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-private-gateway-add-btn.png"} alt={"사설 게이트웨이 추가 버튼"} /></p> </li> <li> <p>사설 게이트웨이 추가에 필요한 값을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-private-gateway-add.png"} alt={"사설 게이트웨이 추가"} /></p> <ul> <li><strong>물리 네트워크:</strong> 물리 네트워크를 선택합니다.</li> <li><strong>VLAN/VNI:</strong> VLAN/VNI를 입력합니다.</li> <li><strong>연결된 네트워크:</strong> 연결된 네트워크를 선택합니다.</li> <li><strong>Public IP 주소:</strong> Public IP 주소를 입력합니다.</li> <li><strong>게이트웨이:</strong> 게이트웨이를 입력합니다.</li> <li><strong>넷마스크:</strong> 넷마스크를 입력합니다.</li> <li><strong>ACL:</strong> ACL을 선택합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 새 게이트웨이를 추가합니다.</li> </ul> </li> </ol>
+
+## 사설 게이트웨이 탭 {/* #_10 */}
+
+<ol> <li> <p>VPC에 네트워크 사설 게이트웨이를 조회 및 관리하는 화면입니다. 해당 사설 게이트웨이 목록의 IP, 상태, 게이트웨이, 넷마스크, VLAN/VNI 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-private-gateway-tab.png"} alt={"사설 게이트웨이 탭"} /></p> </li> </ol>
+
+### 사설 게이트웨이 추가 {/* #_11 */}
+
+<ol> <li> <p>사설 게이트웨이 추가 버튼을 클릭하여 사설 게이트웨이 추가하기 화면으로 이동</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-private-gateway-add-btn.png"} alt={"사설 게이트웨이 추가 버튼"} /></p> </li> <li> <p>사설 게이트웨이 추가에 필요한 값을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-private-gateway-add.png"} alt={"사설 게이트웨이 추가"} /></p> <ul> <li><strong>물리 네트워크:</strong> 물리 네트워크를 선택합니다.</li> <li><strong>VLAN/VNI:</strong> VLAN/VNI를 입력합니다.</li> <li><strong>연결된 네트워크:</strong> 연결된 네트워크를 선택합니다.</li> <li><strong>Public IP 주소:</strong> Public IP 주소를 입력합니다.</li> <li><strong>게이트웨이:</strong> 게이트웨이를 입력합니다.</li> <li><strong>넷마스크:</strong> 넷마스크를 입력합니다.</li> <li><strong>ACL:</strong> ACL을 선택합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 새 게이트웨이를 추가합니다.</li> </ul> </li> </ol>
+
+## VPN 게이트웨이 탭 {/* #vpn */}
+
+<ol> <li> <p>VPC에 VPN 게이트웨이를 조회 및 관리하는 화면입니다. 해당 VPN 게이트웨이 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-vpn-gateway-tab.png"} alt={"vpn 게이트웨이 탭"} /></p> </li> </ol>
+
+### VPN 게이트웨이 추가 {/* #vpn_1 */}
+
+<ol> <li> <p>VPN 게이트웨이 추가 버튼을 클릭합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-vpn-gateway-add-btn.png"} alt={"vpn 게이트웨이 추가 버튼"} /></p> <ul> <li><strong>사이트 간 VPN 게이트웨이 생성</strong> 버튼을 클릭하여 VPN 게이트웨이를 추가합니다.</li> </ul> </li> <li> <p>VPN 게이트웨이가 자동으로 생성됩니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-vpn-gateway-add.png"} alt={"vpn 게이트웨이 등록 화면"} /></p> </li> </ol>
+
+## VPN 접속 탭 {/* #vpn_2 */}
+
+<ol> <li> <p>VPC에 VPN 접속을 조회 및 관리하는 화면입니다. 해당 VPN 접속의 IP, 상태, 게이트웨이, IPsec 사전 공유 키 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-vpn-connection-tab.png"} alt={"vpn 접속 탭"} /></p> </li> </ol>
+
+### 사이트 간 VPN 연결 생성 {/* #vpn_3 */}
+
+<ol> <li> <p>사이트 간 VPN 연결 생성 버튼을 클릭합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-vpn-connection-add-btn.png"} alt={"사이트 간 VPN 연결 생성 버튼"} /></p> <ul> <li><strong>사이트 간 VPN 게이트웨이 생성</strong> 버튼을 클릭하여 VPN 게이트웨이를 추가합니다.</li> </ul> </li> <li> <p>사이트 간 VPN 연결에 필요한 값을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-vpn-connection-add.png"} alt={"사이트 간 VPN 연결 생성 화면"} /></p> <ul> <li><strong>VPN 고객 게이트웨이:</strong> VPN 고객 게이트웨이를 선택합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 VPN 게이트웨이를 추가합니다.</li> </ul> </li> </ol>
+
+## 가상 라우터 탭 {/* #_12 */}
+
+<ol> <li> <p>VPC에 대한 가상 라우터를 조회하는 화면입니다. 해당 VPC의 가상 라우터 이름, 상태, IP, 버전, 실행중인 호스트 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-vr-tab.png"} alt={"vpc 가상 라우터 탭"} /></p> </li> </ol>
+
+## VNF 기기 탭 {/* #vnf */}
+
+<ol> <li> <p>VPC에 대한 VNF 기기를 조회하는 화면입니다. 해당 VPC의 연결된 VNF 기기의 이름, 상태, IP 주소, 템플릿, OS Display 명, 실행중인 호스트 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-vnf-tab.png"} alt={"vpc VNF 기기 탭"} /></p> </li> </ol>
+
+## 이벤트 탭 {/* #_13 */}
+
+<ol> <li> <p>VPC에  관련된 이벤트 정보를 확인할 수 있는 화면입니다. VPC에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-events-tab.png"} alt={"vpc 이벤트 탭"} /></p> </li> </ol>
+
+## 코멘트 탭 {/* #_14 */}
+
+<ol> <li> <p>VPC 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 VPC에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/network/vpc/vpc-comments-tab.png"} alt={"vpc 코멘트 탭"} /></p> </li> </ol>
+
+## 용어사전 {/* #_15 */}
+
+<ul> <li> <p>VNI</p> <ul> <li>VNI는 <strong>VXLAN (Virtual Extensible LAN)</strong> 에서 사용하는 개념으로, 물리적인 네트워크를 넘어서 여러 데이터센터나 네트워크 구간을 가상화하는 기술에서 사용됩니다. VXLAN은 대규모 데이터 센터나 클라우드 환경에서 여러 가상 네트워크를 확장하고 관리하는 데 사용됩니다.</li> </ul> </li> <li> <p>Public IP</p> <ul> <li>외부 접근 허용 목적으로 vm이나 로드 밸런서, 방화벽 등 외부에서 접근해야 하는 리소스에 대해 Public ip를 할당합니다.  클라우드 내의 VM이 외부 인터넷과 통신할 수 있게 하기 위해 사용됩니다.</li> </ul> </li> <li> <p>ACL</p> <ul> <li>네트워크 ACL(Access Control List)은 네트워크에서 트래픽의 접근을 제어하는 보안 기능입니다.</li> </ul> </li> </ul>

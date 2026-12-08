@@ -1,0 +1,84 @@
+---
+title: "프로젝트"
+slug: /admin-guide/mold/mold-admin-guide-projects
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage, CurrentCapture} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"프로젝트"} product={"Mold 가이드"} anchor={"_1"} />
+
+<CurrentCapture route={"/admin-guide/mold/mold-admin-guide-projects/"} />
+
+## 개요 {/* #_2 */}
+
+<p>프로젝트는 여러 사용자가 리소스를 공유하고 협력할 수 있도록 하는 단위입니다. 프로젝트 내의 사용자들은 가상 머신, 스토리지 등의 리소스를 함께 사용할 수 있으며 프로젝트 간에는 리소스가 격리됩니다. 관리자는 사용자 권한을 설정하고 프로젝트별로 정책을 적용할 수 있습니다.프로젝트는 팀 단위 협업과 보안 관리, 리소스 공유에 유용하게 활용됩니다.</p>
+
+## 목록 조회 {/* #_3 */}
+
+<ol> <li>프로젝트 목록을 확인하는 화면입니다. 생성된 프로젝트 목록을 확인하거나 새 프로젝트 버튼을 클릭하여 새 프로젝트를 생성할 수 있습니다. <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-list.png"} alt={"project 목록 조회"} /></li> </ol>
+
+## 새 프로젝트 {/* #_4 */}
+
+<ol> <li> <p>새 포로젝트 버튼 클릭 하여 프로젝트 추가 팝업을 호출합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-add-btn.png"} alt={"새 프로젝트 버튼"} /></p> </li> <li> <p>새 프로젝트 추가를 위한 항목을 입력합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-add.png"} alt={"새 프로젝트 화면"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>설명:</strong> 설명을 입력합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 새 프로젝트를 생성합니다.</li> </ul> </li> </ol>
+
+## 편집 {/* #_5 */}
+
+<ol> <li> <p>해당 프로젝트의 정보를 편집합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-update-btn.png"} alt={"프로젝트 편집 버튼"} /></p> <ul> <li><strong>프로젝트 상세 편집</strong> 버튼을 클릭하여 프로젝트 상세 편집 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-update.png"} alt={"프로젝트 편집 화면"} /></p> <ul> <li>수정할 <strong>항목</strong> 을 입력합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 프로젝트 정보를 업데이트합니다.</li> </ul> </li> </ol>
+
+## 프로젝트 일시정지 {/* #_6 */}
+
+<ol> <li> <p>해당 프로젝트를 일시정지합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/project-disable-btn.png"} alt={"프로젝트 일시정지 버튼"} /></p> <ul> <li><strong>프로젝트 일시정지</strong> 버튼을 클릭하여 프로젝트 일시정지 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/project-disable.png"} alt={"프로젝트 일시정지 화면"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 프로젝트를 일시정지합니다.</li> </ul> </li> </ol>
+
+## 프로젝트 활성화 {/* #_7 */}
+
+<ol> <li> <p>해당 프로젝트를 활성화합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/project-enable-btn.png"} alt={"프로젝트 활성화 버튼"} /></p> <ul> <li><strong>프로젝트 활성화</strong> 버튼을 클릭하여 프로젝트 활성화 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/project-enable.png"} alt={"프로젝트 활성화 화면"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 프로젝트를 활성화합니다.</li> </ul> </li> </ol>
+
+## 프로젝트에 계정 추가 {/* #_8 */}
+
+<ol> <li> <p>해당 프로젝트에 계정 또는 사용자를 추가화합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/project-user-add-btn.png"} alt={"프로젝트에 계정 추가 버튼"} /></p> <ul> <li><strong>프로젝트에 계정 추가</strong> 버튼을 클릭하여 프로젝트에 계정 추가 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/project-user-add.png"} alt={"프로젝트에 계정 추가 화면"} /></p> <ul> <li><strong>계정:</strong> 계정을 선택합니다.</li> <li><strong>이메일:</strong> 이메일을 입력합니다.</li> <li><strong>프로젝트 역할:</strong> 프로젝트 역할을 선택합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 프로젝트에 계정 또는 사용자를 추가합니다.</li> </ul> </li> </ol>
+
+## 프로젝트 삭제 {/* #_9 */}
+
+<ol> <li> <p>해당 프로젝트를 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-remove-btn.png"} alt={"프로젝트 삭제 버튼"} /></p> <ul> <li><strong>프로젝트 삭제</strong> 버튼을 클릭하여 프로젝트 삭제 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-remove.png"} alt={"프로젝트 삭제 화면"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭하여 프로젝트를 삭제합니다.</li> </ul> </li> </ol>
+
+## 상세 탭 {/* #_10 */}
+
+<ol> <li> <p>프로젝트에 대한 상세정보를 조회하는 화면입니다. 해당 프로젝트의 이름, 아이디, 설명, 프로젝트 계정 이름, 도메인 등의 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-detail-tab.png"} alt={"프로젝트 상세 탭"} /></p> </li> </ol>
+
+## 계정 탭 {/* #_11 */}
+
+<ol> <li> <p>해당 프로젝트에 포함된 계정 정보를 확인할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-account-tab.png"} alt={"프로젝트 계정 탭"} /></p> </li> </ol>
+
+## 프로젝트 역할 탭 {/* #_12 */}
+
+<ol> <li> <p>프로젝트에서 사용하는 역할을 조회 및 관리하는 화면입니다. 해당 프로젝트의 역할을 생성, 수정, 삭제 할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-roles-tab.png"} alt={"프로젝트 역할 탭"} /></p> </li> </ol>
+
+### 프로젝트 역할 생성 {/* #_13 */}
+
+<ol> <li> <p>프로젝트 역할을 생성할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-role-add-btn.png"} alt={"프로젝트 역할 생성 버튼"} /></p> <ul> <li><strong>프로젝트 역할 생성</strong> 버튼을 클릭하여 프로젝트 역할 생성 화면을 호출합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-role-add.png"} alt={"프로젝트 역할 생성 화면"} /></p> <ul> <li><strong>이름:</strong> 이름을 입력합니다.</li> <li><strong>설명:</strong> 설명을 입력합니다.</li> <li><strong>확인</strong> 버튼을 클릭하여 프로젝트 역할을 생성합니다.</li> </ul> </li> </ol>
+
+### 프로젝트 역할 수정, 삭제 {/* #_14 */}
+
+<ol> <li> <p>프로젝트 역할을 수정 및 삭제할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-roles-update-delete-tab.png"} alt={"프로젝트 역할 수정, 삭제 탭"} /></p> <ul> <li><strong>프로젝트 역할 업데이트</strong> 버튼을 클릭하여 역할을 업데이트할 수 있습니다.</li> <li><strong>프로젝트 역할 삭제</strong> 버튼을 클릭하여 역할을 삭제할 수 있습니다.</li> </ul> </li> </ol>
+
+### 새 규칙 저장 {/* #_15 */}
+
+<ol> <li> <p>프로젝트 역할에 새로운 규칙을 등록합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-roles-rule-add-tab.png"} alt={"새 규칙 저장 탭"} /></p> <ul> <li><strong>Rule:</strong> Rule을 선택합니다.</li> <li><strong>Description:</strong> Description을 입력합니다.</li> <li><strong>새 규칙 저장</strong> 버튼을 클릭하여 규칙을 추가합니다.</li> </ul> </li> </ol>
+
+### 규칙 삭제 {/* #_16 */}
+
+<ol> <li> <p>프로젝트 역할의 규칙을 삭제합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-roles-rule-delete-tab.png"} alt={"규칙 삭제 탭"} /></p> <ul> <li><strong>규칙 삭제</strong> 버튼을 클릭하여 규칙을 삭제합니다.</li> </ul> </li> </ol>
+
+## 제한 탭 {/* #_17 */}
+
+<ol> <li> <p>해당 프로젝트에 할당된 자원에 대하여 ( 사용됨/제한 ) 으로 계산하여 시각적으로 보여주는 화면입니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-limits-tab.png"} alt={"프로젝트 제한 탭"} /></p> </li> </ol>
+
+## 구성 제한 탭 {/* #_18 */}
+
+<ol> <li> <p>해당 프로젝트에 리소스를 할당하는 기능입니다. 해당 기능을 통해 프로젝트에서 사용 가능한 자원의 최대값을 설정할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-limits-tab1.png"} alt={"프로젝트 구성제한 탭"} /></p> <ul> <li>자원 할당 수를 확인 하거나 변경합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-limits-tab2.png"} alt={"프로젝트 구성제한 탭"} /></p> <ul> <li><strong>보내기</strong> 버튼을 클릭하여 구성 제한을 편경합니다.</li> </ul> </li> </ol>
+
+## 이벤트 탭 {/* #_19 */}
+
+<ol> <li> <p>프로젝트에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 프로젝트에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.</p> <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/projects/projects-events-tab.png"} alt={"프로젝트 이벤트 탭"} /></p> </li> </ol>
