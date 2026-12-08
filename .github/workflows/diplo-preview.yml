@@ -11,24 +11,14 @@ on:
       - 'scripts/deploy_docs_internal.py'
       - 'tests/test_internal_deploy.py'
       - '.github/workflows/**'
-  push:
-    branches: [codex/diplo-mold-preview]
-    paths:
-      - 'docusaurus/**'
-      - 'docs/**'
-      - 'docker/nginx/**'
-      - 'scripts/deploy_docs_internal.py'
-      - 'tests/test_internal_deploy.py'
-      - '.github/workflows/**'
 
 permissions:
   contents: read
 
 concurrency:
-  group: diplo-preview-${{ github.event.pull_request.number || github.ref }}
+  group: diplo-preview-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
   validate:
-    if: github.event_name == 'pull_request' || github.repository == 'mincheol-jeong/ablestack-docs'
     uses: ./.github/workflows/docusaurus-build.yml
