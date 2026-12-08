@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFile, stat} from 'node:fs/promises';
+import {readdir, readFile, stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import {parse} from 'parse5';
 import {adminDirectory, adminPages, allPages, catalog, currentPath, directories, legacyPath} from './catalog.mjs';
@@ -72,6 +72,11 @@ if (!adminOnly) {
   for (const path of directories.map(currentPath)) {
     articles.set(path, inspectArticle(await readFile(join(builtSite, path, 'index.html'), 'utf8')));
   }
+  const htmlFiles = await readdir(join(builtSite, 'latest'), {recursive: true});
+  const builtRoutes = htmlFiles.filter(file => /(?:^|[/\\])index\.html$/.test(file))
+    .map(file => currentPath('/' + file.slice(0, -'index.html'.length).replaceAll('\\', '/')));
+  assert.deepEqual(builtRoutes.sort(), [...articles.keys()].sort(), 'Every published document must be in the catalog or a section landing page');
+
   const failures = [];
   const verifiedFiles = new Map();
   let count = 0;

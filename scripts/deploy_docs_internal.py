@@ -151,7 +151,7 @@ def main():
         try:
             args = ["sshpass", "-e", "rsync", "-aHz", "--delay-updates", "--delete-delay", "--exclude=.git",
                     "--chown=root:root", "--chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r", "-e", shlex.join(ssh)]
-            args.extend("--exclude=/" + archive + "/" for archive in ARCHIVES)
+            args.extend("--exclude=/" + archive for archive in ARCHIVES)
             if dry_run:
                 args.append("--dry-run")
             run([*args, str(site) + "/", remote + ":" + WEB_ROOT + "/"], password=password, timeout=1200)
