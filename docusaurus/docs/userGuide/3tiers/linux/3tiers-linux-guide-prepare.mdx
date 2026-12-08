@@ -1,0 +1,38 @@
+---
+title: "구성 개요"
+slug: /userGuide/3tiers/linux/3tiers-linux-guide-prepare
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"구성 개요"} product={"레퍼런스 가이드"} anchor={"_1"} section={"레퍼런스 가이드"} />
+
+<p>ABLESTACK Mold를 이용해 <strong>이중화를 통한 고가용성 기능을 제공하는 리눅스 기반의 3계층 구조</strong> 의를 구성하는 방법에 대해 설명합니다. 이를 위해 독립된 네트워크 공간인 VPC에 3개의 Subnet를 구성하고 생성된 각 Subnet에 WEB, WAS, DB 구성에 필요한 가상머신을 생성한 다음 로드 밸런서(부하 분산)를 적용해아합니다.</p>
+
+## 아키텍처 {/* #_2 */}
+
+<p>다음 그림은 앞으로 구성할 리눅스 기반의 3계층 구조 전체를 보여줍니다. 관리자는 WEB Subnet에 구성된 관리용 가상머신의 Public IP를 통해 다른 가상머신에 접속할 수 있으며 사용자는 WEB Subnet에 생성된 외부 로드 밸런서(LB)를 통해 WEB Server에 접근할 수 있습니다. 아래 예시를 적용한 아키텍처 구성도를 참고하여 구성합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/3tier-linux-architecture.png"} alt={"3tier-linux-01"} /></p>
+
+## 네트워크 구성 정보 {/* #_3 */}
+
+<p>아키텍처에서 보여지는 <strong>이중화를 통한 고가용성 기능을 제공하는 리눅스 기반의 3계층 구조</strong> 의를 구성하는 데 필요한 네트워크 정보 예시는 다음과 같으며 구성 방법은 <a href={"/latest/userGuide/3tiers/linux/3tiers-linux-guide-network/"}>Linux 기반 3 Tier Architecture 네트워크 구성</a> 문서에서 확인할 수 있습니다.</p>
+
+<ul> <li>VPC<ul> <li>CIDR: 192.168.0.0/16</li> </ul> </li> <li>Subnet<ul> <li>DB<ul> <li>CIDR: 192.168.3.0/16</li> <li>게이트웨이: 192.168.3.1</li> </ul> </li> <li>WAS<ul> <li>CIDR: 192.168.2.0/16</li> <li>게이트웨이: 192.168.2.1</li> </ul> </li> <li>WEB<ul> <li>CIDR: 192.168.1.0/16</li> <li>게이트웨이: 192.168.1.1</li> </ul> </li> </ul> </li> <li>LB<ul> <li>내부 LB<ul> <li>DB<ul> <li>Source IP 주소: 192.168.3.26:3306</li> </ul> </li> <li>WAS<ul> <li>Source IP: 192.168.2.26:5000</li> </ul> </li> </ul> </li> <li>외부 LB<ul> <li>WEB<ul> <li>Public IP: 10.10.1.199:6060</li> </ul> </li> </ul> </li> </ul> </li> <li>관리용 네트워크<ul> <li>Public IP: 10.10.1.90:3306</li> </ul> </li> </ul>
+
+<details className={"note"} open> <summary>Note</summary> <p>관리용 가상머신의 네트워크는 외부로부터의 통신이 가능하도록 <strong>WEB Subnet</strong> 에 생성합니다.</p> </details>
+
+## 가상머신 구성 정보 {/* #_4 */}
+
+<p>아키텍처에서 보여지는 <strong>이중화를 통한 고가용성 기능을 제공하는 리눅스 기반의 3계층 구조</strong> 를 구성하는 데 필요한 가상머신 정보 예시는 다음과 같습니다.</p>
+
+<table> <thead> <tr> <th></th> <th></th> <th>IP</th> <th>Offering</th> <th>Data Disk</th> <th>Public IP</th> </tr> </thead> <tbody> <tr> <td><strong>DB</strong></td> <td>DB 가상머신 1 ~ 3</td> <td>192.168.3.11 ~ 13</td> <td>1Core 2GB</td> <td>100GB DataDisk</td> <td>-</td> </tr> <tr> <td><strong>WAS</strong></td> <td>WAS 가상머신 1</td> <td>192.168.2.11</td> <td>1Core 2GB</td> <td>-</td> <td>-</td> </tr> <tr> <td></td> <td>WAS 가상머신 2</td> <td>192.168.2.12</td> <td>1Core 2GB</td> <td>-</td> <td>-</td> </tr> <tr> <td></td> <td>SAMBA 스토리지 가상머신 3</td> <td>192.168.2.13</td> <td>1Core 2GB</td> <td>100GB DataDisk</td> <td>-</td> </tr> <tr> <td><strong>WEB</strong></td> <td>WEB 가상머신 1</td> <td>192.168.1.11</td> <td>1Core 2GB</td> <td>-</td> <td>-</td> </tr> <tr> <td></td> <td>WEB 가상머신 2</td> <td>192.168.1.12</td> <td>1Core 2GB</td> <td>-</td> <td>-</td> </tr> <tr> <td></td> <td>NFS 스토리지 가상머신 3</td> <td>192.168.1.13</td> <td>1Core 2GB</td> <td>100GB DataDisk</td> <td>-</td> </tr> <tr> <td><strong>관리용 가상머신</strong></td> <td>관리용 가상머신</td> <td>192.168.1.142</td> <td>1Core 2GB</td> <td>-</td> <td>10.10.1.200</td> </tr> </tbody> </table>
+
+## 구성 단계 {/* #_5 */}
+
+<p><strong>이중화를 통한 고가용성 기능을 제공하는 리눅스 기반의 3계층 구조</strong> 의를 구성하는 단계는 다음과 같습니다.</p>
+
+<ul> <li>네트워크 구성: VPC(Virtual Private Cloud)를 생성하고 서브넷(Subnet)을 생성합니다.</li> <li>관리 가상머신 생성: VPC에 속한 WEB, WAS, DB를 구성하기 위한 관리자용 가상머신으로 내부 네트워크에 SSH 접근하기 위한 가상머신을 생성합니다.</li> <li>DB 구성: 갈레라 클러스터(Galera Cluster)를 활용하여 동기 방식의 복제구조를 사용하는 멀티마스터 DB를 구성합니다.</li> <li>WAS 구성: NodeJS 도커 컨테이너와 Samba 스토리지를 활용한 WAS를 구성합니다.</li> <li>WEB Server 구성: Nginx 도커 컨테이너와 NFS 스토리지를 활용한 WEB Server를 구성합니다.</li> </ul>

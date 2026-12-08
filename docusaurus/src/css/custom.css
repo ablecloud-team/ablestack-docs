@@ -173,3 +173,47 @@ html { scroll-padding-top: calc(var(--ifm-navbar-height) + 18px); }
   .admin-inline-image img { max-height: 92mm; object-fit: contain; }
   .markdown pre { white-space: pre-wrap; overflow: visible; overflow-wrap: anywhere; }
 }
+
+.docs-directory a > strong { display: flex; justify-content: space-between; gap: 0.45rem; }
+.docs-topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.docs-topic-card { padding: 0.85rem 1rem; border-radius: 14px; border: 1px solid var(--guide-border); background: #fff; }
+.docs-topic-card h2 { font-size: 1rem; margin: 0 0 0.4rem; }
+.docs-topic-card ul { margin: 0; padding-left: 1.2rem; }
+.markdown details { border: 1px solid var(--guide-border); border-radius: 10px; margin-block: 0.7rem; padding: 0.55rem 0.8rem; }
+.markdown details > summary { cursor: pointer; font-weight: 680; }
+.markdown details[open] > summary { margin-bottom: 0.45rem; }
+.markdown .guide-tabs { margin-block: 0.9rem; }
+.markdown .text-center .admin-inline-image { text-align: center; }
+.markdown .release-info { color: var(--guide-muted); font-size: 0.84rem; margin-block: 1rem; }
+@media (max-width: 620px) { .docs-topic-grid { grid-template-columns: 1fr; } }
+@media print {
+  .markdown details { break-inside: auto; }
+  .markdown details > summary { break-after: avoid; }
+  .markdown .docs-directory li { break-inside: avoid; }
+}
+
+@media screen {
+  .row:has(.docs-home-hero) > .col { flex: 1 1 100%; max-width: 100%; }
+  [class*='docItemContainer']:has(.docs-home-hero) { max-width: 1100px; margin-inline: auto; }
+  article:has(.docs-home-hero) .markdown > p:has(> .admin-inline-image) {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  article:has(.docs-home-hero) .markdown > p > .admin-inline-image { flex: 0 1 41%; }
+}
+@media screen and (max-width: 720px) {
+  article:has(.docs-home-hero) .markdown > p:has(> .admin-inline-image) { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  article:has(.docs-home-hero) .markdown > p > .admin-inline-image { max-width: min(100%, 24rem); }
+}
+
+@media print {
+  article:has(.docs-home-hero) .markdown > p:has(> .admin-inline-image) {
+    display: flex;
+    align-items: center;
+    gap: 5mm;
+    break-inside: avoid;
+  }
+  article:has(.docs-home-hero) .markdown > p > .admin-inline-image { flex: 0 1 40%; }
+  article:has(.docs-home-hero) .admin-inline-image img { max-height: 54mm; }
+}

@@ -1,0 +1,194 @@
+---
+title: "ASM 및 GI 구성"
+slug: /userGuide/oraclerac/oracle-rac-asm-gi-setup
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"ASM 및 GI 구성"} product={"레퍼런스 가이드"} anchor={""} section={"레퍼런스 가이드"} />
+
+<p>Oracle RAC를 구성하기위해 ASM 및 Grid Infrastructure를 설치 및 구성하는 가이드입니다.</p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>가이드에 사용되는 입력값은 예시입니다. 필요시 환경에 맞게 변경 가능합니다.</p> </div>
+
+## ASM(Automatic Storage Management) 구성 {/* #asmautomatic-storage-management */}
+
+<p>Oracle에서 만든 자동으로 스토리지를 관리하는 소프트웨어로써, 데이터 베이스에서 사용하는 모든 파일(Contorl File, Archive log file, Redolog File, DataDump File, DataFile, SPFILE 등) 에 대해 자동저장공간 관리를 위해 ASM을 구성합니다.</p>
+
+<div className={"highlight"}><span className={"filename"}>네트워크 IP 세팅 확인 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"ip a\n"}</code></pre></div>
+
+<p>결과 값</p>
+
+<ul> <li>node1 : Eth0 : 192.168.0.110/24, Eth1 : 10.1.1.110/24</li> <li>node2 : Eth0 : 192.168.0.120/24, Eth1 : 10.1.1.120/24</li> </ul>
+
+<div className={"highlight"}><span className={"filename"}>공유 디스크 세팅 확인 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"lsblk\n"}</code></pre></div>
+
+<p>디스크 목록에 sdb가 있는지 확인</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-1.png"} alt={"asm-gi-1"} /></p>
+
+<div className={"highlight"}><span className={"filename"}>호스트 네임 세팅 ( 노드 : node1 / 계정 : root )</span><pre><code>{"hostnamectl  set-hostname  ol7rac1\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>호스트 네임 세팅 ( 노드 : node2 / 계정 : root )</span><pre><code>{"hostnamectl  set-hostname  ol7rac2\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>오라클 데이터베이 구성전 설치 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"yum install -y oracle-database-preinstall-19c\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>그룹 자동생성 확인 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"cat /etc/group\n"}</code></pre></div>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-2.png"} alt={"asm-gi-2"} /></p>
+
+<div className={"highlight"}><span className={"filename"}>oracle, grid 유저 생성 및 비밀번호 수정 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"useradd -s /bin/bash -g dba oracle\npasswd oracle\nuseradd -s /bin/bash -g dba grid\npasswd grid\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>유저 생성 확인 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"id oracle\n(출력)\nuid=1000(oracle) gid=54322(dba) groups=54322(dba)\n\nid grid\n(출력)\nuid=1001(grid) gid=54322(dba) groups=54322(dba)\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>계정별 bash_profile 수정 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"vi ~/.bash_profile\n\n(추가)\numask 022\n\nvi ~grid/.bash_profile\n\n(추가)\numask 022\n\nvi ~oralce/.bash_profile\n\n(추가)\numask 022\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>Grid 설치 폴더 생성 및 권한설정 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"mkdir -p /u01/app/19.0.0/grid\nmkdir -p /u01/app/grid\nchown -R grid:dba /u01\nchmod -R 775 /u01\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>hosts 파일에 ip 등록 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"vi /etc/hosts\n\n(추가)\n### Public\n192.168.0.110 ol7rac1\n192.168.0.120 ol7rac2\n### Private\n10.1.1.110 ol7rac1-priv\n10.1.1.120 ol7rac2-priv\n### Virtual\n192.168.0.121 ol7rac1-vip\n192.168.0.122 ol7rac2-vip\n### SCAN (스캔을 안쓰는 경우 세팅을 안해도 되는데 구성시 필수여서 입력해야함)\n192.168.0.123 ol7rac-scan\n192.168.0.124 ol7rac-scan\n192.168.0.125 ol7rac-scan\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>Memory 확인 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"grep MemTotal /proc/meminfo\n\n(결과)\nGI는 8GB 이상, DB는 1GB 이상.\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>Swap 공간 확인 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"grep SwapTotal /proc/meminfo\n\n(결과)\n메모리크기의 1~1.5배 이어야함. <16GB\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>[필요시] swap 볼륨 추가 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"> 10GB 생성\ndd if=/dev/zero of=/etc/swapfile bs=1024 count=10000000\n\n> Swap 파일로 포맷\nmkswap /etc/swapfile\n\n> Swap 공간으로 활성화\nswapon /etc/swapfile\n\n> /etc/fstab 파일에 추가\nvi /etc/fstab\n\n(추가)\n/etc/swapfile          swap            swap    defaults        0 0\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>ntp 설치 및 불필요 프로그램 종료 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"> ntpd 설치\nyum install -y ntp\n\n> ntpd 설정 파일 수정\nvi /etc/sysconfig/ntpd\n\n(수정)\n# Command line options for ntpd\n#OPTIONS=\"-g\"\nOPTIONS=\"-x -u ntp:ntp -p /var/run/ntpd.pid\"\n\n> ntpd 실행 및 상태확인\nsystemctl enable --now ntpd\nsystemctl status ntpd\n\n> 불필요 소프트웨어 종료\nsystemctl disable --now avahi-daemon\n\n> 방화벽 종료 (운영시 종료X)\nsystemctl disable --now firewalld\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>Resource Limit 관련 파라메타 세팅 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"vi /etc/security/limits.conf\n\n(추가) #End of file 바로 위에\ngrid       soft     nofile     4096\ngrid       hard     nofile     65536\ngrid       soft     nproc      16384\ngrid       hard     nproc      16384\ngrid       soft     stack      10240\ngrid       hard     stack      32768\ngrid       soft     memlock    3145728\ngrid       hard     memlock    3145728\n\noracle       soft     nofile     4096\noracle       hard     nofile     65536\noracle       soft     nproc      16384\noracle       hard     nproc      16384\noracle       soft     stack      10240\noracle       hard     stack      32768\noracle       soft     memlock    3145728\noracle       hard     memlock    3145728\n"}</code></pre></div>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-3.png"} alt={"asm-gi-3"} /></p>
+
+<div className={"highlight"}><span className={"filename"}>asmlib 설치 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"yum install -y oracleasm-support\nyum install -y kmod-oracleasm\n"}</code></pre></div>
+
+## ASM Disk 구성 작업 {/* #asm-disk */}
+
+<p>1,2,5번 작업은 모든 노드에서 수행하고 3,4번 작업은 1번 노드에서만 수행합니다.</p>
+
+<div className={"highlight"}><span className={"filename"}>asmlib 설치 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"/usr/sbin/oracleasm configure -i\n(입력)\ngrid > dba > y > y 순으로 입력\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>oracleasm 커널모듈 로딩 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"/usr/sbin/oracleasm init\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>사용할 수 있는 Disk 확인 및 파티션 생성 ( 노드 : node1 / 계정 : root )</span><pre><code>{"lsblk\nfdisk /dev/sdb (n > 엔터 > 엔터 > 엔터 > w) 파티션 생성\npvcreate /dev/sdb1\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>ASM disk scan ( 노드 : 전체 / 계정 : root )</span><pre><code>{"oracleasm scandisks\n\n(결과)\n1,2번 노드에 DATA가 출력되는지 확인\n"}</code></pre></div>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-4.png"} alt={"asm-gi-4"} /></p>
+
+<div className={"highlight"}><span className={"filename"}>grid S/W 설치 ( 노드 : node1 / 계정 : root )</span><pre><code>{"mkdir -p /home/STAGE\ncd /home/STAGE\nwget https://gofile.me/3ThCa/3vK04a0LS\nwget https://gofile.me/3ThCa/XUd4hxJIV\n( 다운로드 : LINUX.X64_193000_grid_home.zip, LINUX.X64_193000_grid_home.zip 파일은 다운로드 사이트 > https://www.oracle.com/database/technologies/oracle19c-linux-downloads.html  오라클 계정으로 로그인해야 다운로드 가능)\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>grid 계정 bash_profile 수정 ( 노드 : node1 / 계정 : grid )</span><pre><code>{"su – grid\nvi .bash_profile\n\n(추가)\nexport LANG=C\nexport ORACLE_BASE=/u01/app/grid\nexport ORACLE_HOME=/u01/app/19.0.0/grid\nexport ORACLE_SID=+ASM1\nexport LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib\nexport NLS_LANG=AMERICAN_AMERICA.AL32UTF8\nexport PATH=$ORACLE_HOME/bin:$PATH\n\nalias oh='cd $ORACLE_HOME'\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>grid 계정 bash_profile 수정 ( 노드 : node2 / 계정 : grid )</span><pre><code>{"su – grid\nvi .bash_profile\n\n(추가)\nexport LANG=C\nexport ORACLE_BASE=/u01/app/grid\nexport ORACLE_HOME=/u01/app/19.0.0/grid\nexport ORACLE_SID=+ASM2\nexport LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib\nexport NLS_LANG=AMERICAN_AMERICA.AL32UTF8\nexport PATH=$ORACLE_HOME/bin:$PATH\n\nalias oh='cd $ORACLE_HOME'\n"}</code></pre></div>
+
+<p>~grid/.bash_profile 확인</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-5.png"} alt={"asm-gi-5"} /></p>
+
+<div className={"highlight"}><span className={"filename"}>grid 설치파일 압축 풀기 ( 노드 : node1 / 계정 : grid )</span><pre><code>{"cd /u01/app/19.0.0/grid\nunzip -q /home/STAGE/LINUX.X64_193000_grid_home.zip\n(1번노드에서만 풀면 됨 > 설치시 다른노드에 자동 복사함)\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>grid infrastructure 설치 ui 구동 ( 노드 : node1 / 계정 : grid )</span><pre><code>{"> 윈도우 x-trem으로 접속하여 실행 (mac os 에서는 설치 UI 화면 깨짐 / windows MobaXtrem 사용)\nsu - grid\n/u01/app/19.0.0/grid/gridSetup.sh\n"}</code></pre></div>
+
+## grid infrastructure 구성 {/* #grid-infrastructure */}
+
+<p>grid infrastructure 구성 마법사를 통해 작업을 진행합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-6.png"} alt={"asm-gi-6"} /></p>
+
+<ul> <li>Configure Oracle Grid Infrastructure for a New Cluster 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-7.png"} alt={"asm-gi-7"} /></p>
+
+<ul> <li>Configure an Oracle Standalone Cluster 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-8.png"} alt={"asm-gi-8"} /></p>
+
+<ul> <li>Cluster Name : ol7rac-cluster 입력</li> <li>SCAN Name : ol7rac-scan 입력</li> <li>SCAN Port : 1521 입력</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-9.png"} alt={"asm-gi-9"} /></p>
+
+<ul> <li>Add 버튼 클릭</li> <li>Public Hostname : ol7rac2 입력</li> <li>Virtual Hostname : ol7rac2-vip 입력</li> <li>Ok 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-10.png"} alt={"asm-gi-10"} /></p>
+
+<ul> <li>ol7rac1, ol7rac2 선택</li> <li>SSH connectivity 클릭</li> <li>OS Password : grid 계정 비밀번호 입력</li> <li>Setup 버튼 클릭</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-11.png"} alt={"asm-gi-11"} /></p>
+
+<ul> <li>eth0 : Public</li> <li>eth1 : ASM &amp; Private</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-12.png"} alt={"asm-gi-12"} /></p>
+
+<ul> <li>Use Oracle Flex ASM for storage 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-13.png"} alt={"asm-gi-13"} /></p>
+
+<ul> <li>No 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-14.png"} alt={"asm-gi-14"} /></p>
+
+<ul> <li>Change Discovery Path 선택</li> <li>/dev/oracleasm/disks/* 입력</li> <li>엔터 입력</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-15.png"} alt={"asm-gi-15"} /></p>
+
+<ul> <li>External 선택</li> <li>/dev/oracleasm/disks/DATA 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-16.png"} alt={"asm-gi-16"} /> 오라클 관리자 계정 비밀번호 입력 - Use same passwords for these accounts 선택 - 비밀번호 입력 - Next 버튼 클릭</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-17.png"} alt={"asm-gi-17"} /></p>
+
+<ul> <li>Do not use Intelligent Platform Management Interface (IPMI) 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-18.png"} alt={"asm-gi-18"} /></p>
+
+<ul> <li>Register with Enterprise Manager (EM) Cloud Control 해제</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-19.png"} alt={"asm-gi-19"} /></p>
+
+<ul> <li>OSASM group, OSDBA for ASM Group dba로 선택</li> <li>Next 버튼 클릭</li> <li>Yes 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-20.png"} alt={"asm-gi-20"} /></p>
+
+<ul> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-21.png"} alt={"asm-gi-21"} /></p>
+
+<ul> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-22.png"} alt={"asm-gi-22"} /></p>
+
+<ul> <li>Automatically run configuration scripts 선택</li> <li>Password : root 계정 비밀번호 입력</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-23.png"} alt={"asm-gi-23"} /></p>
+
+<ul> <li>설치 전 체크 테스트 화면</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-24.png"} alt={"asm-gi-24"} /></p>
+
+<ul> <li>Ignore 선택</li> <li>Next 버튼 클릭</li> <li>Yes 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-25.png"} alt={"asm-gi-25"} /></p>
+
+<ul> <li>Install 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-26.png"} alt={"asm-gi-26"} /></p>
+
+<ul> <li>Ok 버튼 클릭</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-27.png"} alt={"asm-gi-27"} /></p>
+
+<ul> <li>Yes 버튼 클릭 (SCAN 구성 관련 에러 무시하고 진행)</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-28.png"} alt={"asm-gi-28"} /></p>
+
+<ul> <li>Close 버튼 클릭</li> </ul>
+
+<p>ASM 및 Grid Infrastructure 구성 완료</p>
+
+<div className={"highlight"}><span className={"filename"}>Grid Infrastructure 구성 확인 ( 노드 : node1 / 계정 : grid )</span><pre><code>{"crsctl stat res -t\n"}</code></pre></div>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-asm-gi-setup-29.png"} alt={"asm-gi-29"} /></p>
+
+<p>ASM 및 GI 작업이 완료 되었으며, 다음 작업으로 Oracle 데이터베이스 소프트웨어 설치 및 데이터베이스 구성 작업을 진행합니다.</p>

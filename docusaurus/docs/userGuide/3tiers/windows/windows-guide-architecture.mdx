@@ -1,0 +1,36 @@
+---
+title: "구성 개요"
+slug: /userGuide/3tiers/windows/windows-guide-architecture
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"구성 개요"} product={"레퍼런스 가이드"} anchor={"_1"} section={"레퍼런스 가이드"} />
+
+<p>ABLESTACK Mold를 이용해 "이중화를 통한 고가용성 기능을 제공하는 윈도우 기반의 3계층 구조"를 구성하는 방법에 대해 설명합니다. 이를 위해 Isolated 네트워크를 구성하고 WEB, WAS, DB 구성에 필요한 가상머신을 생성한 후 부하분산(LB)를 적용해아합니다.</p>
+
+## 아키텍처 {/* #_2 */}
+
+<p>다음 그림은 앞으로 구성할 윈도우 기반의 3계층 구조 전체를 보여줍니다. 아래 예시를 적용한 아키텍처 구성도를 참고하여 구성합니다.</p>
+
+<div className={"text-center"}> <AdminImage src={"/guide-assets/assets/images/3tier-windows/3tier-windows-architecture.png"} alt={"3tier-windows-architecture.png"} /> </div>
+
+## 네트워크 구성 정보 {/* #_3 */}
+
+<p>구성에 필요한 네트워크 구성 정보 예시는 다음과 같습니다.</p>
+
+<ul> <li>Isolated 네트워크 : 격리된 네트워크로 단일 계정의 가상머신에서만 액세스할 수 있습니다. 가상머신은 최소 하나의 Isolated 네트워크로 구성되며, DB 가상머신은 통신용과 하트비트용으로 두개의 네트워크가 필요합니다.<ul> <li>네트워크 1<ul> <li>CIDR : 10.1.1.0/24</li> </ul> </li> <li>네트워크 2(DB 가상머신 하트비트용)<ul> <li>CIDR : 10.1.2.0/24</li> </ul> </li> </ul> </li> </ul>
+
+## 가상머신 구성 정보 {/* #_4 */}
+
+<p>가상머신 정보 예시는 다음과 같습니다.</p>
+
+<table> <thead> <tr> <th></th> <th><div className={"text-center"}>가상머신</div></th> <th><div className={"text-center"}>IP</div></th> <th><div className={"text-center"}>Offering</div></th> <th><div className={"text-center"}>Data Disk</div></th> </tr> </thead> <tbody> <tr> <td>DB</td> <td>AD Node</td> <td>10.1.1.40</td> <td>2Core 4GB</td> <td>50GB DataDisk</td> </tr> <tr> <td></td> <td>Node1</td> <td>10.1.1.184, 10.1.2.85</td> <td>4Core 8GB</td> <td>-</td> </tr> <tr> <td></td> <td>Node2</td> <td>10.1.1.99, 10.1.2.136</td> <td>4Core 8GB</td> <td>-</td> </tr> <tr> <td>WAS</td> <td>SMB Node</td> <td>10.1.1.45</td> <td>2Core 4GB</td> <td>50GB DataDisk</td> </tr> <tr> <td></td> <td>Node1</td> <td>10.1.1.73</td> <td>2Core 4GB</td> <td>-</td> </tr> <tr> <td></td> <td>Node2</td> <td>10.1.1.180</td> <td>2Core 4GB</td> <td>-</td> </tr> <tr> <td>WEB</td> <td>SMB Node</td> <td>10.1.1.61</td> <td>2Core 4GB</td> <td>50GB DataDisk</td> </tr> <tr> <td></td> <td>Node1</td> <td>10.1.1.62</td> <td>2Core 4GB</td> <td>-</td> </tr> <tr> <td></td> <td>Node2</td> <td>10.1.1.63</td> <td>2Core 4GB</td> <td>-</td> </tr> </tbody> </table>
+
+## 구성 단계 {/* #_5 */}
+
+<p>"이중화를 통한 고가용성 기능을 제공하는 윈도우 기반의 3계층 구조"를 구성하는 단계는 다음과 같습니다.</p>
+
+<ul> <li>네트워크 구성: Isolated 네트워크를 생성합니다.</li> <li>DB 구성: AD 서버 구성과 iSCSI 스토리지를 활용한 DB 서버를 구성합니다. DB 서버의 이중화 구성은 MSCS(Microsoft Cluster Service)를 활용한 Failover Cluster 방식으로 구성합니다.</li> <li>WAS 구성: NodeJS와 SMB 스토리지를 활용한 WAS 서버를 구성합니다.</li> <li>WEB 구성: Nginx와 SMB 스토리지를 활용한 WEB 서버를 구성합니다.</li> </ul>

@@ -1,3 +1,5 @@
+import {sections} from './src/sections.mjs';
+
 const docsOptions = {
   path: 'docs',
   sidebarPath: './sidebars.js',
@@ -31,9 +33,7 @@ export default {
       title: 'ABLESTACK Docs',
       logo: {alt: 'ABLECLOUD', src: 'img/ablecloud.png'},
       items: [
-        {href: 'https://docs.ablecloud.io/latest/architecture/architecture-overview/', label: '아키텍처', position: 'left'},
-        {href: 'https://docs.ablecloud.io/latest/', label: '시작하기', position: 'left'},
-        {type: 'doc', docId: 'admin-index', label: '관리 가이드', position: 'left'},
+        ...sections.map(section => ({type: 'docSidebar', sidebarId: section.id, label: section.title, position: 'left'})),
         {type: 'search', position: 'right'},
       ],
     },

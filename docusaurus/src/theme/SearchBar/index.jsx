@@ -7,11 +7,13 @@ function searchKey(value) {
 function rankByHeading(hits, query) {
   const phrase = query.trim().toLowerCase();
   const terms = phrase.split(/\s+/u);
-  const score = ({title = ''}) => {
-    const heading = title.toLowerCase();
-    const exact = searchKey(heading) === searchKey(phrase);
-    return (exact ? 7 : searchKey(heading).includes(searchKey(phrase)) ? 4 : 0) + terms.filter(term => heading.includes(term)).length;
+  const phraseKey = searchKey(phrase);
+  const matchScore = (value = '') => {
+    const heading = value.toLowerCase();
+    const key = searchKey(heading);
+    return (key === phraseKey ? 7 : key.includes(phraseKey) ? 4 : 0) + terms.filter(term => heading.includes(term)).length;
   };
+  const score = ({title, label}) => Math.max(matchScore(title), matchScore(label));
   const unique = [...new Map(hits.map(hit => [hit.url, hit])).values()];
   return unique.sort((a, b) => score(b) - score(a)).slice(0, 8);
 }
@@ -60,7 +62,11 @@ export default function SearchBar() {
         if (cancelled) return;
         const hits = pages.flatMap(page => page.sub_results?.length ? page.sub_results : [{...page, title: page.meta.title}]);
         const key = searchKey(query);
-        const titlesFound = key ? titles.filter(({title, label}) => searchKey(title).includes(key) || searchKey(label).includes(key)) : [];
+        const titlesFound = key ? titles
+          .filter(({title, label}) => searchKey(title).includes(key) || searchKey(label).includes(key))
+          .map(result => searchKey(result.label) === key && searchKey(result.title) !== key
+            ? {...result, title: `${result.label} · ${result.title}`}
+            : result) : [];
         const results = rankByHeading([...hits, ...titlesFound], query);
         setMatches(results);
         setStatus(results.length ? `검색 결과 ${results.length}개` : '검색 결과가 없습니다.');

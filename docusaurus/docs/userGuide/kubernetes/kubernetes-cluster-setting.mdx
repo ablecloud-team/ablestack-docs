@@ -1,0 +1,66 @@
+---
+title: "Kubernetes Cluster 설정"
+slug: /userGuide/kubernetes/kubernetes-cluster-setting
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"Kubernetes Cluster 설정"} product={"레퍼런스 가이드"} anchor={"kubernetes-cluster"} section={"레퍼런스 가이드"} />
+
+<p>Kubernetes Cluster의 Dashboard 설정 및 kubectl 명령어를 이용한 서비스 확인</p>
+
+## Kubernetes Config 파일 다운로드 {/* #kubernetes-config */}
+
+<p>Mold에서 생성된 Kubernetes 설정 및 클러스터 확인을 위해서는 Kubernetes config 파일을 <strong>Mold &gt; 컴퓨트 &gt; 쿠버네테스</strong> 화면으로 이둥 후 <strong>엑세스</strong> 탭에서 <strong>쿠버네테스 클러스터 구성 다운로드</strong> 버튼을 클릭하여 config 파일을 다운로드 해야 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/kubernetes-guide-kubernetes-cluster-setting-01.png"} alt={"kubernetes-guide-kubernetes-cluster-setting-01"} /></p>
+
+<div className={"admonition tip"}> <p className={"admonition-title"}>Tip</p> <p>아래 명령어를 이용하면 엑세스 탭에서 보이는 <code>{"--kubeconfig kube.conf"}</code> 해당 부분은 생략 할 수 있습니다. </p><div className={"highlight"}><pre><code>{"export KUBECONFIG=$(realpath ./kube.conf)\n"}</code></pre></div> </div>
+
+## Kubernetes Dashboard 배포 {/* #kubernetes-dashboard */}
+
+<p>Kubernetes 정보를 웹에서 확인 가능한 Dashboard를 배포하는 절차를 설명합니다.</p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>최신 Dashboard YAML 파일을 다운로드 하기 위해 <a href={"https://kubernetes.io/ko/docs/tasks/access-application-cluster/web-ui-dashboard/"}>Kubernetes 도움말</a> 을 확인 하세요.</p> </div>
+
+### Dashboard 배포용 YAML 파일 다운로드 및 배포 {/* #dashboard-yaml */}
+
+<div className={"highlight"}><pre><code>{"wget https://raw.githubusercontent.com/kubernetes/dashboard/v2.5.0/aio/deploy/recommended.yaml\n"}</code></pre></div>
+
+### Dashboard 배포 {/* #dashboard */}
+
+<div className={"highlight"}><pre><code>{"kubectl apply -f recommended.yaml\n"}</code></pre></div>
+
+## admin-user 사용자 생성 {/* #admin-user */}
+
+<p>Dashboard 접속을 위한 사용자 생성 및 접속 방법에 대하여 설명합니다.</p>
+
+### dashboard-user.yaml 생성 {/* #dashboard-useryaml */}
+
+<div className={"highlight"}><table className={"highlighttable"}><tbody><tr><th className={"filename"} colSpan={"2"}><span className={"filename"}>sudo vi dashboard-user.yaml</span></th></tr><tr><td className={"linenos"}><div className={"linenodiv"}><pre><code>{" 1\n 2\n 3\n 4\n 5\n 6\n 7\n 8\n 9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27"}</code></pre></div></td><td className={"code"}><div><pre><code>{"apiVersion: v1\nkind: ServiceAccount\nmetadata:\n  name: admin-user\n  namespace: kubernetes-dashboard\n---\napiVersion: rbac.authorization.k8s.io/v1\nkind: ClusterRoleBinding\nmetadata:\n  name: admin-user\nroleRef:\n  apiGroup: rbac.authorization.k8s.io\n  kind: ClusterRole\n  name: cluster-admin\nsubjects:\n- kind: ServiceAccount\n  name: admin-user\n  namespace: kubernetes-dashboard\n---\napiVersion: v1\nkind: Secret\nmetadata:\n  name: admin-user-secret\n  namespace: kubernetes-dashboard\n  annotations:\n    kubernetes.io/service-account.name: admin-user\ntype: kubernetes.io/service-account-token\n"}</code></pre></div></td></tr></tbody></table></div>
+
+### 사용자 배포 {/* #_1 */}
+
+<div className={"highlight"}><pre><code>{"kubectl create -f dashboard-user.yaml\n"}</code></pre></div>
+
+### 사용자 토큰 획득 {/* #_2 */}
+
+<p>아래 명령어를 이용하여 Dashboard 접속용 토큰을 확인 할 수 있습니다.</p>
+
+<div className={"highlight"}><pre><code>{"kubectl -n kubernetes-dashboard describe secret admin-user | grep token: | awk '{print $2}'\n"}</code></pre></div>
+
+## Kubernetes Dashboard 접속 {/* #kubernetes-dashboard_1 */}
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>ABLESTACK Mold에서 생성된 Kubernetes Dashboard에는 Mold에서 생성한 네트워크 외부에서는 직접 접속을 할 수 없습니다. 직접 접속을 하기 위해서는 설정을 변경해야 접속 할 수 있습니다.</p> </div>
+
+### dashboard 설정 수정 {/* #dashboard_1 */}
+
+<div className={"highlight"}><table className={"highlighttable"}><tbody><tr><th className={"filename"} colSpan={"2"}><span className={"filename"}>kubectl edit svc -n kubernetes-dashboard</span></th></tr><tr><td className={"linenos"}><div className={"linenodiv"}><pre><code>{" 1\n 2\n 3\n 4\n 5\n 6\n 7\n 8\n 9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20"}</code></pre></div></td><td className={"code"}><div><pre><code>{"spec:\n    clusterIP: 10.108.28.45\n    clusterIPs:\n    - 10.108.28.45\n    externalTrafficPolicy: Cluster\n    internalTrafficPolicy: Cluster\n    ipFamilies:\n    - IPv4\n    ipFamilyPolicy: SingleStack\n    ports:\n    - nodePort: 32444\n      port: 443\n      protocol: TCP\n      targetPort: 8443\n    selector:\n      k8s-app: kubernetes-dashboard\n    sessionAffinity: None\n    type: NodePort\n  status:\n    loadBalancer: {}\n"}</code></pre></div></td></tr></tbody></table></div>
+
+<p><strong>네트워크 &gt; 가상머신용 네트워크</strong> 리스트 화면에서 네트워크 선택 후 <strong>Public IP 주소</strong> 탭에서 <strong>새 IP 주소 가져오기</strong> 버튼을 클릭 후 IP 선택 후 <strong>확인</strong> 버튼을 클릭 하여 새 IP 할당</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/kubernetes-guide-kubernetes-cluster-setting-02.png"} alt={"kubernetes-guide-kubernetes-cluster-setting-02"} /></p>
+
+<p><strong>네트워크 &gt; 가상머신용 네트워크</strong> 리스트 화면에서 네트워크 선택 후 <strong>Public IP 주소</strong> 탭에서 새 IP 주소를 클릭 후 <strong>부하 분산</strong> 탭을 선택 합니다. <strong>이름</strong>, <strong>Public 포트</strong>, <strong>사설포트</strong> 및 가상머신을 추가 후 <strong>확인</strong> 버튼을 클릭 합니다.</p>

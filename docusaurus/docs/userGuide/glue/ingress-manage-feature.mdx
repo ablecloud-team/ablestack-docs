@@ -1,0 +1,56 @@
+---
+title: "Glue Ingress 관리"
+slug: /userGuide/glue/ingress-manage-feature
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"Glue Ingress 관리"} product={"레퍼런스 가이드"} anchor={"glue-ingress"} section={"레퍼런스 가이드"} />
+
+<p>ABLESTACK Glue Service 에서의 Glue Ingress를 관리 하는 가이드 입니다. 이 문서에서는 ABLESTACK Glue Ingress 관리 및 제공되는 기능절차를 가이드 하고 있습니다. ABLESTACK Cube의 웹콘솔로 진행되며, 웹 접속 IP는 별도의 표시를 하지 않고 진행됩니다. 기존에 구성된 IP 정보에 맞게 웹콘솔을 접속 하시면 됩니다.</p>
+
+<div className={"admonition note"}> <p className={"admonition-title"}>Note</p> <p>ABLESTACK Glue Service는 호스트가 아닌 Storage Center Virtual Machine(SCVM)에서 제공되고 있습니다.</p> <p>접속할 경로는 기존에 구성된 Storage Center Virtual Machine(SCVM) IP로 접속 하시면 됩니다.</p> </div>
+
+## Glue Ingress 기능 설명 {/* #glue-ingress_1 */}
+
+<p>NFS, OBJECT GATEWAY 서비스에 대한 INGRESS 서비스를 배포하면 가상 IP를 통해 안정적 접근이 가능하고, SCVM 장애 발생시 SCVM간 페일오버가 가능합니다. INGRESS 서비스는 배치한 호스트 마다 haproxy와 keepalived 데몬이 동작합니다.</p>
+
+## Glue Ingress 서비스 메인 화면 {/* #glue-ingress_2 */}
+
+<p><AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-main-01.png"} alt={"Glue Ingress 메인 화면"} /> - ABLESTACK 메인 화면에서 상단 Ingress 메뉴를 클릭한 화면입니다.</p>
+
+<div className={"admonition note"}> <p className={"admonition-title"}>Note</p> <p>서비스 생성, 수정, 삭제 시에는 약간의 지연이 발생할 수 있으며, 상태 및 최신 정보를 확인하려면 새로고침 버튼을 클릭해 주세요.</p> </div>
+
+## Glue Ingress 서비스 생성 {/* #glue-ingress_3 */}
+
+<div className={"admonition warning"}> <p className={"admonition-title"}>Warning</p> <p>ABLESTACK Glue Ingress 서비스는 한 번에 여러 서비스를 사용하는 것보다 하나의 서비스를 선호합니다.</p> </div>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>ABLESTACK Glue Ingress 서비스를 사용하려면 먼저 NFS 및 Object Gateway 서비스를 생성해야 합니다. NFS와 Object Gateway 서비스를 생성한 후, Ingress 서비스를 생성할 수 있습니다.</p> </div>
+
+<div className={"admonition note"}> <p className={"admonition-title"}>Note</p> <p>ABELSTACK Glue Ingress 서비스 생성 시, 배치 호스트는 최소 2개의 가상머신이 필요합니다.</p> </div>
+
+<ol> <li>Glue Ingress 서비스 생성 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-create-01.png"} alt={"Glue Ingress 서비스 생성 준비"} /><ul> <li>Glue Ingress 서비스 카드란에 <strong>추가</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-create-02.png"} alt={"Glue Ingress 서비스 생성"} /></li> <li><strong>백엔드 이름</strong> 정보를 선택 합니다.</li> <li><strong>배치 호스트</strong> 정보를 선택 합니다.</li> <li><strong>가상 IP</strong> 정보를 입력 합니다.</li> <li><strong>프론트엔드 PORT</strong> 정보를 입력 합니다.</li> <li><strong>모니터 PORT</strong> 정보를 입력합니다.</li> <li>위 항목을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-create-03.png"} alt={"Glue Ingress 서비스 생성 완료"} /></li> <li>Glue Ingress 서비스가 구성된 화면입니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-create-04.png"} alt={"Glue Ingress 서비스 구성 확인"} /></li> <li>전체 왼쪽 메뉴에서 <strong>네트워킹</strong> 탭을 클릭 합니다.</li> <li>Glue Ingress 입력한 <strong>가상 IP</strong> 를 확인 합니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>스토리지 서비스에 등록된 호스트만 배치가 가능합니다.</p> </div> </li> </ol>
+
+## Glue Ingress 서비스 수정 {/* #glue-ingress_4 */}
+
+<ol> <li>Glue Ingress 서비스 수정 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-update-01.png"} alt={"Glue Ingress 서비스 수정 준비"} /><ul> <li>Glue Ingress 각 정보의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>Ingress 서비스 수정</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-update-02.png"} alt={"Glue Ingress 서비스 수정"} /></li> <li><strong>백엔드 이름</strong> 정보를 확인 합니다.</li> <li>변경될 <strong>배치 호스트</strong> 정보를 선택 합니다.</li> <li>변경될 <strong>가상 IP</strong> 정보를 입력 합니다.</li> <li>변경될 <strong>프론트엔드 PORT</strong> 정보를 입력 합니다.</li> <li>변경될 <strong>모니터 PORT</strong> 정보를 입력 합니다.</li> <li>위 항목을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-update-03.png"} alt={"Glue Ingress 서비스 수정 완료"} /></li> <li>수정된 화면입니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-update-04.png"} alt={"Glue Ingress 서비스 수정 확인"} /></li> <li>변경된 <strong>가상 IP</strong> 를 확인 합니다.</li> </ul> </li> </ol>
+
+## Glue Ingress 서비스 삭제 {/* #glue-ingress_5 */}
+
+<ol> <li>Glue Ingress 서비스 삭제 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-delete-01.png"} alt={"Glue Ingress 서비스 삭제 준비"} /><ul> <li>Glue Ingress 각 정보의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>Ingress 서비스 삭제</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-delete-02.png"} alt={"Glue Ingress 서비스 삭제"} /></li> <li><strong>예, 확실히 삭제합니다.</strong> 체크를 활성화 합니다.</li> <li>위 항목들을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-delete-03.png"} alt={"Glue Ingress 서비스 삭제 완료"} /></li> <li>삭제가 된 화면입니다.</li> </ul> </li> </ol>
+
+## Glue Ingress 실사용 방법 {/* #glue-ingress_6 */}
+
+### Glue Ingress Service 확인 {/* #glue-ingress-service */}
+
+<ol> <li>Glue Ingress Service 확인 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-actual-use-01.png"} alt={"Glue Ingress Service 확인"} /><ul> <li>Glue Ingress Service을 확인하는 화면입니다.</li> <li>Glue Ingress <strong>상태</strong> , <strong>가상 IP</strong> , <strong>프론트엔드 PORT</strong> 정보를 확인 합니다.</li> </ul> </li> </ol>
+
+### Glue NFS Service 사용 시, 가상머신 작업 {/* #glue-nfs-service */}
+
+<ol> <li>Glue NFS Service 사용 시, 가상머신 작업<br /><ul> <li>선행 작업으로 <a href={"/latest/userGuide/glue/nfs-manage-feature/#glue-nfs_3"}>Glue NFS 실사용 방법</a> 한 후 마지막 마운트 부분에서 아래 부분을 적용해 주세요. <div className={"highlight"}><span className={"filename"}>Ingress 서비스를 이용한 마운트 작업</span><pre><code>{"해당 IP는 Ingress Service의 가상 IP 입니다.\n\nmount -t nfs 10.10.22.17=/export /mnt/nfs\n\nPORT가 변경 될 시\n\nmount -t nfs -o port=33333 10.10.22.17=/export /mnt/nfs\n"}</code></pre></div></li> </ul> </li> </ol>
+
+### Glue Object Gateway Service 사용 시, ABLESTACK Mold 작업 {/* #glue-object-gateway-service-ablestack-mold */}
+
+<ol> <li>Glue Object Gateway Service 사용 시, ABLESTACK Mold 작업<br /> <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-actual-use-02.png"} alt={"Glue Object Gateway Service 사용 시, ABLESTACK Mold 작업"} /><ul> <li><strong>이름</strong> : 스토리지 저장소를 사용하기 위한 이름 입력 합니다.</li> <li><strong>제공자</strong> : <strong>Glue</strong> 제공자를 선택 합니다.</li> <li><strong>URL</strong> : Glue Ingress Service IP명과 프론트엔드 PORT를 확인한 것을 입력 합니다.</li> <li><strong>엑세스 키</strong> : Glue Object Service에서 사용할 사용자의 S3키를 조회하여 액세스 키를 복사하여 입력 합니다. (<a href={"/latest/userGuide/glue/rgw-manage-feature/#glue-object-gateway-user-s3"}>사용자 S3 키 조회 방법</a>)</li> <li><strong>비밀 키</strong> : Glue Object Service에서 사용할 사용자의 S3키를 조회하여 비밀 키를 복사하여 입력 합니다.</li> <li>위 항목들을 입력 및 확인 후에 <strong>확인</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-ingress-actual-use-03.png"} alt={"Glue Object Gateway Service 사용 시, ABLESTACK Mold 작업1"} /></li> <li>Ingress를 이용한 스토리지 저장소를 생성한 화면입니다.</li> <li>그 후 생성하는 방법 <a href={"/latest/userGuide/glue/rgw-manage-feature/#ablestack-mold"}>ABLESTACK Mold 작업</a> 클릭 합니다.</li> </ul> </li> </ol>

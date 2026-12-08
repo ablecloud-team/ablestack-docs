@@ -1,0 +1,236 @@
+---
+title: "가상환경 구성"
+slug: /userGuide/oraclerac/oracle-rac-infra-setup
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"가상환경 구성"} product={"레퍼런스 가이드"} anchor={"_1"} section={"레퍼런스 가이드"} />
+
+<p>ABLESTACK Mold 가상화 환경에서 Oracle RAC를 구성하기위해 ISO 다운로드, 네트워크 생성, 오퍼링 생성, 템플릿 생성, 가상머신 생성, 공유 디스크 연결 작업 가이드입니다.</p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>가이드에 사용되는 입력값은 예시입니다. 필요시 환경에 맞게 변경 가능합니다.</p> </div>
+
+## Oracle Linux ISO 등록 {/* #oracle-linux-iso */}
+
+<p>Oracle RAC를 구성하는 운영체제로 Red Hat Enterprise Linux 계열과 Oracle Linux을 사용할 수 있으며 해당 가이드에서는 Oracle Linux 7.9를 활용하여 구성합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-1.png"} alt={"infra-setup-1"} /></p>
+
+<ul> <li><a href={"https://yum.oracle.com/oracle-linux-isos.html"}>https://yum.oracle.com/oracle-linux-isos.html</a> 사이트에 접속</li> <li>링크 주소 복사하여 OracleLinux 7.9  다운로드 링크 (<a href={"https://yum.oracle.com/ISOS/OracleLinux/OL7/u9/x86_64/OracleLinux-R7-U9-Server-x86_64-dvd.iso"}>https://yum.oracle.com/ISOS/OracleLinux/OL7/u9/x86_64/OracleLinux-R7-U9-Server-x86_64-dvd.iso</a>) 복사</li> <li>Mold에  접속하여 OracleLinux ISO 등록 작업 진행</li> </ul>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>Oracle linux download 사이트 <a href={"https://yum.oracle.com/oracle-linux-isos.html"}>https://yum.oracle.com/oracle-linux-isos.html</a></p> </div>
+
+## Oracle Linux ISO 등록 {/* #oracle-linux-iso_1 */}
+
+<p>ABLESTACK Mold 화면에서 <strong>이미지 &gt; ISO</strong> 화면에서 **ISO 등록 버튼**을 클릭하여 ISO 등록 화면으로 이동합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-2.png"} alt={"infra-setup-2"} /></p>
+
+<ul> <li>URL : <a href={"https://yum.oracle.com/ISOS/OracleLinux/OL7/u9/x86_64/OracleLinux-R7-U9-Server-x86_64-dvd.iso"}>https://yum.oracle.com/ISOS/OracleLinux/OL7/u9/x86_64/OracleLinux-R7-U9-Server-x86_64-dvd.iso</a></li> <li>이름 : OracleLinux-R7-U9-Server-x86_64-dvd.iso</li> <li>설명 : OracleLinux-R7-U9-Server-x86_64-dvd.iso</li> <li>부팅 가능 : 선택</li> <li>OS 유형 : Oracle Linux 7 선택</li> <li>추출 가능 : 선택</li> <li>공개 : 선택</li> <li>추천 : 선택</li> <li>확인 버튼을 클릭하여 ISO 생성</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-3.png"} alt={"infra-setup-3"} /></p>
+
+<ul> <li>ISO 목록에 OracleLinux-R7-U9-Server-x86_64-dvd.iso의 상태가 Ready인지 확인</li> <li>Ready 상태가 되면  ISO 사용가능</li> </ul>
+
+## RAC용 네트워크 추가 {/* #rac */}
+
+<p>ABLESTACK Mold 화면에서 <strong>네트워크 &gt; 가상머신용 네트워크</strong> 화면에서 **네트워크 추가 버튼**을 클릭하여 네트워크 등록 화면으로 이동합니다.</p>
+
+### public 용 네트워크 추가 {/* #public */}
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-4.png"} alt={"infra-setup-4"} /></p>
+
+<ul> <li>이름 : rac-public-net</li> <li>설명 : rac-public-net</li> <li>Zone : zone 선택</li> <li>네트워크 오퍼링 : 기본 격리 네트워크 (with SourceNat)</li> <li>게이트웨이 : 192.168.0.1</li> <li>넷마스크 : 255.255.255.0</li> <li>확인 버튼을 클릭하여 private 용 네트워크 생성</li> </ul>
+
+### private 용 네트워크 추가 {/* #private */}
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-5.png"} alt={"infra-setup-5"} /></p>
+
+<ul> <li>이름 : rac-private-net</li> <li>설명 : rac-private-net</li> <li>Zone : zone 선택</li> <li>네트워크 오퍼링 : 기본 격리 네트워크 (with SourceNat)</li> <li>확인 버튼을 클릭하여 private 용 네트워크 생성</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-6.png"} alt={"infra-setup-6"} /></p>
+
+<ul> <li>rac-public-net과 rac-private-net이 정상적으로 생성되었는지 확인</li> </ul>
+
+## 디스크 오퍼링 생성 {/* #_2 */}
+
+<p>ABLESTACK Mold 화면에서 <strong>서비스 오퍼링 &gt; 디스크 오퍼링</strong> 화면에서 **디스크 오퍼링 추가 버튼**을 클릭하여 디스크 오퍼링 추가 화면으로 이동합니다.</p>
+
+### root용 디스크 오퍼링 생성 {/* #root */}
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-7.png"} alt={"infra-setup-7"} /></p>
+
+<ul> <li>이름 : 100GB-WB</li> <li>설명 : 100GB-WB</li> <li>사용자지정 디스크 크기 : 해제</li> <li>디스크 크기(GB 단위) : 100</li> <li>Write-cache 유형 : Write-back 디스크 캐싱 선택</li> <li>스토리지 태그 : ps 선택</li> <li>공개 : 선택</li> <li>확인 버튼을 클릭하여 디스크 오퍼링 생성</li> </ul>
+
+### 공유 스토리지용 공유 디스크 오퍼링 생성 {/* #_3 */}
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-8.png"} alt={"infra-setup-8"} /></p>
+
+<ul> <li>이름 : 100GB-shareable</li> <li>설명 : 100GB-shareable</li> <li>사용자지정 디스크 크기 : 해제</li> <li>디스크 크기(GB 단위) : 100</li> <li>공유 볼륨 : 선택</li> <li>스토리지 태그 : ps 선택</li> <li>공개 : 선택</li> <li>확인 버튼을 클릭하여 공유디스크 용 디스크 오퍼링 생성</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-9.png"} alt={"infra-setup-9"} /></p>
+
+<ul> <li>100GB-WB와 100GB-shareable 디스크 오퍼링이 정상적으로 생성되었는지 확인</li> </ul>
+
+## 컴퓨트 오퍼링 생성 {/* #_4 */}
+
+<p>ABLESTACK Mold 화면에서 <strong>서비스 오퍼링 &gt; 컴퓨트 오퍼링</strong> 화면에서 <strong>컴퓨트 오퍼링 추가 버튼</strong> 을 클릭하여 컴퓨트 오퍼링 추가 화면으로 이동합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-10-1.png"} alt={"infra-setup-10-1"} /> <AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-10-2.png"} alt={"infra-setup-10-2"} /></p>
+
+<ul> <li>이름 : 4C-16GB-100GB-WB-HA</li> <li>설명 : 4C-16GB-100GB-WB-HA</li> <li>CPU 코어 : 4</li> <li>CPU(MHz) : 2000</li> <li>메모리 (MB) : 16384</li> <li>공유 볼륨 : 공유 볼륨 옵션 선택</li> <li>루트 디스크 크기(GB) : 100</li> <li>스토리지 태그 : ps 선택</li> <li>확인 버튼을 클릭하여 컴퓨트 오퍼링 생성</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-11.png"} alt={"infra-setup-11"} /></p>
+
+<ul> <li>4C-16GB-100GB-WB-HA 디스크 오퍼링이 정상적으로 생성되었는지 확인</li> </ul>
+
+## 템플릿용 가상머신 생성 {/* #_5 */}
+
+<p>ABLESTACK Mold 화면에서 <strong>컴퓨트 &gt; 가상머신</strong> 화면에서 **가상머신 추가 버튼**을 클릭하여 가상머신 생성 화면으로 이동합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-12-1.png"} alt={"infra-setup-12-1"} /></p>
+
+<ul> <li>Zone : zone 입력</li> <li>템플릿/ISO : ISO 탭에 OracleLinux-R7-U9-Server-x86_64-dvd.iso 선택</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-12-2.png"} alt={"infra-setup-12-2"} /></p>
+
+<ul> <li>컴퓨트 오퍼링 : 4C-16GB-100GB-WB-HA 선택</li> <li>디스크 크기 : 100GB-WB 선택</li> <li>네트워크 : rac-private-net 선택</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-12-3.png"} alt={"infra-setup-12-3"} /></p>
+
+<ul> <li>기본 네트워크 : rac-private-net 선택</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-12-4.png"} alt={"infra-setup-12-4"} /></p>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-12-5.png"} alt={"infra-setup-12-5"} /></p>
+
+<ul> <li>이름(옵션) : template-vm</li> <li>VM 시작 버튼을 클릭하여 템플릿용 가상 머신 생성</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-13.png"} alt={"infra-setup-13"} /></p>
+
+<ul> <li>가상머신 목록에 template-vm 상태가 실행 중으로 뜨는지 확인</li> <li>콘솔보기 클릭하여 템플릿용 가상머신 콘솔 화면으로 이동하여 OS 설치를 진행</li> </ul>
+
+## 템플릿용 가상머신 OS 설치 {/* #os */}
+
+<p>생성한 템플릿용 가상머신에 접속하여 운영체제 설치를 진행합니다. ABLESTACK Mold 화면에서 <strong>컴퓨트 &gt; 가상머신</strong> 화면에서 **콘솔보기 버튼**을 클릭하여 가상머신 콘솔 화면으로 이동합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-14.png"} alt={"infra-setup-14"} /></p>
+
+<ul> <li>Install Oracle Linux 7.9 선택</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-15.png"} alt={"infra-setup-15"} /></p>
+
+<ul> <li>English (United States) 선택 후 Continue 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-16.png"} alt={"infra-setup-16"} /></p>
+
+<ul> <li>INSTALLATION SUMMARY &gt; DATA &amp; TIME 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-17.png"} alt={"infra-setup-17"} /></p>
+
+<ul> <li>Region : Asia 선택</li> <li>City : Seoul 선택</li> <li>Done 버튼을 클릭하여 적용</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-18.png"} alt={"infra-setup-18"} /></p>
+
+<ul> <li>INSTALLATION SUMMARY &gt; SOFTWARE SELECTION 클릭</li> <li>Server with GUI 선택</li> <li>Done 버튼을 클릭하여 적용</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-19.png"} alt={"infra-setup-19"} /></p>
+
+<ul> <li>INSTALLATION SUMMARY &gt; INSTALLATION DESTINATION 클릭</li> <li>Local Standard Disk에 OS 설치할 디스크 선택</li> <li>Other Storage Options에 I wall configure partitioning 선택</li> <li>Done 버튼을 클릭하여 다음으로 진행</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-20.png"} alt={"infra-setup-20"} /></p>
+
+<ul> <li>Click here to create them automatically 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-21.png"} alt={"infra-setup-21"} /></p>
+
+<ul> <li>swap 16GiB 할당</li> <li>나머지 용량을 / 에 할당</li> <li>Done 버튼을 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-22.png"} alt={"infra-setup-22"} /></p>
+
+<ul> <li>Accept Changes 버튼을 클릭하여 파티션 적용</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-23.png"} alt={"infra-setup-23"} /></p>
+
+<ul> <li>Begin Installation 버튼을 클릭하여 설치 진행</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-24.png"} alt={"infra-setup-24"} /></p>
+
+<ul> <li>Root Password에 사용할 암호 입력</li> <li>Confirm에 비밀번호 재입력</li> <li>Done 버튼을 클릭하여 Root 계정 비밀번호 설정</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-25.png"} alt={"infra-setup-25"} /></p>
+
+<ul> <li>Reboot 화면이 뜨면 설치 완료</li> </ul>
+
+## Oracle RAC 가상머신 템플릿 생성 {/* #oracle-rac */}
+
+<p>ABLESTACK Mold 화면에서 <strong>컴퓨트 &gt; 가상머신</strong> 목록 화면으로 이동합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-26.png"} alt={"infra-setup-26"} /></p>
+
+<ul> <li>template-vm 선택 후 가상머신 정지 버튼 클릭</li> <li>확인 버튼을 클릭하여 가상머신 정지</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-27.png"} alt={"infra-setup-27"} /></p>
+
+<ul> <li>가상머신 목록에서 template-vm 클릭하여 상세조회 화면으로 이동</li> <li>볼륨 탭 선택</li> <li>유형이 ROOT인 볼륨을 선택하여 볼륨 상세조회 화면으로 이동</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-28.png"} alt={"infra-setup-28"} /></p>
+
+<ul> <li>볼륨으로 템플릿 생성 버튼 클릭</li> <li>이름 : OracleLinux-R7-U9-Server-x86_64</li> <li>설명 : OracleLinux-R7-U9-Server-x86_64</li> <li>OS 유형 : Oracle Linux7</li> <li>공개 : 선택</li> <li>추천 : 선택</li> <li>동적으로 확장 가능 : 선택</li> <li>확인 버튼 클릭하여 템플릿 생성</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-29.png"} alt={"infra-setup-29"} /></p>
+
+<ul> <li>이미지 &gt; 템플릿 목록 화면에 OracleLinux-R7-U9-Server-x86_64의 상태가 Ready인지 확인</li> <li>정상적으로 템플릿 등록 완료</li> </ul>
+
+## RAC 가상머신 생성 {/* #rac_1 */}
+
+<p>Oracle RAC 가상머신 템플릿을 이용해 RAC Node 가상머신을 생성하는 것을 권장합니다. 위 Oracle RAC 가상머신 템플릿 생성 절차에 템플릿을 등록 후 가상머신을 생성해야합니다.</p>
+
+<div className={"admonition note"}> <p className={"admonition-title"}>Oracle RAC 구성에 필요한 노드 개수</p> <p>2대 이상의 노드가 필요하며, 해당 가이드에서는 2대로 구성합니다.</p> </div>
+
+<p>가상머신을 추가하기 위해 <strong>컴퓨트 &gt; 가상머신</strong> 화면으로 이동하여 <strong>가상머신 추가</strong> 버튼을 클릭합니다. "새 가상머신" 마법사 페이지가 표시됩니다. 해당 페이지에서는 "템플릿을 이용한 VM 생성" 문서를 참고하여 가상머신을 생성합니다.</p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>템플릿을 이용한 VM 생성</p> <p>템플릿을 이용한 가상머신 추가를 위해 <a href={"/latest/userGuide/vms/windows-guide-add-and-use-vm/#vm"}>템플릿을 이용한 VM 생성</a> 문서를 참고하십시오.</p> </div>
+
+<ul> <li> <p>RAC node1 가상머신</p> <ul> <li>배포 인프라 선택 : <strong>Zone</strong></li> <li>템플릿/ISO : <strong>OracleLinux-R7-U9-Server-x86_64</strong></li> <li>컴퓨트 오퍼링 : <strong>4C-16GB-100GB-WB-HA</strong></li> <li>네트워크1 : <strong>rac-public-net</strong><ul> <li>IP: 192.168.0.110</li> </ul> </li> <li>네트워크2 : <strong>rac-private-net</strong><ul> <li>IP: 10.1.1.110</li> </ul> </li> <li>이름 : <strong>ol7rac1</strong></li> </ul> </li> <li> <p>RAC node2 가상머신</p> <ul> <li>배포 인프라 선택 : <strong>Zone</strong></li> <li>템플릿/ISO : <strong>OracleLinux-R7-U9-Server-x86_64</strong></li> <li>컴퓨트 오퍼링 : <strong>4C-16GB-100GB-WB-HA</strong></li> <li>네트워크1 : <strong>rac-public-net</strong><ul> <li>IP: 192.168.0.120</li> </ul> </li> <li>네트워크2 : <strong>rac-private-net</strong><ul> <li>IP: 10.1.1.120</li> </ul> </li> <li>이름 : <strong>ol7rac2</strong></li> </ul> </li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-30.png"} alt={"infra-setup-30"} /></p>
+
+<ul> <li>컴퓨트 &gt; 가상머신 목록 화면에서 ol7rac1, ol7rac2 가상머신의 상태가 실행중 인지 확인</li> <li>정상적으로 생성되었다면 데이터베이스 데이터 디스크로 사용할 볼륨을 생성하여 공유작업 진행</li> </ul>
+
+## Oracle RAC 가상머신 노드 공유디스크 생성 및 연결 {/* #oracle-rac_1 */}
+
+<p>ABLESTACK Mold 화면에서 <strong>스토리지 &gt; 볼륨</strong> 화면에서 **볼륨 생성 버튼**을 클릭하여 볼륨 생성 화면으로 이동합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-31.png"} alt={"infra-setup-31"} /></p>
+
+<ul> <li>이름 : DATA-DISK</li> <li>Zone : zone</li> <li>디스크 오퍼링 : 100GB-shareable</li> <li>확인 버튼을 클릭하여 ol7rac1 가상머신이 사용할 볼륨 생성</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-32.png"} alt={"infra-setup-32"} /></p>
+
+<ul> <li>이름 : DATA-DISK2</li> <li>Zone : zone</li> <li>디스크 오퍼링 : 100GB-shareable</li> <li>확인 버튼을 클릭하여 ol7rac2 가상머신이 사용할 볼륨 생성</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-33.png"} alt={"infra-setup-33"} /></p>
+
+<ul> <li>볼륨 목록에서 DATA-DISK 디스크 연결 버튼 클릭</li> <li>VM ID : ol7rac1</li> <li>확인 버튼을 클릭하여 해당 디스크를 ol7rac1에 연결 (데이터 경로는 가상머신에 연결할 됨 생성됨)</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-34.png"} alt={"infra-setup-34"} /></p>
+
+<ul> <li>스토리지 &gt; 볼륨 목록에서 공유할 DATA-DISK를 클릭하여 상세화면으로 이동</li> <li>경로 항목에 생성된 볼륨을 (ce6c7e06-24ef-437a-b45a-6ce01b88c28e) 확인 및 복사</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-35.png"} alt={"infra-setup-35"} /></p>
+
+<ul> <li>ol7rac2 노드에 연결할 공유 디스크 DATA-DISK2 편집 버튼 클릭</li> <li>경로를 활성화 후 DATA-DISK1에서 생성한 디스크 경로 ce6c7e06-24ef-437a-b45a-6ce01b88c28e를 DATA-DISK2의 경로에 동일하게 입력</li> <li>확인 버튼을 클릭하여 DATA-DISK1과 디스크를 공유하는 DATA-DISK2 생성 완료</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-36.png"} alt={"infra-setup-36"} /></p>
+
+<ul> <li>볼륨 목록에서 DATA-DISK2 디스크 연결 버튼 클릭</li> <li>VM ID : ol7rac2</li> <li>확인 버튼을 클릭하여 해당 디스크를 ol7rac2에 연결</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-infta-setup-37.png"} alt={"infra-setup-37"} /></p>
+
+<ul> <li>볼륨 목록에서 DATA-DISK, DATA-DISK2의 상태 및 VM이 정상적으로 연결되었는지 확인</li> </ul>
+
+<p>RAC 구성하기 위한 가상 인프라 작업이 완료 되었으며, 다음 작업으로 ASM 공유스토리지 생성 및 Grid Infrastructure 구성 작업을 진행합니다.</p>

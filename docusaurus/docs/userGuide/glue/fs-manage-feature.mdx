@@ -1,0 +1,68 @@
+---
+title: "Glue FS 관리"
+slug: /userGuide/glue/fs-manage-feature
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"Glue FS 관리"} product={"레퍼런스 가이드"} anchor={"glue-fs"} section={"레퍼런스 가이드"} />
+
+<p>ABLESTACK Glue Service 에서의 Glue FS 관리 하는 가이드 입니다. 이 문서에서는 ABLESTACK Glue File System Service 관리 및 제공되는 기능절차를 가이드 하고 있습니다. ABLESTACK Cube의 웹콘솔로 진행되며, 웹 접속 IP는 별도의 표시를 하지 않고 진행됩니다. 기존에 구성된 IP 정보에 맞게 웹콘솔을 접속 하시면 됩니다.</p>
+
+<div className={"admonition note"}> <p className={"admonition-title"}>Note</p> <p>ABLESTACK Glue Service는 호스트가 아닌 Storage Center Virtual Machine(SCVM)에서 제공되고 있습니다.</p> <p>접속할 경로는 기존에 구성된 Storage Center Virtual Machine(SCVM) IP로 접속 하시면 됩니다.</p> </div>
+
+## Glue FS 기능 설명 {/* #glue-fs_1 */}
+
+<p>Glue 파일 시스템( GlueFS )은 Glue의 분산 객체 저장소인 RADOS 위에 구축된 POSIX 호환 파일 시스템입니다. Glue FS는 공유 홈 디렉터리, HPC 스크래치 공간, 분산 워크플로 공유 스토리지와 같은 다양한 애플리케이션을 위한 다용도 고가용성 고성능 파일 저장소를 제공합니다. Glue File System 마운트는 CUBE HOST 및 SCVM에서만 가능하며 외부 HOST 및 가상머신은 NFS 및 SMB를 이용하여 마운트할 수 있습니다.</p>
+
+<p>GlueFS(Glue File System) Subvolume Group 을 생성, 조회, 절대 경로 가져오기 및 제거할 수 있습니다. Glue FS의 하위 그룹을 생성하여 효율적으로 GlueFS의 그룹 및 경로(/volumes/볼륨 그룹)를 관리할 수 있습니다.</p>
+
+## Glue FS 메인 화면 {/* #glue-fs_2 */}
+
+<p><AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-main-01.png"} alt={"Glue FS 메인 화면"} /> - ABLESTACK 메인 화면에서 상단 GLUE FS 메뉴를 클릭한 화면입니다.</p>
+
+<div className={"admonition note"}> <p className={"admonition-title"}>Note</p> <p>서비스 생성, 수정, 삭제 시에는 약간의 지연이 발생할 수 있으며, 상태 및 최신 정보를 확인하려면 새로고침 버튼을 클릭해 주세요.</p> </div>
+
+## Glue FS 생성 {/* #glue-fs_3 */}
+
+<div className={"admonition warning"}> <p className={"admonition-title"}>Warning</p> <p>ABLESTACK Glue File System 서비스는 한 번에 여러 서비스를 사용하는 것보다 하나의 서비스를 선호합니다.</p> </div>
+
+<ol> <li> <p>Glue FS 구성 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-create-01.png"} alt={"Glue FS 구성 준비"} /></p> <ul> <li>Glue File System 카드란에 <strong>추가</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-create-02.png"} alt={"Glue FS 구성"} /></li> <li><strong>GlueFS 이름</strong> 정보를 입력 합니다.</li> <li><strong>배치 호스트</strong> 정보를 선택 합니다.</li> <li>위 항목을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-create-03.png"} alt={"Glue FS 구성 완료"} /></li> <li>Glue FS 서비스가 구성된 화면입니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>스토리지 서비스에 등록된 호스트만 배치가 가능합니다.</p> </div> </li> </ol>
+
+## Glue FS 삭제 {/* #glue-fs_4 */}
+
+<div className={"admonition danger"}> <p className={"admonition-title"}>Danger</p> <p>Glue FS 삭제할 시, 저장 되어 있던 데이터들도 모두 유실됩니다.</p> <p>한번 더 확인하시고 삭제하시길 바랍니다.</p> </div>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>Glue FS를 삭제하기 전에 먼저 모든 Subvolume Group을 삭제해야 Glue FS도 함께 삭제됩니다.</p> </div>
+
+<ol> <li>Glue FS 삭제 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-delete-01.png"} alt={"Glue FS 삭제 준비"} /><ul> <li>Glue File System 각 정보의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>GlueFS 삭제</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-delete-02.png"} alt={"Glue FS 삭제"} /></li> <li><strong>데이터가 삭제됩니다. 예, 확실히 삭제합니다.</strong> 란에 체크를 활성화 합니다.</li> <li>위 항목들을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-delete-03.png"} alt={"Glue FS 삭제 완료"} /></li> <li>삭제가 된 화면입니다.</li> </ul> </li> </ol>
+
+## Glue FS Subvolume Group 생성 {/* #glue-fs-subvolume-group */}
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>사용하기 전, Glue FS Service가 사전에 생성되어 있고, active 상태여야 합니다.</p> </div>
+
+<ol> <li>Glue FS Subvolume Group 생성 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-volume-create-01.png"} alt={"Glue FS Subvolume Group 생성 준비"} /><ul> <li><strong>추가</strong> 버튼을 눌러 Subvolume Group 구성 준비를 시작합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-volume-create-02.png"} alt={"Glue FS Subvolume Group 생성"} /></li> <li><strong>Group 이름</strong> 을 입력합니다.</li> <li><strong>용량(GiB)</strong> 를 입력합니다.</li> <li><strong>GlueFS 이름 및 데이터 풀</strong> 을 확인합니다.</li> <li>위 항목들을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-volume-create-03.png"} alt={"Glue FS Subvolume Group 생성 완료"} /></li> <li>Subvolume Group이 생성된 화면입니다.</li> </ul> </li> </ol>
+
+## Glue FS Subvolume Group 수정 {/* #glue-fs-subvolume-group_1 */}
+
+<ol> <li>Glue FS Subvolume Group 수정 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-volume-update-01.png"} alt={"Glue FS Subvolume Group 수정 준비"} /><ul> <li>Subvolume Group 각 정보의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>Subvolume Group 수정</strong> 버튼을 눌러 수정 준비를 시작합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-volume-update-02.png"} alt={"Glue FS Subvolume Group 수정"} /></li> <li><strong>Group 이름</strong> 을 확인합니다.</li> <li>변경될 <strong>용량(GiB)</strong> 을 입력합니다.</li> <li>위 항목들을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-volume-update-03.png"} alt={"Glue FS Subvolume Group 수정 완료"} /></li> <li>Subvolume Group 수정한 화면입니다.</li> </ul> </li> </ol>
+
+## Glue FS Subvolume Group 삭제 {/* #glue-fs-subvolume-group_2 */}
+
+<div className={"admonition warning"}> <p className={"admonition-title"}>Warning</p> <p>Subvolume Group을 삭제하면 그 안에 있던 모든 파일과 폴더가 함께 삭제됩니다. 중요한 데이터가 있다면 삭제 전에 반드시 백업해 두세요.</p> </div>
+
+<ol> <li>Glue FS Subvolume Group 삭제 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-volume-delete-01.png"} alt={"Glue FS Subvolume Group 삭제 준비"} /><ul> <li>Subvolume Group 각 정보의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>Subvolume Group 삭제</strong> 버튼을 눌러 삭제를 시작합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-volume-delete-02.png"} alt={"Glue FS Subvolume Group 삭제"} /></li> <li><strong>데이터가 삭제됩니다. 예, 확실히 삭제합니다.</strong> 란에 체크를 활성화 합니다.</li> <li>위 항목들을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-volume-delete-03.png"} alt={"Glue FS Subvolume Group 삭제 완료"} /></li> <li>삭제가 완료된 화면입니다.</li> </ul> </li> </ol>
+
+## Glue FS 실사용 방법 {/* #glue-fs_5 */}
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>GlueFS Service의 경우 PN으로 통신하는 가상머신만 가능하므로 PN 네트워크를 확인하시고, 작업하시길 바랍니다.</p> </div>
+
+### Glue FS Service 확인 및 Glue FS용 Subvolume Group 확인 {/* #glue-fs-service-glue-fs-subvolume-group */}
+
+<ol> <li>Glue FS Service 확인 및 Glue FS용 Subvolume Group 확인 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-fs-actual-use-01.png"} alt={"Glue FS Service 확인 및 Glue FS용 Subvolume Group 확인"} /><ul> <li>Glue FS Service 및 Glue FS Subvolume Group을 확인하는 화면입니다.</li> <li>Glue FS 용 <strong>이름</strong> , <strong>경로</strong> , <strong>할당 용량</strong> 정보를 확인 합니다.</li> </ul> </li> </ol>
+
+### Storage Center 가상머신 작업 {/* #storage-center */}
+
+<ol> <li> <p>Storage Center 가상머신 작업<br /><br /> GlueFS를 사용할 Storage Center 가상머신에 마운트를 위해 아래 절차를 수행합니다.</p> <p>gluefs에 마운트를 하기 위한 공유폴더를 생성하고, 적절한 권한을 부여합니다. gluefs 공유 폴더 경로 예시는 <code>{"/mnt/shared_folder"}</code> 입니다. </p><div className={"highlight"}><span className={"filename"}>공유 폴더 생성 및 적절한 권한 부여</span><pre><code>{"mkdir -p /mnt/shared_folder\nchmod -R 777 /mnt/shared_folder\n"}</code></pre></div> <p>gluefs 공유 폴더를 생성한 경로에 마운트를 합니다. </p><div className={"highlight"}><span className={"filename"}>공유 폴더에 gluefs 마운트 작업</span><pre><code>{"mount -t ceph admin@.gluefs=/volumes/gluefs /mnt/gluefs\n"}</code></pre></div> <div className={"highlight"}><span className={"filename"}>마운트 확인</span><pre><code>{"mount | grep /mnt/gluefs\n또는\ndf -h | grep /mnt/gluefs\n"}</code></pre></div> fsid = <code>{"cat /etc/ceph/ceph.conf"}</code>로 확인 가능하며, secret key = <code>{"cat /etc/ceph/ceph.client.admin.keyring"}</code> 으로 확인 할 수 있습니다. <div className={"highlight"}><span className={"filename"}>재부팅 후 마운트 자동 설정</span><pre><code>{"vi /etc/fstab\n\nadmin@{fsid}.gluefs=/volumes/gluefs /mnt/gluefs ceph name=admin,secret={secret key},rw,relatime,seclabel,defaults 0 0\n"}</code></pre></div> </li> </ol>

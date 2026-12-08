@@ -1,0 +1,24 @@
+---
+title: "구성 환경"
+slug: /userGuide/mold_fence/mold-fence-configuration-environment
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"구성 환경"} product={"레퍼런스 가이드"} anchor={"_1"} section={"레퍼런스 가이드"} />
+
+<p>Linux 환경에서의 Pacemaker와 Mold fence agent를 이용한 Mysql 이중화를 구성 환경은 다음과 같으며 가상머신 사양과 IP 주소는 예시입니다.</p>
+
+### 가상머신 구성 정보 {/* #_2 */}
+
+<p>아키텍처에서 보여지는 <strong>이중화를 통한 고가용성 기능을 제공하는 리눅스 기반의 3계층 구조</strong> 를 구성하는 데 필요한 가상머신 정보 예시는 다음과 같습니다.</p>
+
+<ul> <li>Node1, Node2 가상머신 사양</li> </ul>
+
+<table> <thead> <tr> <th>구분</th> <th>내용</th> <th>비고</th> </tr> </thead> <tbody> <tr> <td><strong>운영체제</strong></td> <td>Rokcy 9</td> <td></td> </tr> <tr> <td><strong>CPU</strong></td> <td>4Core</td> <td></td> </tr> <tr> <td><strong>Memory</strong></td> <td>8GB</td> <td></td> </tr> <tr> <td><strong>OS Disk</strong></td> <td>100GB</td> <td></td> </tr> <tr> <td><strong>Data Disk</strong></td> <td>100GB</td> <td>Node1, Node2 가상머신 공유 디스크</td> </tr> </tbody> </table>
+
+### 네트워크 {/* #_3 */}
+
+<table> <thead> <tr> <th>구분</th> <th>내용</th> <th>비고</th> </tr> </thead> <tbody> <tr> <td><strong>VM 1 IP</strong></td> <td>10.10.254.100</td> <td>Node1(lilo-ha1)</td> </tr> <tr> <td><strong>VM 2 IP</strong></td> <td>10.10.254.101</td> <td>Node2(lilo-ha2)</td> </tr> <tr> <td><strong>VIP</strong></td> <td>10.10.254.199</td> <td>Virtual IP로 Mysql client가 접속하는 주소</td> </tr> </tbody> </table>

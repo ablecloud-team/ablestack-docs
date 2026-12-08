@@ -1,0 +1,35 @@
+---
+title: "Vm tagging guide"
+slug: /userGuide/vm-tagging/vm-tagging-guide
+hide_title: true
+toc_max_heading_level: 3
+displayed_sidebar: reference
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"Vm tagging guide"} product={"레퍼런스 가이드"} anchor={"vm-tagging-guide"} section={"레퍼런스 가이드"} />
+
+## 개요 {/* #_1 */}
+
+<p>이 가이드는 ABLESTACK Mold에서 가상머신을 생성하고, 태깅 기능을 활용하여 각 가상머신에 메타데이터를 부여함으로써 효율적으로 구분하고 관리하는 방법을 설명합니다. 태그를 통해 사용자, 학생 구분, 용도별 분류 등 체계적인 자원 관리가 가능합니다.</p>
+
+## 작업 시나리오 {/* #_2 */}
+
+<ul> <li>가상머신 생성</li> <li>가상머신에 태깅 작업</li> <li>태깅된 가상머신 조회</li> </ul>
+
+## 가상머신 생성 {/* #_3 */}
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <ul> <li>생성에 사용되는 템플릿, 네트워크, 오퍼링, 입력값은 예시입니다. 운영환경에 맞는 값을 입력하여주세요.</li> </ul> </div>
+
+<ol> <li> <p>admin 관리자로 로그인 Mold 로그인 화면으로 접속합니다. <AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/admin-login.png"} alt={"로그인 화면"} /></p> <ul> <li><strong>사용자 이름 :</strong> 사용자 이름에 admin 을 입력합니다.</li> <li><strong>비밀번호 :</strong> 비밀번호를 입력합니다.</li> <li><strong>로그인</strong> 버튼을 클릭하여 admin 계정으로 로그인 합니다.</li> </ul> </li> <li> <p>로그인이 완료 되면 대시보드 화면을 확인합니다. <AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/dashboard.png"} alt={"대시보드 조회"} /></p> </li> <li> <p>가상머신 생성을 위한 메뉴 이동 <AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-add-btn.png"} alt={"가상머신 추가 버튼"} /></p> <ul> <li>왼쪽 사이드 메뉴중 <strong>컴퓨트 &gt; 가상머신</strong> 을 클릭합니다.</li> <li><strong>가상머신 추가 +</strong> 버튼을 클릭하여 가상머신 추가 화면을 호출합니다.</li> </ul> </li> <li> <p>가상머신 생성을 위한 항목 입력 <AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-add-input-1.png"} alt={"가상머신 생성 입력 1"} /></p> <ul> <li><strong>소유자 유형 :</strong> 을 계정으로 선택합니다.</li> <li><strong>도메인 :</strong> 을 ROOT로 선택합니다.</li> <li><strong>계정 :</strong> 을 admin으로 선택합니다.</li> <li><strong>Zone :</strong> 을 zone으로 선택합니다.</li> <li><strong>Pod :</strong> 를 선택하지 않습니다.<ul> <li>미선택시 기본 pod를 사용합니다.</li> </ul> </li> <li><strong>클러스터 :</strong> 를 선택하지 않습니다.<ul> <li>미선택시 기본 cluster를 사용합니다.</li> </ul> </li> <li><strong>호스트 :</strong> 를 선택하지 않습니다.<ul> <li>미선택시 사용가능한 호스트중 가장 적합한 호스트에 배포합니다.</li> </ul> </li> </ul> <p><AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-add-input-2.png"} alt={"가상머신 생성 입력 2"} /></p> <ul> <li><strong>템플릿 :</strong> 사용할 가상머신 템플릿을 선택합니다.</li> <li><strong>컴퓨트 오퍼링 :</strong> 적합한 컴퓨트 오퍼링을 선택합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-add-input-3.png"} alt={"가상머신 생성 입력 3"} /></p> <ul> <li><strong>데이터 디스크 :</strong> 를 선택하지 않습니다.<ul> <li>템플릿으로 생성시 OS 설치를 위한 데이터 디스크가 필요하지 않습니다.</li> <li>추가적인 data 디스크를 생성시 선택하여 사용 가능합니다.</li> </ul> </li> <li><strong>네트워크 :</strong> 적합한 네트워크를 선택합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-add-input-4.png"} alt={"가상머신 생성 입력 4"} /></p> <ul> <li><strong>SSH 키 쌍 :</strong> 을 선택하지 않습니다.<ul> <li>SSH 키 파일을 사용하여 가상머신 관리할 경우 사용합니다.</li> </ul> </li> <li><strong>부팅 유형 :</strong> 을 UEFI로 선택합니다.</li> <li><strong>부팅 모드 :</strong> 를 LEGACY로 선택합니다.</li> <li><strong>TPM 활성화 :</strong> 를 Disabled로 선택합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-add-input-5.png"} alt={"가상머신 생성 입력 5"} /></p> <ul> <li><strong>IOThreads :</strong> 를 체크합니다.</li> <li><strong>IO 드라이버 정책 :</strong> 을 io_uring으로 선택합니다.</li> <li><strong>이름 :</strong> 을 가상머신 구분이 유용하도록 입력합니다.</li> <li><strong>생성할 가상머신 수 :</strong> 를 생성할 사용자(학생) 수 만큼 입력합니다.</li> <li><strong>VM 시작 :</strong> 버튼을 클릭하여 가상머신을 생성합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-list-ckeck.png"} alt={"가상머신 목록 확인"} /></p> <ul> <li><strong>검색창 :</strong> 에 ai-class-vm 을 입력하여 ai-class-vm 전체를 조회합니다.</li> <li>생성한 모든 가상머신 상태가 <strong>실행 중</strong> 이면 정상적으로 완료되었습니다.</li> </ul> </li> </ol>
+
+## 가상머신에 사용자(학생) 태그 추가 {/* #_4 */}
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>태깅 작업은 각 가상머신마다 개별적으로 수행해야 합니다.</p> </div>
+
+<ol> <li> <p>가상머신 목록에서 태깅 작업할 가상머신을 선택합니다. <AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-list-detail-btn.png"} alt={"가상머신 목록 선택"} /></p> <ul> <li>목록에서 태깅 작업할 가상머신을 선택하여 상세화면으로 이동합니다.</li> </ul> </li> <li> <p>태깅 작업을 위한 항목을 입력합니다. <AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-tagging-1.png"} alt={"태깅 1"} /></p> <ul> <li><strong>+ 새 태그 :</strong> 버튼을 클릭하여 태그 입력창을 활성화 합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-tagging-2.png"} alt={"태깅 2"} /></p> <ul> <li><strong>입력 항목</strong> 은 key, value 형식으로 입력합니다.</li> <li><strong>key :</strong> 항목에 sn(student number)를 입력합니다.</li> <li><strong>value :</strong> 항목에 251234(학번)을 입력합니다.</li> <li><strong>확인 :</strong> 버튼을 클릭하여 태그를 추가합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-tagging-3.png"} alt={"태깅 3"} /></p> <ul> <li><strong>업데이트</strong> 버튼을 클릭하여 상세화면 정보를 새로 불러옵니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-tagging-4.png"} alt={"태깅 4"} /></p> <ul> <li><strong>태그</strong> 항목에 입력한 sn=251234 가 정상적으로 반영되었는지 확인합니다.</li> </ul> </li> </ol>
+
+## 가상머신에 사용자(학생) 태그 조회 {/* #_5 */}
+
+<ol> <li> <p>태그를 활용하여 사용자(학생)에 할당된 가상머신을 확인합니다. <AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-tag-search-1.png"} alt={"태그 조회 1"} /></p> <ul> <li><strong>태그 :</strong> 항목에 key = sn, value = 251234를 입력합니다.</li> <li><strong>검색 :</strong> 버튼을 클릭합니다.</li> </ul> <p><AdminImage src={"/guide-assets/assets/images/user-guide/vm-tagging/vm-tag-search-2.png"} alt={"태그 조회 2"} /></p> <ul> <li>태그를 활용하여 학번이 251234인 학생의 가상머신을 조회합니다.</li> </ul> </li> </ol>

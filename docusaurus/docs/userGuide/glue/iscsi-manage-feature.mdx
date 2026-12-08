@@ -1,0 +1,72 @@
+---
+title: "Glue iSCSI 관리"
+slug: /userGuide/glue/iscsi-manage-feature
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"Glue iSCSI 관리"} product={"레퍼런스 가이드"} anchor={"glue-iscsi"} section={"레퍼런스 가이드"} />
+
+<p>ABLESTACK Glue Service 에서의 Glue iSCSI 관리 하는 가이드 입니다. 이 문서에서는 ABLESTACK Glue iSCSI 관리 및 제공되는 기능절차를 가이드 하고 있습니다. ABLESTACK Cube의 웹콘솔로 진행되며, 웹 접속 IP는 별도의 표시를 하지 않고 진행됩니다. 기존에 구성된 IP 정보에 맞게 웹콘솔을 접속 하시면 됩니다.</p>
+
+<div className={"admonition note"}> <p className={"admonition-title"}>Note</p> <p>ABLESTACK Glue Service는 호스트가 아닌 Storage Center Virtual Machine(SCVM)에서 제공되고 있습니다.</p> <p>접속할 경로는 기존에 구성된 Storage Center Virtual Machine(SCVM) IP로 접속 하시면 됩니다.</p> </div>
+
+## Glue iSCSI 기능 설명 {/* #glue-iscsi_1 */}
+
+<p>iSCSI 게이트웨이 서비스는 RBD(RADOS 블록 장치) 이미지를 SCSI 디스크로 내보내는 HA(고가용성) iSCSI Target을 제공합니다. iSCSI 프로토콜을 사용하면 클라이언트(이니시에이터)가 TCP/IP 네트워크를 통해 스토리지 장치(대상)에 SCSI 명령을 보낼 수 있으므로 클라이언트가 Glue 블록 스토리지에 액세스할 수 있습니다. iSCSI Target을 생성하고 관리할 수 있습니다.</p>
+
+## Glue iSCSI 메인 화면 {/* #glue-iscsi_2 */}
+
+<p><AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-main-01.png"} alt={"Glue iSCSI 메인 화면"} /> - ABLESTACK 메인 화면에서 상단 iSCSI 메뉴를 클릭한 화면입니다.</p>
+
+<div className={"admonition note"}> <p className={"admonition-title"}>Note</p> <p>서비스 생성, 수정, 삭제 시에는 약간의 지연이 발생할 수 있으며, 상태 및 최신 정보를 확인하려면 새로고침 버튼을 클릭해 주세요.</p> </div>
+
+## Glue iSCSI 서비스 생성 {/* #glue-iscsi_3 */}
+
+<div className={"admonition warning"}> <p className={"admonition-title"}>Warning</p> <p>ABLESTACK Glue iSCSI 서비스는 한 번에 여러 서비스를 사용하는 것보다 하나의 서비스를 선호합니다.</p> </div>
+
+<ol> <li>Glue iSCSI 서비스 생성 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-create-01.png"} alt={"Glue iSCSI 서비스 생성 준비"} /><ul> <li>Glue iSCSI 서비스 카드란에 <strong>추가</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-create-02.png"} alt={"Glue iSCSI 서비스 생성"} /></li> <li><strong>이름</strong> 정보를 입력 합니다.</li> <li><strong>배치 호스트</strong> 정보를 선택 합니다.</li> <li><strong>데이터 풀</strong> 정보를 선택 합니다.</li> <li><strong>API PORT</strong> 정보를 입력 합니다.</li> <li><strong>API 유저 이름</strong> 정보를 입력 합니다.</li> <li><strong>API 유저 패스워드</strong> 정보를 입력 합니다.</li> <li>위 항목을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-create-03.png"} alt={"Glue iSCSI 서비스 생성 완료"} /></li> <li>Glue iscsi 서비스가 구성된 화면입니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>스토리지 서비스에 등록된 호스트만 배치가 가능합니다.</p> </div> </li> </ol>
+
+## Glue iSCSI 서비스 수정 {/* #glue-iscsi_4 */}
+
+<div className={"admonition warning"}> <p className={"admonition-title"}>Warning</p> <p>ABLESTACK Glue iSCSI 서비스를 수정 할 시, 서비스가 정상 동작을 하지 않을 수도 있습니다.</p> <p>iSCSI 서비스는 수정보다는 삭제 후, 생성하여 사용하시는 걸 선호합니다.</p> </div>
+
+<ol> <li>Glue iSCSI 서비스 수정 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-update-01.png"} alt={"Glue iSCSI 서비스 수정 준비"} /><ul> <li>Glue iSCSI 각 정보의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>iSCSI 서비스 수정</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-update-02.png"} alt={"Glue iSCSI 서비스 수정"} /></li> <li>변경될 <strong>이름</strong> 정보를 입력 합니다.</li> <li>변경될 <strong>배치 호스트</strong> 정보를 선택 합니다.</li> <li>변경될 <strong>데이터 풀</strong> 정보를 선택 합니다.</li> <li>변경될 <strong>API PORT</strong> 정보를 입력 합니다.</li> <li>변경될 <strong>API 유저 이름</strong> 정보를 입력 합니다.</li> <li>변경될 <strong>API 유저 패스워드</strong> 정보를 입력 합니다.</li> <li>위 항목을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-update-03.png"} alt={"Glue iSCSI 서비스 수정 완료"} /></li> <li>수정된 화면입니다.</li> </ul> </li> </ol>
+
+## Glue iSCSI 서비스 삭제 {/* #glue-iscsi_5 */}
+
+<ol> <li>Glue iSCSI 서비스 삭제 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-delete-01.png"} alt={"Glue iSCSI 서비스 삭제 준비"} /><ul> <li>Glue iSCSI 각 정보의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>iSCSI 서비스 삭제</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-delete-02.png"} alt={"Glue iSCSI 서비스 삭제"} /></li> <li><strong>예, 확실히 삭제합니다.</strong> 체크를 활성화 합니다.</li> <li>위 항목들을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-delete-03.png"} alt={"Glue iSCSI 서비스 삭제 완료"} /></li> <li>삭제가 된 화면입니다.</li> </ul> </li> </ol>
+
+## Glue iSCSI Target 생성 {/* #glue-iscsi-target */}
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>Glue iSCSI Target 생성 시, iSCSI 서비스 상태가 정상 상태로 실행이 된 후, 타겟 생성하시길 바랍니다.</p> </div>
+
+<div className={"admonition note"}> <p className={"admonition-title"}>Note</p> <p>IQN 및 이미지명은 형식에 맞게 임의로 생성됩니다.</p> <p>커스터마이징이 필요할 시, IQN은 &#123;iqn.yyyy-mm.naming-authority:unique&#125;의 규칙을 따라야합니다. 이미지명은 무관합니다.</p> </div>
+
+<ol> <li>Glue iSCSI Target 생성 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-target-create-01.png"} alt={"Glue iSCSI Target 생성 준비"} /><ul> <li>Glue iSCSI 카드란에 <strong>추가</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-target-create-02.png"} alt={"Glue iSCSI Target 생성"} /></li> <li><strong>IQN</strong> 정보를 입력 합니다.</li> <li><strong>포탈</strong> 정보를 선택 합니다.</li> <li><strong>기존 이미지 사용</strong> 시 정보를 체크 합니다.</li> <li><strong>데이터 풀</strong> 정보를 선택 합니다.</li> <li><strong>이미지 명</strong> 정보를 입력 합니다.</li> <li><strong>용량(GiB)</strong> 정보를 입력 합니다.</li> <li>위 항목을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-target-create-03.png"} alt={"Glue iSCSI Target 생성 완료"} /></li> <li>Glue iSCSI 서비스가 구성된 화면입니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>Glue iSCSI 서비스에 등록된 호스트만 포탈 이용이 가능합니다.</p> <p>기존 이미지 사용 할 경우, 체크하여 사용하시면 됩니다. 아닐 경우 이미지가 생성됩니다.</p> </div> </li> </ol>
+
+## Glue iSCSI Target 수정 {/* #glue-iscsi-target_1 */}
+
+<ol> <li>Glue iSCSI Target 수정 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-target-update-01.png"} alt={"Glue iSCSI Target 수정 준비"} /><ul> <li>Glue iSCSI 각 정보의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>iSCSI 서비스 수정</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-target-update-02.png"} alt={"Glue iSCSI Target 수정"} /></li> <li>변경될 <strong>IQN</strong> 정보를 입력 합니다.</li> <li>변경될 <strong>포탈</strong> 정보를 선택 합니다.</li> <li>변경될 <strong>이미지</strong> 정보를 선택 합니다.</li> <li>위 항목을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-target-update-03.png"} alt={"Glue iSCSI Target 수정 완료"} /></li> <li>수정된 화면입니다.</li> </ul> </li> </ol>
+
+## Glue iSCSI Target 삭제 {/* #glue-iscsi-target_2 */}
+
+<div className={"admonition note"}> <p className={"admonition-title"}>Note</p> <p>ABLESTACK Glue iSCSI Target의 데이터는 이미지형태로 남아 있기에 서비스를 삭제하셔도 데이터는 존재합니다.</p> </div>
+
+<ol> <li>Glue iSCSI Target 삭제 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-target-delete-01.png"} alt={"Glue iSCSI Target 삭제 준비"} /><ul> <li>Glue iSCSI 각 정보의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>iSCSI 서비스 삭제</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-target-delete-02.png"} alt={"Glue iSCSI Target 삭제"} /></li> <li><strong>예, 확실히 삭제합니다.</strong> 체크를 활성화 합니다.</li> <li>위 항목들을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-target-delete-03.png"} alt={"Glue iSCSI Target 삭제 완료"} /></li> <li>삭제가 된 화면입니다.</li> </ul> </li> </ol>
+
+## Glue iSCSI 실사용 방법 {/* #glue-iscsi_6 */}
+
+### Glue iSCSI Service 확인 및 iSCSI Target 확인 {/* #glue-iscsi-service-iscsi-target */}
+
+<ol> <li>Glue iSCSI Service 확인 및 iSCSI Target 확인 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-01.png"} alt={"Glue iSCSI Service 확인"} /><ul> <li>Glue iSCSI Service 및 iSCSI Target을 확인하는 화면입니다.</li> <li>Glue iSCSI Service <strong>상태</strong> , <strong>배치 호스트</strong> 정보를 확인 합니다.</li> <li>Glue iSCSI Target의 <strong>IQN</strong> , <strong>포탈</strong> , <strong>디스크 정보</strong> 를 확인 합니다.</li> </ul> </li> </ol>
+
+### 리눅스 가상머신 작업 {/* #_1 */}
+
+<ol> <li> <p>리눅스 가상머신 작업<br /><br /> iSCSI를 사용할 가상머신에 마운트를 위해 아래 절차를 수행합니다.</p> <p>먼저 가상머신에 iscsi-initiator-utils 패키지가 존재해야 합니다. iscsi-initiator-utils 패키지가 없다면, 설치를 진행합니다. </p><div className={"highlight"}><span className={"filename"}>패키지 설치</span><pre><code>{"dnf install -y iscsi-initiator-utils\n"}</code></pre></div> <p>포탈은 Glue iSCSI Target에서 확인한 IQN에 대한 포탈입니다. </p><div className={"highlight"}><span className={"filename"}>포탈에 대한 IQN 검색</span><pre><code>{"iscsiadm -m discovery -t st -p 10.10.22.11\n"}</code></pre></div> iqn은 해당 포탈에서 생성한 iqn 아이디 입니다. <div className={"highlight"}><span className={"filename"}>IQN 로그인</span><pre><code>{"iscsiadm -m node -T iqn.2024-06.ablecloud.io:1717474683 -l\n"}</code></pre></div> <div className={"highlight"}><span className={"filename"}>iSCSI 디스크 볼륨 확인</span><pre><code>{"fdisk -l\n(해당 IQN에서 만들어진 이미지 용량과 TCMU device가 존재합니다.)\n"}</code></pre></div> <div className={"highlight"}><span className={"filename"}>iSCSI 디스크 볼륨 파티션 작업(선택사항)</span><pre><code>{"(현재 \"/dev/sdf\"로 iSCSI 디스크 볼륨이 잡혀 있습니다. 해당 사항에 맞게 진행해주시면 됩니다.)\nparted /dev/sdf\n\n(parted)mklabel gpt\n(parted)yes\n(parted)mkpart primary 0% 100%\n(parted)unit GB (용량에 맞게 적용하시면 됩니다.)\n(parted)print (로 확인 하시길 바랍니다.)\n(parted)quit\n\n새 파티션 데이터로 커널 업데이트\npartprobe /dev/sdf\n커널을 업데이트하면 어플라이언스를 다시 시작하라는 메시지가 표시될 수 있습니다.\n이 메시지가 표시되면 어플라이언스를 다시 시작하십시오.\n\n파티션 확인\ncat /proc/partitions\n"}</code></pre></div> <div className={"highlight"}><span className={"filename"}>iSCSI 디스크 볼륨 파일시스템으로 변경</span><pre><code>{"mkfs.ext4 /dev/sdf (사용 하실 파일 시스템의 종류에 맞게 생성하시면 됩니다.)\n\n마운트할 경로를 생성한 후 진행해주시길 바랍니다.\nmount /dev/sdf /mnt/test\n"}</code></pre></div> <p>마운트가 정상적으로 잘 되었는지 확인 합니다. </p><div className={"highlight"}><span className={"filename"}>마운트 확인</span><pre><code>{"mount | grep /mnt/test\n또는\ndf -h | grep /mnt/test\n"}</code></pre></div> <div className={"highlight"}><span className={"filename"}>IQN 로그아웃</span><pre><code>{"iscsiadm -m node -T iqn.2024-06.ablecloud.io:1717474683 -u\n"}</code></pre></div> </li> </ol>
+
+### 윈도우 가상머신 작업 {/* #_2 */}
+
+<ol> <li>윈도우 가상머신 작업 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-01.png"} alt={"Glue iSCSI Service 확인"} /><ul> <li>Glue iSCSI Service 및 iSCSI Target을 확인하는 화면입니다.</li> <li>Glue iSCSI Service <strong>상태</strong> , <strong>배치 호스트</strong> 정보를 확인 합니다.</li> <li>Glue iSCSI Target의 <strong>IQN</strong> , <strong>포탈</strong> , <strong>디스크 정보</strong> 를 확인 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-02.png"} alt={"윈도우 가상머신 작업"} /></li> <li>사용하실 윈도우 가상머신 접속 화면 입니다.</li> <li>왼쪽 하단에 <strong>iscsi 초기자</strong> 를 입력 합니다.</li> <li><strong>iscsi 초기자</strong> 를 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-03.png"} alt={"윈도우 가상머신 작업1"} /></li> <li><strong>예</strong> 를 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-04.png"} alt={"윈도우 가상머신 작업2"} /></li> <li><strong>iSCSI 초기자 속성</strong> 에서 <strong>대상</strong> 부분에 Glue iSCSI Service에서 확인한 <strong>포탈</strong> 을 입력 합니다.</li> <li>위 항목들을 입력 및 확인 후에 <strong>빠른 연결</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-05.png"} alt={"윈도우 가상머신 작업3"} /></li> <li>검색된 대상을 확인한 후, <strong>완료</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-06.png"} alt={"윈도우 가상머신 작업4"} /></li> <li>연결된 화면입니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-07.png"} alt={"윈도우 가상머신 작업5"} /></li> <li>왼쪽 하단에 <strong>하드 디스크 파티션 만들기 및 포맷</strong> 을 검색하여 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-08.png"} alt={"윈도우 가상머신 작업6"} /></li> <li>붙은 <strong>iSCSI 디스크 볼륨</strong> 을 먼저 초기화를 진행 합니다.</li> <li><strong>파티션 형식</strong> 을 체크 합니다.</li> <li><strong>확인</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-09.png"} alt={"윈도우 가상머신 작업7"} /></li> <li>붙은 <strong>iSCSI 디스크 볼륨</strong> 을 할당하기 위해 <strong>새 단순 볼륨</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-10.png"} alt={"윈도우 가상머신 작업8"} /></li> <li><strong>다음</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-11.png"} alt={"윈도우 가상머신 작업9"} /></li> <li><strong>단순 볼륨 크기</strong> 를 설정한 후, <strong>다음</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-12.png"} alt={"윈도우 가상머신 작업10"} /></li> <li>사용자에게 맞게 해당하는 사항을 체크 한 후, <strong>다음</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-13.png"} alt={"윈도우 가상머신 작업11"} /></li> <li>사용자에게 맞게 해당하는 사항을 체크 및 입력 한 후, <strong>다음</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-14.png"} alt={"윈도우 가상머신 작업12"} /></li> <li>모든 구성이 완료 되었습니다. <strong>마침</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-15.png"} alt={"윈도우 가상머신 작업13"} /></li> <li><strong>내 PC</strong> 로 이동하여, <strong>iSCSI 디스크 볼륨</strong> 이 <strong>용량 및 드라이브 문자 할당</strong> 이 정상적으로 되었는 지 확인 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-iscsi-actual-use-16.png"} alt={"윈도우 가상머신 작업14"} /></li> <li>사용자에게 맞게 사용하시면 됩니다.</li> </ul> </li> </ol>

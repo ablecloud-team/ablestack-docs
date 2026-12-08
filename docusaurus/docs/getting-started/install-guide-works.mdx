@@ -1,0 +1,187 @@
+---
+title: "ABLESTACK Works 구성진행"
+slug: /getting-started/install-guide-works
+hide_title: true
+toc_max_heading_level: 3
+displayed_sidebar: gettingStarted
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"ABLESTACK Works 구성진행"} product={"시작하기"} anchor={"ablestack-works"} section={"시작하기"} />
+
+<div className={"admonition danger"}> <p className={"admonition-title"}>Danger</p> <p>이 문서는 기술지원 용도의 문서입니다. 기술지원 엔지니어가 아닌 사용자가 조작할 때 시스템에 문제가 발생할 수 있습니다.</p> </div>
+
+<p>ABLESTACK Works 설치 진행 가이드 입니다. ABLESTACK Mold 의 <strong>데스크톱 서비스</strong> 를 이용하여 진행이 되며 <strong>데스크톱 서비스</strong> 메뉴는 <strong>Mold &gt; 구성 &gt; 글로벌 설정</strong> 에서 <strong>cloud.desktop.service.enabled</strong> 항목을 <strong>true</strong> 로 값을 변경 하고 ABLESTACK Mold 를 재시작 하면 <strong>데스크톱 서비스</strong> 메뉴가 활성화 됩니다.</p>
+
+## Mold 에서의 데스크톱 서비스 배포 {/* #mold */}
+
+### 글로벌 설정 변경 후 Mold 서비스 재시작 {/* #mold_1 */}
+
+#### 글로벌 설정 변경 {/* #_1 */}
+
+<ul> <li>Mold &gt; 구성 &gt; 글로벌 설정 화면에서 <strong>cloud.desktop.service.enabled</strong> 항목의 값을 <strong>true</strong> 로 변경 후 저장 <AdminImage src={"/guide-assets/assets/images/install-guide-works-01.png"} alt={"Works 글로벌 설정 변경전"} /></li> </ul>
+
+#### Mold 서비스 재시작 {/* #mold_2 */}
+
+<ul> <li> <p>Cube &gt; ABLESTACK &gt; 클라우드센터 가상머신 상태 섹션 &gt; 더보기 버튼 &gt; <strong>Mold 서비스 제어</strong> 버튼 클릭 <AdminImage src={"/guide-assets/assets/images/install-guide-works-01-2.png"} alt={"Mold 서비스 재시작1"} /></p> </li> <li> <p>Mold 서비스 제어 모달 에서 <strong>재시작</strong> 선택 후 실행 버튼 클릭 <AdminImage src={"/guide-assets/assets/images/install-guide-works-01-3.png"} alt={"Mold 서비스 재시작2"} /></p> </li> <li> <p>Mold 좌측 메뉴에 <strong>데스크톱</strong> 메뉴 활성화 화면 <AdminImage src={"/guide-assets/assets/images/install-guide-works-02.png"} alt={"Works 글로벌 설정 변경후"} /></p> </li> </ul>
+
+### 컨트롤러 템플릿 생성 {/* #_2 */}
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-03.png"} alt={"Works 컨트롤러 템플릿 생성1"} /></p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-04.png"} alt={"Works 컨트롤러 템플릿 생성2"} /></p>
+
+<ul> <li><strong>이름</strong> 입력창에는 컨트롤러 템플릿 이름을 입력 합니다.</li> <li><strong>설명</strong> 입력창에는 컨트롤러 템플릿 설명을 입력 합니다.</li> <li><strong>버전</strong> 입력창에는 컨트롤러 템플릿 버전을 입력 합니다.</li> <li><strong>업로드 유형</strong> 선택창에서는 템플릿 또는 URL 을 선택 합니다.</li> <li><strong>템플릿</strong> 선택은 기존에 Mold 에 등록된 템플릿에서 컨트롤러 템플릿을 선택 할 수 있습니다.<ul> <li><strong>DC 템플릿</strong> 선택창에서는 Mold 에서 등록된 DC 용 템플릿을 선택 할 수 있습니다.</li> <li><strong>Works 템플릿</strong> 선택창에서는 Mold 에서 등록된 Works 용 템플릿을 선택 할 수 있습니다.</li> </ul> </li> <li><strong>URL</strong> 선택은 웹에서 컨트롤러 템플릿을 다운로드 하여 등록 할 수 있습니다.<ul> <li><strong>Zone</strong> 선택은 Mold 인프라스트럭쳐에서 구성된 Zone 을 선택 할 수 있습니다.</li> <li><strong>하이퍼바이저</strong> 선택은 Mold 인프라스트럭쳐에서 구성된 Zone 의 하이퍼 바이저를 선택 할 수 있습니다.</li> <li><strong>형식</strong> 등록 하는 템플릿의 형식을 선택 할 수 있습니다.</li> <li><strong>DC VM 템플릿 업로드 URL</strong> 입력창에는 DC 용 템플릿 다운로드 URL 을 입력 할 수 있습니다.</li> <li><strong>DC VM OS 유형</strong> 선택창은 DC 용 템플릿의 OS 타입을 선택 할 수 있습니다.</li> <li><strong>Works VM 템플릿 업로드 URL</strong> 입력창에는 Works 용 템플릿 다운로드 URL 을 입력 할 수 있습니다.</li> <li><strong>Works VM OS 유형</strong> 선택창은 Works 용 템플릿의 OS 타입을 선택 할 수 있습니다.</li> </ul> </li> <li>입력 및 선택 항목을 확인 후 에 <strong>다음</strong> 버튼을 클릭하여 컨트롤러 템플릿을 등록 합니다.</li> </ul>
+
+### 마스터 템플릿 생성 {/* #_3 */}
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-05.png"} alt={"Works 마스터 템플릿 생성1"} /></p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-06.png"} alt={"Works 마스터 템플릿 생성1"} /></p>
+
+<ul> <li><strong>이름</strong> 마스터 템플릿 이름을 입력 합니다.</li> <li><strong>설명</strong> 마스터 템플릿 설명을 입력 합니다.</li> <li><strong>버전</strong> 마스터 템플릿 버전을 입력 합니다.</li> </ul>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>버전 입력 양식은 <strong>숫자</strong> 와 <strong>점(.)</strong> 으로 입력 가능하며, 최소 <strong>1.0.0</strong> 이상의 버전을 입력 하여야 합니다.</p> </div>
+
+<ul> <li><strong>마스터 템플릿 유형</strong> 데스크톱 또는 APP 을 선택 할 수 있습니다.</li> <li><strong>업로드 유형</strong> 선택창에서는 템플릿 또는 URL 을 선택 합니다.</li> <li><strong>템플릿</strong> 선택은 기존에 Mold 에 등록된 템플릿에서 컨트롤러 템플릿을 선택 할 수 있습니다.<ul> <li><strong>템플릿</strong> 선택창에서는 Mold 에서 등록된 Desktop 용 템플릿을 선택 할 수 있습니다.</li> </ul> </li> <li><strong>URL</strong> 선택창에서는 웹에서 다운로드 가능한 Desktop 용 템플릿을 등록 할 수 있습니다.<ul> <li><strong>URL</strong> 입력창에는 웹에서 Desktop 템플릿을 다운로드 주소를 입력 합니다.</li> <li><strong>Zone</strong> 선택창에는 Mold 인프라스트럭쳐에서 구성된 Zone 을 선택 합니다.</li> <li><strong>하이퍼바이저</strong> 선택창에는 Mold 인프라스트럭쳐에서 구성된 Zone 의 하이퍼 바이저를 선택 합니다.</li> <li><strong>형식</strong> 입력창에는 등록 하는 템플릿의 형식을 선택 합니다.</li> <li><strong>OS 유형</strong> 선택창은 Desktop 용 템플릿의 OS 타입을 선택 할 수 있습니다.</li> </ul> </li> <li>입력 및 선택 항목을 확인 후 에 <strong>다음</strong> 버튼을 클릭하여 컨트롤러 템플릿을 등록 합니다.</li> </ul>
+
+### 데스크톱 클러스터 배포 {/* #_4 */}
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-07.png"} alt={"Works 데스크톱 클러스터 배포"} /></p>
+
+<ul> <li><strong>이름</strong> 입력창에는 배포할 데스크톱 클러스터의 이름을 입력 합니다.</li> <li><strong>설명</strong> 입력창에는 배포할 데스크톱 클러스터의 설명을 입력 합니다.</li> <li><strong>AD 도메인명</strong> 입력창에는 배포할 데스크톱 클러스터의 Activity Domain 명을 입력 합니다.</li> <li><strong>컨트롤러 템플릿 버전</strong> 선택창에는 컨트롤러 템플릿 메뉴에서 등록한 템플릿을 선택 합니다.</li> <li><strong>컴퓨트 오퍼링</strong> 선택창에는 배포할 클러스터의 오퍼링을 선택 합니다.</li> <li><strong>네트워크</strong> 선택창에는 클러스터를 배포할 네트워크를 선택 합니다.</li> </ul>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>데스크톱 클러스터는 <strong>isolated</strong> 네트워크에서만 배포가 가능하며, 1개의 네트워크에는 1개의 데스크톱 클러스터만 배포 할 수 있습니다.</p> </div>
+
+<ul> <li><strong>Works VM IP</strong> 입력창에는 Works VM의 IP를 입력 합니다.</li> <li><strong>DC VM IP</strong> 입력창에는 DC VM의 IP를 입력 합니다.</li> </ul>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>Works VM, DC VM 의 IP 는 위에서 선택한 네트워크 선택창에서 선택한 네트워크의 CIDR 의 범위안에 IP 를 입력 해야합니다.</p> </div>
+
+<ul> <li>입력 및 선택 항목을 확인 후에 <strong>다음</strong> 버튼을 클릭하여 데스크톱 클러스터 배포를 진행 합니다.</li> </ul>
+
+### 마스터 템플릿 생성 {/* #_5 */}
+
+<p>Mold 에서 메뉴 <strong>컴퓨트 &gt; 가상머신</strong> 페이지로 이동하여 <strong>가상머신 추가 +</strong> 버튼을 클릭하여 가상머신 생성 화면으로 이동합니다.</p>
+
+#### Windows 10 가상머신 생성 {/* #windows-10 */}
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-master-template-create-01.png"} alt={"Works 마스터 템플릿 생성1"} /></p>
+
+<ol> <li> <p><strong>배포 인프라 선택</strong> : Mold 에서 구성된 <strong>Zone</strong> 을 선택 합니다.</p> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <ul> <li>Pod, 클러스터, 호스트는 옵션 입력창 입니다. 별도의 값을 입력 하지 않아도 가상머신 생성하는데 문제가 되지 않습니다.</li> <li>특정 Pod, 클러스터, 호스트를 선택 하지 않을 경우 임의의 Pod, 클러스터, 호스트에 가상머신이 생성됩니다.</li> </ul> </div> </li> <li> <p><strong>템플릿/ISO</strong> : ISO 탭 선택 후 마스터 템플릿으로 설치할 ISO 를 선택 하고, Zone 에서 구성된 <strong>하이퍼바이저</strong> 를 선택 합니다.</p> </li> <li> <p><strong>컴퓨트 오퍼링</strong> : 가상머신의 오퍼링을 선택 합니다.</p> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <ul> <li>현재 선택한 가상머신의 오퍼링은 Works 에서 생성되는 데스크탑 가상머신의 오퍼링과 연관이 없습니다.</li> <li>Windows 관련하여 최소한의 CPU 와 Memory 만 할당 후에 생성해도 상관없습니다.</li> </ul> </div> </li> <li> <p><strong>디스크 크기</strong> : 가상머신에 할당할 디스크 크기를 선택 합니다.</p> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <ul> <li>선택된 디스크는 Windows OS 설치 단계에서 파티션을 통하여 구성이 가능하나 <strong>C:</strong> 드라이브의 크기는 선택한 디스크 크기를 넘어갈수는 없습니다.</li> <li>추후에 Works 에서 생성될 데스크탑 가상머신은 선택한 디스크 크기와 동일한 크기로 생성이 되며 변경이 불가능 합니다.</li> <li>데이터 디스크는 추후에 Works 에서 데스크탑 가상머신 생성 후에 인프라 관리자에게 문의를 통하여 취할 수 있습니다.</li> </ul> </div> </li> <li> <p><strong>네트워크</strong> : 가상머신을 생성할 네트워크를 선택 합니다.</p> </li> <li> <p><strong>SSH 키 쌍</strong> : Windows 와는 상관없는 옵션으로 <strong>설정 안함</strong> 을 선택 합니다.</p> </li> <li> <p><strong>확장 모드</strong> : 가상머신 생성시 필요한 정보를 수정하면됩니다.</p> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <ul> <li>마스터 템플릿 생성시 기존 설정값으로 설정해도 상관이 없으며 <strong>확장 모드</strong> 에서 별도의 옵션을 선택할 필요는 없습니다.</li> </ul> </div> </li> <li> <p><strong>상세</strong> : 이름, 그룹, 키보드 언어의 입력값을 입력하고, 가상머신 시작 라디오 버튼을 확인합니다.</p> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <ul> <li><strong>이름</strong> : 이름은 옵션입니다. 입력 값이 없는경우 Mold 에서 임이의 이름 으로 생성이 됩니다.</li> <li><strong>그룹</strong> : 그룹은 옵셥입니다. 가상머신 그룹에서 생성된 그룹명을 입력합니다.</li> <li><strong>키보드 언어</strong> : 키보드 언어는 옵션입니다. 키보드 언어를 변경할 경우 값을 입력합니다.</li> <li><strong>가상머신 시작</strong> : 가상머신 시작을 선택하고 가상머신을 생성하면 생성과 동시가 가상머신이 시작됩니다.</li> </ul> </div> </li> <li> <p><strong>VM 시작</strong> : 가상머신 생성과 관련된 선택 값 및 입력 값을 확인 후에 <strong>VM 시작</strong> 버튼을 클릭 합니다.</p> </li> </ol>
+
+#### Windows 10 OS 설치 (½) {/* #windows-10-os-12 */}
+
+<ol> <li> <p>Mold 에서 생성된 Master Template 용 가상머신 상세 정보화면에서 <strong>콘솔 보기</strong> 버튼을 클릭하여, 해당 가상머신의 콘솔 화면으로 이동합니다.</p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-01.png"} alt={"install-guide-works-windows10-os-install-guide-01"} /></p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-02.png"} alt={"install-guide-works-windows10-os-install-guide-02"} /></p> </li> <li> <p>Windows 10 설치 초기 화면입니다.</p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-03.png"} alt={"install-guide-works-windows10-os-install-guide-03"} /></p> <ol> <li><strong>설치할 언어</strong> : Windows 10 OS 설치 언어를 선택 합니다.</li> <li><strong>시간 및 통화 형식</strong> : Windows 10 OS 시간 설정 및 통화 형식을 선택 합니다.</li> <li><strong>키보드 또는 입력 방법</strong> : Windows 10 OS 키보드 또는 입력 방법을 선택 합니다.</li> <li><strong>키보드 종류</strong> : Windows 10 OS 키보드 종류를 선택 합니다.</li> <li>선택 사항을 확인 후에 <strong>다음</strong> 버튼을 클릭 합니다.</li> </ol> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>OS 설정 사항을 잘못 선택 할 경우 OS 설치가 완료 후에 변경 가능하나 초기 선택을 신중하게 선택하셔야 합니다.</p> </div> </li> <li> <p>Windows 10 설치 진행</p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-04.png"} alt={"install-guide-works-windows10-os-install-guide-04"} /></p> <ol> <li><strong>지금 설치</strong> 버튼을 클릭 하여 Windows 10 OS 설치를 진행 합니다.</li> </ol> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-05.png"} alt={"install-guide-works-windows10-os-install-guide-05"} /></p> </li> <li> <p>Windows 10 정품 인증</p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-06.png"} alt={"install-guide-works-windows10-os-install-guide-06"} /></p> <p>윈도우 정품 인증을 위한 시디키 입력을 하는 화면입니다. 1. Windows 10 정품키가 없는 경우 <strong>제품 키가 없음</strong> 버튼을 클릭합니다.</p> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>마스터 템플릿 용 가상머신이므로 Windows 정품을 지금 진행 하지 않으셔도 됩니다. 정품인증은 추후에 Works 에서 데스크탑용 가상머신 생성시 진행하거나 윈도우 라이센스 적용을 위한 라이센스 서버를 구성해야 합니다.</p> </div> </li> <li> <p>Windows 10 설치할 운영 체제 선택</p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-07.png"} alt={"install-guide-works-windows10-os-install-guide-07"} /></p> <ol> <li>Windows 10 운영 체제를 선택 하고, <strong>다음</strong> 다음 버튼을 클릭 합니다.</li> </ol> </li> <li> <p>Windows 10 관련 통지 및 사용 조건</p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-08.png"} alt={"install-guide-works-windows10-os-install-guide-08"} /></p> <ol> <li>MICROSOFT 소프트웨어 사용권 계약서 내용 확인후 <strong>동의함</strong> 선택을 체크 한 후에 <strong>다음</strong> 버튼을 클릭 합니다.</li> </ol> </li> <li> <p>Windows 10 설치 유형</p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-09.png"} alt={"install-guide-works-windows10-os-install-guide-09"} /></p> <p>Windows 10 설치 유형을 선택 하는 화면 입니다. 1. <strong>사용자 지정: Windows만 설치(고급)</strong> 을 선택 하여 다음 화면으로 이동합니다.</p> </li> <li> <p>Windows 를 설치할 위치를 지정하세요.</p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-10.png"} alt={"install-guide-works-windows10-os-install-guide-10"} /></p> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>ABLECLOUD 의 Mold 에서 Windows 계열의 OS 를 설치할 경우 디스크 정보가 정상적으로 보이지 않습니다. 그 이유는 디스크와 관련된 Agent 가 정상적으로 설치가 안되여서 디스크 정보를 정상적으로 읽을 수 없는 상황입니다. 디스크 Agent 소프트웨어를 설치하면 정상적으로 디스크 정보를 확인 할 수 있으며, Windows OS 를 정상적으로 설치 진행이 가능합니다.</p> </div> </li> </ol>
+
+#### VirtIOStor 설치 진행 {/* #virtiostor */}
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>Virt IO Stor 설치 진행에 대하여 설명하는 부분 입니다. Windows OS 종류와 상관없이 동일한 절차로 진행이 되며, OS 버전 선택 부분을 제외한 나머지 부분은 동일합니다. 현재 부분에서는 디스크와 관련된 Agent 만 설치 진행되며 디바이스 관련 Agent 는 OS 설치 완료 후 진행 됩니다.</p> </div>
+
+<ol> <li> <p>Windows 설치용 ISO 연결 해제</p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-11.png"} alt={"install-guide-works-windows10-os-install-guide-11"} /></p> <ol> <li>Windows 10 설치 중인 가상머신에서 <strong>ISO 분리</strong> 버튼을 클릭합니다.</li> <li>ISO 분리 확인 창에서 <strong>확인</strong> 버튼을 클릭하여 ISO 를 분리 합니다.</li> </ol> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-12.png"} alt={"install-guide-works-windows10-os-install-guide-12"} /></p> </li> <li> <p>VirtIO-win ISO 연결</p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-13.png"} alt={"install-guide-works-windows10-os-install-guide-13"} /></p> <ol> <li> <p>Windows 10 설치 중인 가상머신에서 <strong>ISO 연결</strong> 버튼을 클릭합니다.</p> </li> <li> <p>선택 박스에서 <strong>virtio-win-0.1.208</strong> ISO 선택 하고 <strong>확인</strong> 버튼을 클릭 합니다.</p> </li> </ol> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>virt-io 설치용 ISO 명은 상황에 따라 다를수가 있습니다. 위에 명시된 이름은 참고용 입니다.</p> </div> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-14.png"} alt={"install-guide-works-windows10-os-install-guide-14"} /></p> <ol> <li><strong>드라이버 로드</strong> 버튼을 클릭 합니다.</li> </ol> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-15.png"} alt={"install-guide-works-windows10-os-install-guide-15"} /></p> <ol> <li><strong>찾아보기</strong> 버튼을 클릭 합니다.</li> </ol> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-16.png"} alt={"install-guide-works-windows10-os-install-guide-16"} /></p> <ol> <li><strong>CD 드라이브 (D:): virtio-win-0.1.208</strong> 을 선택 합니다.</li> </ol> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-17.png"} alt={"install-guide-works-windows10-os-install-guide-17"} /></p> <ol> <li><strong>viostor &gt; w10 &gt; amd64</strong> 위치로 이동한 후 <strong>확인</strong> 버튼을 클릭 합니다.</li> </ol> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>폴더별 설명 - <strong>viostor</strong> : 디스크와 관련된 Agent 설치 폴더 입니다. - <strong>w10</strong> : Windows OS 버전별로 나누어져 있는 폴더 입니다. 설치 OS 버전에 맞는 폴더를 선택 하시면 됩니다. - <strong>amd64</strong> : CPU 타입별로 나누어져 있는 폴더 입니다. 설치중인 서버의 CPU 타입에 맞는 폴더를 선택 하시면 됩니다.</p> </div> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-18.png"} alt={"install-guide-works-windows10-os-install-guide-18"} /></p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-19.png"} alt={"install-guide-works-windows10-os-install-guide-19"} /></p> <ol> <li> <p><strong>Red Hat VirtIO SCSI controller</strong> 를 선택 한 후에 <strong>다음</strong> 버튼을 클릭 합니다.</p> </li> <li> <p>VirtIOStor 설치가 마무리 되면 <strong>virtio-win-0.1.208</strong> ISO 를 분리하고 Windows 설치 ISO 를 다시 연결 한 후 Windows 10 OS 설치를 이어서 진행 합니다.</p> </li> </ol> </li> </ol>
+
+#### Windows 10 OS 설치 (2/2) {/* #windows-10-os-22 */}
+
+<ol> <li> <p>Windows 를 설치할 위치를 지정하세요.</p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-20.png"} alt={"install-guide-works-windows10-os-install-guide-20"} /></p> <ol> <li>할당되지 않은 공간을 선택 하고 <strong>새로 만들기</strong> 버튼을 클릭합니다.</li> </ol> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-21.png"} alt={"install-guide-works-windows10-os-install-guide-21"} /></p> <ol> <li><strong>적용</strong> 버튼을 클릭하여 새로운 공간을 생성합니다.</li> </ol> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>디스크의 파티션을 구성할경우 현재 단계에서 적용을 해야 합니다.</p> </div> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-21.png"} alt={"install-guide-works-windows10-os-install-guide-21"} /></p> <ol> <li><strong>확인</strong> 버튼을 클릭하여 새로운 공간을 포맷을 진행합니다.</li> </ol> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-22.png"} alt={"install-guide-works-windows10-os-install-guide-22"} /></p> <ol> <li><strong>드라이브 0 파티션 2</strong> 를 선택하고 <strong>다음</strong> 버튼을 클릭 합니다.</li> </ol> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-23.png"} alt={"install-guide-works-windows10-os-install-guide-23"} /></p> <p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-24.png"} alt={"install-guide-works-windows10-os-install-guide-24"} /></p> </li> <li> <p>Windows OS 설치 마무리 후 재부팅을 진행 합니다.</p> </li> </ol>
+
+#### Windows 10 OS 설치 후 설정 {/* #windows-10-os */}
+
+<p>Windows 10 OS 설치 완료 설정 Windows 설정 진행 절차 입니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-25.png"} alt={"install-guide-works-windows10-os-install-guide-25"} /></p>
+
+<ol> <li><strong>한국</strong> 을 선택 후 <strong>예</strong> 버튼을 클릭 합니다.</li> </ol>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-26.png"} alt={"install-guide-works-windows10-os-install-guide-26"} /> 2. <strong>자판배열</strong> 확인 후 <strong>예</strong> 버튼을 클릭 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-27.png"} alt={"install-guide-works-windows10-os-install-guide-27"} /> 3. <strong>건너뛰기</strong> 버튼을 클릭 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-28.png"} alt={"install-guide-works-windows10-os-install-guide-28"} /> 4. <strong>인터넷이 없음</strong> 버튼을 클릭 합니다.</p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>네트워크 설정은 Agent 설치를 먼저 진행해야 해서 지금 단계에서는 건너뜁니다.</p> </div>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-29.png"} alt={"install-guide-works-windows10-os-install-guide-29"} /> 5. <strong>제한된 설치로 계속</strong> 버튼을 클릭 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-30.png"} alt={"install-guide-works-windows10-os-install-guide-30"} /> 6. <strong>PC 이름</strong> 을 입력 합니다.</p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>Works 에서 데스크탑 가상머신 생성시 PC 이름은 재설정 됩니다.</p> </div>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-31.png"} alt={"install-guide-works-windows10-os-install-guide-31"} /> 7. <strong>비밀번호</strong> 를 설정한 후에 <strong>다음</strong> 버튼을 클릭 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-32.png"} alt={"install-guide-works-windows10-os-install-guide-32"} /> 8. <strong>비밀번호</strong> 를 한번더 입력 후 <strong>다음</strong> 버튼을 클릭 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-33.png"} alt={"install-guide-works-windows10-os-install-guide-33"} /> 9. <strong>보안 질문 작성</strong> 3단계를 진행 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-34.png"} alt={"install-guide-works-windows10-os-install-guide-34"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-35.png"} alt={"install-guide-works-windows10-os-install-guide-35"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-36.png"} alt={"install-guide-works-windows10-os-install-guide-36"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-37.png"} alt={"install-guide-works-windows10-os-install-guide-37"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-38.png"} alt={"install-guide-works-windows10-os-install-guide-38"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-39.png"} alt={"install-guide-works-windows10-os-install-guide-39"} /> 10. <strong>기타 설정</strong> 진행을 진행 합니다.</p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>Works 의 데스크탑 가상머신은 Activity Domain Service 를 이용하여 중앙 통제를 합니다. 위 설정값은 추후에 변경이 될수도 있습니다.</p> </div>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-40.png"} alt={"install-guide-works-windows10-os-install-guide-40"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-41.png"} alt={"install-guide-works-windows10-os-install-guide-41"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-42.png"} alt={"install-guide-works-windows10-os-install-guide-42"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-43.png"} alt={"install-guide-works-windows10-os-install-guide-43"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-44.png"} alt={"install-guide-works-windows10-os-install-guide-44"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-45.png"} alt={"install-guide-works-windows10-os-install-guide-45"} /> 11. <strong>Windows 10 설정</strong> 완료.</p>
+
+#### Windows 10 디바이스 설정을 위한 Agent 설치 {/* #windows-10-agent */}
+
+<p>Windows 10 OS 설치 완료 후 디바이스의 설정을 위해 Agent 설치를 진행합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-46.png"} alt={"install-guide-works-windows10-os-install-guide-46"} /></p>
+
+<ol> <li>Windows 10 설치 ISO 분리 후 <strong>virtio-win-0.1.208</strong> ISO 연결</li> </ol>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-47.png"} alt={"install-guide-works-windows10-os-install-guide-47"} /> 2. <strong>D:</strong> 드라이브 폴더로 이동 후 <strong>virtio-win-gt-x64</strong> 실행 파일을 실행 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-48.png"} alt={"install-guide-works-windows10-os-install-guide-48"} /> 3. <strong>Next</strong> 버튼을 클릭 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-49.png"} alt={"install-guide-works-windows10-os-install-guide-49"} /> 4. Virtio-win-driver-installer 라이센스 정보 확인 후 <strong>I accept the terms in the License Agreement</strong> 체크 후 <strong>Next</strong> 버튼을 클릭 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-50.png"} alt={"install-guide-works-windows10-os-install-guide-50"} /> 5. 설치 리스트를 확인 후에 <strong>Next</strong> 버튼을 클릭 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-51.png"} alt={"install-guide-works-windows10-os-install-guide-51"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-52.png"} alt={"install-guide-works-windows10-os-install-guide-52"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-53.png"} alt={"install-guide-works-windows10-os-install-guide-53"} /> 6. <strong>Install</strong> 버튼을 클릭 후 설치 확인창에서 <strong>예</strong> 버튼을 클릭하여 Agent 를 설치합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-54.png"} alt={"install-guide-works-windows10-os-install-guide-54"} /> 7. 설치 중 나오는 소프트웨어 신뢰하는 확인 창에서는 <strong>설치</strong> 버튼을 클릭 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-55.png"} alt={"install-guide-works-windows10-os-install-guide-55"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-56.png"} alt={"install-guide-works-windows10-os-install-guide-56"} /> 8. <strong>Virtio 설치</strong> 완료 및 <strong>제어판 &gt; 하드웨어 및 소리 &gt; 장치관리자</strong> 에서 설치 결과를 확인 합니다.</p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>Agent 가 정상적으로 설치 완료되면 위 그림과 같이 모든 디바이스의 상태값이 정상적으로 보입니다.</p> </div>
+
+#### Works Agent 설치 {/* #works-agent */}
+
+<p>Works에서 데스크탑 가상머신을 생성하기 위해서는 <strong>Works Agent</strong> 를 설치해야 하며 그 절차에 대하여 설명하고 있습니다.</p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <ul> <li>데스크탑 가상머신에 동일 프로그램을 설치해야할 필요가 있으면 현재 단계 진행 전에 설치를 진행 하셔야 합니다.</li> <li>윈도우 업데이트 진행 역시 Works Agent 설치 전에 진행 하셔야 합니다.</li> </ul> </div>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-57.png"} alt={"install-guide-works-windows10-os-install-guide-57"} /></p>
+
+<ol> <li><strong>Works Agent</strong> ISO 연결</li> </ol>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-58.png"} alt={"install-guide-works-windows10-os-install-guide-58"} /> 2. <strong>D:</strong> 에 있는 설치파일  <strong>CloudbaseInitSetup_1_1_2_x64</strong> 파일을 더블 클릭하여 <strong>Cloudbase-Init</strong> 을 설치 진행합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-59.png"} alt={"install-guide-works-windows10-os-install-guide-59"} /> 3. <strong>Next</strong> 버튼을 클릭합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-60.png"} alt={"install-guide-works-windows10-os-install-guide-60"} /> 4. Cloudbase-Init 라이센스 정보를 확인 후 <strong>I accept the terms in the License Agreement</strong> 체크 후 <strong>Next</strong> 버튼을 클릭 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-61.png"} alt={"install-guide-works-windows10-os-install-guide-61"} /> 5. 설치 경로 및 설치 프로그램 확인 후 <strong>Next</strong> 버튼을 클릭 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-62.png"} alt={"install-guide-works-windows10-os-install-guide-62"} /> 6. 입력정보 확인 후 <strong>Next</strong> 버튼을 클릭 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-63.png"} alt={"install-guide-works-windows10-os-install-guide-63"} /> 7. <strong>Install</strong> 버튼을 클릭하여 설치를 진행 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-64.png"} alt={"install-guide-works-windows10-os-install-guide-64"} /> 8. 디바이스 변경 확인 창에서 <strong>예</strong> 버튼을 클릭 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-65.png"} alt={"install-guide-works-windows10-os-install-guide-65"} /> 9. 설치 진행</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-66.png"} alt={"install-guide-works-windows10-os-install-guide-66"} /> 10. 다른 체크박스는 체크 하지 않고 <strong>Finish</strong> 버튼을 클릭 합니다.</p>
+
+<div className={"admonition warning"}> <p className={"admonition-title"}>Warning</p> <p>체크박스를 체크하고 완료를 하면 Agent 가 정상적으로 설치가 완료 되지 않습니다.</p> </div>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-67.png"} alt={"install-guide-works-windows10-os-install-guide-67"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-68.png"} alt={"install-guide-works-windows10-os-install-guide-68"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-69.png"} alt={"install-guide-works-windows10-os-install-guide-69"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-70.png"} alt={"install-guide-works-windows10-os-install-guide-70"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-71.png"} alt={"install-guide-works-windows10-os-install-guide-71"} /> 11. <strong>D:\conf-server</strong> 위치에 있는 <strong>cloudbase-init.conf, cloudbase-init-unattend.conf</strong> 2개의 파일을 <strong>C:\Program Files\Cloudbase Solutions\Cloudbase-Init\conf</strong> 위치에 복사 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-72.png"} alt={"install-guide-works-windows10-os-install-guide-72"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-73.png"} alt={"install-guide-works-windows10-os-install-guide-73"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-74.png"} alt={"install-guide-works-windows10-os-install-guide-74"} /> 12. <strong>D:</strong> 에 있는 <strong>agent</strong> 폴더를 복사하여 <strong>C:</strong> 에 붙여넣기를 진행 합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-75.png"} alt={"install-guide-works-windows10-os-install-guide-75"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-76.png"} alt={"install-guide-works-windows10-os-install-guide-76"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-77.png"} alt={"install-guide-works-windows10-os-install-guide-77"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-78.png"} alt={"install-guide-works-windows10-os-install-guide-78"} /> 13. <strong>명령 프롬프트</strong> 를 <strong>관리자 권한으로 실행</strong> 한 후에, <strong>C:\agent\setup_desktop.cmd</strong> 명령어를 실행 시키면 가상머신이 Sysprep 진행후 가상머신이 정지 됩니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-79.png"} alt={"install-guide-works-windows10-os-install-guide-79"} /> <AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-80.png"} alt={"install-guide-works-windows10-os-install-guide-80"} /> 14. 정지된 가상머신의 Disk를 선택하여 상세화면으로 이동하여 템플릿 생성 화면으로 이동합니다.</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/install-guide-works-windows10-os-install-guide-81.png"} alt={"install-guide-works-windows10-os-install-guide-81"} /> 15. <strong>볼륨으로 템플릿 생성</strong> 을 진행 합니다.</p>
+
+<div className={"highlight"}><pre><code>{"- **이름** : 템플릿 이름을 입력 합니다.\n- **설명** : 템플릿 설명을 입력 합니다.\n- **OS 유형** : 템플릿 OS 유형을 선택합니다. 해당 부분에서는 **Windows PV** 를 선택 합니다.\n- **공개** : 공개를 선택을 합니다.\n- **추천** : 추천을 선택을 합니다.\n- **동적으로 확장 가능** : 동적으로 확장 가능 선택을 하지 않습니다.\n- **HVM** : HVM 을 선택 하지 않습니다.\n- **비밀번호 관리 사용** : 비밀번호 관리 사용을 선택 하지 않습니다.\n- 입력 및 선택 상황을 확인 후에 **다음** 버튼을 클릭 합니다.\n"}</code></pre></div>
+
+<ol> <li>템플릿 생성이 완료가 되면 Works Admin Portal 에서 워크스페이스 생성을 진행하시면 됩니다.</li> </ol>

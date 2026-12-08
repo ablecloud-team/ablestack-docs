@@ -2,17 +2,24 @@ import {constants} from 'node:fs';
 import {copyFile, mkdir, stat} from 'node:fs/promises';
 import {dirname, join} from 'node:path';
 import {launchBrowser} from './browser.mjs';
-import {adminPages, currentPath, legacyPath} from './catalog.mjs';
+import {allPages, catalog, currentPath, legacyPath} from './catalog.mjs';
+import {sections} from '../src/sections.mjs';
 import {builtSite, guidePath, previewOrigin, project} from './guide-paths.mjs';
 
 const output = join(project, 'output', 'pdf');
 const origin = process.env.DOCS_PREVIEW_URL ?? previewOrigin;
 const jobs = Number(process.env.DOCS_PDF_WORKERS ?? 4);
 if (!Number.isInteger(jobs) || jobs < 1 || jobs > 8) throw new Error('DOCS_PDF_WORKERS must be between 1 and 8.');
-const queue = adminPages.filter(entry => !process.argv.includes('--quick') || currentPath(entry.path) === guidePath);
+const routeOption = process.argv.indexOf('--route');
+const requested = routeOption >= 0 ? process.argv[routeOption + 1] : null;
+if (routeOption >= 0 && !allPages.some(entry => entry.path === requested)) throw new Error('Pass a catalog path to --route.');
+const queue = allPages.filter(entry => (!requested || entry.path === requested)
+  && (!process.argv.includes('--quick') || currentPath(entry.path) === guidePath));
 const browser = await launchBrowser();
 const failures = [];
 let written = 0;
+const firstPage = item => item.path ?? firstPage(item.items[0]);
+const originalSectionLinks = Object.fromEntries(sections.map(({path, title}) => [currentPath(path), firstPage(catalog.sections[title][0])]));
 
 async function exportGuide(page, route) {
   const published = join(builtSite, currentPath(route), 'index.pdf');
@@ -20,21 +27,25 @@ async function exportGuide(page, route) {
   const response = await page.goto(new URL(currentPath(route), origin).href, {waitUntil: 'domcontentloaded', timeout: 60000});
   if (!response?.ok()) throw new Error(`HTTP ${response?.status() ?? 0}`);
   await page.locator('article h1').waitFor();
+  await page.locator('article details').evaluateAll(sections => sections.forEach(section => { section.open = true; }));
   await page.locator('article img').evaluateAll(async images => {
     await Promise.all(images.map(image => {
       image.loading = 'eager';
       return image.decode();
     }));
   });
-  await page.locator('article a').evaluateAll(links => {
+  await page.locator('article a').evaluateAll((links, directories) => {
     for (const link of links) {
       if (link.matches('.guide-image-link, .admin-inline-image')) {
         link.removeAttribute('href');
       } else if (link.getAttribute('href')?.startsWith('/latest/')) {
-        link.href = `https://docs.ablecloud.io/4.0%20Diplo/${link.getAttribute('href').slice('/latest/'.length)}`;
+        const route = link.getAttribute('href');
+        link.href = `https://docs.ablecloud.io/4.0%20Diplo${directories[route] ?? route.slice('/latest'.length)}`;
+      } else if (link.getAttribute('href')?.startsWith('/downloads/')) {
+        link.href = `https://docs.ablecloud.io/4.0%20Diplo${link.getAttribute('href')}`;
       }
     }
-  });
+  }, originalSectionLinks);
   await page.evaluate(() => document.fonts.ready);
   await page.pdf({
     path: published,
@@ -49,7 +60,7 @@ async function exportGuide(page, route) {
     timeout: 90000,
   });
   await copyFile(published, join(builtSite, legacyPath(route), 'index.pdf'), constants.COPYFILE_FICLONE);
-  const standalone = join(output, `${route.slice(0, -1)}.pdf`);
+  const standalone = join(output, `${route.slice(1, -1) || 'index'}.pdf`);
   await mkdir(dirname(standalone), {recursive: true});
   await copyFile(published, standalone, constants.COPYFILE_FICLONE);
   if (currentPath(route) === guidePath) await copyFile(published, join(output, 'ablestack-diplo-mold-quick-guide.pdf'));

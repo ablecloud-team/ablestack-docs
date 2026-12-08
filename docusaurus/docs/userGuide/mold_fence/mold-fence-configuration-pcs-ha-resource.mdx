@@ -1,0 +1,40 @@
+---
+title: "Mysql 이중화를 위한 PCS Resource 구성"
+slug: /userGuide/mold_fence/mold-fence-configuration-pcs-ha-resource
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"Mysql 이중화를 위한 PCS Resource 구성"} product={"레퍼런스 가이드"} anchor={"mysql-pcs-resource"} section={"레퍼런스 가이드"} />
+
+<p>두 가상머신에 Shared Volume을 LVM으로 구성한 후 Mysql-server를 각각 설치하고 DB의 데이터 경로를 Shared Volumed 경로로 변경합니다.</p>
+
+<p>lvm, file system, mysql을 pcs resource로 등록하고 그룹화하여 한 Node에서만 실행되고 이동되도록 구성합니다.</p>
+
+<ul> <li>resource group은 등록 순서에 따라 실행됩니다.</li> </ul>
+
+#### LVM-activate resource 에이전트 등록 {/* #lvm-activate-resource */}
+
+<p>예) # pcs resource create  LVM-activate vgname= vg_access_mode=system_id --group  </p>
+
+<div className={"highlight"}><pre><code>{"pcs resource create cluster-vg ocf:heartbeat:LVM-activate vgname=able activation_mode=exclusive vg_access_mode=system_id --group test-grp\n"}</code></pre></div>
+
+#### Filesystem resource 에이전트 등록 {/* #filesystem-resource */}
+
+<p>예) # pcs resource create  Filesystem device="/dev//" directory="" fstype="xfs" --group  </p>
+
+<div className={"highlight"}><pre><code>{"pcs resource create cluster-fs ocf:heartbeat:Filesystem device=/dev/able/lv_data directory=/mnt/share/ fstype=xfs --group test-grp\n"}</code></pre></div>
+
+#### VIP resource 등록 {/* #vip-resource */}
+
+<div className={"highlight"}><pre><code>{"pcs resource create vip ipaddr2 ip=10.10.254.199 cidr_netmask=16 op monitor interval=10 --group test-grp\npcs resource meta vip migration-threshold=1\npcs resource meta vip resource-stickiness=50\n"}</code></pre></div>
+
+#### Mysql resource 에이전트 등록 {/* #mysql-resource */}
+
+<ul> <li>mysql은 systemctl service로 실행되는 것이 아닌, pcs agent에 의해 실행됩니다. <div className={"highlight"}><pre><code>{"pcs resource create mysql ocf:heartbeat:mysql binary=\"/usr/sbin/mysqld\" config=\"/etc/my.cnf.d/mysql-server.cnf\" datadir=\"/mnt/share/mysql\" pid=\"/run/mysql/mysqld.pid\" socket=\"/mnt/share/mysql/mysql.sock\" op start timeout=60s op stop timeout=60s op monitor interval=20s timeout=30s --group test-grp\n"}</code></pre></div></li> </ul>
+
+## 구성 완료된 pcs 상태 확인 {/* #pcs */}
+
+<p><AdminImage src={"/guide-assets/external/pcs-ha-resource-1.png"} alt={"image"} /> <AdminImage src={"/guide-assets/external/pcs-ha-resource-2.png"} alt={"image"} /></p>

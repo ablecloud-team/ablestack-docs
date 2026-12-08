@@ -1,0 +1,42 @@
+---
+title: "게이트웨이 가상머신 관리 및 기능"
+slug: /userGuide/glue/gwvm-manage-feature
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"게이트웨이 가상머신 관리 및 기능"} product={"레퍼런스 가이드"} anchor={"_1"} section={"레퍼런스 가이드"} />
+
+<p>ABLESTACK Glue Service 에서의 게이트웨이 가상머신 관리 하는 가이드 입니다. 이 문서에서는 ABLESTACK Glue Gateway 용 가상머신 생성 및 해당 가상머신에서 제공되는 기능절차를 가이드 하고 있습니다. ABLESTACK Cube의 웹콘솔로 진행되며, 웹 접속 IP는 별도의 표시를 하지 않고 진행됩니다. 기존에 구성된 IP 정보에 맞게 웹콘솔을 접속 하시면 됩니다.</p>
+
+<div className={"admonition note"}> <p className={"admonition-title"}>Note</p> <p>ABLESTACK Glue Service는 호스트가 아닌 Storage Center Virtual Machine(SCVM)에서 제공되고 있습니다.</p> <p>접속할 경로는 기존에 구성된 Storage Center Virtual Machine(SCVM) IP로 접속 하시면 됩니다.</p> </div>
+
+## Storage Center VM ABLESTACK 기능 설명 {/* #storage-center-vm-ablestack */}
+
+<p>스토리지 서비스 게이트웨이 전용 가상머신이며, 선택적으로 해당 가상머신을 구성하여 사용할 수 있습니다</p>
+
+## Storage Center VM ABLESTACK 메인 화면 {/* #storage-center-vm-ablestack_1 */}
+
+<p><AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-glue-service-main-01.png"} alt={"Storage Center VM ABLESTACK 메인 화면"} /> - 왼쪽 ABLESTACK 메뉴 클릭시 보이는 화면입니다.</p>
+
+## 게이트웨이 가상머신 생성 {/* #_2 */}
+
+<ol> <li> <p>개요 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-create-01.png"} alt={"게이트웨이 가상머신 구성"} /></p> <ul> <li>하단 게이트웨이 가상머신의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>게이트웨이 VM 구성</strong> 버튼을 눌러 게이트웨이 가상머신 구성 준비를 시작합니다.</li> </ul> </li> <li> <p>게이트웨이 가상머신 구성 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-create-02.png"} alt={"게이트웨이 가상머신 구성"} /></p> <ul> <li><strong>하이퍼바이저</strong> 정보를 선택 합니다.</li> <li><strong>CPU Core</strong> 정보를 선택 합니다.</li> <li><strong>Memory</strong> 정보를 선택 합니다.</li> <li><strong>관리 NIC</strong> 정보를 선택 합니다.</li> <li><strong>관리 NIC IP</strong> 정보를 입력 합니다.</li> <li><strong>스토리지 NIC</strong> 정보를 선택 합니다.</li> <li><strong>스토리지 NIC IP</strong> 정보를 입력 합니다.</li> <li>위 항목을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭 합니다.</li> </ul> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>현재 버전에서 하이퍼바이저는 KVM만 지원합니다.</p> </div> </li> <li> <p>게이트웨이 가상머신 구성 진행 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-create-03.png"} alt={"게이트웨이 가상머신 구성 진행"} /></p> <ul> <li>위 항목들을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭 합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-create-04.png"} alt={"게이트웨이 가상머신 구성 진행1"} /></li> <li>진행 중인 화면입니다.</li> </ul> </li> <li> <p>게이트웨이 가상머신 구성 완료 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-create-05.png"} alt={"게이트웨이 가상머신 구성 완료"} /></p> <ul> <li><strong>확인</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-create-06.png"} alt={"게이트웨이 가상머신 구성 완료1"} /></li> <li>게이트웨이 가상머신이 구성된 화면입니다.</li> </ul> </li> </ol>
+
+## 게이트웨이 가상머신 삭제 {/* #_3 */}
+
+<ol> <li> <p>게이트웨이 가상머신 정지 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-delete-01.png"} alt={"게이트웨이 가상머신 정지"} /></p> <ul> <li>하단 게이트웨이 가상머신의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>게이트웨이 VM 정지</strong> 버튼을 눌러 게이트웨이 가상머신을 정지합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-delete-02.png"} alt={"게이트웨이 가상머신 정지1"} /></li> <li>위 항목들을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-delete-03.png"} alt={"게이트웨이 가상머신 정지2"} /></li> <li>게이트웨이 가상머신이 정지된 화면입니다.</li> </ul> </li> <li> <p>게이트웨이 가상머신 삭제 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-delete-04.png"} alt={"게이트웨이 가상머신 삭제"} /></p> <ul> <li>하단 게이트웨이 가상머신의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>게이트웨이 VM 삭제</strong> 버튼을 눌러 게이트웨이 가상머신을 삭제합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-delete-05.png"} alt={"게이트웨이 가상머신 삭제1"} /></li> <li>위 항목들을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭합니다.</li> </ul> </li> <li> <p>게이트웨이 가상머신 삭제 완료 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-delete-06.png"} alt={"게이트웨이 가상머신 삭제 완료"} /></p> </li> <li>게이트웨이 가상머신이 구성된 화면입니다.</li> </ol>
+
+## 게이트웨이 가상머신 마이그레이션 {/* #_4 */}
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>클라우드 센터 가상머신과 동일한 마이그레이션 기능을 게이트웨이 가상머신에서도 제공합니다.</p> </div>
+
+<ol> <li>게이트웨이 가상머신 마이그레이션 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-migration-01.png"} alt={"게이트웨이 가상머신 마이그레이션"} /><ul> <li>하단 게이트웨이 가상머신의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>마이그레이션</strong> 버튼을 눌러 마이그레이션 구성 준비를 시작합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-migration-02.png"} alt={"게이트웨이 가상머신 마이그레이션1"} /></li> <li>게이트웨이 가상머신을 마이그레이션 할 노드를 선택합니다.</li> <li>위 항목들을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-migration-03.png"} alt={"게이트웨이 가상머신 마이그레이션2"} /></li> <li>게이트웨이 가상머신이 마이그레이션 된 화면입니다.</li> </ul> </li> </ol>
+
+## 게이트웨이 가상머신 클린업 {/* #_5 */}
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>클라우드 센터 가상머신과 동일한 클린업 기능을 게이트웨이 가상머신에서도 제공합니다.</p> </div>
+
+<ol> <li>게이트웨이 가상머신 클린업 <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-cleanup-01.png"} alt={"게이트웨이 가상머신 클린업"} /><ul> <li>하단 게이트웨이 가상머신의 더보기란을 클릭하면 보이는 화면입니다.</li> <li><strong>게이트웨이 VM 클린업</strong> 버튼을 눌러 클린업 준비를 시작합니다. <AdminImage src={"/guide-assets/assets/images/glue-service/install-guide-gateway-cleanup-02.png"} alt={"게이트웨이 가상머신 클린업"} /></li> <li>위 항목들을 입력 및 확인 후에 <strong>실행</strong> 버튼을 클릭합니다.</li> </ul> </li> </ol>

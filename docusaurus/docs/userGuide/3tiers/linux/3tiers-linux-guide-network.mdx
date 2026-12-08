@@ -1,0 +1,52 @@
+---
+title: "네트워크 구성"
+slug: /userGuide/3tiers/linux/3tiers-linux-guide-network
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"네트워크 구성"} product={"레퍼런스 가이드"} anchor={"_1"} section={"레퍼런스 가이드"} />
+
+<p>ABLESTACK Mold를 이용한 <strong>이중화를 통한 고가용성 기능을 제공하는 리눅스 기반의 3계층 구조</strong> 의 <a href={"/latest/userGuide/3tiers/linux/3tiers-linux-guide-prepare/#_4"}>구성 단계</a> 중, 첫 번째 단계인 네트워크 구성에 대한 문서입니다.</p>
+
+<p>논리적으로 분리된 가상 네트워크 환경에서 <strong>이중화를 통한 고가용성 기능을 제공하는 리눅스 기반의 3계층 구조</strong> 의를 구성하기 위해ABLESTACK Mold를 활용하여 VPC와 서브넷을 생성합니다.</p>
+
+### VPC 생성 {/* #vpc */}
+
+<p>VPC (Virtual Private Cloud)는 Mold 사용자의 전용 가상 네트워크이며 Mold에서 다른 가상 네트워크와 논리적으로 분리되어있는 공간입니다. 기존의 물리적 네트워크와 유사하게 사용자가 IP 주소 범위와 VPC 범위를 설정하여 구성합니다. VPC를 생성하기 위해 VPC 오퍼링을 생성한 후, <strong>네트워크 &gt;  VPC</strong> 화면으로 이동하여 <strong>VPC 추가</strong> 버튼을 클릭하여 추가합니다.</p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>VPC 생성 방법</p> <p>VPC 생성에 대한 정보는 <a href={"/latest/administration/mold/network%26traffic-mngt-guide/#_30"}>가상 사설 클라우드 추가</a> 문서를 참고하십시오.</p> </div>
+
+<p>VPC 추가 대화상자에서의 입력 예시는 다음과 같습니다.</p>
+
+<ul> <li>이름: <strong>ablecloud-vpc-01</strong></li> <li>설명: <strong>3tiers-linux 구성을 위한 VPC입니다.</strong></li> <li>Zone: <strong>Zone1</strong></li> <li>CIDR: <strong>192.168.0.0/16</strong></li> <li>네트워크 도메인 : <strong>cs5cloud.internal</strong></li> <li>VPC 오퍼링 : <strong>Default Vpc offering</strong></li> </ul>
+
+### 서브넷 추가 {/* #_2 */}
+
+<p>서브넷(Subnet)은 VPC를 더 작은 단위로 나누는 과정입니다. 서브넷은 VPC보다 더 작은 단위이기때문에 넷마스크가 더 높게되고 아이피범위가 더 작은 값을 갖게됩니다. 서브넷을 추가하기 위해 <strong>네트워크 &gt;  VPC</strong> 화면으로 이동하여 윗 단계에서 생성한 VPC를 선택하고 <strong>새 서브넷 추가</strong> 버튼을 클릭하여 추가합니다.</p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>서브넷 추가 방법</p> <p>서브넷 추가에 대한 정보는 <a href={"/latest/administration/mold/network%26traffic-mngt-guide/#_31"}>서브넷 추가</a> 문서를 참고하십시오.</p> </div>
+
+<p>서브넷 추가 대화상자에서의 입력 예시는 다음과 같습니다.</p>
+
+#### DB 서브넷 추가 {/* #db */}
+
+<p>애플리케이션이 처리하는 정보가 저장 및 관리되는 데이터 계층의 서브넷을 추가합니다.</p>
+
+<ul> <li>이름 : <strong>db</strong></li> <li>네트워크 오퍼링 : <strong>VPC 네트워크에 대한 기본 격리 네트워크오퍼링(내부 LB)</strong></li> <li>게이트웨이 : <strong>192.168.3.1</strong></li> <li>넷 마스크 : <strong>255.255.255.0</strong></li> <li>외부 아이디:  * 디폴트 값으로 생성합니다</li> <li>ACL : <strong>default_allow</strong></li> </ul>
+
+#### WAS 서브넷 추가 {/* #was */}
+
+<p>비즈니스 논리를 처리하는 애플리케이션 계층의 서브넷을 추가합니다.</p>
+
+<ul> <li>이름 : <strong>was</strong></li> <li>네트워크 오퍼링 : <strong>VPC 네트워크에 대한 기본 격리 네트워크오퍼링(내부 LB)</strong></li> <li>게이트웨이 : <strong>192.168.2.1</strong></li> <li>넷 마스크 : <strong>255.255.255.0</strong></li> <li>외부 아이디: * 디폴트 값으로 생성합니다.</li> <li>ACL : <strong>default_allow</strong></li> </ul>
+
+#### WEB 서브넷 추가 {/* #web */}
+
+<p>일반 사용자가 직접 액세스 할 수 있는 프레젠테이션 계층의 서브넷을 추가합니다.</p>
+
+<ul> <li>이름 : <strong>web</strong></li> <li>네트워크 오퍼링 : <strong>VPC 네트워크에 대한 기본 격리 네트워크오퍼링</strong></li> <li>게이트웨이 : <strong>192.168.1.1</strong></li> <li>넷 마스크 : <strong>255.255.255.0</strong></li> <li>외부 아이디: * 디폴트 값으로 생성합니다.</li> <li>ACL : <strong>default_allow</strong></li> </ul>
+
+<p>위 예시대로 생성된 <strong>네트워크</strong> 탭의 정보는 다음 그림과 같습니다. <AdminImage src={"/guide-assets/assets/images/3tier-linux-architecture-nw-01.png"} alt={"네트워크 설정"} /></p>

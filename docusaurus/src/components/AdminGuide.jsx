@@ -1,16 +1,18 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import catalog from '@site/catalog.json';
+import {sections} from '@site/src/sections.mjs';
 import captures from '@site/src/captures.json';
 
-export function AdminGuideIntro({title, product, anchor}) {
+export function AdminGuideIntro({title, product, anchor, section = '관리 가이드'}) {
+  const directory = sections.find(entry => entry.title === section);
   return (
     <header className="guide-hero admin-guide-hero">
       <div className="guide-version">ABLESTACK 4.0 Diplo · {product}</div>
       <h1 id={anchor || undefined}>{title}</h1>
       <div className="guide-actions">
         <a className="guide-button" href="./index.pdf" download>PDF 다운로드 <span aria-hidden="true">↓</span></a>
-        <Link className="guide-directory-link" to="/latest/admin-guide/">관리 가이드 전체 보기 <span aria-hidden="true">→</span></Link>
+        {directory && <Link className="guide-directory-link" to={`/latest${directory.path}`}>{directory.title} 전체 보기 <span aria-hidden="true">→</span></Link>}
       </div>
     </header>
   );
@@ -45,7 +47,7 @@ const directoryDescriptions = {
 };
 
 export function AdminGuideDirectory() {
-  const groups = Object.groupBy(Object.values(catalog.pages), page => page.parents[0].startsWith('ABLESTACK 시스템') ? '시스템 운영' : page.parents[0]);
+  const groups = Object.groupBy(Object.values(catalog.pages).filter(page => page.section === '관리 가이드' && !page.unlisted), page => page.parents[0].startsWith('ABLESTACK 시스템') ? '시스템 운영' : page.parents[0]);
   return (
     <>
       <header className="guide-hero">

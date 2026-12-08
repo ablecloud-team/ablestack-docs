@@ -1,0 +1,114 @@
+---
+title: "문제유형"
+slug: /troubleshooting/troubleshooting
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"문제유형"} product={"지식베이스"} anchor={"_1"} section={"지식베이스"} />
+
+### 2차스토리지 연결이 안되는 현상 {/* #2 */}
+
+<p>[<span>문제유형</span>]</p>
+
+<p><span> 초기 구성 혹은 운영 중 Secondary Storage VM Agent 상태가 "disconnect" 혹은 "Alert" 상태가 되어 2차 스토리지와 관련된 작업에 에러가 있거나 2차 스토리지 용량 표기가 안되는 현상 </span></p>
+
+<p><AdminImage src={"/guide-assets/assets/images/mold_secondarystorage_error.png"} alt={"Mold 대시보드 2차스토리지 오류"} /></p>
+
+<p>ssvm에 접속해서</p>
+
+<p>(접속하는 방법은 웹에서 웹콘솔로 접속하거나 ssvm 이 있는 호스트에 접속해서 virsh console s-oo-oo 로 접속)</p>
+
+<p>tail -f /var/log/cloud.log 를 확인하여 다음과 같은 에러메시지가 나온다면</p>
+
+<p>에러메시지</p>
+
+<div className={"admonition error"}> <p className={"admonition-title"}>Error</p> <p>Unable to start agent: Resource class not found: com.cloud.storage.resource.PremiumSecondaryStorageResource due to: java.lang.ClassNotFoundException: com.cloud.storage.resource.PremiumSecondaryStorageResource </p> </div>
+
+<p>[<span>조치방법</span>]</p>
+
+<p>/var/cache/cloud/cmdline  파일을 vi 편집기로 연 후에</p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>원본 cmdline 파일 내용</p> <p>template=domP type=secstorage host=10.10.1.10 port=8250 name=s-4-VM zone=1 pod=11 guid=s-4-VM workers=5 <span>resource=com.cloud.storage.resource.PremiumSecondaryStoraa geResource</span> instance=SecStorage sslcopy=false role=templateProcessor mtu=1500 ethh 2ip=10.10.1.22 eth2mask=255.255.0.0 gateway=10.10.0.1 public.network.device=eth22 eth0ip=169.254.154.163 eth0mask=255.255.0.0 eth1ip=10.10.1.14 eth1mask=255.255.. 0.0 mgmtcidr=10.10.0.0/16 localgw=10.10.0.1 private.network.device=eth1 internall dns1=10.10.0.1 dns1=8.8.8.8 nfsVersion=nulll</p> </div>
+
+<p>resource 태그값을 수정 <span>resource=com.cloud.storage.resource.PremiumSecondaryStorageResource</span></p>
+
+<p>-&gt; <span>resource=org.apache.cloudstack.storage.resource.NfsSecondaryStorageResource</span></p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>수정된 cmdline 파일 내용</p> <p>template=domP type=secstorage host=10.10.1.10 port=8250 name=s-4-VM zone=1 pod=11 guid=s-4-VM workers=5 <span>resource=org.apache.cloudstack.storage.resource.NfsSecondaryStorageResource</span> instance=SecStorage sslcopy=false role=templateProcessor mtu=1500 ethh 2ip=10.10.1.22 eth2mask=255.255.0.0 gateway=10.10.0.1 public.network.device=eth22 eth0ip=169.254.154.163 eth0mask=255.255.0.0 eth1ip=10.10.1.14 eth1mask=255.255.. 0.0 mgmtcidr=10.10.0.0/16 localgw=10.10.0.1 private.network.device=eth1 internall dns1=10.10.0.1 dns1=8.8.8.8 nfsVersion=nulll</p> </div>
+
+<p>혹은 다음의 스크립트 실행 - 해당부분을 바꿔주는 스크립트 </p>
+
+<div className={"highlight"}><pre><code>{"sed -i 's$resource=com.cloud.storage.resource.PremiumSecondaryStorageResource$resource=org.apache.cloudstack.storage.resource.NfsSecondaryStorageResource$' /var/cache/cloud/cmdline\n"}</code></pre></div>
+
+<p>수정한 후에 에이전트 재실행</p>
+
+<div className={"highlight"}><pre><code>{" systemctl restart cloud\n"}</code></pre></div>
+
+### 디스크 장애(불량)으로 교체하는 방법 {/* #_2 */}
+
+<p>[<span>문제유형]</span></p>
+
+<p><span> 디스크의 하드웨어 장애 혹은 논리적인 장애로 인하여 OSD가 정상적이지 않아 해당 OSD가 down 혹은 out 되고, 재시작이 안되는 현상 </span></p>
+
+<p>[<span>조치방법</span>]</p>
+
+<p>SCVM에 접속하여 다음의 절차를 진행하여 교체</p>
+
+<ol> <li>장애가 발생한 OSD out <div className={"highlight"}><pre><code>{"cehp osd out osd.{osd_id}\n"}</code></pre></div></li> <li>해당 OSD 서비스를 정지 <div className={"highlight"}><pre><code>{"systemctl stop ceph-osd@{osd_id}\n"}</code></pre></div></li> <li> <p>해당 OSD를 포멧 </p><div className={"highlight"}><pre><code>{"ceph-volume lvm zap /dev/{device_id} --destroy\n"}</code></pre></div> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>해당 OSD가 어떤 디바이스인지 알기 위해서는 "ceph-volume lvm list"를 통하여 osd.id의 devices 정보를 확인</p> </div> <p>(osd 정보가 남아있을 경우 다음 4,5 절차 진행)</p> </li> <li> <p>장애가 발생한 OSD를 제거 </p><div className={"highlight"}><pre><code>{"ceph osd rm osd.{osd_id}\n"}</code></pre></div> </li> <li>제거한 OSD를 Crushmap에서 제거 <div className={"highlight"}><pre><code>{"ceph osd crush rm osd.{osd_id}\n"}</code></pre></div></li> <li> <p>제거한 OSD를 Auth에서 제거 </p><div className={"highlight"}><pre><code>{"ceph auth rm osd.{osd_id}\n"}</code></pre></div> <div className={"admonition note"}> <p className={"admonition-title"}>Note</p> <p>디스크를 추가 시에는 해당 초기 구성방법에 따라 Raid에 인식이 되어야 하며 OS 상에서도 인식이 되어야 합니다 경우에 따라서는 호스트 혹은 scvm의 재기동이 필요합니다.</p> </div> </li> <li> <p>추가된 디스크를 OSD로 배포</p> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>7번의 절차는 ceph 계정으로 실행하여야 합니다. "su - ceph "</p> </div> <div className={"highlight"}><pre><code>{"ceph-deploy osd create –-data /dev/{device_id} --bluestore {scvm이름}\n"}</code></pre></div> 해당 작업 중에 다음과 같은 에러가 발생하는 경우에는 <div className={"admonition error"}> <p className={"admonition-title"}>Error</p> <p>[ceph_deploy.osd][DEBUG ] Deploying osd to scvm3 <br /> [ceph_deploy.osd][ERROR ] RuntimeError: config file /etc/ceph/ceph.conf exists with different content; use --overwrite-conf to overwrite <br /> [ceph_deploy][ERROR ] GenericError: Failed to create 1 OSDs</p> </div> <p>"/etc/ceph/ceph.conf" 파일을 ceph 계정 홈 디렉토리(현재작업중인 디렉토리)로 복사(이미 있는경우 덮어쓰기)한 후에 다시 실행 합니다.</p> </li> <li> <p>배포된 OSD를 풀에 추가 </p><div className={"highlight"}><pre><code>{"ceph osd crush move osd.{osd_id} host={host명}\n"}</code></pre></div> <div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>host명은 "ceph osd tree" 의 결과에서 host 항목의 이름입니다</p> </div> </li> <li> <p>OSD에 가중치 할당(구 버전에서만 적용) </p><div className={"highlight"}><pre><code>{"ceph osd crush reweight-subtree {pool-name} 1\n"}</code></pre></div> </li> <li>자동으로 밸런싱이 실행되며 완료 됩니다</li> </ol>
+
+### 기본스토리지 추가 시 RBD RADOS 시크릿 키 에러 발생 시 {/* #rbd-rados */}
+
+<p>[<span>문제유형</span>]</p>
+
+<p><span> 기본스토리지 RBD 프로토콜 형태로 추가 시 RADOS 시크릿 오류로 추가가 되지 않는 현상 </span></p>
+
+<p>[<span>조치방법</span>]</p>
+
+<p>RADOS 시크릿 키에 특수기호(/)가 포함될 경우 오류가 발생하며 이와 같은 경우에는 RADOS 시크릿 키를 새로 생성하여 입력하여야 합니다.</p>
+
+<p>정상적인 시크릿 키 형식(예) : AQAi2gBhhph/HBAAf5MgATyuQPI6KaiBooyXzw== <br /> 오류가 발생하는 시크릿 키 형식(예) : AQAY2gBhk7i<span>/</span>OhAAoEUC5<span>/</span>A9It2P2jQsJcJbMg==</p>
+
+<p>시크릿 키를 새로 생성하는 방법은 다음과 같습니다.</p>
+
+<div className={"admonition note"}> <p className={"admonition-title"}>Note</p> <p>기존에 생성되어 있는 admin 사용자는 수정 및 삭제가 불가능합니다.<br /> 새로운 사용자명으로 시크릿 키를 생성하고 만약 새로 생성된 시크릿 키에서도 특수기호(/)가 포함되어 있다면 해당 사용자명을 삭제 후 다시 생성하시면 됩니다</p> </div>
+
+<ol> <li>glue 관리 콘솔(scvm에 ssh로) 접속 합니다</li> <li>다음의 명령어롤 통하여 시크릿키 생성합니다. <div className={"highlight"}><pre><code>{"ceph auth get-or-create client.사용자명 mon 'allow *' osd 'allow *' mds 'allow *' mgr 'allow *'\n"}</code></pre></div></li> <li>생성된 키를 확인 합니다. <div className={"highlight"}><pre><code>{"[client.ablecube]\n    key = AQDkcBNhsEsFKBAAyuchQ6S+wfXaYk0S1M98vw==\n"}</code></pre></div></li> <li>만일 생성된 키에 특수 문자(/)가 포함이 되어 있으면 다음의 명령어를 통하여 사용자를 삭제한 후 다시 생성합니다. <div className={"highlight"}><pre><code>{"ceph auth del client.사용자명\n"}</code></pre></div></li> <li>생성된 시크릿 키를 복사하여 기본 스토리지 추가 시 사용합니다.</li> <li>기본 스토리지 추가 시 <strong>RADOS 사용자</strong> 항목에는 새로 생성한 사용자를 입력합니다.</li> </ol>
+
+### OSD META 용량이 (near)Full이 발생하는 경우 {/* #osd-meta-nearfull */}
+
+<p>[<span>문제유형</span>]</p>
+
+<p><span> 실제 데이터 사용은 미비하나 META가 비정상적으로 많이 사용되어 OSD의 (near)Full 이 발생하는 현상 </span></p>
+
+<p><AdminImage src={"/guide-assets/assets/images/osdmetafull_error.png"} alt={"osdmetafull_error"} /></p>
+
+<p>[<span>조치방법</span>]</p>
+
+<p>다음의 명령어를 통하여 OSD의 META Data를 정리합니다</p>
+
+<div className={"highlight"}><pre><code>{"ceph tell osd.{osd.id} compact\n"}</code></pre></div>
+
+<p>만일 모든 OSD를 전체 정리가 필요하다면 다음의 명령어를 통하여 한번에 적용합니다.</p>
+
+<div className={"highlight"}><pre><code>{"ceph tell osd.\\* compact\n"}</code></pre></div>
+
+### 스토리지 클러스터 상태가 reclaim 관련 Warn 인 경우 {/* #reclaim-warn */}
+
+<p>[<span>문제유형</span>]</p>
+
+<p><span> 스토리지 클러스터의 상태가 Warn 이고, 메시지가 "mons are allowing insecure global_id reclaim"로 나오는 경우 </span></p>
+
+<p><AdminImage src={"/guide-assets/assets/images/cluster_warn_reclaim.png"} alt={"osdmetafull_error"} /></p>
+
+<p>Ceph 14.2.20 릴리스와 함께 Ceph 인증 프레임워크에서 보안 취약점이 해결되어 클러스터가 패치되면서 경고가 표시되는 현상</p>
+
+<p>[<span>조치방법</span>]</p>
+
+<p>다음의 명령어를 통하여 경고메시지를 예외처리 합니다.</p>
+
+<div className={"highlight"}><pre><code>{"ceph config set mon mon_warn_on_insecure_global_id_reclaim false\nceph config set mon mon_warn_on_insecure_global_id_reclaim_allowed false\n"}</code></pre></div>
+
+<div className={"highlight"}><pre><code>{"ceph config set mon mon_warn_on_insecure_global_id_reclaim true\nceph config set mon mon_warn_on_insecure_global_id_reclaim_allowed true\nceph config set mon auth_allow_insecure_global_id_reclaim false\n"}</code></pre></div>

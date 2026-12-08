@@ -107,7 +107,7 @@ import {AdminGuideIntro, AdminImage, CurrentCapture} from '@site/src/components/
 
 <ul> <li><strong>백업 오퍼링 ID</strong>: 가상머신에 할당하려는 백업 오퍼링을 선택합니다.</li> </ul>
 
-<div className={"admonition info"}> <p className={"admonition-title"}>INFO</p> <ul> <li>글로벌 설정에서 <code>backup.framework.enabled</code> 값을 <code>true</code>로 설정하여 가상머신에 백업 오퍼링 할당 기능을 활성화 할 수 있으며, 사전에 서비스 오퍼링의 백업 오퍼링 메뉴에서 백업 오퍼링 가져오기를 실행해야 합니다.</li> </ul> </div>
+<div className={"admonition info"}> <p className={"admonition-title"}>INFO</p> <ul> <li>글로벌 설정에서 <code>{"backup.framework.enabled"}</code> 값을 <code>{"true"}</code>로 설정하여 가상머신에 백업 오퍼링 할당 기능을 활성화 할 수 있으며, 사전에 서비스 오퍼링의 백업 오퍼링 메뉴에서 백업 오퍼링 가져오기를 실행해야 합니다.</li> </ul> </div>
 
 ## 가상머신에 백업 오퍼링 제거 (가상머신 백업 오퍼링 할당 시 활성화) {/* #_14 */}
 
@@ -139,7 +139,7 @@ import {AdminGuideIntro, AdminImage, CurrentCapture} from '@site/src/components/
 
 <ul> <li>VM이 정지 상태인 경우: VM이 정지된 상태에서는 CPU, 메모리 등 오퍼링 변경을 통해 자유롭게 조정할 수 있습니다. 이 경우, VM의 설정을 변경한 후 다시 시작하면 새로운 리소스 설정이 적용됩니다.</li> <li>VM이 실행 중인 경우: 동적 확장(Dynamic Scaling) 기능을 활용해야 합니다. 글로벌 설정과 컴퓨트 오퍼링에서 기능을 활성화한 후 사용할 수 있습니다. </li> </ul>
 
-<div className={"admonition info"}> <p className={"admonition-title"}>INFO</p> <ul> <li>글로벌 설정에서 <code>enable.dynamic.scale.vm</code> 값을 <code>true</code>로 설정하여 동적 확장 기능을 활성화 할 수 있습니다.</li> <li>실행 중인 VM이 고정 컴퓨팅 오퍼링을 사용하는 경우, KVM 하이퍼바이저를 활용하는 VM은 확장할 수 없습니다.</li> </ul> </div>
+<div className={"admonition info"}> <p className={"admonition-title"}>INFO</p> <ul> <li>글로벌 설정에서 <code>{"enable.dynamic.scale.vm"}</code> 값을 <code>{"true"}</code>로 설정하여 동적 확장 기능을 활성화 할 수 있습니다.</li> <li>실행 중인 VM이 고정 컴퓨팅 오퍼링을 사용하는 경우, KVM 하이퍼바이저를 활용하는 VM은 확장할 수 없습니다.</li> </ul> </div>
 
 <p><AdminImage src={"/guide-assets/assets/images/admin-guide/mold/compute/vm/mold-admin-guide-vm-15-1.png"} alt={"가상머신 확장"} /> <AdminImage src={"/guide-assets/assets/images/admin-guide/mold/compute/vm/mold-admin-guide-vm-15-2.png"} alt={"가상머신 확장"} /></p>
 

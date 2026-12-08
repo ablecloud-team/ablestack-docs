@@ -1,0 +1,50 @@
+---
+title: "Pacemaker 클러스터 구성"
+slug: /userGuide/mold_fence/mold-fence-configuration-pacemaker-cluster
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"Pacemaker 클러스터 구성"} product={"레퍼런스 가이드"} anchor={"pacemaker"} section={"레퍼런스 가이드"} />
+
+<p>pacemaker를 설치하고 고가용성 클러스터를 구성합니다.</p>
+
+### 방화벽 해제 {/* #_1 */}
+
+<p>==== [VM1, VM2 실행]</p>
+
+<div className={"highlight"}><pre><code>{"firewall-cmd --permanent --zone=public --add-port=22/tcp\nfirewall-cmd --permanent --zone=public --add-service=high-availability\nfirewall-cmd --add-service=high-availability\n"}</code></pre></div>
+
+### pacemaker 패키지 설치 {/* #pacemaker_1 */}
+
+<p>==== [VM1, VM2 실행] </p>
+
+<div className={"highlight"}><pre><code>{"dnf -y upgrade\ndnf -y config-manager --set-enabled crb\ndnf -y install epel-release\ndnf -y install https://rpms.remirepo.net/enterprise/remi-release-9.rpm\ndnf --enablerepo=highavailability -y install pacemaker pcs fence-agents-all\n"}</code></pre></div>
+
+### 서비스 시작 및 등록 {/* #_2 */}
+
+<div className={"highlight"}><pre><code>{"systemctl start pcsd\nsystemctl enable pcsd\nsystemctl enable corosync\nsystemctl enable pacemaker\n"}</code></pre></div>
+
+### 클러스터 계정 존재여부 확인 {/* #_3 */}
+
+<div className={"highlight"}><pre><code>{"cat /etc/passwd |grep hacluster\n"}</code></pre></div>
+
+### hosts 파일 변경 {/* #hosts */}
+
+<div className={"highlight"}><pre><code>{"vi /etc/hosts\n"}</code></pre></div>
+
+<div className={"highlight"}><pre><code>{"####Pacemaker Hearbeat IP####\n10.10.254.100 lilo-ha1\n10.10.254.101 lilo-ha2\n"}</code></pre></div>
+
+<div className={"highlight"}><pre><code>{"systemctl restart NetworkManager\n"}</code></pre></div>
+
+### Pacemaker 클러스터 구성 및 시작 {/* #pacemaker_2 */}
+
+<p>==== [VM1 실행] </p>
+
+<div className={"highlight"}><pre><code>{"pcs host auth lilo-ha1 lilo-ha2 -u hacluster -p 비밀번호\npcs cluster setup hacluster --start lilo-ha1 lilo-ha2\n"}</code></pre></div>
+
+<p>==== [VM1, VM2 실행] </p>
+
+<div className={"highlight"}><pre><code>{"systemctl start pacemaker\n"}</code></pre></div>

@@ -1,0 +1,164 @@
+---
+title: "Oracle 데이터베이스 구성"
+slug: /userGuide/oraclerac/oracle-rac-db-setup
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"Oracle 데이터베이스 구성"} product={"레퍼런스 가이드"} anchor={"oracle"} section={"레퍼런스 가이드"} />
+
+<p>Oracle 데이터베이스 소프트웨어 설치 및 데이터베이스를 구성하는 가이드입니다.</p>
+
+<div className={"admonition info"}> <p className={"admonition-title"}>Info</p> <p>가이드에 사용되는 입력값은 예시입니다. 필요시 환경에 맞게 변경 가능합니다.</p> </div>
+
+## 데이터베이스 소프트웨어 구성 {/* #_1 */}
+
+<p>Oracle RAC 데이터베이스 엔진 소프트웨어를 설치합니다.</p>
+
+<div className={"highlight"}><span className={"filename"}>Oracle 설치 폴더 생성 및 권한설정 ( 노드 : 전체 / 계정 : root )</span><pre><code>{"mkdir -p /u02/app/oracle\nmkdir -p /u02/app/oraInventory\nchown -R oracle:dba /u02/app/oracle\nchown -R oracle:dba /u02/app/oraInventory\nchmod -R 775 /u02/app\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>oracle 계정 bash_profile 수정 ( 노드 : node1 / 계정 : oracle )</span><pre><code>{"su – oracle\nvi .bash_profile\n\n(추가)\nexport LANG=C\nexport ORACLE_BASE=/u02/app/oracle\nexport ORACLE_HOME=/u02/app/oracle/product/19.0.0/dbhome_1\nexport ORACLE_SID=ORA191\nexport LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib\nexport NLS_LANG=AMERICAN_AMERICA.AL32UTF8\nexport PATH=$ORACLE_HOME/bin:$PATH\n\nalias oh='cd $ORACLE_HOME'\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>oracle 계정 bash_profile 수정 ( 노드 : node2 / 계정 : oracle )</span><pre><code>{"su – oracle\nvi .bash_profile\n\n(추가)\nexport LANG=C\nexport ORACLE_BASE=/u02/app/oracle\nexport ORACLE_HOME=/u02/app/oracle/product/19.0.0/dbhome_1\nexport ORACLE_SID=ORA192\nexport LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib\nexport NLS_LANG=AMERICAN_AMERICA.AL32UTF8\nexport PATH=$ORACLE_HOME/bin:$PATH\n\nalias oh='cd $ORACLE_HOME'\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>oracle 설치파일 압축 풀기 ( 노드 : node1 / 계정 : oracle )</span><pre><code>{"mkdir -p /u02/app/oracle/product/19.0.0/dbhome_1\ncd /u02/app/oracle/product/19.0.0/dbhome_1\nunzip -q /home/STAGE/LINUX.X64_193000_db_home.zip\n(1번노드에서만 풀면 됨 > 설치시 다른노드에 자동 복사함)\n"}</code></pre></div>
+
+<div className={"highlight"}><span className={"filename"}>oracle 설치 ui 구동 ( 노드 : node1 / 계정 : oracle )</span><pre><code>{"> 윈도우 x-trem으로 접속하여 실행 (mac os 에서는 설치 UI 화면 깨짐 / windows MobaXtrem 사용)\nsu - oracle\n\ncd /u02/app/oracle/product/19.0.0/dbhome_1\n./runInstaller\n"}</code></pre></div>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-1.png"} alt={"db-1"} /></p>
+
+<ul> <li>Set Up Software Only 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-2.png"} alt={"db-2"} /></p>
+
+<ul> <li>Oracle Real Application Clusters database installation 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-3.png"} alt={"db-3"} /></p>
+
+<ul> <li>SSH connectivity 버튼 클릭</li> <li>OS Password : oracle 계정 비밀번호 입력</li> <li>Setup 버튼 클릭</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-4.png"} alt={"db-4"} /></p>
+
+<ul> <li>Enterprise Edition 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-5.png"} alt={"db-5"} /></p>
+
+<ul> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-6.png"} alt={"db-6"} /></p>
+
+<ul> <li>group 을 dba로 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-7.png"} alt={"db-7"} /></p>
+
+<ul> <li>Automatically run configuration scripts 선택</li> <li>Password 입력</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-8.png"} alt={"db-8"} /></p>
+
+<ul> <li>설치 전 체크 테스트 화면</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-9.png"} alt={"db-9"} /></p>
+
+<ul> <li>Ignore 선택</li> <li>Next 버튼 클릭</li> <li>Yes 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-10.png"} alt={"db-10"} /></p>
+
+<ul> <li>Install 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-11.png"} alt={"db-11"} /></p>
+
+<ul> <li>Yes 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-12.png"} alt={"db-12"} /></p>
+
+<ul> <li>Close 버튼 클릭</li> </ul>
+
+<div className={"highlight"}><span className={"filename"}>oracle 데이터베이스 구성 ui 구동 ( 노드 : node1 / 계정 : oracle )</span><pre><code>{"> 윈도우 x-trem으로 접속하여 실행 (mac os 에서는 설치 UI 화면 깨짐 / windows MobaXtrem 사용)\nsu - oracle\n\ndbca\n"}</code></pre></div>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-13.png"} alt={"db-13"} /></p>
+
+<ul> <li>Create a databases 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-14.png"} alt={"db-14"} /></p>
+
+<ul> <li>Advanced configuration 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-15.png"} alt={"db-15"} /></p>
+
+<ul> <li>General Purpose or Transaction Processiong 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-16.png"} alt={"db-16"} /></p>
+
+<ul> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-17.png"} alt={"db-17"} /></p>
+
+<ul> <li>Create as Container database 해제</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-18.png"} alt={"db-18"} /></p>
+
+<ul> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-19.png"} alt={"db-19"} /></p>
+
+<ul> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-20.png"} alt={"db-20"} /></p>
+
+<ul> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-21.png"} alt={"db-21"} /></p>
+
+<ul> <li>Sample schemas 탭 클릭</li> <li>Add sample schemas to the database 선택</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-22.png"} alt={"db-22"} /></p>
+
+<ul> <li>Run Cluster Verification Utility (CVU) checks periodically 해제</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-23.png"} alt={"db-23"} /> 오라클 관리자 계정 비밀번호 입력</p>
+
+<ul> <li>Use the same administrative passwrod for all accounts 선택</li> <li>비밀번호 입력</li> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-24.png"} alt={"db-24"} /></p>
+
+<ul> <li>Next 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-25.png"} alt={"db-25"} /></p>
+
+<ul> <li>설치 전 체크 테스트 화면</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-26.png"} alt={"db-26"} /></p>
+
+<ul> <li>Ignore 선택</li> <li>Next 버튼 클릭</li> <li>Yes 버튼 클릭</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-27.png"} alt={"db-27"} /></p>
+
+<ul> <li>Finish 선택</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-28.png"} alt={"db-28"} /></p>
+
+<ul> <li>설치 진행 화면</li> </ul>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-29.png"} alt={"db-29"} /></p>
+
+<ul> <li>Close 버튼 클릭</li> </ul>
+
+<p>Oracle 데이터베이스 구성 완료</p>
+
+<div className={"highlight"}><span className={"filename"}>Oracle 데이터베이스 구성 확인 ( 노드 : node1 / 계정 : grid )</span><pre><code>{"crsctl stat res -t\n"}</code></pre></div>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-30.png"} alt={"db-30"} /></p>
+
+<ul> <li>ora19.db에 항목에 ol7rac1, ol7rac2 노드의 상태가 ONLINE인지 확인</li> <li>설치 완료</li> </ul>
+
+## RAC 테스트 구성 {/* #rac */}
+
+<p>Oracle RAC 데이터베이스 구성후 테스트는 1번 노드와 2번 노드에서 각각 insert 쿼리를 실행하고 양방향 저장 및 조회가 정상적으로 가능한지 확인</p>
+
+<p><AdminImage src={"/guide-assets/assets/images/oraclerac/oracle-rac-db-setup-31.png"} alt={"db-31"} /></p>
+
+<ol> <li>1번 노드에서 테스트 테이블 member_info 생성</li> <li>1번 노드에서 테이블 데이터 조회, 데이터 없음 확인</li> <li>1번 노드에서 insert 데이터 kim</li> <li>1번 노드에서 데이터 조회, 입력된 kim 데이터 확인</li> <li>2번 노드에서 데이터 조회, 입력된 kim 데이터 확인</li> <li>2번 노드에서 insert 데이터 lee</li> <li>2번 노드에서 데이터 조회, 입력된 kim, lee 데이터 확인</li> <li>1번 노드에서 데이터 조회, 입력된 kim, lee 데이터 확인</li> </ol>
+
+<p>Oracle RAC 구성 완료</p>

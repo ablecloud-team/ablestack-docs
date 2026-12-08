@@ -1,6 +1,7 @@
 import React from 'react';
-import {Redirect} from '@docusaurus/router';
+import {Redirect, useLocation} from '@docusaurus/router';
 
 export default function Home() {
-  return <Redirect to="/latest/admin-guide/" />;
+  const {search, hash} = useLocation();
+  return <Redirect to={`/latest/${search}${hash}`} />;
 }

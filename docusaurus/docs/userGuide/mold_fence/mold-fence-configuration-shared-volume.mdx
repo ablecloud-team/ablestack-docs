@@ -1,0 +1,46 @@
+---
+title: "Shared Volume를 활용한 Mysql 구성"
+slug: /userGuide/mold_fence/mold-fence-configuration-shared-volume
+hide_title: true
+toc_max_heading_level: 3
+---
+
+import {AdminGuideIntro, AdminImage} from '@site/src/components/AdminGuide';
+
+<AdminGuideIntro title={"Shared Volume를 활용한 Mysql 구성"} product={"레퍼런스 가이드"} anchor={"shared-volume-mysql"} section={"레퍼런스 가이드"} />
+
+<p>두 가상머신에 Shared Volume을 LVM으로 구성한 후 Mysql-server를 각각 설치하고 DB의 데이터 경로를 Shared Volumed 경로로 변경합니다.</p>
+
+<p>==== [VM1, VM2 실행] - Mold에서 Shared Disk를 구성합니다. - 볼륨 파티션, 포멧, 마운트를 합니다. </p>
+
+<div className={"highlight"}><pre><code>{"fdisk /dev/sdb\n  => n, 엔터, 엔터, 엔터, 엔터, 엔터, t, 8e, w\n\npvcreate /dev/sdb1\npvdisplay\n\nvgcreate able /dev/sdb1\nvgdisplay\n\nlvcreate -l 100%FREE -n lv_data able\nlvdisplay\n\nmkfs.xfs -f /dev/able/lv_data\n"}</code></pre></div>
+
+#### lvm.conf 설정 {/* #lvmconf */}
+
+<p>==== [VM1, VM2 실행]</p>
+
+<p>LVM-activate를 등록할 때 해당 system_id를 사용하기 때문에 /etc/lvm/lvm.conf 구성 파일에서 system_id_source 구성 옵션을 uname 으로 설정합니다. </p>
+
+<div className={"highlight"}><pre><code>{"vi /etc/lvm/lvm.conf\n"}</code></pre></div>
+
+<div className={"highlight"}><pre><code>{"vgs -o+systemid\n"}</code></pre></div>
+
+### Mysql 설치 및 구성 {/* #mysql */}
+
+<p>==== [VM1, VM2 실행]</p>
+
+#### Mysql를 설치합니다. {/* #mysql_1 */}
+
+<ul> <li>Mysql pcs resource에 의해 mysql이 제어되므로 mysql 서비스는 enable 하지 않습니다. <div className={"highlight"}><pre><code>{"dnf install -y mysql-server\n"}</code></pre></div></li> </ul>
+
+#### mysql을 구성합니다. {/* #mysql_2 */}
+
+<div className={"highlight"}><pre><code>{"mysqld --initialize --datadir=/mnt/share/mysql\nsemanage fcontext -a -t mysqld_db_t \"/mnt/share/mysql(/.*)?\"\nrestorecon -R -v /mnt/share/mysql\nchown -R mysql:mysql /mnt/share/mysql\nchmod -R 750 /mnt/share/mysql\nsystemctl restart mysqld\n"}</code></pre></div>
+
+<div className={"highlight"}><pre><code>{"mysql -uroot -p\nALTER USER 'root'@'localhost' IDENTIFIED BY '비밀번호';\nFLUSH PRIVILEGES;\n"}</code></pre></div>
+
+<p>데이터 폴더를 변경합니다. </p>
+
+<div className={"highlight"}><pre><code>{"vi /etc/my.cnf.d/mysql-server.cnf\n"}</code></pre></div>
+
+<div className={"highlight"}><pre><code>{"[mysqld]\ndatadir=/mnt/share/mysql\nsocket=/mnt/share/mysql/mysql.sock\n\n[client]\nsocket=/mnt/share/mysql/mysql.sock\n"}</code></pre></div>
