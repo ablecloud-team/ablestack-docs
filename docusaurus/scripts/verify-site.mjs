@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile, stat} from 'node:fs/promises';
 import {join} from 'node:path';
+import {parse} from 'parse5';
 import {adminDirectory, adminPages, allPages, catalog, currentPath, directories, legacyPath} from './catalog.mjs';
 import {builtSite, previewOrigin, project} from './guide-paths.mjs';
 import {launchBrowser} from './browser.mjs';
@@ -12,18 +13,39 @@ const noPDF = process.argv.includes('--html-only');
 const adminOnly = process.argv.includes('--admin');
 const pages = adminOnly ? adminPages : allPages;
 
+function inspectArticle(html) {
+  const ids = [];
+  const links = [];
+  let found = false;
+
+  function visit(node, insideArticle = false) {
+    const inside = insideArticle || node.tagName === 'article';
+    if (node.tagName === 'article') found = true;
+    if (inside) {
+      for (const {name, value} of node.attrs ?? []) {
+        if (name === 'id') ids.push(value);
+        if (node.tagName === 'a' && name === 'href') links.push(value);
+      }
+    }
+    for (const child of node.childNodes ?? []) visit(child, inside);
+  }
+
+  visit(parse(html));
+  return {found, ids, links};
+}
+
 async function checkPage({path, anchors}) {
   const [primary, alias] = await Promise.all([fetch(url(currentPath(path))), fetch(url(legacyPath(path)))]);
   assert.equal(primary.status, 200, currentPath(path));
   assert.equal(alias.status, 200, legacyPath(path));
   const html = await primary.text();
-  const article = html.match(/<article\b[\s\S]+?<\/article>/)?.[0];
-  assert.ok(article && article.includes('index.pdf'), `${path}: rendered article or PDF link missing`);
-  const ids = [...article.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+  assert.doesNotMatch(html, /powerflex/i, path);
+  const article = inspectArticle(html);
+  assert.ok(article.found && article.links.some(href => href.includes('index.pdf')), `${path}: rendered article or PDF link missing`);
+  const {ids} = article;
   for (const anchor of anchors) assert.equal(ids.filter(id => id === anchor).length, 1, `${path}#${anchor}`);
   assert.ok((await alias.text()).includes(`location.replace(${JSON.stringify(url(currentPath(path)).pathname)} + location.search + location.hash)`), `${path}: alias drops path or fragment`);
-  if (noPDF) return;
-  for (const base of [currentPath(path), legacyPath(path)]) {
+  for (const base of noPDF ? [] : [currentPath(path), legacyPath(path)]) {
     const pdf = await fetch(url(`${base}index.pdf`), {headers: {Range: 'bytes=0-4'}});
     assert.ok(pdf.ok && pdf.headers.get('content-type')?.includes('application/pdf'), `${base}index.pdf HTTP ${pdf.status}`);
     const contents = pdf.body.getReader();
@@ -31,14 +53,60 @@ async function checkPage({path, anchors}) {
     await contents.cancel();
     assert.equal(Buffer.from(value ?? []).subarray(0, 5).toString(), '%PDF-', `${base}index.pdf`);
   }
+  return article;
 }
 
-for (let start = 0; start < pages.length; start += 12) await Promise.all(pages.slice(start, start + 12).map(checkPage));
+const articles = new Map();
+for (let start = 0; start < pages.length; start += 12) {
+  const group = pages.slice(start, start + 12);
+  const results = await Promise.all(group.map(checkPage));
+  group.forEach(({path}, index) => articles.set(currentPath(path), results[index]));
+}
 console.log(`${pages.length * 2} HTTP routes · ${pages.reduce((sum, page) => sum + page.anchors.length, 0)} existing anchors${noPDF ? '' : ` · ${pages.length * 2} PDF URLs`}`);
 for (const asset of catalog.assets) await stat(join(builtSite, asset.startsWith('downloads/') ? asset : `guide-assets/${asset}`));
 for (const asset of catalog.externalAssets) await stat(join(builtSite, asset));
 for (const capture of Object.values(captures)) await stat(join(builtSite, 'img', 'admin-captures', capture.file));
 console.log(`${catalog.assets.length} original assets · ${Object.keys(captures).length} recaptured guides`);
+
+if (!adminOnly) {
+  for (const path of directories.map(currentPath)) {
+    articles.set(path, inspectArticle(await readFile(join(builtSite, path, 'index.html'), 'utf8')));
+  }
+  const failures = [];
+  const verifiedFiles = new Map();
+  let count = 0;
+  for (const [path, {links}] of articles) {
+    for (const href of links) {
+      const target = new URL(href, url(path));
+      if (target.origin !== url('/').origin) continue;
+      const pathname = decodeURIComponent(target.pathname);
+      const route = pathname === '/' ? '/latest/' : pathname.replace(/^\/4\.0 Diplo(?=\/)/, '/latest').replace(/\/index\.html$/, '/');
+      const article = articles.get(route.endsWith('/') ? route : `${route}/`);
+      count++;
+      if (article) {
+        if (target.hash && !article.ids.includes(decodeURIComponent(target.hash.slice(1)))) {
+          failures.push(`${path} -> ${href} (missing anchor)`);
+        }
+        continue;
+      }
+      if (noPDF && pathname.endsWith('/index.pdf') && articles.has(route.slice(0, -'index.pdf'.length))) continue;
+      if (!verifiedFiles.has(pathname)) {
+        verifiedFiles.set(pathname, stat(join(builtSite, pathname)).then(file => file.isFile(), () => false));
+      }
+      if (!await verifiedFiles.get(pathname)) failures.push(`${path} -> ${href} (missing target)`);
+    }
+  }
+  assert.equal(failures.length, 0, failures.slice(0, 20).join('\n'));
+  console.log(`${count} internal article links and their destination anchors checked`);
+
+  for (const path of ['/architecture/book-of-powerflex/', ...['cube', 'glue', 'mold', 'overview', 'pfmp', 'wall'].map(product => `/getting-started/install-guide-powerflex-${product}/`)]) {
+    for (const prefix of [currentPath(path), legacyPath(path)]) {
+      for (const retired of [prefix, `${prefix}index.pdf`]) {
+        assert.equal((await fetch(url(retired))).status, 404, retired);
+      }
+    }
+  }
+}
 
 const browser = await launchBrowser();
 try {
@@ -93,6 +161,14 @@ try {
     await hit.waitFor({state: 'visible', timeout: 8000});
     assert.match(await hit.getAttribute('href'), /^\/latest\//);
     await hit.click();
+    await dialog.waitFor({state: 'hidden'});
+  }
+  if (!adminOnly) {
+    await page.getByRole('button', {name: '문서 검색', exact: true}).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('searchbox').fill('"PowerFlex"');
+    await dialog.getByText('검색 결과가 없습니다.', {exact: true}).waitFor();
+    await dialog.getByRole('button', {name: '검색 닫기'}).click();
     await dialog.waitFor({state: 'hidden'});
   }
   await page.setViewportSize({width: 390, height: 844});

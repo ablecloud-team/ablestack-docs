@@ -1,0 +1,8 @@
+**
+!docker/
+!docker/nginx/
+!docker/nginx/Dockerfile
+!docker/nginx/default.conf
+!docusaurus/
+!docusaurus/build/
+!docusaurus/build/**

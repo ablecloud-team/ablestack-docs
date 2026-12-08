@@ -1,0 +1,56 @@
+name: Deploy Docusaurus to production
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Verify the build and preview the server sync without writing files
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ablestack-docs-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'ablecloud-team/ablestack-docs' && github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/docusaurus-build.yml
+    with:
+      production: true
+
+  deploy:
+    needs: build
+    if: github.repository == 'ablecloud-team/ablestack-docs' && github.ref == 'refs/heads/master'
+    runs-on:
+      group: docs-production-deploy
+      labels: docs-deploy
+    environment: docs-production
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Download the verified site from this run
+        uses: actions/download-artifact@v8
+        with:
+          name: diplo-production-site
+          path: ${{ runner.temp }}/docs-payload
+      - name: Verify the deployment helper
+        working-directory: ${{ runner.temp }}/docs-payload
+        env:
+          EXPECTED_HELPER_SHA256: ${{ needs.build.outputs.helper_sha256 }}
+        run: printf '%s  deploy_docs_internal.py\n' "$EXPECTED_HELPER_SHA256" | sha256sum --check --strict
+      - name: Sync to Nginx over the existing management runner
+        working-directory: ${{ runner.temp }}/docs-payload
+        env:
+          SSHPASS: ${{ secrets.DOCS_DEPLOY_PASSWORD }}
+          DOCS_DEPLOY_HOST: ${{ vars.DOCS_DEPLOY_HOST }}
+          DOCS_DEPLOY_HOST_KEY: ${{ vars.DOCS_DEPLOY_HOST_KEY }}
+          DOCS_DEPLOY_VM_UUID: ${{ vars.DOCS_DEPLOY_VM_UUID }}
+          DOCS_DEPLOY_DRY_RUN: ${{ inputs.dry_run }}
+          EXPECTED_SITE_SHA256: ${{ needs.build.outputs.site_sha256 }}
+        run: python3 deploy_docs_internal.py docs-site.tar.gz

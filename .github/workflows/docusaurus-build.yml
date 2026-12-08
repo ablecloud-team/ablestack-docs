@@ -1,0 +1,105 @@
+name: Build and verify Docusaurus
+
+on:
+  workflow_call:
+    inputs:
+      production:
+        type: boolean
+        default: false
+    outputs:
+      site_sha256:
+        value: ${{ jobs.build.outputs.site_sha256 }}
+      helper_sha256:
+        value: ${{ jobs.build.outputs.helper_sha256 }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and validate Diplo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      site_sha256: ${{ steps.package.outputs.site_sha256 }}
+      helper_sha256: ${{ steps.package.outputs.helper_sha256 }}
+    defaults:
+      run:
+        working-directory: docusaurus
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: docusaurus/package-lock.json
+      - name: Install dependencies
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+      - name: Build the static site and Korean search index
+        env:
+          DOCS_BUILD_TARGET: ${{ inputs.production && 'production' || 'preview' }}
+          DOCS_RELEASE_COMMIT: ${{ github.sha }}
+        run: npm run build
+      - name: Export PDFs and verify URLs, links, anchors, search and downloads
+        shell: bash
+        run: |
+          npm run serve -- --port 4317 > "$RUNNER_TEMP/diplo-preview.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          if ! curl --silent --show-error --fail --retry 12 --retry-all-errors --retry-delay 1 http://127.0.0.1:4317/latest/ > /dev/null; then
+            cat "$RUNNER_TEMP/diplo-preview.log"
+            exit 1
+          fi
+          npm run pdf
+          npm run verify:site | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check PDF structure and Korean text
+        shell: bash
+        run: |
+          find build/latest -name index.pdf -print0 | while IFS= read -r -d '' pdf; do
+            pdfinfo "$pdf" | awk -v pdf="$pdf" '/^Pages:/ && $2 > 0 {ok = 1} END {if (!ok) {print pdf > "/dev/stderr"; exit 1}}'
+          done
+          sample=build/latest/admin-guide/mold/quick-guide-mold/index.pdf
+          pdftotext "$sample" "$RUNNER_TEMP/mold-quick-guide.txt"
+          grep -F '퀵 가이드' "$RUNNER_TEMP/mold-quick-guide.txt"
+      - name: Smoke-test the static site with Nginx
+        shell: bash
+        run: |
+          container=$(docker run -d -p 127.0.0.1:8080:80 \
+            --mount "type=bind,src=$PWD/build,dst=/usr/share/nginx/html,readonly" \
+            --mount "type=bind,src=$GITHUB_WORKSPACE/docker/nginx/default.conf,dst=/etc/nginx/conf.d/default.conf,readonly" \
+            nginx:1.30-alpine)
+          trap 'docker rm -f "$container" > /dev/null' EXIT
+          curl --silent --show-error --fail --retry 8 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/latest/ -o /dev/null
+          curl --silent --show-error --fail http://127.0.0.1:8080/4.0%20Diplo/ -o /dev/null
+          curl --silent --show-error --fail http://127.0.0.1:8080/pagefind/pagefind.js -o /dev/null
+          curl --silent --show-error --fail --range 0-4 http://127.0.0.1:8080/latest/index.pdf -o "$RUNNER_TEMP/pdf-header"
+          grep -Fx '%PDF-' "$RUNNER_TEMP/pdf-header"
+      - name: Test the internal deployment helper
+        run: python3 -m unittest discover -s ../tests -v
+      - name: Package the verified site
+        id: package
+        env:
+          PRODUCTION: ${{ inputs.production }}
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/diplo-site"
+          tar --use-compress-program='gzip -1' -cf "$RUNNER_TEMP/diplo-site/docs-site.tar.gz" -C build .
+          if [[ "$PRODUCTION" == 'true' ]]; then
+            cp ../scripts/deploy_docs_internal.py "$RUNNER_TEMP/diplo-site/"
+            cd "$RUNNER_TEMP/diplo-site"
+            echo "site_sha256=$(sha256sum docs-site.tar.gz | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+            echo "helper_sha256=$(sha256sum deploy_docs_internal.py | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload the verified site
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.production && 'diplo-production-site' || 'diplo-preview-site' }}
+          path: ${{ runner.temp }}/diplo-site
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1

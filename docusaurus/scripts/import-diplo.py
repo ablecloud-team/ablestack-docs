@@ -21,11 +21,28 @@ EXTERNAL_IMAGES = {
 TAGS = set('a br center code dd details div dl dt em h1 h2 h3 h4 h5 h6 hr img li ol p pre span strong summary sup table tbody td th thead tr ul'.split())
 
 
+def retired(route):
+    return 'powerflex' in route.casefold()
+
+
+def active_navigation(items):
+    active = []
+    for item in items:
+        if 'items' in item:
+            children = active_navigation(item['items'])
+            if children:
+                active.append({**item, 'items': children})
+        elif not retired(item['path']):
+            active.append(item)
+    return active
+
+
 def quote_js(value):
     return json.dumps(value, ensure_ascii=False)
 
 
 def text(value):
+    value = (value or '').replace('Dell의 PowerFlex, ', '')
     clean = re.sub(r'\s+', ' ', value or '') if '\n' in (value or '') else value or ''
     return entities.escape(clean, quote=False).replace('{', '&#123;').replace('}', '&#125;')
 
@@ -66,6 +83,8 @@ class Article:
         if url.netloc != 'docs.ablecloud.io':
             return absolute
         path = route_component(url.path)
+        if path == '/assets/images/install-powerflex-ipmi-timezone.png':
+            path = '/assets/images/install-ipmi-timezone.png'
         if path.startswith(('/assets/', '/downloads/')) and (ROOT.parent/'docs'/path.lstrip('/')).is_file():
             return self.asset_url(path.lstrip('/'))
         route = '/'.join(component.strip() for component in path.removesuffix('index.pdf').split('/')).rstrip('/') + '/'
@@ -111,6 +130,8 @@ class Article:
         kind = tag(el)
         classes = set((el.get('class') or '').split())
         if not kind or kind in ('style', 'script', 'svg') or classes.intersection({'headerlink', 'md-content__button', 'twemoji'}):
+            return ''
+        if kind == 'li' and el.text_content().strip() == 'Dell PowerFlex':
             return ''
         if 'tabbed-set' in classes:
             return self.tabs(el)
@@ -197,10 +218,11 @@ class Article:
 
 def process(input_dir, destination):
     source = json.loads((input_dir/'navigation.json').read_text())
-    known = {item['path'] for item in source['pages']}
+    pages = [item for item in source['pages'] if not retired(item['path'])]
+    known = {item['path'] for item in pages}
     assets = set()
     entries = {}
-    for item in source['pages']:
+    for item in pages:
         path = item['path']
         filename = Path(path.strip('/') + '.html' if path != '/' else 'index.html')
         root, = html.parse(str(input_dir/'pages'/filename)).xpath('//article')
@@ -217,7 +239,8 @@ def process(input_dir, destination):
             target = destination/'docs'/(source_id + '.mdx')
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(Article(path, known, assets).convert(root, title, h1, item), encoding='utf8')
-    data = {'sections': source['sections'], 'pages': entries, 'assets': sorted(assets), 'externalAssets': list(EXTERNAL_IMAGES.values())}
+    sections = {name: active_navigation(items) for name, items in source['sections'].items()}
+    data = {'sections': sections, 'pages': entries, 'assets': sorted(assets), 'externalAssets': list(EXTERNAL_IMAGES.values())}
     (destination/'catalog.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
     print(f'{len(entries)} articles, {sum(len(item["anchors"]) for item in entries.values())} legacy anchors, {len(assets)} source assets')
 

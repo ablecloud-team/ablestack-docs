@@ -1,5 +1,5 @@
 import {constants} from 'node:fs';
-import {copyFile, mkdir, stat} from 'node:fs/promises';
+import {copyFile, link, mkdir, rm, stat} from 'node:fs/promises';
 import {dirname, join} from 'node:path';
 import {launchBrowser} from './browser.mjs';
 import {allPages, catalog, currentPath, legacyPath} from './catalog.mjs';
@@ -59,7 +59,9 @@ async function exportGuide(page, route) {
     footerTemplate: '<div style="width:100%;padding:0 14mm;box-sizing:border-box;font:9px Arial;color:#52617a;text-align:right">ABLESTACK 4.0 Diplo &nbsp;·&nbsp; <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
     timeout: 90000,
   });
-  await copyFile(published, join(builtSite, legacyPath(route), 'index.pdf'), constants.COPYFILE_FICLONE);
+  const alias = join(builtSite, legacyPath(route), 'index.pdf');
+  await rm(alias, {force: true});
+  await link(published, alias);
   const standalone = join(output, `${route.slice(1, -1) || 'index'}.pdf`);
   await mkdir(dirname(standalone), {recursive: true});
   await copyFile(published, standalone, constants.COPYFILE_FICLONE);
