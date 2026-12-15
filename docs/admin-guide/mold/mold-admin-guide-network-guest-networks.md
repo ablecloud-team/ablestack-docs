@@ -51,6 +51,23 @@ L2 Network는 물리적인 네트워크에서 Layer 2 (데이터 링크 계층) 
     * **VLAN/VNI:** VLAN/VNI를 입력합니다.
     * **확인** 버튼을 클릭하여 L2 네트워크를 생성합니다.
 
+### L2(with Config) 생성
+L2 Network(with Config) 는 가상머신 생성시 userdata를 입력하는 가상 네트워크입니다. 공유 파일 시스템 등을 사용시 필요합니다.
+
+1. L2 네트워크 생성 정보 입력
+    ![L2 네트워크 생성1](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-l2-withconfig.png){ .imgCenter .imgBorder }
+
+    * **이름:** 이름을 입력합니다.
+    * **설명:** 설명을 입력합니다.
+    * **Zone:** Zone을 선택합니다.
+    * **소유자 유형:** 소유자 유형을 선택합니다.
+        * 계정, 프로젝트중 선택
+    * **도메인:** 도메인을 선택합니다.
+    * **계정:** 계정을 선택합니다.
+    * **네트워크 오퍼링:** 네트워크 오퍼링을 선택합니다.
+    * **VLAN/VNI:** VLAN/VNI를 입력합니다.
+    * **확인** 버튼을 클릭하여 L2 네트워크를 생성합니다.
+
 ### shared 생성
 Shared Network는 여러 사용자와 VM이 동일한 VLAN을 공유하는 네트워크 유형입니다. 이를 통해 여러 사용자가 동일한 네트워크 자원을 효율적으로 공유하며, 관리자는 네트워크 설정을 더 유연하게 관리할 수 있습니다.
 
