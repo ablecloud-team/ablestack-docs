@@ -2,7 +2,7 @@
   <img class="cover-art off-glb" src="/assets/images/europa-cloud-ai-portrait.webp" alt="">
   <section>
     <img class="cover-logo off-glb" src="/assets/images/white-logo-ablestack.png" alt="ABLESTACK">
-    <div class="cover-version">{{ config.extra.release.version }}</div>
+    <div class="cover-version">{{ page.meta.release_version | default(config.extra.release.version) }}</div>
   </section>
   <div class="cover-brand">{{ config.site_name }}</div>
 </div>

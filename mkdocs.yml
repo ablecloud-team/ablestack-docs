@@ -235,6 +235,11 @@ nav:
       - Link · VNF와 보안그룹: architecture/book-of-link.md
       - Over · DR, FT, 백업: architecture/book-of-over.md
       - Silo · 오브젝트 스토리지와 SharedFS: architecture/book-of-silo.md
+  - 릴리즈 노트:
+    - 4.10 Europa 주요 변경 사항: releaseNote/release-europa.md
+    - 4.0 Diplo 전체 기능: releaseNote/release-diplo.md
+    - Cerato: releaseNote/release-cerato.md
+    - Bronto: releaseNote/release-note.md
   - 시작하기:
     - ABLESTACK HCI 설치 가이드:
       - 설치전 준비사항: getting-started/getting-started-overview.md
@@ -581,8 +586,5 @@ nav:
       - 학과별 도메인 분리 방안: userGuide/using-domain/using-domain-guide.md
     - ABLESTACK VM IP 변경 가이드: userGuide/change-ip/ablestack-vm-change-ip-guide.md
     - NAS 백업 구성 가이드: userGuide/nas-backup/nas-backup-guide.md
-  - 릴리즈노트 :
-    - Cerato : releaseNote/release-cerato.md
-    - Bronto : releaseNote/release-note.md
   - 지식베이스 :
     - 문제해결사례 : troubleshooting/troubleshooting.md
