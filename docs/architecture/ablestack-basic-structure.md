@@ -14,15 +14,15 @@ ABLESTACK은 다양한 기술을 적용해서 상용 서버에 적용하기 위�
 
 ABLESTACK VM은 외장 스토리지를 사용하기 때문에 소프트웨어 정의 스토리지 구성요소인 Glue는 사용되지 않으며 다음의 그림은 ABLESTACK VM 플랫폼의 전체적인 구조를 보여줍니다.
 
-<center>
-![ablestack-platform-architecture](../assets/images/ablestack-vm-platform-architecture.png)
-</center>
+<p align="center">
+<img src="../../assets/images/ablestack-vm-platform-architecture.png" alt="ablestack-vm-platform-architecture">
+</p>
 
 ABLESTACK HCI는 내장된 디스크를 이용해 스토리지를 구성하고 읿반적으로 전통적인 외장 스토리지는 사용하지 않기 때문에 소프트웨어 정의 스토리지인 Glue를 사용합니다. 다음의 그림은 ABLESTACK HCI 플랫폼의 전체적인 구조를 보여줍니다.
 
-<center>
-![ablestack-platform-architecture](../assets/images/ablestack-platform-architecture.png)
-</center>
+<p align="center">
+<img src="../../assets/images/ablestack-hci-platform-architecture.png" alt="ablestack-platform-architecture">
+</p>
 
 각각의 구성요소의 주요 내용과 특징은 다음과 같습니다.
 
