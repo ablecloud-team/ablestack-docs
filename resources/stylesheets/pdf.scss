@@ -2,12 +2,17 @@
   --width: 21cm;
   --margin: 1.20cm;
   --height: 29.7cm;
-  --offset: calc(var(--margin) * 2);
 }
 
 @page {
   size: A4;
   margin: 1.20cm;
+
+  @top-center {
+    font-size: 9pt;
+    color: #657185;
+    content: string(brand) " — " string(title);
+  }
 
   @bottom-center {
     content: "Page " counter(page) " of " counter(pages);
@@ -22,40 +27,100 @@ summary::after {
   display: none;
 }
 
-.front-cover {
-  margin: var(--margin);
-  height: calc(var(--height) - var(--offset));
-  page-break-after: always;
-  border: 1px solid #fff;
-  position: relative;
+@page :first {
+  margin: 0;
+  @top-center { content: none; }
+  @bottom-center { content: none; }
+}
 
-  img {
+@page last {
+  margin: 0;
+  @top-center { content: none; }
+  @bottom-center { content: none; }
+}
+
+.docs-cover {
+  width: var(--width);
+  height: var(--height);
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background: #03112b;
+
+  .cover-art {
     position: absolute;
-    bottom: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
-    image-rendering: optimizeQuality;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 24%;
   }
 
-  > section {
-    color: #fff;
-    padding: 0.635cm;
-    max-width: 10.25cm;
-    word-wrap: break-word;
-    margin-top: calc(var(--height) / 2 - var(--offset) - 2cm);
-    font-size: 13pt;
+  .cover-logo {
+    width: 6.5cm;
+    display: block;
+  }
 
-    > .title {
-      font-size: 26pt;
-      font-weight: 500;
-      line-height: 1.1;
-      color: #fff;
-    }
+  section {
+    position: absolute;
+    left: 1.65cm;
+    right: 1.65cm;
+    top: 56%;
+  }
+
+  .cover-version {
+    color: #8be5ff;
+    font-size: 17pt;
+    font-weight: 600;
+  }
+
+  .cover-brand {
+    position: absolute;
+    bottom: 1.5cm;
+    left: 1.65cm;
+    right: 1.65cm;
+    border-top: 1px solid rgba(255, 255, 255, .35);
+    padding-top: .35cm;
+    font-size: 11pt;
+    string-set: brand content(text);
+  }
+}
+
+.front-cover {
+  break-after: page;
+
+  .cover-logo {
+    position: absolute;
+    top: 1cm;
+    left: 1.55cm;
+  }
+
+  .cover-title {
+    margin-top: .4cm;
+    font-size: 32pt;
+    font-weight: 700;
+    line-height: 1.3;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    string-set: title content(text);
+  }
+}
+
+.back-cover {
+  page: last;
+  text-align: center;
+
+  .cover-logo {
+    margin: 0 auto .3cm;
   }
 }
 
 h1, h2, h3 {
   string-set: chapter content();
+}
+
+.pdf-new-page {
+  break-before: page;
 }
 
 body {

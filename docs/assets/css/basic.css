@@ -108,12 +108,21 @@ article ul ul ul {
     }
 
     .docs-home h1 {
-        margin: 0 0 .3em;
+        width: fit-content;
+        margin: 0 0 .15em;
         color: white;
         font-size: clamp(3rem, 6.3vw, 4.4rem);
         font-weight: 700;
-        line-height: 1.08;
+        line-height: .75;
         letter-spacing: -.045em;
+    }
+
+    /* 원본 로고의 투명 여백을 제외한 너비가 기존 제목의 약 70%가 된다. */
+    @media (forced-colors: none) {
+        .docs-home h1 {
+            color: transparent;
+            background: url("../images/white-logo-ablestack.png") left center / 72% auto no-repeat;
+        }
     }
 
     .docs-home h1 .headerlink {
@@ -193,10 +202,20 @@ article ul ul ul {
 
     .docs-home h1 {
         font-size: clamp(2rem, 12vw, 3.6rem);
+        margin-inline: auto;
+        background-position: center;
     }
 
     .home-actions, .docs-home .release-info {
         justify-content: center;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .md-footer-meta__inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
     }
 }
 

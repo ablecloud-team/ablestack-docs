@@ -117,10 +117,20 @@ extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/ablecloud-team
+      name: ABLECLOUD GitHub
+    - icon: material/home
+      link: https://www.ablecloud.io
+      name: 에이블클라우드 홈페이지
+    - icon: material/newspaper-variant-outline
+      link: https://blog.ablecloud.io
+      name: 에이블클라우드 블로그
+    - icon: material/forum
+      link: https://community.ablecloud.io
+      name: 에이블클라우드 포럼
   version:
     provider: mike
   release:
-    version: !ENV [DOCS_RELEASE_VERSION, "local"]
+    version: !ENV [DOCS_RELEASE_VERSION, "4.10 Europa"]
     id: !ENV [DOCS_RELEASE_ID, "local"]
     built_at: !ENV [DOCS_RELEASE_BUILT_AT, "local build"]
     commit: !ENV [DOCS_RELEASE_COMMIT, "local"]

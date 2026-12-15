@@ -80,10 +80,10 @@ mkdocs build
 
 운영 사이트는 `mike`를 사용해 문서 버전과 alias를 관리합니다. 루트 `index.html`은 기본 alias로 redirect하고, `versions.json`과 버전별 디렉터리는 `mike`가 생성합니다.
 
-예를 들어 `4.0 Diplo` 버전을 `latest` alias로 배포하려면 다음과 같은 형태를 사용합니다.
+예를 들어 `4.10 Europa` 버전을 `latest` alias로 배포하려면 다음과 같은 형태를 사용합니다.
 
 ```bash
-MKDOCS_EXPORTER_PDF=true mike deploy --update-aliases "4.0 Diplo" latest
+MKDOCS_EXPORTER_PDF=true mike deploy --update-aliases "4.10 Europa" latest
 mike set-default latest
 ```
 
@@ -111,15 +111,15 @@ mike set-default latest
 
 `codex/**` 브랜치에서는 운영 반영을 수행하지 않습니다. 이 모드에서는 `mike` 산출물을 로컬 브랜치로 생성해 Docker 이미지까지 검증하고, 운영 서버 SSH/rsync 단계는 건너뜁니다. 기능 브랜치에서 workflow 자체를 먼저 안전하게 확인하기 위한 모드입니다.
 
-PR이 병합되어 `master` 브랜치에 push되면 자동 release mode가 적용됩니다. 이때 `mike.version`은 `.github/docs-deploy.yml`의 `mike.version` 값(`4.0 Diplo`)을 그대로 사용합니다. 따라서 상단 버전 선택기와 운영 서버 버전 디렉터리는 날짜/시간이 붙지 않은 `4.0 Diplo` 기준으로 유지되고, 같은 version이 이미 있으면 새 빌드 결과로 덮어씁니다.
+PR이 병합되어 `master` 브랜치에 push되면 자동 release mode가 적용됩니다. 이때 `mike.version`은 `.github/docs-deploy.yml`의 `mike.version` 값(`4.10 Europa`)을 그대로 사용합니다. 따라서 상단 버전 선택기와 운영 서버 버전 디렉터리는 날짜/시간이 붙지 않은 `4.10 Europa` 기준으로 유지되고, 같은 version이 이미 있으면 새 빌드 결과로 덮어씁니다.
 
-날짜/시간이 필요한 릴리즈 식별자는 `mike.version`과 분리해 `release.id`로 생성합니다. 예를 들어 2026년 7월 7일 14시 30분 15초에 병합된 경우 다음 release id가 생성됩니다.
+날짜/시간이 필요한 릴리즈 식별자는 `mike.version`과 분리해 `release.id`로 생성합니다. 예를 들어 2026년 12월 15일 14시 30분 15초에 병합된 경우 다음 release id가 생성됩니다.
 
 ```text
-4.0-Diplo-20260707-143015
+4.10-Europa-20261215-143015
 ```
 
-자동 release mode에서는 `4.0 Diplo` version을 `latest` alias로 배포하고 `latest`를 기본 alias로 설정합니다. 기존 날짜형 release version 디렉터리는 배포 payload에서 제거하므로 운영 서버에 `4.0-Diplo-YYYYMMDD-HHmmss` 디렉터리가 계속 누적되지 않습니다. 또한 `release.dry_run: false` 설정을 사용하므로 `DOCS_DEPLOY_PASSWORD` Secret이 준비되어 있으면 운영 nginx 서버까지 자동 동기화합니다.
+자동 release mode에서는 `4.10 Europa` version을 `latest` alias로 배포하고 `latest`를 기본 alias로 설정합니다. 기존 날짜형 release version 디렉터리는 배포 payload에서 제거하므로 운영 서버에 `4.0-Diplo-YYYYMMDD-HHmmss` 디렉터리가 계속 누적되지 않습니다. 또한 `release.dry_run: false` 설정을 사용하므로 `DOCS_DEPLOY_PASSWORD` Secret이 준비되어 있으면 운영 nginx 서버까지 자동 동기화합니다.
 
 release version, release id, 빌드 일시, commit 정보는 workflow에서 `DOCS_RELEASE_VERSION`, `DOCS_RELEASE_ID`, `DOCS_RELEASE_BUILT_AT`, `DOCS_RELEASE_COMMIT` 환경변수로 MkDocs에 전달됩니다. `mkdocs.yml`은 이 값을 `extra.release`로 주입합니다. 시작 페이지(`docs/index.md`)에는 날짜형 release id 대신 version, 빌드 일시, commit만 표시하고, release id는 이미지/artifact 식별에 사용합니다.
 
@@ -145,7 +145,7 @@ release version, release id, 빌드 일시, commit 정보는 workflow에서 `DOC
 
 ```yaml
 mike:
-  version: "4.0 Diplo"
+  version: "4.10 Europa"
   aliases:
     - latest
   default: latest
@@ -158,7 +158,7 @@ build:
 release:
   enabled_on_master: true
   timezone: Asia/Seoul
-  version_prefix: 4.0-Diplo
+  version_prefix: 4.10-Europa
   timestamp_format: "%Y%m%d-%H%M%S"
   prune_version_pattern: "^4\\.0-Diplo-[0-9]{8}-[0-9]{6}$"
   github_release: true
@@ -189,7 +189,7 @@ verify:
 
 GitHub Actions는 `mike`로 생성한 `gh-pages` 산출물을 그대로 포함하는 nginx Docker 이미지를 함께 생성합니다. 이 이미지는 Python, MkDocs, `mike` 없이 컨테이너 실행만으로 문서 사이트를 제공합니다.
 
-이미지 산출물 기본값은 `.github/docs-deploy.yml`의 `image` 섹션에서 관리합니다. 기본 이미지 이름은 `ablestack-docs-nginx`이며, release mode에서는 `release.id` 값을 Docker tag로 변환한 태그와 `latest` 태그를 함께 생성합니다. 예를 들어 자동 release id `4.0-Diplo-20260707-143015`는 같은 이름의 Docker tag로 사용됩니다. GitHub Actions 환경에서는 commit 추적을 위해 `sha-<short-sha>` tag도 함께 생성합니다.
+이미지 산출물 기본값은 `.github/docs-deploy.yml`의 `image` 섹션에서 관리합니다. 기본 이미지 이름은 `ablestack-docs-nginx`이며, release mode에서는 `release.id` 값을 Docker tag로 변환한 태그와 `latest` 태그를 함께 생성합니다. 예를 들어 자동 release id `4.10-Europa-20261215-143015`는 같은 이름의 Docker tag로 사용됩니다. GitHub Actions 환경에서는 commit 추적을 위해 `sha-<short-sha>` tag도 함께 생성합니다.
 
 컨테이너 이미지는 `docker/nginx/Dockerfile`과 `docker/nginx/default.conf`를 사용합니다. 이미지에는 `mike` 산출물 전체가 `/usr/share/nginx/html/`로 복사되며, `latest` alias는 컨테이너 안에서 바로 서비스되도록 실제 디렉터리로 풀어 복사합니다.
 
@@ -202,7 +202,7 @@ workflow는 이미지를 만든 뒤 컨테이너를 직접 실행해서 다음 �
 검증이 끝나면 `docker save | gzip`으로 air-gapped 전달용 tar.gz를 만들고 GitHub Actions artifact로 업로드합니다. artifact 이름은 기본적으로 다음 형태입니다.
 
 ```text
-ablestack-docs-nginx-4.0-Diplo-20260707-143015.tar.gz
+ablestack-docs-nginx-4.10-Europa-20261215-143015.tar.gz
 ```
 
 `master` 브랜치 자동 release mode에서는 운영 서버 배포와 HTTP 검증이 성공한 뒤 같은 release id로 GitHub Release도 생성합니다. Release에는 nginx 이미지 tar.gz가 asset으로 첨부되므로, GitHub Actions artifact 보존 기간과 별개로 Releases 화면에서 air-gapped 전달용 이미지를 받을 수 있습니다. 같은 release id로 workflow를 재실행하는 경우에는 release notes를 갱신하고 asset을 덮어씁니다.
@@ -210,19 +210,19 @@ ablestack-docs-nginx-4.0-Diplo-20260707-143015.tar.gz
 GitHub Actions 화면에서 artifact를 다운로드하면 zip 파일로 내려받아질 수 있습니다. 이 경우 먼저 압축을 풀어 내부의 tar.gz 파일을 꺼냅니다.
 
 ```bash
-unzip ablestack-docs-nginx-4.0-Diplo-20260707-143015.tar.gz.zip
+unzip ablestack-docs-nginx-4.10-Europa-20261215-143015.tar.gz.zip
 ```
 
 폐쇄망 환경에서는 tar.gz 파일을 옮긴 뒤 다음과 같이 이미지를 로드하고 실행합니다.
 
 ```bash
-docker load -i ablestack-docs-nginx-4.0-Diplo-20260707-143015.tar.gz
+docker load -i ablestack-docs-nginx-4.10-Europa-20261215-143015.tar.gz
 
 docker run -d \
   --name ablestack-docs \
   --restart unless-stopped \
   -p 8090:80 \
-  ablestack-docs-nginx:4.0-Diplo-20260707-143015
+  ablestack-docs-nginx:4.10-Europa-20261215-143015
 ```
 
 컨테이너 실행 후에는 다음 명령으로 기본 페이지와 최신 버전 PDF를 확인합니다.
@@ -237,17 +237,18 @@ curl -fI http://127.0.0.1:8090/latest/index.pdf
 
 운영 nginx 서버의 문서 루트는 `/usr/share/nginx/html/`입니다. 이 디렉터리는 `mike` 산출물 전용으로 관리합니다.
 
-대표 구조는 다음과 같습니다.
+4.10 Europa 배포 후의 예시 구조는 다음과 같습니다.
 
 ```text
 /usr/share/nginx/html/
 ├── index.html
 ├── versions.json
-├── latest -> 4.0 Diplo
+├── latest -> 4.10 Europa
 ├── 1.0 Allo/
 ├── 2.0 Bronto/
 ├── 3.0 Cerato/
-└── 4.0 Diplo/
+├── 4.0 Diplo/
+└── 4.10 Europa/
 ```
 
 `site/` 디렉터리만 직접 복사하면 버전 목록, 기본 alias, PDF 링크, 과거 버전 유지 구조가 깨질 수 있습니다. 운영 반영은 GitHub Actions에서 생성한 `mike` 산출물을 기준으로 수행합니다.
