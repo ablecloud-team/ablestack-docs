@@ -147,6 +147,7 @@ extra_css:
 
 extra_javascript:
   - assets/javascripts/architecture.js
+  - assets/javascripts/scrollbars.js
 
 # Extensions
 markdown_extensions:

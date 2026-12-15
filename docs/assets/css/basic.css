@@ -66,6 +66,53 @@ img[src*="/images/architecture/europa/"] {
     }
 }
 
+/* 각 스크롤 영역의 색을 따로 지정해 상위 영역의 스크롤 상태가 전파되지 않게 한다. */
+@media screen and (forced-colors: none) {
+    .docs-scrollbars,
+    .docs-scrollbars * {
+        --docs-scroll-thumb: transparent;
+    }
+
+    [data-docs-scrolling] {
+        --docs-scroll-thumb: #7d8da5;
+    }
+
+    /* Material의 마우스 오버·포커스 색상보다 실제 스크롤 상태를 우선한다. */
+    @supports selector(::-webkit-scrollbar) {
+        .docs-scrollbars,
+        .docs-scrollbars * {
+            scrollbar-color: auto !important;
+            scrollbar-width: auto !important;
+        }
+
+        .docs-scrollbars ::-webkit-scrollbar,
+        .docs-scrollbars::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+            background: transparent;
+        }
+
+        .docs-scrollbars ::-webkit-scrollbar-thumb,
+        .docs-scrollbars::-webkit-scrollbar-thumb {
+            background-color: var(--docs-scroll-thumb) !important;
+            border-radius: 4px;
+        }
+
+        .docs-scrollbars ::-webkit-scrollbar-corner,
+        .docs-scrollbars::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+        .docs-scrollbars,
+        .docs-scrollbars * {
+            scrollbar-color: var(--docs-scroll-thumb) transparent !important;
+            scrollbar-width: thin !important;
+        }
+    }
+}
+
 .md-typeset img.architecture-figure,
 .md-typeset:has(.architecture-figure, .release-note) table:not([class]) {
     width: 75%;
