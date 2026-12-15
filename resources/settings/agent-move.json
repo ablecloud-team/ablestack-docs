@@ -28,44 +28,62 @@
   {
     "key": "vddk.lib.dir",
     "name": "VDDK 라이브러리 경로",
-    "description": "VMware 디스크를 읽는 데 사용할 VDDK 설치 위치입니다.",
+    "description": "VMware 디스크를 virt-v2v로 변환할 때 사용할 VDDK 경로입니다. lib64/libvixDiskLib.so가 없거나 경로가 비어 있으면 설치 위치를 자동 탐색합니다. 유효한 경로가 없으면 이 방식의 변환을 시작할 수 없습니다.",
     "type": "String",
     "default": "미지정",
-    "allowed": "라이브러리 디렉터리",
+    "allowed": "VDDK 설치 디렉터리",
     "path": "/etc/cloudstack/agent/agent.properties",
     "source": "agent/src/main/java/com/cloud/agent/properties/AgentProperties.java",
-    "dynamic": null,
-    "apply": "사용하는 기능의 작업 경로에 따라 달라집니다. 즉시 반영을 전제하지 마세요.",
+    "dynamic": false,
+    "apply": "파일은 mold-agent.service 초기화 시 읽습니다. 별도의 변환 명령에 공백이 아닌 값이 있으면 그 작업은 명령값을 우선합니다. 독립 v2k 도구의 옵션과 구분하세요.",
     "initial": "기본 파일에서 미설정",
-    "change": "추가"
+    "change": "추가",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L1618-L1632",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtConvertInstanceCommandWrapper.java#L302-L304",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtConvertInstanceCommandWrapper.java#L107-L110"
+    ]
   },
   {
     "key": "vddk.thumbprint",
     "name": "원본 인증서 지문",
-    "description": "연결 대상의 인증서와 대조할 지문입니다.",
+    "description": "VMware 변환 대상 서버의 인증서 지문입니다. 명령과 파일 모두에 값이 없으면 vCenter에서 지문을 조회합니다.",
     "type": "String",
     "default": "미지정",
-    "allowed": "인증서 지문",
+    "allowed": "인증서 지문 또는 미지정",
     "path": "/etc/cloudstack/agent/agent.properties",
     "source": "agent/src/main/java/com/cloud/agent/properties/AgentProperties.java",
-    "dynamic": null,
-    "apply": "사용하는 기능의 작업 경로에 따라 달라집니다. 즉시 반영을 전제하지 마세요.",
+    "dynamic": false,
+    "apply": "파일은 mold-agent.service 초기화 시 읽습니다. 별도의 변환 명령에 공백이 아닌 값이 있으면 그 작업은 명령값을 우선합니다. 독립 v2k 도구의 옵션과 구분하세요.",
     "initial": "기본 파일에서 미설정",
-    "change": "추가"
+    "change": "추가",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L1639-L1640",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtConvertInstanceCommandWrapper.java#L302-L304",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtConvertInstanceCommandWrapper.java#L349-L355"
+    ]
   },
   {
     "key": "vddk.transports",
     "name": "VDDK 전송 방식",
-    "description": "원본 VMware 환경과 이관 호스트가 공통으로 지원하는 전송 방식을 지정합니다.",
+    "description": "VDDK 변환에 사용할 전송 방식입니다. 전송 방식을 명시하는 경우 원본 환경과 변환 호스트가 모두 지원해야 합니다.",
     "type": "String",
     "default": "미지정",
-    "allowed": "VDDK 전송 방식 목록",
+    "allowed": "VDDK 전송 방식 목록(예: nbd:nbdssl)",
     "path": "/etc/cloudstack/agent/agent.properties",
     "source": "agent/src/main/java/com/cloud/agent/properties/AgentProperties.java",
-    "dynamic": null,
-    "apply": "사용하는 기능의 작업 경로에 따라 달라집니다. 즉시 반영을 전제하지 마세요.",
+    "dynamic": false,
+    "apply": "파일은 mold-agent.service 초기화 시 읽습니다. 별도의 변환 명령에 공백이 아닌 값이 있으면 그 작업은 명령값을 우선합니다. 독립 v2k 도구의 옵션과 구분하세요.",
     "initial": "기본 파일에서 미설정",
-    "change": "추가"
+    "change": "추가",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L1637-L1638",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtConvertInstanceCommandWrapper.java#L302-L304",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtConvertInstanceCommandWrapper.java#L114-L118"
+    ]
   },
   {
     "key": "virtv2v.verbose.enabled",
@@ -131,15 +149,20 @@
   {
     "key": "vm.migrate.wait",
     "name": "VM 이동 완료 대기",
-    "description": "호스트가 VM 이동 완료를 기다리는 한도입니다. 1 미만이면 별도 제한을 두지 않습니다. 관리 서버의 migratewait도 확인합니다.",
+    "description": "KVM 호스트에서 라이브 마이그레이션 완료를 기다리는 한도입니다. 양수일 때만 대기 시간을 비교합니다.",
     "type": "Integer",
     "default": "-1",
-    "allowed": "정수(초)",
+    "allowed": "정수(초) · 0 이하이면 에이전트의 이 시간 제한 해제",
     "path": "/etc/cloudstack/agent/agent.properties",
     "source": "agent/src/main/java/com/cloud/agent/properties/AgentProperties.java",
-    "dynamic": null,
+    "dynamic": true,
     "initial": "기본 파일에서 미설정",
-    "note": "Mold에서 전달된 값이 파일에 기록될 수 있습니다. 변경 후 파일을 다시 확인하세요.",
-    "apply": "파일 변경은 에이전트 초기화 시, 관리 서버에서 전달한 migratewait는 호스트 구성 갱신 시"
+    "apply": "파일만 바꾸면 mold-agent.service 재시작이 필요합니다. Mold에서 호스트 구성 명령으로 migratewait를 전달하면 파일과 메모리 값이 함께 갱신됩니다. 다음 이동부터 사용하며 이미 대기 중인 작업은 원래 값을 유지합니다.",
+    "mode": "mixed",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L1881",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L2123-L2142",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtMigrateCommandWrapper.java#L272-L297"
+    ]
   }
 ]

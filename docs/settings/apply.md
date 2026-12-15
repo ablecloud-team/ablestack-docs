@@ -51,4 +51,35 @@
 
 로그 설정은 `monitorInterval`이 활성화된 경우 파일 변경을 주기적으로 확인합니다. 진단이 끝나면 원래 로그 수준으로 복구하고, 새 로그에 민감한 값이 남지 않았는지 확인합니다.
 
+## 같은 키를 서로 다른 시점에 읽는 경우 { #timing }
+
+설정 변경의 성공 여부는 그 값을 사용한 작업에서 확인해야 합니다. 예를 들어 직접 연결 에이전트의 조회 건수를 늘리면 다음 스캔에서 더 많은 호스트를 가져올 수 있지만, 관리 서버가 이미 만든 작업 풀의 크기는 그대로입니다.
+
+| 설정 | 재시작 없이 바뀌는 동작 | 별도 조치가 필요한 동작 |
+| --- | --- | --- |
+| [direct.agent.load.size](host.md#cfg-direct.agent.load.size) | 다음 클러스터 스캔의 조회 한도 | 작업 풀은 관리 서버 재시작 |
+| [vm.migrate.wait](agent-move.md#cfg-vm.migrate.wait) | Mold에서 호스트 구성 갱신 후 시작한 이동 | 파일만 수정했다면 에이전트 재시작 |
+| [incremental.snapshot.timeout](agent-storage.md#cfg-incremental.snapshot.timeout) | 다음 스냅샷 변환 명령 | 저장소 처리기의 대기 한도는 에이전트 재시작 |
+
+### 백업 작업이 설정을 읽는 순서
+
+NetBackup은 백업 정책 파일, 복원 감시 파일과 복원 알림 파일을 따로 사용합니다. 복원 파일을 검색할 경로를 바꾸려면 [감시기의 NETBACKUP_STAGING_ROOT](agent-netbackup.md#cfg-NETBACKUP_STAGING_ROOT-watcher)를 확인하세요. 복원 알림의 같은 이름 항목은 프로그램이 읽지 않습니다. 다음 감시 실행 후 실제로 선택한 작업 ID와 대상 경로를 비교합니다.
+
+Veeam은 작업별 파일을 다시 읽지만 감시 서비스가 명시적으로 전달하는 옵션이 우선하는 항목도 있습니다. [감시 시간](agent-veeam.md#cfg-VEEAM_RESTORE_WATCH_WINDOW_MIN)은 파일에서 읽어 명령에 넘기고, [Mold 통지](agent-veeam.md#cfg-RESTORE_WATCH_TRIGGER_MOLD)는 기본 서비스가 호출할 때 활성화합니다. 이미 처리한 복원 세션을 재시험하려고 감시 이력을 제거하지 마세요.
+
+## 호스트의 QEMU 도구 설정 { #qemu-tools }
+
+작업을 Mold에서 시작했다면 해당 요청이 어느 호스트에서 실행되는지 먼저 확인합니다. 호스트에 로그인한 셸의 환경과 이미 실행 중인 에이전트의 환경은 다릅니다. 대상 호스트에 설치된 도구가 아래 옵션을 지원하는지 확인한 뒤, 연동 화면에 있는 값은 Mold에서 관리합니다.
+
+| 도구 | 어디에서 지정하나요? | 무엇을 확인하나요? |
+| --- | --- | --- |
+| [v2k](v2k.md) | VMware 이관 화면 또는 이관 호스트의 `ablestack_v2k` | 호환 프로필, 초기 복사와 최종 전환 구간, 원본 종료 정책 |
+| [n2k](n2k.md) | Nutanix 이관 화면 또는 이관 호스트의 `ablestack_n2k` | Prism API, 스냅샷 읽기 경로, 이전 실행의 작업 명세 |
+| [hangctl](hangctl.md) | 호스트의 `/etc/ablestack/ablestack-vm-hangctl.conf`와 VM별 정책 | 다음 점검의 관측 시간, 모의 실행 여부, 자동 복구 조건 |
+| [ftctl](ftctl.md) | 호스트의 `/etc/ablestack/ablestack-vm-ftctl.conf`, 클러스터 정의와 VM 프로필 | 새 명령의 유효 설정, 기존 보호 작업과 상주 DR 계획의 상태 |
+
+예를 들어 Mold를 통한 일반 이관에서는 원본 종료 방식으로 guest를 전달합니다. 명령을 직접 실행할 때의 기본값만 보고 수동 종료를 예상하면 전환 시점이 달라질 수 있습니다. [VMware 이관](v2k.md#cfg-shutdown)과 [Nutanix 이관](n2k.md#cfg-shutdown)의 작업별 인자를 확인하고, 두 번째 단계에서는 원본의 마지막 변경분과 대상 VM 기동 결과를 대조하세요.
+
+hangctl과 ftctl의 공통 파일은 셸에서 읽습니다. 관리자만 변경할 수 있도록 권한을 보호합니다. ftctl에서 이미 복제 중인 계획의 동시 작업 수를 조정할 때는 [전체 복제 상한](ftctl-dr.md#cfg-FTCTL_DR_FULL_SEED_MAX_CONCURRENT)과 계획별 한도를 함께 확인합니다. 복제 중인 작업이 끝나고 계획을 새 프로세스로 시작한 다음 실제 동시 실행 수가 두 한도 중 작은 값을 따르는지 점검합니다.
+
 [설정 찾기](index.md) · [순차 유지보수](../architecture/rolling-maintenance.md)

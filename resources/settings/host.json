@@ -56,17 +56,23 @@
   {
     "key": "direct.agent.load.size",
     "name": "한 차례에 연결할 직접 에이전트 수",
-    "description": "직접 연결 에이전트를 한 차례에 가져올 때 처리할 최대 수입니다. 에이전트 작업자 풀 크기에도 사용합니다.",
+    "description": "직접 연결 에이전트를 가져올 때 클러스터의 한 번당 조회 한도와 관리 서버의 AgentTaskPool 스레드 수에 함께 쓰입니다.",
     "type": "Integer",
     "default": "16",
-    "allowed": "정수",
+    "allowed": "양의 정수(스레드 풀 크기 및 스캔 건수)",
     "scope": [
       "Global"
     ],
-    "dynamic": null,
+    "dynamic": true,
     "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/ClusteredAgentManagerImpl.java",
-    "note": "AgentManagerImpl은 시작 시 읽고 ClusteredAgentManagerImpl은 동적으로 읽습니다. 현재 관리 서버가 표시하는 적용 시점을 확인하세요.",
-    "apply": "등록한 에이전트 관리자 구현에 따라 다름"
+    "apply": "클러스터의 다음 직접 연결 스캔은 새 한도를 읽습니다. 이미 만들어진 작업 풀 크기는 해당 관리 서버의 mold.service를 다시 시작해야 바뀝니다.",
+    "mode": "mixed",
+    "readers": [
+      "engine/orchestration/src/main/java/com/cloud/agent/manager/ClusteredAgentManagerImpl.java#L217-L222",
+      "engine/orchestration/src/main/java/com/cloud/agent/manager/AgentManagerImpl.java#L275-L277",
+      "framework/config/src/main/java/org/apache/cloudstack/framework/config/ConfigKey.java#L399-L413"
+    ],
+    "apiMetadata": false
   },
   {
     "key": "direct.agent.pool.size",

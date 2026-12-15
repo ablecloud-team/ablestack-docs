@@ -1,0 +1,598 @@
+[
+  {
+    "key": "FTCTL_POLICY",
+    "name": "정책 이름",
+    "description": "기본 파일에는 있으나 이 값을 바꿔 VM별 보호 모드를 전환할 수 없습니다. VM 프로필의 MODE를 확인합니다.",
+    "type": "문자열",
+    "default": "default",
+    "allowed": "문자열",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "ignored",
+    "apply": "이 리비전의 실행 경로에서 별도의 사용 지점을 찾지 못했습니다. 파일 값을 바꿔도 동작 변경을 기대하지 마세요.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L5",
+      "bin/ablestack_vm_ftctl.sh#L874"
+    ]
+  },
+  {
+    "key": "FTCTL_DRY_RUN",
+    "name": "모의 실행",
+    "description": "지원하는 작업에서 변경을 실행하지 않고 점검합니다. 명령행 처리 뒤 설정 파일을 다시 읽으므로 최종 실행 모드를 반드시 확인합니다.",
+    "type": "플래그",
+    "default": "0",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L6",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/config.sh#L192"
+    ]
+  },
+  {
+    "key": "FTCTL_RUN_DIR",
+    "name": "실행 디렉터리",
+    "description": "런타임 상태와 잠금 파일의 기준 경로입니다.",
+    "type": "문자열",
+    "default": "/run/ablestack-vm-ftctl",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L8",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L125"
+    ]
+  },
+  {
+    "key": "FTCTL_LOG_DIR",
+    "name": "로그 디렉터리",
+    "description": "작업별 로그와 기본 이벤트 기록을 보관할 기준 위치입니다.",
+    "type": "문자열",
+    "default": "/var/log/ablestack-vm-ftctl",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L9",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/dr_runtime.sh#L3830"
+    ]
+  },
+  {
+    "key": "FTCTL_EVENTS_LOG",
+    "name": "이벤트 기록 위치",
+    "description": "상태 전환과 제어 작업의 이력을 기록하는 파일입니다.",
+    "type": "문자열",
+    "default": "/var/log/ablestack-vm-ftctl/events.log",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L10",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/events.sh#L27"
+    ]
+  },
+  {
+    "key": "FTCTL_LOCK_FILE",
+    "name": "실행 잠금 경로",
+    "description": "동시 작업을 조정하는 잠금 파일입니다. 보호 작업 도중에 변경하지 마세요.",
+    "type": "문자열",
+    "default": "/run/ablestack-vm-ftctl/lock",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L11",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/libvirt_wrap.sh#L79"
+    ]
+  },
+  {
+    "key": "FTCTL_STATE_DIR",
+    "name": "상태 디렉터리",
+    "description": "보호 대상과 진행 중인 작업의 상태를 읽고 저장합니다.",
+    "type": "문자열",
+    "default": "/run/ablestack-vm-ftctl/state",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L12",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/orchestrator.sh#L676"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_DIR",
+    "name": "VM별 프로필 위치",
+    "description": "보호할 VM 이름에 해당하는 .conf 파일을 찾습니다.",
+    "type": "문자열",
+    "default": "/etc/ablestack/ftctl.d",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L13",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/orchestrator.sh#L665"
+    ]
+  },
+  {
+    "key": "FTCTL_DEFAULT_PRIMARY_URI",
+    "name": "기본 주 호스트 연결",
+    "description": "VM별 설정에 주 호스트가 지정되지 않은 경우 사용할 libvirt 연결입니다.",
+    "type": "문자열",
+    "default": "qemu:///system",
+    "allowed": "libvirt URI",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L15",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/libvirt_wrap.sh#L230"
+    ]
+  },
+  {
+    "key": "FTCTL_DEFAULT_PEER_URI",
+    "name": "기본 상대 호스트 연결",
+    "description": "VM별 보조 연결이 없을 때 사용할 주소입니다. 예시의 peer를 실제 상대 호스트와 대조합니다.",
+    "type": "문자열",
+    "default": "qemu+ssh://peer/system",
+    "allowed": "libvirt URI",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L16",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/profile.sh#L74"
+    ]
+  },
+  {
+    "key": "FTCTL_HEALTH_INTERVAL_SEC",
+    "name": "상태 검사 간격",
+    "description": "보호 대상의 상태를 반복 확인하는 간격입니다.",
+    "type": "정수",
+    "default": "2",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L18",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/inventory.sh#L25"
+    ]
+  },
+  {
+    "key": "FTCTL_FAILOVER_CONFIRM_SEC",
+    "name": "장애 전환 확인 시간",
+    "description": "선언된 값을 바꿔도 현재 자동 전환 대기 시간을 직접 제어하지 않습니다.",
+    "type": "정수",
+    "default": "4",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "ignored",
+    "apply": "이 리비전의 실행 경로에서 별도의 사용 지점을 찾지 못했습니다. 파일 값을 바꿔도 동작 변경을 기대하지 마세요.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L19",
+      "bin/ablestack_vm_ftctl.sh#L874"
+    ]
+  },
+  {
+    "key": "FTCTL_FENCING_TIMEOUT_SEC",
+    "name": "펜싱 응답 제한 시간",
+    "description": "이중 기록을 방지하기 위해 원본 호스트의 격리 결과를 기다리는 한도입니다.",
+    "type": "정수",
+    "default": "15",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L20",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/fencing.sh#L95"
+    ]
+  },
+  {
+    "key": "FTCTL_FENCING_SSH_USER",
+    "name": "펜싱 SSH 계정",
+    "description": "프로필에 별도 계정을 지정하지 않았을 때 사용할 호스트 관리 계정입니다.",
+    "type": "문자열",
+    "default": "root",
+    "allowed": "계정 이름",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L21",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/profile.sh#L90"
+    ]
+  },
+  {
+    "key": "FTCTL_SSH_PASSWORD",
+    "name": "SSH 인증 정보",
+    "description": "호스트 간 SSH 연동에 사용합니다. 승인된 인증 정보 관리 절차를 따릅니다.",
+    "type": "문자열",
+    "default": "미지정 · 비밀값은 별도 관리",
+    "allowed": "비밀값",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L22",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L1600"
+    ]
+  },
+  {
+    "key": "FTCTL_FENCING_IPMI_USER",
+    "name": "기본 IPMI 계정",
+    "description": "VM별 호스트 격리 설정이 참조하는 관리 계정입니다.",
+    "type": "문자열",
+    "default": "root",
+    "allowed": "계정 이름",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L23",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/profile.sh#L101"
+    ]
+  },
+  {
+    "key": "FTCTL_FENCING_IPMI_PASSWORD",
+    "name": "기본 IPMI 인증 정보",
+    "description": "호스트 격리에 필요한 인증 정보입니다. 호스트별 프로필에 지정한 값을 먼저 확인합니다.",
+    "type": "문자열",
+    "default": "미지정 · 비밀값은 별도 관리",
+    "allowed": "비밀값",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L24",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/profile.sh#L102"
+    ]
+  },
+  {
+    "key": "FTCTL_FENCING_IPMI_INTERFACE",
+    "name": "IPMI 인터페이스",
+    "description": "관리 장치에 연결할 IPMI 전송 방식입니다.",
+    "type": "문자열",
+    "default": "lanplus",
+    "allowed": "지원하는 IPMI 인터페이스",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L25",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/profile.sh#L103"
+    ]
+  },
+  {
+    "key": "FTCTL_TRANSIENT_NET_GRACE_SEC",
+    "name": "일시적인 통신 손실 허용 시간",
+    "description": "복제 경로가 잠시 끊긴 경우 재동기화를 검토할 시간입니다. 프로필의 TRANSPORT_TOLERANCE_SEC 기본값으로 사용합니다.",
+    "type": "정수",
+    "default": "3",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L28",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/orchestrator.sh#L46"
+    ]
+  },
+  {
+    "key": "FTCTL_MAX_REARM_ATTEMPTS",
+    "name": "보호 재연결 시도 수",
+    "description": "보호 관계를 다시 구성할 때 시도할 수 있는 횟수입니다.",
+    "type": "정수",
+    "default": "5",
+    "allowed": "정수(회)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L29",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/orchestrator.sh#L49"
+    ]
+  },
+  {
+    "key": "FTCTL_REARM_BACKOFF_SEC",
+    "name": "재연결 대기 시간",
+    "description": "보호 재연결을 다시 시도하기 전의 대기 시간입니다.",
+    "type": "정수",
+    "default": "2",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L30",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/orchestrator.sh#L53"
+    ]
+  },
+  {
+    "key": "FTCTL_XML_BACKUP_DIR",
+    "name": "도메인 XML 백업 위치",
+    "description": "보호 상태를 변경하기 전 VM의 기존 도메인 정의를 보관합니다.",
+    "type": "문자열",
+    "default": "/var/lib/ablestack-vm-ftctl/xml",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L39",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "bin/ablestack_vm_ftctl.sh#L1382"
+    ]
+  },
+  {
+    "key": "FTCTL_STANDBY_VERIFY_TIMEOUT_SEC",
+    "name": "대기 VM 확인 제한 시간",
+    "description": "대기 VM 상태가 준비되는지 확인할 때의 한도입니다.",
+    "type": "정수",
+    "default": "20",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L40",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/verify.sh#L27"
+    ]
+  },
+  {
+    "key": "FTCTL_CLUSTER_CONFIG",
+    "name": "클러스터 파일 경로",
+    "description": "호스트의 클러스터 이름과 로컬 식별자를 읽을 파일입니다.",
+    "type": "문자열",
+    "default": "/etc/ablestack/ablestack-vm-ftctl-cluster.conf",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "lib/ftctl/config.sh",
+    "readers": [
+      "lib/ftctl/config.sh#L30",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/cluster.sh#L29"
+    ]
+  },
+  {
+    "key": "FTCTL_CLUSTER_DIR",
+    "name": "클러스터 정보 디렉터리",
+    "description": "클러스터별 호스트 정의를 찾는 기준 디렉터리입니다.",
+    "type": "문자열",
+    "default": "/etc/ablestack/ftctl-cluster.d",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "lib/ftctl/config.sh",
+    "readers": [
+      "lib/ftctl/config.sh#L215-L217"
+    ]
+  },
+  {
+    "key": "FTCTL_CLUSTER_HOSTS_DIR",
+    "name": "호스트 정의 디렉터리",
+    "description": "호스트 식별자별 .conf 파일을 읽습니다.",
+    "type": "문자열",
+    "default": "/etc/ablestack/ftctl-cluster.d/hosts",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "lib/ftctl/config.sh",
+    "readers": [
+      "lib/ftctl/config.sh#L32",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/cluster.sh#L34"
+    ]
+  },
+  {
+    "key": "FTCTL_FAILBACK_DISK_MAP",
+    "name": "원위치 복귀 디스크 매핑",
+    "description": "프로필에 별도 복귀 매핑이 없으면 원본 경로를 기준으로 사용합니다.",
+    "type": "문자열",
+    "default": "source",
+    "allowed": "source 또는 지원하는 매핑",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "lib/ftctl/config.sh",
+    "readers": [
+      "lib/ftctl/config.sh#L45",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/profile.sh#L107"
+    ]
+  },
+  {
+    "key": "FTCTL_FAILBACK_FINALIZE_TIMEOUT_SEC",
+    "name": "복귀 마무리 대기",
+    "description": "원래 호스트로 돌아가는 작업의 마무리 제한 시간입니다.",
+    "type": "정수",
+    "default": "1800",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "lib/ftctl/config.sh",
+    "readers": [
+      "lib/ftctl/config.sh#L46",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L3652"
+    ]
+  },
+  {
+    "key": "FTCTL_FAILBACK_REPROTECT_TIMEOUT_SEC",
+    "name": "복귀 후 재보호 대기",
+    "description": "원위치 복귀 뒤 보호 관계를 다시 맺는 대기 시간입니다.",
+    "type": "정수",
+    "default": "600",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "lib/ftctl/config.sh",
+    "readers": [
+      "lib/ftctl/config.sh#L47",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/failover.sh#L286"
+    ]
+  },
+  {
+    "key": "FTCTL_UNPROTECT_RELEASE_TIMEOUT_SEC",
+    "name": "보호 해제 대기",
+    "description": "보호 관계를 풀고 관련 자원을 반환할 때의 대기 시간입니다.",
+    "type": "정수",
+    "default": "180",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "lib/ftctl/config.sh",
+    "readers": [
+      "lib/ftctl/config.sh#L48",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/state.sh#L232"
+    ]
+  }
+]

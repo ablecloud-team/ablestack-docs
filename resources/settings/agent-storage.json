@@ -2,30 +2,46 @@
   {
     "key": "backup.compression.max.concurrent.operations.per.host",
     "name": "호스트별 동시 백업 압축 수",
-    "description": "한 호스트에서 병렬로 실행할 압축 작업 수입니다. 음수는 제한을 해제합니다.",
+    "description": "호스트 한 대에서 동시에 실행할 백업 압축 작업 수입니다. 스케줄러는 호스트 상세값을 먼저 확인하고, 없으면 클러스터별 설정과 상위 기본값을 따릅니다.",
     "type": "Integer",
     "default": "미지정",
-    "allowed": "정수",
+    "allowed": "양수는 동시 작업 수, 음수는 무제한, 0은 신규 배정 불가",
     "path": "/etc/cloudstack/agent/agent.properties",
     "source": "agent/src/main/java/com/cloud/agent/properties/AgentProperties.java",
-    "dynamic": null,
-    "apply": "사용하는 기능의 작업 경로에 따라 달라집니다. 즉시 반영을 전제하지 마세요.",
+    "dynamic": false,
+    "apply": "mold-agent.service를 다시 시작해 호스트 시작 정보를 보고한 뒤 다음 배정부터 반영합니다. 실행 중인 작업 수는 바뀌지 않습니다.",
     "initial": "기본 파일에서 미설정",
-    "change": "추가"
+    "change": "추가",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L5479",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L5524-L5528",
+      "server/src/main/java/org/apache/cloudstack/backup/InternalBackupServiceJobController.java#L233-L238",
+      "server/src/main/java/org/apache/cloudstack/backup/InternalBackupServiceJobController.java#L269-L270"
+    ],
+    "note": "이전 호스트 상세값이 남아 있으면 상위 설정이 적용되지 않습니다. 파일에서 키를 제거한 뒤에는 호스트에 등록된 값도 대조하세요."
   },
   {
     "key": "backup.validation.max.concurrent.operations.per.host",
     "name": "호스트별 동시 백업 검증 수",
-    "description": "한 호스트가 동시에 수행할 수 있는 검증 작업의 수입니다. 음수는 제한을 해제합니다.",
+    "description": "호스트 한 대에서 동시에 실행할 백업 검증 작업 수입니다. 스케줄러는 호스트 상세값을 먼저 확인하고, 없으면 클러스터별 설정과 상위 기본값을 따릅니다.",
     "type": "Integer",
     "default": "미지정",
-    "allowed": "정수",
+    "allowed": "양수는 동시 작업 수, 음수는 무제한, 0은 신규 배정 불가",
     "path": "/etc/cloudstack/agent/agent.properties",
     "source": "agent/src/main/java/com/cloud/agent/properties/AgentProperties.java",
-    "dynamic": null,
-    "apply": "사용하는 기능의 작업 경로에 따라 달라집니다. 즉시 반영을 전제하지 마세요.",
+    "dynamic": false,
+    "apply": "mold-agent.service를 다시 시작해 호스트 시작 정보를 보고한 뒤 다음 배정부터 반영합니다. 실행 중인 작업 수는 바뀌지 않습니다.",
     "initial": "기본 파일에서 미설정",
-    "change": "추가"
+    "change": "추가",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L5479",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L5530-L5533",
+      "server/src/main/java/org/apache/cloudstack/backup/InternalBackupServiceJobController.java#L233-L238",
+      "server/src/main/java/org/apache/cloudstack/backup/InternalBackupServiceJobController.java#L269-L270"
+    ],
+    "note": "이전 호스트 상세값이 남아 있으면 상위 설정이 적용되지 않습니다. 파일에서 키를 제거한 뒤에는 호스트에 등록된 값도 대조하세요."
   },
   {
     "key": "create.full.clone",
@@ -67,29 +83,41 @@
   {
     "key": "image.server.listen.address",
     "name": "이미지 서버 수신 주소",
-    "description": "호스트 이미지 서버가 요청을 받을 로컬 주소입니다.",
+    "description": "이미지 전송에 사용할 수신 주소입니다. 비워 두면 호스트의 관리 IP를 사용합니다. 전송 URL과 클라이언트가 접근하는 주소가 일치해야 합니다.",
     "type": "String",
     "default": "미지정",
     "allowed": "로컬 IP",
     "path": "/etc/cloudstack/agent/agent.properties",
     "source": "agent/src/main/java/com/cloud/agent/properties/AgentProperties.java",
-    "dynamic": null,
-    "apply": "사용하는 기능의 작업 경로에 따라 달라집니다. 즉시 반영을 전제하지 마세요.",
+    "dynamic": false,
+    "apply": "mold-agent.service 초기화 시 값을 읽고 이미지 서버를 새로 시작할 때 반영합니다. 이미 실행 중이고 제어 소켓이 준비된 서버는 그대로 재사용하므로 전송 종료 후 서버를 새로 시작해 확인하세요.",
     "initial": "기본 파일에서 미설정",
-    "change": "추가"
+    "change": "추가",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L1432-L1433",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtCreateImageTransferCommandWrapper.java#L57-L82",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtCreateImageTransferCommandWrapper.java#L162-L175"
+    ]
   },
   {
     "key": "image.server.tls.enabled",
     "name": "이미지 서버 암호화",
-    "description": "호스트 이미지 서버에 TLS를 적용합니다.",
+    "description": "이미지 서버를 새로 실행할 때 TLS 옵션과 인증서·키 경로를 전달합니다. 활성화 전 호스트 인증서가 준비되어 있어야 합니다.",
     "type": "Boolean",
     "default": "true",
     "allowed": "true / false",
     "path": "/etc/cloudstack/agent/agent.properties",
     "source": "agent/src/main/java/com/cloud/agent/properties/AgentProperties.java",
-    "dynamic": null,
-    "apply": "사용하는 기능의 작업 경로에 따라 달라집니다. 즉시 반영을 전제하지 마세요.",
-    "change": "추가"
+    "dynamic": false,
+    "apply": "mold-agent.service 초기화 시 값을 읽고 이미지 서버를 새로 시작할 때 반영합니다. 이미 실행 중이고 제어 소켓이 준비된 서버는 그대로 재사용하므로 전송 종료 후 서버를 새로 시작해 확인하세요.",
+    "change": "추가",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L1432-L1433",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtCreateImageTransferCommandWrapper.java#L57-L82",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtCreateImageTransferCommandWrapper.java#L162-L175"
+    ]
   },
   {
     "key": "incremental.snapshot.retry.rebase.wait",
@@ -107,16 +135,22 @@
   {
     "key": "incremental.snapshot.timeout",
     "name": "증분 스냅샷 제한 시간",
-    "description": "증분 스냅샷 완료를 기다리는 최대 시간입니다.",
+    "description": "증분 스냅샷 처리 제한 시간입니다. 스냅샷을 변환하는 명령과 스토리지 처리기가 같은 키를 서로 다른 시점에 읽습니다.",
     "type": "Integer",
     "default": "10800",
     "allowed": "정수(초)",
     "path": "/etc/cloudstack/agent/agent.properties",
     "source": "agent/src/main/java/com/cloud/agent/properties/AgentProperties.java",
-    "dynamic": null,
-    "apply": "변환 명령은 실행 시 조회합니다. 저장소 처리기는 초기화 시 읽습니다.",
+    "dynamic": true,
+    "apply": "다음 변환 명령은 파일을 다시 읽습니다. KVMStorageProcessor의 백업 완료 대기는 초기화 값을 보관하므로 mold-agent.service를 재시작해야 반영됩니다.",
     "initial": "기본 파일에서 미설정",
-    "change": "추가"
+    "change": "추가",
+    "mode": "mixed",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtConvertSnapshotCommandWrapper.java#L74",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/storage/KVMStorageProcessor.java#L306",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/storage/KVMStorageProcessor.java#L2806-L2815"
+    ]
   },
   {
     "key": "iscsi.session.cleanup.enabled",

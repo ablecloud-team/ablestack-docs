@@ -300,6 +300,23 @@ nav:
     - 하이퍼바이저 연동:
       - UEFI와 TPM: settings/uefi.md
       - libvirt와 QEMU: settings/libvirt.md
+    - ABLESTACK QEMU 도구:
+      - v2k · VMware 이관: settings/v2k.md
+      - v2k · 대상 VM과 디스크: settings/v2k-target.md
+      - v2k · 실행 환경: settings/v2k-env.md
+      - n2k · Nutanix 이관: settings/n2k.md
+      - n2k · Prism과 복구 지점: settings/n2k-source.md
+      - n2k · 대상 VM과 디스크: settings/n2k-target.md
+      - n2k · 실행 환경: settings/n2k-env.md
+      - hangctl · VM 응답 관측: settings/hangctl.md
+      - hangctl · 보호 검사: settings/hangctl-guard.md
+      - hangctl · 진단과 기록: settings/hangctl-log.md
+      - ftctl · 보호 정책: settings/ftctl.md
+      - ftctl · 클러스터와 호스트: settings/ftctl-cluster.md
+      - ftctl · VM별 프로필: settings/ftctl-profile.md
+      - ftctl · VM별 격리와 COLO: settings/ftctl-profile-io.md
+      - ftctl · 디스크 복제와 DR: settings/ftctl-dr.md
+      - ftctl · COLO 통신: settings/ftctl-colo.md
     - 호환성 확인:
       - 이전 키와 대체 설정: settings/retired.md
   - 시작하기:

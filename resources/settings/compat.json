@@ -124,30 +124,44 @@
   {
     "key": "cloudbyte.management.apikey",
     "name": "CloudByte 관리 API 인증 키",
-    "description": "CloudByte Elastistor 관리 API에 연결할 때 사용할 인증 키입니다.",
+    "description": "CloudByte 플러그인이 설치되면 ElastiCenter API 인증 키를 지정합니다. 클라이언트를 만들 때 주소와 인증 키를 함께 조회하며, 어느 하나라도 없으면 연결을 중단합니다.",
     "type": "String",
     "default": "미지정",
-    "allowed": "문자열",
+    "allowed": "연동 계정의 유효한 API 키",
     "scope": [
       "Global"
     ],
-    "dynamic": null,
+    "dynamic": true,
     "source": "plugins/storage/volume/cloudbyte/src/main/java/org/apache/cloudstack/storage/datastore/util/ElastistorUtil.java",
-    "note": "설치한 모듈과 DB 초기화 이력에 따라 등록 여부가 다릅니다."
+    "mode": "dynamic",
+    "apply": "다음 스토리지 명령이 새 ElastiCenter 클라이언트를 만들 때 DB에서 다시 읽습니다. 기존 연결에는 소급되지 않습니다.",
+    "readers": [
+      "plugins/storage/volume/cloudbyte/src/main/java/org/apache/cloudstack/storage/datastore/provider/ElastistorPrimaryDataStoreProvider.java#L129-L139",
+      "plugins/storage/volume/cloudbyte/src/main/java/org/apache/cloudstack/storage/datastore/util/ElastistorUtil.java#L182-L206",
+      "framework/config/src/main/java/org/apache/cloudstack/framework/config/dao/ConfigurationDaoImpl.java#L175-L177"
+    ],
+    "apiMetadata": false
   },
   {
     "key": "cloudbyte.management.ip",
     "name": "CloudByte 관리 IP 주소",
-    "description": "CloudByte Elastistor 관리 API 서버의 IP 주소입니다.",
+    "description": "CloudByte 플러그인이 설치되면 ElastiCenter 관리 주소를 지정합니다. 클라이언트를 만들 때 주소와 인증 키를 함께 조회하며, 어느 하나라도 없으면 연결을 중단합니다.",
     "type": "String",
     "default": "미지정",
-    "allowed": "문자열",
+    "allowed": "관리 서버에서 접근 가능한 IP 주소",
     "scope": [
       "Global"
     ],
-    "dynamic": null,
+    "dynamic": true,
     "source": "plugins/storage/volume/cloudbyte/src/main/java/org/apache/cloudstack/storage/datastore/util/ElastistorUtil.java",
-    "note": "설치한 모듈과 DB 초기화 이력에 따라 등록 여부가 다릅니다."
+    "mode": "dynamic",
+    "apply": "다음 스토리지 명령이 새 ElastiCenter 클라이언트를 만들 때 DB에서 다시 읽습니다. 기존 연결에는 소급되지 않습니다.",
+    "readers": [
+      "plugins/storage/volume/cloudbyte/src/main/java/org/apache/cloudstack/storage/datastore/provider/ElastistorPrimaryDataStoreProvider.java#L129-L139",
+      "plugins/storage/volume/cloudbyte/src/main/java/org/apache/cloudstack/storage/datastore/util/ElastistorUtil.java#L182-L206",
+      "framework/config/src/main/java/org/apache/cloudstack/framework/config/dao/ConfigurationDaoImpl.java#L175-L177"
+    ],
+    "apiMetadata": false
   },
   {
     "key": "cloudian.admin.host",

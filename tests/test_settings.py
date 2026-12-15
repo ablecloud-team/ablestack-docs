@@ -47,10 +47,12 @@ class SettingsTest(unittest.TestCase):
                     continue
                 self.assertTrue(r["type"] and r["default"] and r["allowed"])
                 self.assertFalse(r["allowed"].startswith("!"))
-                self.assertIn(r["dynamic"], (True, False, None))
+                self.assertIsInstance(r["dynamic"], bool)
                 if area == GLOBAL:
                     self.assertNotIn(key, META["internal"])
                     self.assertFalse(set(r["scope"]) - set(SCOPES) - {"Global"})
+                elif r.get("tool"):
+                    self.assertTrue(area.startswith(("/usr/local/bin/", "/etc/")))
                 else:
                     self.assertTrue(area.startswith("/etc/"))
         for name in META["titles"]:
@@ -88,3 +90,30 @@ class SettingsTest(unittest.TestCase):
         self.assertNotIn("not-for-output", str(errors))
         with self.assertRaises(ValueError):
             check_snapshot({"configuration": [item], "count": 2}, list(ROWS.values()))
+
+    def test_reviewed_settings_distinguish_each_consumer(self):
+        revised = [r for r in ROWS.values() if r.get("mode") and not r.get("tool")]
+        self.assertGreaterEqual(len(revised), 103)
+        for row in revised:
+            self.assertTrue(row["apply"] and row["readers"], row["key"])
+        self.assertEqual({r["key"] for r in revised if r["mode"] == "mixed"},
+                         {"direct.agent.load.size", "incremental.snapshot.timeout", "vm.migrate.wait"})
+        base = "/etc/ablestack/netbackup/"
+        self.assertEqual(ROWS[base + "restore.conf", "NETBACKUP_STAGING_ROOT"]["mode"], "ignored")
+        self.assertEqual(ROWS[base + "restore-watcher.conf", "NETBACKUP_STAGING_ROOT"]["mode"], "next")
+        self.assertNotIn("조건 확인", render("index"))
+        self.assertNotIn("조건 확인", render("changes"))
+
+    def test_host_tools_and_paths(self):
+        for d in ("hangctl", "ftctl", "v2k", "n2k"):
+            items = [r for r in ROWS.values() if r.get("tool") == d]
+            self.assertTrue(items)
+            self.assertTrue(all(r["readers"] and r["context"] for r in items))
+            self.assertIn("ablestack-qemu-exec-tools/blob/" + META["tools"], render(d))
+        for flag in ("--jobs", "--chunk", "--coalesce-gap"):
+            self.assertEqual(ROWS["/usr/local/bin/ablestack_n2k", flag]["mode"], "ignored")
+            self.assertEqual(ROWS["/usr/local/bin/ablestack_v2k", flag]["mode"], "invocation")
+        self.assertEqual(ROWS["/etc/ablestack/ablestack-vm-hangctl.conf",
+                              "HANGCTL_AUTO_RECOVERY_ENABLED"]["default"], "0")
+        self.assertEqual(ROWS["/etc/ablestack/ablestack-vm-ftctl.conf",
+                              "FTCTL_DR_FULL_SEED_MAX_CONCURRENT"]["mode"], "scheduler")

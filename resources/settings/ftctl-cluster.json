@@ -1,0 +1,173 @@
+[
+  {
+    "key": "FTCTL_CLUSTER_NAME",
+    "name": "클러스터 이름",
+    "description": "같은 보호 구성을 공유하는 호스트의 클러스터를 식별합니다.",
+    "type": "문자열",
+    "default": "빈 문자열",
+    "allowed": "클러스터 이름",
+    "path": "/etc/ablestack/ablestack-vm-ftctl-cluster.conf",
+    "tool": "ftctl",
+    "context": "클러스터 정의",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 클러스터 조회나 구성 작업에서 설정을 불러옵니다. 기존 연결을 즉시 바꾸지 않습니다.",
+    "source": "lib/ftctl/cluster.sh",
+    "readers": [
+      "lib/ftctl/cluster.sh#L95",
+      "lib/ftctl/cluster.sh#L91-L119"
+    ]
+  },
+  {
+    "key": "FTCTL_LOCAL_HOST_ID",
+    "name": "로컬 호스트 식별자",
+    "description": "이 호스트에 대응하는 호스트 파일을 찾는 식별자입니다.",
+    "type": "문자열",
+    "default": "빈 문자열",
+    "allowed": "등록할 호스트 ID",
+    "path": "/etc/ablestack/ablestack-vm-ftctl-cluster.conf",
+    "tool": "ftctl",
+    "context": "클러스터 정의",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 클러스터 조회나 구성 작업에서 설정을 불러옵니다. 기존 연결을 즉시 바꾸지 않습니다.",
+    "source": "lib/ftctl/cluster.sh",
+    "readers": [
+      "lib/ftctl/cluster.sh#L96",
+      "lib/ftctl/cluster.sh#L91-L119"
+    ]
+  },
+  {
+    "key": "FTCTL_HOST_ID",
+    "name": "호스트 식별자",
+    "description": "클러스터에서 대상을 유일하게 구분합니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "호스트 ID",
+    "path": "/etc/ablestack/ftctl-cluster.d/hosts/{호스트 ID}.conf",
+    "tool": "ftctl",
+    "context": "클러스터 정의",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 클러스터 조회나 구성 작업에서 설정을 불러옵니다. 기존 연결을 즉시 바꾸지 않습니다.",
+    "source": "lib/ftctl/cluster.sh",
+    "readers": [
+      "lib/ftctl/cluster.sh#L113",
+      "lib/ftctl/cluster.sh#L91-L119"
+    ]
+  },
+  {
+    "key": "FTCTL_HOST_ROLE",
+    "name": "호스트 역할",
+    "description": "주·보조·관측·일반 호스트를 구분합니다.",
+    "type": "문자열",
+    "default": "generic",
+    "allowed": "primary / secondary / observer / generic",
+    "path": "/etc/ablestack/ftctl-cluster.d/hosts/{호스트 ID}.conf",
+    "tool": "ftctl",
+    "context": "클러스터 정의",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 클러스터 조회나 구성 작업에서 설정을 불러옵니다. 기존 연결을 즉시 바꾸지 않습니다.",
+    "source": "lib/ftctl/cluster.sh",
+    "readers": [
+      "lib/ftctl/cluster.sh#L114",
+      "lib/ftctl/cluster.sh#L91-L119"
+    ]
+  },
+  {
+    "key": "FTCTL_HOST_MANAGEMENT_IP",
+    "name": "관리 주소",
+    "description": "클러스터에서 관리용 접속에 사용할 주소입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "관리 IP 또는 호스트 이름",
+    "path": "/etc/ablestack/ftctl-cluster.d/hosts/{호스트 ID}.conf",
+    "tool": "ftctl",
+    "context": "클러스터 정의",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 클러스터 조회나 구성 작업에서 설정을 불러옵니다. 기존 연결을 즉시 바꾸지 않습니다.",
+    "source": "lib/ftctl/cluster.sh",
+    "readers": [
+      "lib/ftctl/cluster.sh#L115",
+      "lib/ftctl/cluster.sh#L91-L119"
+    ]
+  },
+  {
+    "key": "FTCTL_HOST_LIBVIRT_URI",
+    "name": "도메인 연결 주소",
+    "description": "해당 호스트의 가상머신 정의를 조회할 URI입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "libvirt URI",
+    "path": "/etc/ablestack/ftctl-cluster.d/hosts/{호스트 ID}.conf",
+    "tool": "ftctl",
+    "context": "클러스터 정의",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 클러스터 조회나 구성 작업에서 설정을 불러옵니다. 기존 연결을 즉시 바꾸지 않습니다.",
+    "source": "lib/ftctl/cluster.sh",
+    "readers": [
+      "lib/ftctl/cluster.sh#L116",
+      "lib/ftctl/cluster.sh#L91-L119"
+    ]
+  },
+  {
+    "key": "FTCTL_HOST_BLOCKCOPY_REPLICATION_IP",
+    "name": "디스크 복제 주소",
+    "description": "블록 복제 데이터가 이동하는 경로의 주소입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "IP 또는 호스트 이름",
+    "path": "/etc/ablestack/ftctl-cluster.d/hosts/{호스트 ID}.conf",
+    "tool": "ftctl",
+    "context": "클러스터 정의",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 클러스터 조회나 구성 작업에서 설정을 불러옵니다. 기존 연결을 즉시 바꾸지 않습니다.",
+    "source": "lib/ftctl/cluster.sh",
+    "readers": [
+      "lib/ftctl/cluster.sh#L117",
+      "lib/ftctl/cluster.sh#L91-L119"
+    ]
+  },
+  {
+    "key": "FTCTL_HOST_XCOLO_CONTROL_IP",
+    "name": "COLO 제어 주소",
+    "description": "COLO의 제어 채널에 사용할 주소입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "IP 또는 호스트 이름",
+    "path": "/etc/ablestack/ftctl-cluster.d/hosts/{호스트 ID}.conf",
+    "tool": "ftctl",
+    "context": "클러스터 정의",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 클러스터 조회나 구성 작업에서 설정을 불러옵니다. 기존 연결을 즉시 바꾸지 않습니다.",
+    "source": "lib/ftctl/cluster.sh",
+    "readers": [
+      "lib/ftctl/cluster.sh#L118",
+      "lib/ftctl/cluster.sh#L91-L119"
+    ]
+  },
+  {
+    "key": "FTCTL_HOST_XCOLO_DATA_IP",
+    "name": "COLO 데이터 주소",
+    "description": "실행 상태를 복제하는 데이터 경로의 주소입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "IP 또는 호스트 이름",
+    "path": "/etc/ablestack/ftctl-cluster.d/hosts/{호스트 ID}.conf",
+    "tool": "ftctl",
+    "context": "클러스터 정의",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 클러스터 조회나 구성 작업에서 설정을 불러옵니다. 기존 연결을 즉시 바꾸지 않습니다.",
+    "source": "lib/ftctl/cluster.sh",
+    "readers": [
+      "lib/ftctl/cluster.sh#L119",
+      "lib/ftctl/cluster.sh#L91-L119"
+    ]
+  }
+]

@@ -38,15 +38,20 @@
   {
     "key": "libvirt.vif.driver.extra",
     "name": "추가 가상 NIC 드라이버",
-    "description": "기존 브리지를 명시한 트래픽을 위해 별도의 드라이버를 추가합니다. 기본 드라이버는 유지됩니다.",
+    "description": "기존 브리지에 연결할 추가 VIF 드라이버입니다. 초기화 매개변수에 이 키가 있으면 파일보다 우선합니다. 빈 값은 추가 드라이버를 등록하지 않습니다.",
     "type": "String",
     "default": "미지정",
-    "allowed": "추가 드라이버 클래스 이름",
+    "allowed": "Java 클래스 전체 이름을 쉼표로 구분",
     "path": "/etc/cloudstack/agent/agent.properties",
     "source": "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java",
-    "dynamic": null,
-    "apply": "사용하는 기능의 작업 경로에 따라 달라집니다. 즉시 반영을 전제하지 마세요.",
-    "initial": "기본 파일에서 미설정"
+    "dynamic": false,
+    "apply": "mold-agent.service를 다시 시작해 드라이버 목록을 구성한 뒤 새 NIC 연결에 사용합니다. 기존 NIC를 다시 연결하지는 않습니다.",
+    "initial": "기본 파일에서 미설정",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L1845",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L2334-L2346"
+    ]
   },
   {
     "key": "network.bridge.type",

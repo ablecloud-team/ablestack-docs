@@ -18,7 +18,26 @@ SCOPES = {
     "Domain": "도메인",
     "Account": "계정",
 }
-LABELS = {True: "동적 적용", False: "재시작 필요", None: "조건 확인"}
+LABELS = {
+    "dynamic": "동적 적용",
+    "restart": "재시작 필요",
+    "next": "다음 실행에 적용",
+    "browser": "화면 새로고침",
+    "mixed": "일부 동적 적용",
+    "ignored": "해당 경로에서 미사용",
+    "external": "데몬 재시작",
+    "policy": "정책 재구성",
+    "invocation": "실행 시 지정",
+    "scheduler": "DR 프로세스 재시작",
+    "module": "모듈 초기화",
+    "retired": "이전 키",
+}
+
+
+def label(r):
+    if r["slug"] == "retired":
+        return LABELS["retired"]
+    return LABELS[r.get("mode", "dynamic" if r["dynamic"] else "restart")]
 
 
 @lru_cache(maxsize=1)
@@ -36,6 +55,8 @@ def load_catalog(root=ROOT):
                 anchor += "-" + Path(r["path"]).stem.split("-")[-1].replace("{정책명}", "policy")
             if slug == "retired":
                 r["location"] = "이전 키 · 신규 구성에서 사용하지 않음"
+            elif r.get("tool"):
+                r["location"] = r["path"] + " · " + r.get("context", r["tool"])
             elif "path" in r:
                 r["location"] = r["path"]
             else:
@@ -52,8 +73,6 @@ def timing(r):
     if r.get("apply"):
         return r["apply"]
     if "path" not in r:
-        if r["dynamic"] is None:
-            return "설치한 모듈에서 적용 시점 확인"
         if r["dynamic"]:
             return "변경 후 해당 작업이나 주기가 값을 다시 읽을 때"
         return "값을 읽는 관리 서버의 mold.service 재시작 후"
@@ -71,8 +90,10 @@ def index_html(meta, records, changed):
         if changed and not row.get("change"):
             continue
         area = "이전 키" if slug == "retired" else "설정 파일" if "path" in row else "Mold 글로벌 설정"
+        if row.get("tool"):
+            area = row["tool"]
         index.append([row["key"], row["name"], area, meta["titles"][slug],
-                      row["location"], LABELS.get(row.get("dynamic")) if slug != "retired" else "이전 키",
+                      row["location"], label(row),
                       row.get("change", ""), slug, row["anchor"]])
     data = escape(json.dumps(sorted(index), ensure_ascii=False))
     return f"""<div class="cfg-finder" hidden>
@@ -100,8 +121,11 @@ def render_entry(meta, records, r):
         fields = [("설정 위치", r["location"]), ("기본값", r["default"])]
         if "initial" in r:
             fields.append(("설치 파일", r["initial"]))
-        fields += [("설정 가능 값", f'{r["type"]} · {r["allowed"]}'),
-                   ("적용 시점", f'{LABELS[r["dynamic"]]} · {timing(r)}')]
+        fields.append(("설정 가능 값", f'{r["type"]} · {r["allowed"]}'))
+        if "mode" in r:
+            dynamic = {"mixed": "일부 경로만 가능", "ignored": "이 경로에서는 적용되지 않음"}
+            fields.append(("동적 적용", dynamic.get(r["mode"], "가능" if r["dynamic"] else "불가")))
+        fields.append(("적용 시점", f'{label(r)} · {timing(r)}'))
         if "previous" in r:
             fields.append(("Diplo", r["previous"]))
         parts.append('<dl>' + ''.join(f"<dt>{label}</dt><dd>{escape(text)}</dd>"
@@ -113,10 +137,18 @@ def render_entry(meta, records, r):
         if parent:
             href = ("" if parent["slug"] == slug else "../" + parent["slug"] + "/") + "#" + parent["anchor"]
             parts.append(f'<p>관련 설정 <a href="{href}">{escape(parent["key"])}</a></p>')
-    src = r["source"]
-    ref = meta["diplo"] if slug == "retired" and src.endswith(".java") else meta["europa"]
-    url = f'https://github.com/ablecloud-team/ablestack-cloud/blob/{ref}/{src}'
-    parts.append(f'<a class="cfg-source" href="{escape(url)}">소스 · {escape(Path(src).name)}</a>')
+    links = []
+    for i, src in enumerate([r["source"], *r.get("readers", [])]):
+        tool_source = r.get("tool") and not src.startswith(("plugins/", "server/", "api/"))
+        repo = "ablestack-qemu-exec-tools" if tool_source else "ablestack-cloud"
+        ref = meta["tools"] if tool_source else meta["europa"]
+        if slug == "retired" and src.endswith(".java"):
+            ref = meta["diplo"]
+        url = f'https://github.com/ablecloud-team/{repo}/blob/{ref}/{src}'
+        file, _, lines = src.partition("#L")
+        text = Path(file).name + (":" + lines.replace("-L", "–") if lines else "")
+        links.append(f'<a href="{escape(url)}">{escape(text)}</a>')
+    parts.append('<div class="cfg-source">소스 · ' + " · ".join(links) + '</div>')
     parts.append('</div>')
     return "\n".join(parts)
 

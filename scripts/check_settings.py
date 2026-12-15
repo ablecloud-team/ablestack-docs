@@ -1,6 +1,6 @@
 """Audit a release catalog against a local Mold Git revision or sanitized API metadata.
 
-Run with --cloud PATH [--ref REV]. An optional --snapshot JSON file can contain a
+Run with --cloud PATH [--ref REV] and/or --tools PATH. A --snapshot JSON file can contain a
 listConfigurations response or {"settings": [...]}. Never print live values.
 """
 import argparse
@@ -23,6 +23,58 @@ def read_catalog():
     return meta, rows
 
 
+def check_readers(repo, rev, rows, tools=False):
+    """Check the revision-specific file and line ranges linked from the reference."""
+    errors = []
+    lengths = {}
+    for row in rows:
+        for value in row.get("readers", []):
+            path, _, fragment = value.partition("#")
+            is_tool = bool(row.get("tool")) and not path.startswith(("plugins/", "server/", "api/"))
+            if is_tool != tools:
+                continue
+            if path not in lengths:
+                source = subprocess.run(["git", "-C", str(repo), "show", f"{rev}:{path}"],
+                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                lengths[path] = 0 if source.returncode else len(source.stdout.splitlines())
+            match = re.fullmatch(r"L(\d+)(?:-L(\d+))?", fragment) if fragment else None
+            if not lengths[path] or (fragment and (not match or not (
+                0 < int(match[1]) <= int(match[2] or match[1]) <= lengths[path]
+            ))):
+                errors.append(f"참조 위치 오류 {row['key']} {value}")
+    print(f"사용 코드 확인 {len(lengths)}개 파일")
+    return errors
+
+
+def check_tools(repo, meta, rows):
+    def blob(path):
+        # Option names are ASCII, but older shell comments may not be UTF-8.
+        return subprocess.check_output(["git", "-C", str(repo), "show",
+                                        meta["tools"] + ":" + path]).decode("utf-8", errors="replace")
+
+    errors = check_readers(repo, meta["tools"], rows, tools=True)
+    for tool in ("hangctl", "ftctl"):
+        templates = [f"etc/ablestack-vm-{tool}.conf"]
+        if tool == "ftctl":
+            templates.append("etc/ablestack-vm-ftctl-cluster.conf")
+        for filename in templates:
+            keys = set(re.findall(r"^([A-Z][A-Z0-9_]+)=", blob(filename), re.M))
+            documented = {r["key"] for r in rows if r.get("path") == "/etc/ablestack/" + Path(filename).name}
+            errors.extend(f"{tool} 파일 키 누락 {k}" for k in sorted(keys - documented))
+    for tool in ("v2k", "n2k"):
+        paths = [f"bin/ablestack_{tool}.sh", f"lib/{tool}/engine.sh", f"lib/{tool}/interactive.sh"]
+        if tool == "v2k":
+            paths += ["lib/v2k/orchestrator.sh", "lib/v2k/fleet.sh"]
+        flags = set()
+        for path in paths:
+            for line in blob(path).splitlines():
+                if not line.lstrip().startswith("#"):
+                    flags.update(re.findall(r"(?:^|\||;;\s*)(--[a-z][\w-]*)(?=[|)])", line.strip()))
+        documented = {r["key"] for r in rows if r.get("tool") == tool}
+        errors.extend(f"{tool} 옵션 누락 {k}" for k in sorted(flags - documented))
+    return errors
+
+
 def check_source(repo, ref, meta, rows):
     def git(*args):
         return subprocess.check_output(["git", "-C", str(repo), *args]).decode("utf-8")
@@ -30,8 +82,10 @@ def check_source(repo, ref, meta, rows):
     rev = git("rev-parse", "--verify", ref + "^{commit}").strip()
     print("Mold", rev)
     sources = set(git("ls-tree", "-r", "--name-only", rev).splitlines())
-    referenced = {r["source"] for r in rows if "dynamic" in r}
+    referenced = {s.split("#")[0] for r in rows if "dynamic" in r and not r.get("tool")
+                  for s in [r["source"], *r.get("readers", [])]}
     errors = ["소스 경로 누락 " + f for f in sorted(referenced - sources)]
+    errors.extend(check_readers(repo, rev, rows))
     ui = "ui/src/locales/global-settings/ko_KR.json"
     ui_keys = set(json.loads(git("show", rev + ":" + ui)))
     known = {r["key"] for r in rows if "path" not in r}
@@ -93,7 +147,7 @@ def check_snapshot(payload, rows):
         if not row:
             errors.append("미분류 설정 " + key)
             continue
-        if "isdynamic" in setting and row["dynamic"] is not None:
+        if "isdynamic" in setting and row.get("apiMetadata", True):
             if setting["isdynamic"] != row["dynamic"]:
                 errors.append("동적 적용 차이 " + key)
         default = row["default"]
@@ -106,15 +160,18 @@ def check_snapshot(payload, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cloud", type=Path)
+    parser.add_argument("--tools", type=Path)
     parser.add_argument("--ref")
     parser.add_argument("--snapshot", type=Path)
     args = parser.parse_args()
-    if not args.cloud and not args.snapshot:
-        parser.error("--cloud 또는 --snapshot을 지정하세요.")
+    if not any((args.cloud, args.tools, args.snapshot)):
+        parser.error("--cloud, --tools 또는 --snapshot을 지정하세요.")
     meta, rows = read_catalog()
     errors = []
     if args.cloud:
         errors.extend(check_source(args.cloud, args.ref or meta["europa"], meta, rows))
+    if args.tools:
+        errors.extend(check_tools(args.tools, meta, rows))
     if args.snapshot:
         errors.extend(check_snapshot(json.loads(args.snapshot.read_text(encoding="utf-8")), rows))
     for msg in errors:

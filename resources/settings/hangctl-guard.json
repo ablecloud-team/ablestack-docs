@@ -1,0 +1,502 @@
+[
+  {
+    "key": "HANGCTL_STORAGE_GUARD_ENABLE",
+    "name": "스토리지 보호 검사",
+    "description": "스토리지 장애로 인한 응답 지연을 구분하기 위한 사전 검사를 제어합니다.",
+    "type": "플래그",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L82",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/storage_guard.sh#L374"
+    ]
+  },
+  {
+    "key": "HANGCTL_STORAGE_GUARD_TIMEOUT_SEC",
+    "name": "스토리지 검사 제한 시간",
+    "description": "저장소 응답을 기다리는 최대 시간입니다.",
+    "type": "정수",
+    "default": "5",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L83",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/storage_guard.sh#L64"
+    ]
+  },
+  {
+    "key": "HANGCTL_NFS_GUARD_ENABLE",
+    "name": "NFS 연결 검사",
+    "description": "스토리지 보호 검사에서 NFS 연결 상태를 확인합니다.",
+    "type": "플래그",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L84",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/storage_guard.sh#L442"
+    ]
+  },
+  {
+    "key": "HANGCTL_NFS_GUARD_TIMEOUT_SEC",
+    "name": "NFS 검사 시간",
+    "description": "NFS 연결을 확인할 때의 제한 시간입니다.",
+    "type": "정수",
+    "default": "5",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L85",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/storage_guard.sh#L114"
+    ]
+  },
+  {
+    "key": "HANGCTL_NFS_GUARD_PORT",
+    "name": "NFS 검사 포트",
+    "description": "NFS 서버 연결 검사에서 사용할 포트입니다.",
+    "type": "정수",
+    "default": "2049",
+    "allowed": "TCP 포트 번호",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L86",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/storage_guard.sh#L180"
+    ]
+  },
+  {
+    "key": "HANGCTL_LIBVIRTD_SERVICE",
+    "name": "libvirt 서비스 이름",
+    "description": "호스트에서 점검할 systemd 서비스 이름입니다. 실제 데몬 구성과 대조합니다.",
+    "type": "문자열",
+    "default": "libvirtd.service",
+    "allowed": "systemd 서비스 이름",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L91",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/libvirt_wrap.sh#L307"
+    ]
+  },
+  {
+    "key": "HANGCTL_LIBVIRTD_RESTART_ENABLED",
+    "name": "libvirt 재시작 허용",
+    "description": "상태 검사와 복구 정책에 따라 libvirt 서비스 재시작을 허용합니다. 기본값은 비활성입니다.",
+    "type": "플래그",
+    "default": "0",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L92",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/libvirt_wrap.sh#L450"
+    ]
+  },
+  {
+    "key": "HANGCTL_LIBVIRTD_HEALTH_TIMEOUT_SEC",
+    "name": "libvirt 상태 검사 시간",
+    "description": "호스트 관리 서비스 응답을 기다리는 시간입니다.",
+    "type": "정수",
+    "default": "10",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L93",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "bin/ablestack_vm_hangctl.sh#L502"
+    ]
+  },
+  {
+    "key": "HANGCTL_LIBVIRTD_FAIL_THRESHOLD",
+    "name": "libvirt 연속 실패 기준",
+    "description": "반복되는 상태 검사 실패를 판정하기 위한 횟수입니다.",
+    "type": "정수",
+    "default": "5",
+    "allowed": "양의 정수",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L94",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/libvirt_wrap.sh#L444"
+    ]
+  },
+  {
+    "key": "HANGCTL_LIBVIRTD_RESTART_COOLDOWN_SEC",
+    "name": "재시작 간격",
+    "description": "libvirt가 연이어 재시작되지 않도록 이전 재시작 이후 대기합니다.",
+    "type": "정수",
+    "default": "1800",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L95",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/libvirt_wrap.sh#L477"
+    ]
+  },
+  {
+    "key": "HANGCTL_LIBVIRTD_RESTART_TIMEOUT_SEC",
+    "name": "재시작 완료 대기",
+    "description": "서비스 재시작 요청이 완료될 때까지 기다립니다.",
+    "type": "정수",
+    "default": "60",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L96",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/libvirt_wrap.sh#L374"
+    ]
+  },
+  {
+    "key": "HANGCTL_LIBVIRTD_POST_RESTART_WAIT_SEC",
+    "name": "재시작 후 안정화",
+    "description": "재시작한 서비스의 상태를 다시 확인하기 전 대기합니다.",
+    "type": "정수",
+    "default": "15",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L97",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/libvirt_wrap.sh#L391"
+    ]
+  },
+  {
+    "key": "HANGCTL_LIBVIRTD_RESTART_BACKOFF_SEC",
+    "name": "재시작 실패 후 대기",
+    "description": "재시작 실패 후 다음 복구 시도까지 기다리는 시간입니다.",
+    "type": "정수",
+    "default": "3600",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L98",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/libvirt_wrap.sh#L528"
+    ]
+  },
+  {
+    "key": "HANGCTL_LIBVIRTD_RESTART_MAX_PER_HOUR",
+    "name": "시간당 재시작 상한",
+    "description": "최근 한 시간에 허용할 서비스 재시작 횟수를 제한합니다.",
+    "type": "정수",
+    "default": "1",
+    "allowed": "정수(회)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L99",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/libvirt_wrap.sh#L485"
+    ]
+  },
+  {
+    "key": "HANGCTL_LIBVIRTD_RESTART_ON_API_TIMEOUT",
+    "name": "API 시간 초과 처리",
+    "description": "libvirt API 응답 시간 초과를 재시작 판단에 포함할지 결정합니다. 재시작 허용 정책도 확인합니다.",
+    "type": "플래그",
+    "default": "0",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L100",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/libvirt_wrap.sh#L356"
+    ]
+  },
+  {
+    "key": "HANGCTL_LIBVIRTD_EXPECTED_SOCKET",
+    "name": "기대하는 libvirt 소켓",
+    "description": "연결 가능 여부를 확인할 소켓 후보입니다.",
+    "type": "문자열",
+    "default": "/var/run/libvirt/libvirt-sock /run/libvirt/libvirt-sock /var/run/libvirt/virtqemud-sock /run/libvirt/virtqemud-sock",
+    "allowed": "공백으로 구분한 소켓 경로",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L101",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/libvirt_wrap.sh#L287"
+    ]
+  },
+  {
+    "key": "HANGCTL_CLUSTER_GUARD_ENABLE",
+    "name": "클러스터 보호 검사",
+    "description": "클러스터에서 함께 관리하는 자원에 대한 보호 검사를 사용합니다.",
+    "type": "플래그",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L104",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/cluster_guard.sh#L196"
+    ]
+  },
+  {
+    "key": "HANGCTL_CLUSTER_GUARD_FAIL_CLOSED",
+    "name": "클러스터 상태 불명 시 보류",
+    "description": "클러스터 상태가 불명확할 때 안전을 위해 자동 처리를 제한합니다.",
+    "type": "플래그",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L105",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/libvirt_wrap.sh#L512"
+    ]
+  },
+  {
+    "key": "HANGCTL_CLUSTER_GUARD_SETTLE_SEC",
+    "name": "클러스터 안정화 시간",
+    "description": "클러스터 상태 변화 직후에 안정화를 기다리는 시간입니다.",
+    "type": "정수",
+    "default": "600",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L106",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/cluster_guard.sh#L142"
+    ]
+  },
+  {
+    "key": "HANGCTL_CLUSTER_GUARD_TIMEOUT_SEC",
+    "name": "클러스터 조회 시간",
+    "description": "클러스터의 자원 상태를 조회하는 제한 시간입니다.",
+    "type": "정수",
+    "default": "5",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L107",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/cluster_guard.sh#L45"
+    ]
+  },
+  {
+    "key": "HANGCTL_CLUSTER_GUARD_RESOURCE_REGEX",
+    "name": "클러스터 자원 선택식",
+    "description": "보호 검사에서 식별할 클러스터 자원 이름의 패턴입니다.",
+    "type": "문자열",
+    "default": "cloudcenter_res",
+    "allowed": "정규식",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L108",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/cluster_guard.sh#L104"
+    ]
+  },
+  {
+    "key": "HANGCTL_FTCTL_GUARD_ENABLE",
+    "name": "FT 보호 상태 확인",
+    "description": "ftctl에서 관리하는 VM을 구분할 때 보호 상태를 확인합니다.",
+    "type": "플래그",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "lib/hangctl/config.sh",
+    "readers": [
+      "lib/hangctl/config.sh#L64",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/ftctl_guard.sh#L41"
+    ]
+  },
+  {
+    "key": "HANGCTL_FTCTL_RUN_DIR",
+    "name": "FT 실행 경로",
+    "description": "FT 보호 상태를 확인할 실행 디렉터리입니다.",
+    "type": "문자열",
+    "default": "/run/ablestack-vm-ftctl",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "lib/hangctl/config.sh",
+    "readers": [
+      "lib/hangctl/config.sh#L65",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/ftctl_guard.sh#L45"
+    ]
+  },
+  {
+    "key": "HANGCTL_FTCTL_STATE_DIR",
+    "name": "FT 상태 경로",
+    "description": "FT 상태 파일을 조회할 디렉터리입니다.",
+    "type": "문자열",
+    "default": "/run/ablestack-vm-ftctl/state",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "lib/hangctl/config.sh",
+    "readers": [
+      "lib/hangctl/config.sh#L66",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/ftctl_guard.sh#L46"
+    ]
+  },
+  {
+    "key": "HANGCTL_FTCTL_PROFILE_DIR",
+    "name": "FT 프로필 경로",
+    "description": "VM별 FT 보호 설정이 있는지 확인할 디렉터리입니다.",
+    "type": "문자열",
+    "default": "/etc/ablestack/ftctl.d",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "lib/hangctl/config.sh",
+    "readers": [
+      "lib/hangctl/config.sh#L67",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/ftctl_guard.sh#L47"
+    ]
+  }
+]

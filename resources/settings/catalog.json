@@ -51,7 +51,23 @@
     "usage-log": "사용량 서비스 로그",
     "uefi": "UEFI와 TPM",
     "libvirt": "libvirt와 QEMU",
-    "retired": "이전 키와 대체 설정"
+    "retired": "이전 키와 대체 설정",
+    "v2k": "v2k · VMware 이관",
+    "v2k-target": "v2k · 대상 VM과 디스크",
+    "v2k-env": "v2k · 실행 환경",
+    "n2k": "n2k · Nutanix 이관",
+    "n2k-source": "n2k · Prism과 복구 지점",
+    "n2k-target": "n2k · 대상 VM과 디스크",
+    "n2k-env": "n2k · 실행 환경",
+    "hangctl": "hangctl · VM 응답 관측",
+    "hangctl-guard": "hangctl · 보호 검사",
+    "hangctl-log": "hangctl · 진단과 기록",
+    "ftctl": "ftctl · 보호 정책",
+    "ftctl-cluster": "ftctl · 클러스터와 호스트",
+    "ftctl-profile": "ftctl · VM별 프로필",
+    "ftctl-profile-io": "ftctl · VM별 격리와 COLO",
+    "ftctl-dr": "ftctl · 디스크 복제와 DR",
+    "ftctl-colo": "ftctl · COLO 통신"
   },
   "internal": [
     "allow.operations.on.users.in.same.account",
@@ -89,5 +105,6 @@
     "xenserver.public.network.device",
     "xenserver.storage.network.device1",
     "xenserver.storage.network.device2"
-  ]
+  ],
+  "tools": "db6f8ff418b24540db721c7c1961e98a1b084d1e"
 }

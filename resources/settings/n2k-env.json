@@ -1,0 +1,387 @@
+[
+  {
+    "key": "N2K_CLOUD_ENDPOINT",
+    "name": "Mold API 접속 주소",
+    "description": "Mold가 대상인 경우 사용하는 관리 서버의 API 주소입니다.",
+    "type": "환경 변수",
+    "default": "미지정",
+    "allowed": "API URL",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/interactive.sh",
+    "readers": [
+      "lib/n2k/interactive.sh#L779",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackN2KConvertInstanceCommandWrapper.java#L244"
+    ]
+  },
+  {
+    "key": "N2K_CLOUD_API_KEY",
+    "name": "Mold 인증 키",
+    "description": "대상 계정의 API 인증에 사용합니다. 문서와 로그에 기록하지 마세요.",
+    "type": "환경 변수",
+    "default": "보호된 입력",
+    "allowed": "인증 키",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/cloudstack_api.sh",
+    "readers": [
+      "lib/n2k/cloudstack_api.sh#L43",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackN2KConvertInstanceCommandWrapper.java#L244"
+    ]
+  },
+  {
+    "key": "N2K_CLOUD_SECRET_KEY",
+    "name": "Mold 서명 키",
+    "description": "대상 계정의 요청 서명에 사용합니다. 보호된 인증 파일이나 실행 환경에서만 관리합니다.",
+    "type": "환경 변수",
+    "default": "보호된 입력",
+    "allowed": "서명 키",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/cloudstack_api.sh",
+    "readers": [
+      "lib/n2k/cloudstack_api.sh#L48",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackN2KConvertInstanceCommandWrapper.java#L244"
+    ]
+  },
+  {
+    "key": "N2K_CLOUD_CA_FILE",
+    "name": "Mold 인증 기관 파일",
+    "description": "지정하지 않으면 공통 ABLESTACK_MOLD_CA_FILE 설정도 확인합니다.",
+    "type": "환경 변수",
+    "default": "미지정",
+    "allowed": "CA 파일 경로",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/cloudstack_api.sh",
+    "readers": [
+      "lib/n2k/cloudstack_api.sh#L218",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackN2KConvertInstanceCommandWrapper.java#L188"
+    ]
+  },
+  {
+    "key": "N2K_CLOUD_API_METHOD",
+    "name": "API 전송 방식",
+    "description": "대상 API를 호출할 HTTP 방식을 선택합니다.",
+    "type": "환경 변수",
+    "default": "auto",
+    "allowed": "auto / GET / POST",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/cloudstack_api.sh",
+    "readers": [
+      "lib/n2k/cloudstack_api.sh#L120"
+    ]
+  },
+  {
+    "key": "N2K_CLOUD_GUEST_OS_ID",
+    "name": "Mold 게스트 OS 유형",
+    "description": "Mold가 전달한 게스트 OS ID를 대상 생성 요청에 사용합니다. 가상화 플랫폼의 원본 OS 이름과 구분합니다.",
+    "type": "환경 변수",
+    "default": "원본 및 대상 매핑에 따름",
+    "allowed": "Mold 게스트 OS UUID",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/target_cloud.sh",
+    "readers": [
+      "lib/n2k/target_cloud.sh#L685",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackN2KConvertInstanceCommandWrapper.java#L183"
+    ]
+  },
+  {
+    "key": "N2K_WIZARD_RBD_POOL",
+    "name": "마법사의 RBD 풀",
+    "description": "디스크 경로를 생성할 때 사용할 기본 풀 이름입니다.",
+    "type": "환경 변수",
+    "default": "rbd",
+    "allowed": "풀 이름",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/interactive.sh",
+    "readers": [
+      "lib/n2k/interactive.sh#L555"
+    ]
+  },
+  {
+    "key": "N2K_WIZARD_FILE_ROOT",
+    "name": "마법사의 파일 루트",
+    "description": "libvirt 파일 대상의 기본 디렉터리입니다.",
+    "type": "환경 변수",
+    "default": "/var/lib/libvirt/images",
+    "allowed": "디렉터리",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/interactive.sh",
+    "readers": [
+      "lib/n2k/interactive.sh#L555"
+    ]
+  },
+  {
+    "key": "N2K_WIZARD_DEFAULT_SPLIT",
+    "name": "마법사의 이관 단계",
+    "description": "마법사에서 처음 제시할 이관 구간입니다. 저장된 이관을 이어갈 때는 기존 작업 상태를 확인합니다.",
+    "type": "환경 변수",
+    "default": "미지정 시 마법사에서 선택",
+    "allowed": "full / phase1 / phase2",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/interactive.sh",
+    "readers": [
+      "lib/n2k/interactive.sh#L738"
+    ]
+  },
+  {
+    "key": "N2K_RUN_DEFAULT_SPLIT",
+    "name": "run 기본 이관 구간",
+    "description": "실행 옵션이 생략되었을 때 사용할 구간입니다. Mold가 명시적으로 넘기는 --split이 우선합니다.",
+    "type": "환경 변수",
+    "default": "full",
+    "allowed": "full / phase1 / phase2",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1184"
+    ]
+  },
+  {
+    "key": "N2K_RUN_DEFAULT_DEADLINE_SEC",
+    "name": "전환 목표 기본 시간",
+    "description": "최종 변경분 전송을 결정하는 시간 기준입니다.",
+    "type": "환경 변수",
+    "default": "120",
+    "allowed": "정수(초)",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1187"
+    ]
+  },
+  {
+    "key": "N2K_RUN_DEFAULT_MAX_INCR_PHASE2",
+    "name": "최종 단계 증분 상한",
+    "description": "2단계에서 허용할 증분 반복 수의 기본값입니다.",
+    "type": "환경 변수",
+    "default": "20",
+    "allowed": "정수(회)",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1188"
+    ]
+  },
+  {
+    "key": "N2K_PC_ENDPOINT",
+    "name": "Prism 관리 주소",
+    "description": "원본 조회에 사용할 주소입니다. --pc로 직접 지정할 수 있습니다.",
+    "type": "환경 변수",
+    "default": "미지정",
+    "allowed": "Prism 접속 주소",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/interactive.sh",
+    "readers": [
+      "lib/n2k/interactive.sh#L659"
+    ]
+  },
+  {
+    "key": "N2K_PC_USERNAME",
+    "name": "Prism 계정",
+    "description": "원본의 VM과 복구 지점을 조회할 계정입니다.",
+    "type": "환경 변수",
+    "default": "보호된 입력",
+    "allowed": "계정 이름",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L260",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackN2KConvertInstanceCommandWrapper.java#L228"
+    ]
+  },
+  {
+    "key": "N2K_PC_PASSWORD",
+    "name": "Prism 인증 정보",
+    "description": "원본 접근에 사용할 인증 정보입니다. 명령 이력에 노출하지 마세요.",
+    "type": "환경 변수",
+    "default": "보호된 입력",
+    "allowed": "비밀값",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L261",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackN2KConvertInstanceCommandWrapper.java#L228"
+    ]
+  },
+  {
+    "key": "N2K_DEFAULT_RETENTION_SECONDS",
+    "name": "원본 복구 자료 보존",
+    "description": "원본 스냅샷의 기본 보관 시간입니다.",
+    "type": "환경 변수",
+    "default": "1209600",
+    "allowed": "초",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L999"
+    ]
+  },
+  {
+    "key": "N2K_RUN_DEFAULT_MAX_FINAL_BYTES",
+    "name": "최종 변경량 상한",
+    "description": "최종 전환 대상으로 판정할 남은 데이터 양입니다.",
+    "type": "환경 변수",
+    "default": "-1",
+    "allowed": "바이트 · -1은 상한 미지정",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1189"
+    ]
+  },
+  {
+    "key": "N2K_RUN_DEFAULT_SHUTDOWN_TIMEOUT_SEC",
+    "name": "원본 종료 기본 제한",
+    "description": "원본 VM 종료를 기다릴 수 있는 시간입니다.",
+    "type": "환경 변수",
+    "default": "300",
+    "allowed": "초",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1194"
+    ]
+  },
+  {
+    "key": "N2K_RUN_DEFAULT_SHUTDOWN_POLL_SEC",
+    "name": "원본 종료 확인 간격",
+    "description": "원본 전원 상태를 확인하는 간격입니다.",
+    "type": "환경 변수",
+    "default": "5",
+    "allowed": "초",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1195"
+    ]
+  },
+  {
+    "key": "N2K_WIZARD_TARGET_NAME",
+    "name": "마법사 대상 이름",
+    "description": "Mold에 등록할 이름을 제안합니다. 직접 지정한 cloud-name이 우선합니다.",
+    "type": "환경 변수",
+    "default": "자동 선택",
+    "allowed": "대상 VM 이름",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/interactive.sh",
+    "readers": [
+      "lib/n2k/interactive.sh#L748"
+    ]
+  },
+  {
+    "key": "N2K_WIZARD_TARGET_PROFILE",
+    "name": "마법사 대상 조합",
+    "description": "대상 저장소와 관리 방식의 조합입니다.",
+    "type": "환경 변수",
+    "default": "마법사 선택",
+    "allowed": "대상 프로필 이름",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/n2k/interactive.sh",
+    "readers": [
+      "lib/n2k/interactive.sh#L684"
+    ]
+  }
+]

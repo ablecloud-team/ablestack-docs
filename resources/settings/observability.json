@@ -464,16 +464,22 @@
   {
     "key": "favicon.state.interval",
     "name": "파비콘 호스트 상태 갱신 간격",
-    "description": "브라우저 탭 파비콘의 상태 표시를 위해 호스트 상태를 조회하는 간격(초)입니다. 호스트 메트릭을 조회할 수 있을 때 적용하며, 양수만 사용합니다.",
+    "description": "Mold 헤더가 호스트 상태 아이콘을 갱신하는 주기입니다. 보안 기능이 꺼져 있고 listHostsMetrics 권한이 있어야 타이머가 실행됩니다. 설정 조회 권한이 없거나 양수가 아니면 60초를 사용합니다.",
     "type": "Integer",
     "default": "60",
-    "allowed": "양의 정수(초)",
+    "allowed": "0보다 큰 유한한 수(초)",
     "scope": [
       "Global"
     ],
-    "dynamic": null,
+    "dynamic": true,
     "source": "engine/schema/src/main/resources/META-INF/db/schema-Cerato-Before.sql",
-    "note": "설치한 모듈과 DB 초기화 이력에 따라 등록 여부가 다릅니다."
+    "mode": "browser",
+    "apply": "관리 서버 재시작은 필요 없습니다. 열린 화면은 기존 주기를 유지합니다. 새로고침하거나 조회 컨텍스트가 바뀌어 헤더가 설정을 다시 조회하면 타이머가 교체됩니다.",
+    "readers": [
+      "ui/src/components/header/UserMenu.vue#L137-L164",
+      "ui/src/components/header/UserMenu.vue#L249-L294"
+    ],
+    "apiMetadata": false
   },
   {
     "key": "healthcheck.update.interval",

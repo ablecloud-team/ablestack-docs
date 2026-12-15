@@ -17,7 +17,7 @@ document$.subscribe(() => {
   const more = finder.querySelector('button')
   const prefix = location.pathname.endsWith('/changes/') ? '../' : './'
   const normalize = value => value.toLowerCase().replace(/[._/\s-]+/g, '')
-  const words = entries.map(row => normalize(row.slice(0, 5).join(' ')))
+  const words = entries.map(row => normalize(row.slice(0, 7).join(' ')))
   let matches = []
   let shown = 0
 
@@ -37,7 +37,7 @@ document$.subscribe(() => {
       a.href = prefix + slug + '/#' + id
       a.target = '_self'
       a.append(code, document.createTextNode(name))
-      detail.textContent = [section, area === '설정 파일' ? path : area, timing, change].filter(Boolean).join(' · ')
+      detail.textContent = [section, ['Mold 글로벌 설정', '이전 키'].includes(area) ? area : path, timing, change].filter(Boolean).join(' · ')
       a.append(detail)
       item.append(a)
       results.append(item)

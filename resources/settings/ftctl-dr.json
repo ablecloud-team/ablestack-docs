@@ -1,0 +1,559 @@
+[
+  {
+    "key": "FTCTL_BLOCKCOPY_BANDWIDTH_MIB",
+    "name": "디스크 복사 대역폭",
+    "description": "양수일 때 복사 대역폭 제한을 전달합니다. 0이면 별도 제한을 요청하지 않습니다.",
+    "type": "정수",
+    "default": "0",
+    "allowed": "0 또는 양의 정수(MiB/s)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L32",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L2268"
+    ]
+  },
+  {
+    "key": "FTCTL_BLOCKCOPY_SYNC_WRITES",
+    "name": "동기 쓰기",
+    "description": "복제 중 쓰기를 동기화하도록 복사 작업에 요청합니다.",
+    "type": "플래그",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L33",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L2034"
+    ]
+  },
+  {
+    "key": "FTCTL_BLOCKCOPY_GRANULARITY",
+    "name": "복사 단위",
+    "description": "기본값 선언이 있지만 현재 복사 명령에서 이 키를 이용해 복사 단위를 지정하지 않습니다.",
+    "type": "정수",
+    "default": "0",
+    "allowed": "정수",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "ignored",
+    "apply": "이 리비전의 실행 경로에서 별도의 사용 지점을 찾지 못했습니다. 파일 값을 바꿔도 동작 변경을 기대하지 마세요.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L34",
+      "bin/ablestack_vm_ftctl.sh#L874"
+    ]
+  },
+  {
+    "key": "FTCTL_BLOCKCOPY_WAIT_TIMEOUT_SEC",
+    "name": "복사 준비 확인 시간",
+    "description": "복사 작업의 준비 상태를 기다리는 한도입니다.",
+    "type": "정수",
+    "default": "30",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L35",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L154"
+    ]
+  },
+  {
+    "key": "FTCTL_BLOCKCOPY_VERIFY_TARGET",
+    "name": "복사 대상 검증",
+    "description": "복사 대상의 내용을 확인할지 결정합니다.",
+    "type": "플래그",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L36",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L1304"
+    ]
+  },
+  {
+    "key": "FTCTL_BLOCKCOPY_VERIFY_BYTES",
+    "name": "검증 크기",
+    "description": "복사 결과를 검사할 때 읽을 바이트 수입니다.",
+    "type": "정수",
+    "default": "4096",
+    "allowed": "양의 정수(바이트)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L37",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L1301"
+    ]
+  },
+  {
+    "key": "FTCTL_BLOCKCOPY_TARGET_BASE_DIR",
+    "name": "복사 대상 기준 경로",
+    "description": "보조 디스크 파일의 기본 위치를 정합니다.",
+    "type": "문자열",
+    "default": "/var/lib/ablestack-vm-ftctl/blockcopy",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L38",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L411"
+    ]
+  },
+  {
+    "key": "FTCTL_REMOTE_NBD_PORT_BASE",
+    "name": "원격 NBD 시작 포트",
+    "description": "자동으로 내보낼 NBD 연결의 포트 범위를 정합니다.",
+    "type": "정수",
+    "default": "10809",
+    "allowed": "TCP 포트 번호",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L41",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "bin/ablestack_vm_ftctl_firewalld.sh#L26"
+    ]
+  },
+  {
+    "key": "FTCTL_REMOTE_NBD_PORT_COUNT",
+    "name": "원격 NBD 포트 수",
+    "description": "시작 포트부터 확보할 포트 개수입니다. 방화벽 허용 범위와 일치해야 합니다.",
+    "type": "정수",
+    "default": "64",
+    "allowed": "양의 정수(개)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L42",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "bin/ablestack_vm_ftctl_firewalld.sh#L27"
+    ]
+  },
+  {
+    "key": "FTCTL_REMOTE_NBD_MAX_CONCURRENT",
+    "name": "동시 원격 NBD 작업 상한",
+    "description": "동시에 열 수 있는 내보내기 작업의 수를 제한합니다.",
+    "type": "정수",
+    "default": "64",
+    "allowed": "양의 정수(개)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L43",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L974"
+    ]
+  },
+  {
+    "key": "FTCTL_DR_NBD_DEVICE_START",
+    "name": "DR용 첫 NBD 장치",
+    "description": "이관 작업과 장치를 공유하지 않도록 예약 범위의 시작 번호를 지정합니다.",
+    "type": "정수",
+    "default": "16",
+    "allowed": "0 이상, 끝 번호 이하",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "scheduler",
+    "apply": "이미 실행 중인 DR 계획은 설정 변경만으로 갱신되지 않습니다. 다음 스케줄러 프로세스에서 읽습니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L65",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/dr_ablestack.sh#L2914"
+    ]
+  },
+  {
+    "key": "FTCTL_DR_NBD_DEVICE_END",
+    "name": "DR용 마지막 NBD 장치",
+    "description": "DR용으로 할당할 수 있는 마지막 장치 번호입니다.",
+    "type": "정수",
+    "default": "31",
+    "allowed": "시작 번호 이상, nbds_max 미만",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "scheduler",
+    "apply": "이미 실행 중인 DR 계획은 설정 변경만으로 갱신되지 않습니다. 다음 스케줄러 프로세스에서 읽습니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L66",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/dr_ablestack.sh#L2914"
+    ]
+  },
+  {
+    "key": "FTCTL_DR_NBD_MODULE_MAX_DEVICES",
+    "name": "NBD 모듈 장치 수",
+    "description": "DR에서 모듈을 올릴 때 nbds_max에 전달할 장치 수입니다. 이미 적재된 모듈의 용량은 바뀌지 않습니다.",
+    "type": "정수",
+    "default": "32",
+    "allowed": "양의 정수",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "module",
+    "apply": "다음 모듈 초기화 시 적용합니다. 사용 중인 장치를 유지한 채 값을 바꾸면 기존 모듈에는 반영되지 않습니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L67",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/dr_nbd.sh#L43"
+    ]
+  },
+  {
+    "key": "FTCTL_DR_NBD_MODULE_MAX_PARTITIONS",
+    "name": "NBD 모듈 파티션 수",
+    "description": "DR에서 모듈을 처음 올릴 때 장치별 max_part에 전달하는 수입니다.",
+    "type": "정수",
+    "default": "16",
+    "allowed": "0 이상의 정수",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "module",
+    "apply": "다음 모듈 초기화 시 적용합니다. 사용 중인 장치를 유지한 채 값을 바꾸면 기존 모듈에는 반영되지 않습니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L68",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/dr_nbd.sh#L44"
+    ]
+  },
+  {
+    "key": "FTCTL_DR_FULL_SEED_MAX_CONCURRENT",
+    "name": "DR 전체 복제 동시 작업 수",
+    "description": "초기 전체 복제의 동시 실행 상한입니다. 계획의 policy.fullSeedMaxConcurrent가 더 작으면 그 값을 사용합니다. 유효하지 않은 전역값은 1로 계산합니다.",
+    "type": "정수",
+    "default": "2",
+    "allowed": "양의 정수",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "scheduler",
+    "apply": "이미 실행 중인 DR 계획은 설정 변경만으로 갱신되지 않습니다. 다음 스케줄러 프로세스에서 읽습니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L69",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/dr_scheduler.sh#L76"
+    ]
+  },
+  {
+    "key": "FTCTL_DR_INCREMENTAL_MAX_CONCURRENT",
+    "name": "DR 증분 복제 동시 작업 수",
+    "description": "증분 복제의 동시 실행 상한입니다. 계획의 policy.incrementalMaxConcurrent와 비교해 작은 값을 적용합니다.",
+    "type": "정수",
+    "default": "4",
+    "allowed": "양의 정수",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "scheduler",
+    "apply": "이미 실행 중인 DR 계획은 설정 변경만으로 갱신되지 않습니다. 다음 스케줄러 프로세스에서 읽습니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L70",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/dr_scheduler.sh#L79"
+    ]
+  },
+  {
+    "key": "FTCTL_DR_RESOURCE_RETRY_SEC",
+    "name": "DR 자원 재시도 시작 간격",
+    "description": "복제에 필요한 자원을 확보하지 못했을 때 재시도 간격의 기준입니다.",
+    "type": "정수",
+    "default": "15",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "scheduler",
+    "apply": "이미 실행 중인 DR 계획은 설정 변경만으로 갱신되지 않습니다. 다음 스케줄러 프로세스에서 읽습니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L71",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/dr_scheduler.sh#L27"
+    ]
+  },
+  {
+    "key": "FTCTL_DR_RESOURCE_RETRY_MAX_SEC",
+    "name": "DR 자원 재시도 최대 간격",
+    "description": "자원 대기로 늘어나는 재시도 간격의 상한입니다.",
+    "type": "정수",
+    "default": "300",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "scheduler",
+    "apply": "이미 실행 중인 DR 계획은 설정 변경만으로 갱신되지 않습니다. 다음 스케줄러 프로세스에서 읽습니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L72",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/dr_scheduler.sh#L28"
+    ]
+  },
+  {
+    "key": "FTCTL_DR_SOURCE_RETRY_SEC",
+    "name": "DR 원본 재접속 시작 간격",
+    "description": "원본을 일시적으로 사용할 수 없을 때 재시도 간격의 기준입니다.",
+    "type": "정수",
+    "default": "15",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "scheduler",
+    "apply": "이미 실행 중인 DR 계획은 설정 변경만으로 갱신되지 않습니다. 다음 스케줄러 프로세스에서 읽습니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L73",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/dr_scheduler.sh#L29"
+    ]
+  },
+  {
+    "key": "FTCTL_DR_SOURCE_RETRY_MAX_SEC",
+    "name": "DR 원본 재접속 최대 간격",
+    "description": "원본 재접속 간격이 늘어날 수 있는 상한입니다.",
+    "type": "정수",
+    "default": "300",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "scheduler",
+    "apply": "이미 실행 중인 DR 계획은 설정 변경만으로 갱신되지 않습니다. 다음 스케줄러 프로세스에서 읽습니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L74",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/dr_scheduler.sh#L30"
+    ]
+  },
+  {
+    "key": "FTCTL_DR_INITIAL_JITTER_MAX_SEC",
+    "name": "DR 최초 실행 분산 구간",
+    "description": "동시에 많은 계획을 시작할 때 실행 시각을 분산합니다. 계획의 schedule.jitterSeconds도 이 한도를 넘지 않습니다.",
+    "type": "정수",
+    "default": "0",
+    "allowed": "0 이상의 정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "scheduler",
+    "apply": "이미 실행 중인 DR 계획은 설정 변경만으로 갱신되지 않습니다. 다음 스케줄러 프로세스에서 읽습니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L77",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/dr_scheduler.sh#L31"
+    ]
+  },
+  {
+    "key": "FTCTL_RBD_PARENT_POLICY",
+    "name": "RBD 부모 이미지 처리",
+    "description": "부모 이미지에 의존하는 복제 디스크의 보호 전 평탄화 여부를 정합니다.",
+    "type": "문자열",
+    "default": "flatten-on-protect",
+    "allowed": "flatten-on-protect 등 구현 지원 정책",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "lib/ftctl/config.sh",
+    "readers": [
+      "lib/ftctl/config.sh#L49",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L1340"
+    ]
+  },
+  {
+    "key": "FTCTL_RBD_FLATTEN_TIMEOUT_SEC",
+    "name": "RBD 평탄화 대기",
+    "description": "부모 이미지 의존성을 해소하는 작업의 시간 한도입니다.",
+    "type": "정수",
+    "default": "3600",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "lib/ftctl/config.sh",
+    "readers": [
+      "lib/ftctl/config.sh#L50",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L1376"
+    ]
+  },
+  {
+    "key": "FTCTL_RBD_SPARSIFY_TIMEOUT_SEC",
+    "name": "RBD 미사용 공간 회수 대기",
+    "description": "희소화 작업이 끝날 때까지 기다리는 시간입니다.",
+    "type": "정수",
+    "default": "1800",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "lib/ftctl/config.sh",
+    "readers": [
+      "lib/ftctl/config.sh#L51",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L1398"
+    ]
+  },
+  {
+    "key": "FTCTL_THIN_PRESERVE",
+    "name": "씬 프로비저닝 유지",
+    "description": "대상으로 디스크를 복사할 때 미사용 공간을 보존하도록 요청합니다.",
+    "type": "플래그",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "lib/ftctl/config.sh",
+    "readers": [
+      "lib/ftctl/config.sh#L52",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L1342"
+    ]
+  },
+  {
+    "key": "FTCTL_THIN_SPARSE_SIZE",
+    "name": "희소화 최소 크기",
+    "description": "미사용 구간을 건너뛸 때 변환기에 전달할 최소 크기입니다.",
+    "type": "문자열",
+    "default": "4k",
+    "allowed": "크기와 단위(예: 4k)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "lib/ftctl/config.sh",
+    "readers": [
+      "lib/ftctl/config.sh#L53",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/blockcopy.sh#L3697"
+    ]
+  },
+  {
+    "key": "nbds_max",
+    "name": "NBD 장치 개수",
+    "description": "커널이 준비할 NBD 장치 개수입니다. DR 예약 장치 번호의 상한보다 커야 합니다.",
+    "type": "정수",
+    "default": "32",
+    "allowed": "양의 정수",
+    "path": "/etc/modprobe.d/ablestack-ftctl-nbd.conf",
+    "tool": "ftctl",
+    "context": "커널 모듈 옵션",
+    "dynamic": false,
+    "mode": "module",
+    "apply": "다음 NBD 모듈 초기화 시 사용합니다. 이미 사용 중인 장치와 모듈에는 적용되지 않습니다.",
+    "source": "etc/ablestack-ftctl-nbd.conf",
+    "readers": [
+      "etc/ablestack-ftctl-nbd.conf",
+      "lib/ftctl/dr_nbd.sh#L36-L47"
+    ]
+  },
+  {
+    "key": "max_part",
+    "name": "장치별 파티션 수",
+    "description": "NBD 장치 한 개에 허용할 파티션 수입니다.",
+    "type": "정수",
+    "default": "16",
+    "allowed": "0 이상의 정수",
+    "path": "/etc/modprobe.d/ablestack-ftctl-nbd.conf",
+    "tool": "ftctl",
+    "context": "커널 모듈 옵션",
+    "dynamic": false,
+    "mode": "module",
+    "apply": "다음 NBD 모듈 초기화 시 사용합니다. 이미 사용 중인 장치와 모듈에는 적용되지 않습니다.",
+    "source": "etc/ablestack-ftctl-nbd.conf",
+    "readers": [
+      "etc/ablestack-ftctl-nbd.conf",
+      "lib/ftctl/dr_nbd.sh#L36-L47"
+    ]
+  }
+]
