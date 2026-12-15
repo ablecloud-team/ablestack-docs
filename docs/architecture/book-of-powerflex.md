@@ -21,9 +21,9 @@ Glue는 ABLESTACK PowerFlex의 핵심 구성요소로 HCI의 스토리지를 제
 
 다음의 그림은 ABLESTACK PowerFlex의 전체 구성요소 중 Glue가 제공하는 기능을 아키텍처로 표현합니다.
 
-<center>
-![glue-powerflex-architecture-overview](../assets/images/glue-powerflex-architecture-overview.png)
-</center>
+<p align="center">
+ <img src="../../assets/images/glue-powerflex-architecture-overview.png" alt="glue-powerflex-architecture-overview">
+</p>
 
 Glue는 분산 스토리지 아키텍처 기반의 고성능 블록 스토리지를 기반으로 다양한 스토리지 게이트웨이를 지원하는 스토리지 플랫폼입니다. Glue의 아키텍처 특징을 몇 가지로 정리해 보면 다음과 같습니다.
 
@@ -47,9 +47,9 @@ Glue 스토리지 클러스터는 분산 블록 스토리지를 통해 신뢰할
 - Storage Data Client(SDC)
 - Installation Manager
 
-<center>
-![glue-powerflex-daemon-architecture](../assets/images/glue-powerflex-daemon-architecture.png)
-</center>
+<p align="center">
+<img src="../../assets/images/glue-powerflex-daemon-architecture.png" alt="glue-powerflex-daemon-architecture">
+</p>
 
 **Storage Data Server(SDS)** 는 데이터를 물리적 디스크에 분산 저장하는 데몬으로, 블록 스토리지 요청을 처리합니다. 각 SDS는 여러 개의 블록 장치로 구성되어 있고, 데이터가 분산되어 저장되어 성능과 가용성을 높입니다.
 
@@ -63,9 +63,9 @@ Glue 스토리지 클러스터는 클라이언트가 어떤 방식으로 PowerFl
 
 각 데이터 블록은 Storage Data Server(SDS)에 분산 저장됩니다. PowerFlex는 일반적으로 호스트의 물리적 디스크를 하나의 SDS에 할당하여, 물리적 디스크와 논리적 블록 장치를 1:1로 매핑합니다. SDS는 매핑된 디스크에 클라이언트가 전송한 데이터를 8MB 크기의 블록 단위로 나누어 처리하며, 데이터의 복제 및 쓰기 작업을 동시에 수행하여 성능과 가용성을 보장합니다. 데이터를 디스크에 기록할 때는 블록 스토리지의 구조에 맞춰 효율적으로 관리되며, 필요 시 빠르게 읽기 작업을 수행할 수 있도록 최적화됩니다.
 
-<center>
-![glue-powerflex-storing-data](../assets/images/glue-powerflex-storing-data.png)
-</center>
+<p align="center">
+<img src="../../assets/images/glue-powerflex-storing-data.png" alt="glue-powerflex-storing-data">
+</p>
 
 ## MDM 클러스터
 
@@ -89,13 +89,13 @@ MDM을 클러스터에 포함시키려면 먼저 대기 MDM으로 상향 이동�
 3노드 클러스터에는 tiebreaker가 1개 있고, 5노드 클러스터에는 tiebreaker가 2개 있습니다. 이를 통해 클러스터의 MDM 수가 항상
 홀수가 되어 주 MDM을 선택할 때 항상 과반수를 넘는 쪽이 있게 됩니다.
 
-<center>
-![glue-powerflex-vm-storage-controller](../assets/images/glue-powerflex-mdm-cluster-mode.png)
-</center>
+<p align="center">
+<img src="../../assets/images/glue-powerflex-mdm-cluster-mode.png" alt="glue-powerflex-vm-storage-controller">
+</p>
 
-<center>
-![glue-powerflex-vm-storage-controller](../assets/images/glue-powerflex-three-node.png)
-</center>
+<p align="center">
+<img src="../../assets/images/glue-powerflex-three-node.png" alt="glue-powerflex-vm-storage-controller2">
+</p>
 
 ### 시스템 안정성
 MDM 프록시 기능은 네트워크 안정성을 강화합니다.
@@ -119,9 +119,9 @@ MDM 클러스터의 변경 사항을 반영하려면 모든 SDC를 다시 구성
 
 ## 가상머신 스토리지 컨트롤러
 
-<center>
-![glue-powerflex-vm-storage-controller](../assets/images/glue-powerflex-vm-storage-controller.png)
-</center>
+<p align="center">
+<img src="../../assets/images/glue-powerflex-vm-storage-controller.png" alt="glue-powerflex-vm-storage-controller">
+</p>
 
 스토리지 컨트롤러는 ABLESTACK PowerFlex 클러스터를 구성하는 호스트에 1대씩 만들어집니다. 설치하는 과정에서 PFMP(PowerFlex Manager PlatForm) 가상머신에 Glue의 컨테이너 이미지가 내장되어 있습니다. PFMP 가상머신에서 스토리지 가상머신에 배포 한 후, 각 쿠버네티스 서비스가 실행됩니다.
 
@@ -164,9 +164,9 @@ Glue 스토리지를 구성할 때에는 보호 도메인, 스토리지 풀, 장
 
 아래 그림은 2개의 스토리지 풀을 보여줍니다.
 
-<center>
-![glue-powerflex-storage-pool](../assets/images/glue-powerflex-storage-pool-1.png)
-</center>
+<p align="center">
+<img src="../../assets/images/glue-powerflex-storage-pool-1.png" alt="glue-powerflex-storage-pool">
+</p>
 
 각 스토리지 풀에 미디어 유형 설정을 할당해야 합니다. 지원되는 유형은 HDD, SSD 및 Transitional입니다(마이그레이션 흐름을 고려).
 보호 도메인의 모든 SDS에 하드 드라이브 1개와 SSD 1개의 두 가지 물리적 드라이브가 연결되어 있다면 다음과 같이 2개의 스토리지
@@ -234,9 +234,9 @@ PowerFlex 스토리지 시스템을 사용하면 기존 볼륨의 스냅샷을 �
 생성된 스냅샷은 시스템에서 매핑되지 않은 새 볼륨이 되며 PowerFlex 스토리지 시스템에서 표시하는 다른 볼륨과 동일한 방식으로
 조작할 수 있습니다
 
-<center>
-![glue-powerflex-storage-pool](../assets/images/glue-powerflex-snapshot.png)
-</center>
+<p align="center">
+<img src="../../assets/images/glue-powerflex-snapshot.png" alt="glue-powerflex-storage-pool">
+</p>
 
 한 볼륨에서 생성된 모든 스냅샷과 관련된 구조를 일컬어 볼륨 트리 또는 간단히 vTree라고 합니다. 시스템에서 스냅샷을 생성할 때 2
 개 이상의 볼륨을 지정할 수 있습니다. 함께 생성된 모든 스냅샷은 정합성 보장 그룹을 형성합니다. 이러한 스냅샷은 모두 동시에 생성되었다는 점에서 정합성이 보장됩니다. 따라서 모든 스냅샷 구성원에 포함된 데이터 간에 컨텍스트 관계가 있을 경우 해당 세트가
