@@ -61,7 +61,8 @@ ABLESTACK은 가상머신을 생성할 때, 그리고 가상머신이 운영 중
 
 위와 같은 순서로 디스크 정보를 확인하면 다음의 그림과 유사합니다.
 
-<center>![windows-71-vm-volume-02](../../assets/images/windows-71-vm-volume-02.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-71-vm-volume-02](../../assets/images/windows-71-vm-volume-02.png){ style="margin-top: 20px;" width="600" }
+
 
 위의 그림과 같이 현재 물리적인 디스크의 총 용량과 C 드라이브에 할당되어 있는 용량이 서로 다르고, 물리적인 디스크에 할당되지 않은 공간이 있음을 확인할 수 있습니다.
 
@@ -80,7 +81,8 @@ ABLESTACK은 가상머신을 생성할 때, 그리고 가상머신이 운영 중
 
 먼저 Windows에서 관리자 모드로 cmd 창을 실행합니다.
 
-<center>![windows-71-vm-volume-03](../../assets/images/windows-71-vm-volume-03.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-71-vm-volume-03](../../assets/images/windows-71-vm-volume-03.png){ style="margin-top: 20px;" width="600" }
+
 
 다음의 순서로 명령을 실행하여 복구 파티션을 찾습니다.
 
@@ -100,15 +102,18 @@ DISKPART> delete partition override
 
 디스크 관리 화면에서 파티션이 삭제되고 할당되지 않은 디스크 용량에 추가되었음을 다음과 같이 확인할 수 있습니다.
 
-<center>![windows-71-vm-volume-04](../../assets/images/windows-71-vm-volume-04.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-71-vm-volume-04](../../assets/images/windows-71-vm-volume-04.png){ style="margin-top: 20px;" width="600" }
+
 
 디스크 관리 화면에서 C 드라이브를 선택하고 마우스 오른쪽 버튼을 클릭하여 "볼륨 확장" 메뉴를 클릭합니다.
 
-<center>![windows-71-vm-volume-05](../../assets/images/windows-71-vm-volume-05.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-71-vm-volume-05](../../assets/images/windows-71-vm-volume-05.png){ style="margin-top: 20px;" width="600" }
+
 
 실행된 볼륨 확장 마법사에서 디스크의 미할당 용량 중 확장하고자 하는 용량을 입력한 후 루트 디스크 확장을 완료합니다. 다음과 같이 확장됩니다.
 
-<center>![windows-71-vm-volume-06](../../assets/images/windows-71-vm-volume-06.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-71-vm-volume-06](../../assets/images/windows-71-vm-volume-06.png){ style="margin-top: 20px;" width="600" }
+
 
 ## 데이터 디스크
 
@@ -153,7 +158,8 @@ ABLESTACK은 가상머신에 데이터 디스크를 생성하여 연결하는 �
 
 데이터 디스크를 추가하여 가상머신을 생성한 후 가상머신 상세 화면에서 볼륨 탭을 클릭하면 다음과 같이 데이터 디스크가 추가되어 있는 것을 확인할 수 있습니다.
 
-<center>![centos-68-vm-volume-data-result](../../assets/images/windows-72-vm-volume-01.png){ width="600" }</center>
+![centos-68-vm-volume-data-result](../../assets/images/windows-72-vm-volume-01.png){ width="600" }
+
 
 가상머신에 접속하여 디스크를 사용할 수 있도록 설정합니다. 추가된 데이터 디스크는 초기화 후 볼륨만들기를 할 것입니다. 다음과 같은 순서로 데이터 디스크의 사용을 준비합니다.
 
@@ -165,23 +171,28 @@ ABLESTACK은 가상머신에 데이터 디스크를 생성하여 연결하는 �
 
 위와 같은 순서로 디스크 정보를 확인하면 다음의 그림과 유사합니다.
 
-<center>![windows-72-vm-volume-02](../../assets/images/windows-72-vm-volume-02.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-72-vm-volume-02](../../assets/images/windows-72-vm-volume-02.png){ style="margin-top: 20px;" width="600" }
+
 
 100GB의 데이터 디스크가 연결되어 있는 것을 확인한 후 디스크를 읽기 및 쓰기 권한이 탑재된 온라인 상태로 설정합니다.
 
-<center>![windows-72-vm-volume-03](../../assets/images/windows-72-vm-volume-03.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-72-vm-volume-03](../../assets/images/windows-72-vm-volume-03.png){ style="margin-top: 20px;" width="600" }
+
 
 디스크를 초기화합니다.
 
-<center>![windows-72-vm-volume-04](../../assets/images/windows-72-vm-volume-04.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-72-vm-volume-04](../../assets/images/windows-72-vm-volume-04.png){ style="margin-top: 20px;" width="600" }
+
 
 볼륨만들기 마법사를 통해 파티션 지정 및 드라이브를 선택합니다.
 
-<center>![windows-72-vm-volume-06](../../assets/images/windows-72-vm-volume-06.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-72-vm-volume-06](../../assets/images/windows-72-vm-volume-06.png){ style="margin-top: 20px;" width="600" }
+
 
 디스크가 정상적으로 인식 되었는지 확인합니다.
 
-<center>![windows-72-vm-volume-07](../../assets/images/windows-72-vm-volume-07.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-72-vm-volume-07](../../assets/images/windows-72-vm-volume-07.png){ style="margin-top: 20px;" width="600" }
+
 
 
 ### 디스크 사이즈 변경
@@ -192,11 +203,13 @@ ABLESTACK은 가상머신에 데이터 디스크를 생성하여 연결하는 �
 
 해당 화면의 우측 상단의 아이콘 액션 메뉴 중 "볼륨 크기 변경" 버튼을 클릭합니다. 다음과 같이 대화상자가 표시되면 원하는 디스크의 크기를 입력한 후 "확인" 버튼을 클릭합니다.
 
-<center>![centos-69-vm-data-disk-resize](../../assets/images/centos-69-vm-data-disk-resize.png){ width="450" }</center>
+![centos-69-vm-data-disk-resize](../../assets/images/centos-69-vm-data-disk-resize.png){ width="450" }
+
 
 가상머신에 접속하여 디스크관리 화면에서 디스크 크기가 변경 되었는지 확인합니다. 디스크 크기 변경은 가상머신 실행 중에 가능합니다.
 
-<center>![windows-72-vm-volume-08](../../assets/images/windows-72-vm-volume-08.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-72-vm-volume-08](../../assets/images/windows-72-vm-volume-08.png){ style="margin-top: 20px;" width="600" }
+
 
 변경된 디스크를 이용해 볼륨 확장하는 방법은 위에서 설명한 [루트 디스크 확장](#_4)의 방법과 동일합니다.
 
@@ -208,15 +221,18 @@ ABLESTACK은 가상머신에 데이터 디스크를 생성하여 연결하는 �
 
 `스토리지 > 볼륨` 화면에서 '볼륨 생성' 버튼을 클릭합닌다. 대화상자에 디스크의 이름과 오퍼링을 선택한 후 "확인" 버튼을 클릭합니다.
 
-<center>![centos-70-vm-data-add_newdisk](../../assets/images/centos-70-vm-data-add_newdisk.png){ width="450" }</center>
+![centos-70-vm-data-add_newdisk](../../assets/images/centos-70-vm-data-add_newdisk.png){ width="450" }
+
 
 디스크가 생성되면 해당 디스크의 상세 화면으로 이동한 후 우측 상단의 아이콘 액션 버튼 중 "디스크 연결" 버튼을 클릭합니다. 표시된 대화상자에서 연결할 가상머신을 선택한 후 "확인" 버튼을 클릭합니다.
 
-<center>![windows-73-vm-data-attach-disk](../../assets/images/windows-73-vm-data-attach-disk.png){ width="450" }</center>
+![windows-73-vm-data-attach-disk](../../assets/images/windows-73-vm-data-attach-disk.png){ width="450" }
+
 
 가상머신에 디스크가 연결되면, 가상머신에 접속하여 볼륨을 확장합니다. 디스크관리를 이용해 디스크 연결 상태를 확인합니다.
 
-<center>![windows-74-vm-data-attach-disk](../../assets/images/windows-74-vm-data-attach-disk.png){ width="450" }</center>
+![windows-74-vm-data-attach-disk](../../assets/images/windows-74-vm-data-attach-disk.png){ width="450" }
+
 
 추가된 디스크를 이용해 볼륨 확장하는 방법은 위에서 설명한 [루트 디스크 확장](#_4)의 방법과 동일합니다.
 
@@ -228,21 +244,26 @@ ABLESTACK은 가상머신에 데이터 디스크를 생성하여 연결하는 �
 
 먼저 디스크의 볼륨을 확인하기 위해 가상머신 콘솔에서 디스크관리를 실행합니다.
 
-<center>![windows-72-vm-volume-07](../../assets/images/windows-72-vm-volume-07.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-72-vm-volume-07](../../assets/images/windows-72-vm-volume-07.png){ style="margin-top: 20px;" width="600" }
+
 
 해제할 볼륨을 선택하고 볼륨삭제를 실행합니다.
 
-<center>![windows-75-vm-data-detach-disk](../../assets/images/windows-75-vm-data-detach-disk.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-75-vm-data-detach-disk](../../assets/images/windows-75-vm-data-detach-disk.png){ style="margin-top: 20px;" width="600" }
 
-<center>![windows-76-vm-data-detach-disk](../../assets/images/windows-76-vm-data-detach-disk.png){ style="margin-top: 20px;" width="600" }</center>
+
+![windows-76-vm-data-detach-disk](../../assets/images/windows-76-vm-data-detach-disk.png){ style="margin-top: 20px;" width="600" }
+
 
 가상머신에 연결된 디스크를 선택하여 "디스크 분리" 아이콘 액션 메뉴를 클릭합니다. 표시되는 대화상자에서 "확인" 버튼을 클릭하여 디스크를 가상머신에서 분리합니다.
 
-<center>![ubuntu-72-vm-data-detach-disk](../../assets/images/centos-72-vm-data-detach-disk.png){ width="450" }</center>
+![ubuntu-72-vm-data-detach-disk](../../assets/images/centos-72-vm-data-detach-disk.png){ width="450" }
+
 
 연결되어 있는 데이터 디스크를 연결 해제한 후 디스크관리를 실행하여 디스크가 분리 되었는지 확인합니다.
 
-<center>![windows-77-vm-data-detach-disk](../../assets/images/windows-77-vm-data-detach-disk.png){ width="450" }</center>
+![windows-77-vm-data-detach-disk](../../assets/images/windows-77-vm-data-detach-disk.png){ width="450" }
+
 
 !!! info "분리된 디스크의 재사용"
     디스크를 삭제하지 않는 한 가상머신으로부터 분리된 디스크는 언제든 다시 연결하여 사용할 수 있습니다.

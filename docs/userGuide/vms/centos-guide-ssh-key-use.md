@@ -45,13 +45,15 @@ ABLESTACK을 이용해 가상머신을 생성하여 사용하고자 하는 사�
 
 가상머신이 실행되면 가상머신 목록해서 해당 가상머신을 찾은 후, 다음의 그림과 같이 액션 아이콘 메뉴의 좌측에 있는 "콘솔 보기" 버튼을 클릭하여 가상머신 콘솔에 접속합니다.
 
-<center>![centos-43-vm-sshkey-vmlist](../../assets/images/centos-43-vm-sshkey-vmlist.png){ width="600" }</center>
+![centos-43-vm-sshkey-vmlist](../../assets/images/centos-43-vm-sshkey-vmlist.png){ width="600" }
+
 
 ### 가상머신 인터넷 접속 확인
 
 가상머신 콘솔에 접속했다면 먼저 root 계정을 이용해 가상머신에 로그인 합니다. 다음의 이미지와 같습니다.
 
-<center>![centos-44-vm-sshkey-vmconsole](../../assets/images/centos-44-vm-sshkey-vmconsole.png){ width="600" }</center>
+![centos-44-vm-sshkey-vmconsole](../../assets/images/centos-44-vm-sshkey-vmconsole.png){ width="600" }
+
 
 콘솔에 접속했다면 먼저 가상머신이 인터넷에 접속되어 있는지 확인합니다. 다음과 같은 명령을 실행합니다.
 
@@ -61,17 +63,20 @@ $ ping 8.8.8.8
 
 만약 정상적으로 인터넷 연결이 되지 않는다면 가상머신이 연결되어 있는 네트워크 정보를 확인하여 인터넷이 연결되도록 설정되어 있는지 확인해야 합니다. 가상머신 상세 화면에서 "NIC" 탭을 클릭하면 가상머신에 연결되어 있는 네트워크 정보를 다음과 같이 확인할 수 있습니다.
 
-<center>![centos-45-vm-sshkey-vmnics](../../assets/images/centos-45-vm-sshkey-vmnics.png){ width="600" }</center>
+![centos-45-vm-sshkey-vmnics](../../assets/images/centos-45-vm-sshkey-vmnics.png){ width="600" }
+
 
 위의 그림과 같은 상태에서 "네트워크 이름" 항목을 클릭하면 가상머신에 연결되어 있는 네트워크의 상세 정보를 확인할 수 있습니다. 네트워크 상세 정보 화면에서 "송신 규칙" 탭을 클릭합니다. 다음의 그림과 같습니다.
 
-<center>![centos-46-vm-sshkey-egressrule](../../assets/images/centos-46-vm-sshkey-egressrule.png){ width="600" }</center>
+![centos-46-vm-sshkey-egressrule](../../assets/images/centos-46-vm-sshkey-egressrule.png){ width="600" }
+
 
 기본적으로 Isolated Network의 송신규칙은 "거부"입니다. 즉, 가상머신은 인터넷에 연결이 차단되어 있습니다. 따라서 해당 가상머신이 외부로 연결될 수 있도록 설정해야 합니다. 예제에서는 모든 가상머신의 외부 송신이 가능하도록 설정할 것입니다.
 
 위의 화면에서 "프로토콜" 항목에서 "모두"를 선택한 후 "추가" 버튼을 클릭합니다. 이렇게 하면 해당 네트워크에 연결된 모든 가상머신에 대해 모든 외부로의 송신이 가능하도록 방화벽을 설정하는 것입니다. 다음과 같이 설정됩니다.
 
-<center>![centos-47-vm-sshkey-egressall](../../assets/images/centos-47-vm-sshkey-egressall.png){ width="600" }</center>
+![centos-47-vm-sshkey-egressall](../../assets/images/centos-47-vm-sshkey-egressall.png){ width="600" }
+
 
 설정이 완료되었다면 다시 한번 가상머신 콘솔에서 `ping` 명령을 실행하여 인터넷 연결이 활성화 되었는지 확인합니다.
 
@@ -163,7 +168,8 @@ ABLESTACK은 가상머신의 비밀번호를 자동으로 생성하는 기능 �
 
 위와 같이 비밀번호 관리 기능이 설정된 가상머신 템플릿 이미지를 이용해 가상머신을 만듭니다. 가상머신을 생성하면 다음과 같이 생성된 비밀번호가 Mold 화면에 표시됩니다.
 
-<center>![centos-51-vm-sshkey-vmpassword](../../assets/images/centos-51-vm-sshkey-vmpassword.png){ width="300" }</center>
+![centos-51-vm-sshkey-vmpassword](../../assets/images/centos-51-vm-sshkey-vmpassword.png){ width="300" }
+
 
 가상머신 콘솔에 접속하여 root 계정에 대해 화면에 표시된 비밀번호를 이용해 로그인할 수 있습니다.
 

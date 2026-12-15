@@ -328,7 +328,8 @@ ABLESTACK은 가상머신에 데이터 디스크를 생성하여 연결하는 �
 
 데이터 디스크를 추가하여 가상머신을 생성한 후 가상머신 상세 화면에서 볼륨 탭을 클릭하면 다음과 같이 데이터 디스크가 추가되어 있는 것을 확인할 수 있습니다.
 
-<center>![centos-68-vm-volume-data-result](../../assets/images/centos-68-vm-volume-data-result.png){ width="600" }</center>
+![centos-68-vm-volume-data-result](../../assets/images/centos-68-vm-volume-data-result.png){ width="600" }
+
 
 가상머신에 접속하여 디스크를 사용할 수 있도록 설정합니다. 추가된 데이터 디스크는 LVM 상의 XFS 파일 시스템으로 포맷하여 마운트할 것입니다. 다음과 같은 순서로 데이터 디스크의 사용을 준비합니다.
 
@@ -450,7 +451,8 @@ $ vi /etc/fstab
 
 해당 화면의 우측 상단의 아이콘 액션 메뉴 중 "볼륨 크기 변경" 버튼을 클릭합니다. 다음과 같이 대화상자가 표시되면 원하는 디스크의 크기를 입력한 후 "확인" 버튼을 클릭합니다.
 
-<center>![centos-69-vm-data-disk-resize](../../assets/images/centos-69-vm-data-disk-resize.png){ width="450" }</center>
+![centos-69-vm-data-disk-resize](../../assets/images/centos-69-vm-data-disk-resize.png){ width="450" }
+
 
 가상머신에 접속하여 `lsblk` 명령을 실행하여 디스크 크기가 변경 되었는지 확인합니다. 디스크 크기 변경은 가상머신 실행 중에 가능합니다.
 
@@ -478,11 +480,13 @@ vdb                       252:16   0  200G  0 disk
 
 `스토리지 > 볼륨` 화면에서 '볼륨 생성' 버튼을 클릭합닌다. 대화상자에 디스크의 이름과 오퍼링을 선택한 후 "확인" 버튼을 클릭합니다.
 
-<center>![centos-70-vm-data-add_newdisk](../../assets/images/centos-70-vm-data-add_newdisk.png){ width="450" }</center>
+![centos-70-vm-data-add_newdisk](../../assets/images/centos-70-vm-data-add_newdisk.png){ width="450" }
+
 
 디스크가 생성되면 해당 디스크의 상세 화면으로 이동한 후 우측 상단의 아이콘 액션 버튼 중 "디스크 연결" 버튼을 클릭합니다. 표시된 대화상자에서 연결할 가상머신을 선택한 후 "확인" 버튼을 클릭합니다.
 
-<center>![centos-71-vm-data-attach-disk](../../assets/images/centos-71-vm-data-attach-disk.png){ width="450" }</center>
+![centos-71-vm-data-attach-disk](../../assets/images/centos-71-vm-data-attach-disk.png){ width="450" }
+
 
 가상머신에 디스크가 연결되면, 가상머신에 접속하여 볼륨을 확장합니다. `lsblk`를 이용해 디스크 연결 상태를 확인합니다.
 
@@ -604,7 +608,8 @@ $ vi /etc/fstab
 
 가상머신에 연결된 디스크를 선택하여 "디스크 분리" 아이콘 액션 메뉴를 클릭합니다. 표시되는 대화상자에서 "확인" 버튼을 클릭하여 디스크를 가상머신에서 분리합니다.
 
-<center>![centos-72-vm-data-detach-disk](../../assets/images/centos-72-vm-data-detach-disk.png){ width="450" }</center>
+![centos-72-vm-data-detach-disk](../../assets/images/centos-72-vm-data-detach-disk.png){ width="450" }
+
 
 동일한 방법으로 연결되어 있는 데이터 디스크를 모두 연결 해제한 후 `lsblk` 명령을 실행하여 디스크가 분리 되었는지 확인합니다.
 

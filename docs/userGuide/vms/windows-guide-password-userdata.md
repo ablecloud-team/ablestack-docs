@@ -45,7 +45,8 @@ ABLESTACK을 이용해 기본 설치로 만들어진 Windows 가상머신에 가
 
 가상머신이 실행되면 가상머신 목록해서 해당 가상머신을 찾은 후, 다음의 그림과 같이 액션 아이콘 메뉴의 좌측에 있는 "콘솔 보기" 버튼을 클릭하여 가상머신 콘솔에 접속합니다.
 
-<center>![windows-43-vm-cloudinit-vmlist](../../assets/images/windows-43-vm-cloudinit-vmlist.png){ width="600" }</center>
+![windows-43-vm-cloudinit-vmlist](../../assets/images/windows-43-vm-cloudinit-vmlist.png){ width="600" }
+
 
 ### 가상머신 초기화
 
@@ -69,25 +70,30 @@ ABLESTACK을 이용해 기본 설치로 만들어진 Windows 가상머신에 가
 
 가상머신 초기화 후 Administrator 계정을 이용해 가상머신에 로그인 합니다. 다음의 이미지와 같습니다.
 
-<center>![windows-45-vm-cloudinit-vmconsole](../../assets/images/windows-45-vm-cloudinit-vmconsole.png){ width="600" }</center>
+![windows-45-vm-cloudinit-vmconsole](../../assets/images/windows-45-vm-cloudinit-vmconsole.png){ width="600" }
+
 
 콘솔에 접속했다면 먼저 가상머신이 인터넷에 접속되어 있는지 확인합니다. Windows 하단의 상태 표시줄의 네트워크 상태를 다음과 같이 확인합니다.
 
-<center>![windows-45-vm-cloudinit-netstatus](../../assets/images/windows-45-vm-cloudinit-netstatus.png){ width="200" }</center>
+![windows-45-vm-cloudinit-netstatus](../../assets/images/windows-45-vm-cloudinit-netstatus.png){ width="200" }
+
 
 만약 정상적으로 인터넷 연결이 되지 않는다면 가상머신이 연결되어 있는 네트워크 정보를 확인하여 인터넷이 연결되도록 설정되어 있는지 확인해야 합니다. 가상머신 상세 화면에서 "NIC" 탭을 클릭하면 가상머신에 연결되어 있는 네트워크 정보를 다음과 같이 확인할 수 있습니다.
 
-<center>![windows-45-vm-cloudinit-vmnics](../../assets/images/windows-45-vm-cloudinit-vmnics.png){ width="600" }</center>
+![windows-45-vm-cloudinit-vmnics](../../assets/images/windows-45-vm-cloudinit-vmnics.png){ width="600" }
+
 
 위의 그림과 같은 상태에서 "네트워크 이름" 항목을 클릭하면 가상머신에 연결되어 있는 네트워크의 상세 정보를 확인할 수 있습니다. 네트워크 상세 정보 화면에서 "송신 규칙" 탭을 클릭합니다. 다음의 그림과 같습니다.
 
-<center>![centos-46-vm-sshkey-egressrule](../../assets/images/centos-46-vm-sshkey-egressrule.png){ width="600" }</center>
+![centos-46-vm-sshkey-egressrule](../../assets/images/centos-46-vm-sshkey-egressrule.png){ width="600" }
+
 
 기본적으로 Isolated Network의 송신규칙은 "거부"입니다. 즉, 가상머신은 인터넷에 연결이 차단되어 있습니다. 따라서 해당 가상머신이 외부로 연결될 수 있도록 설정해야 합니다. 예제에서는 모든 가상머신의 외부 송신이 가능하도록 설정할 것입니다.
 
 위의 화면에서 "프로토콜" 항목에서 "모두"를 선택한 후 "추가" 버튼을 클릭합니다. 이렇게 하면 해당 네트워크에 연결된 모든 가상머신에 대해 모든 외부로의 송신이 가능하도록 방화벽을 설정하는 것입니다. 다음과 같이 설정됩니다.
 
-<center>![centos-47-vm-sshkey-egressall](../../assets/images/centos-47-vm-sshkey-egressall.png){ width="600" }</center>
+![centos-47-vm-sshkey-egressall](../../assets/images/centos-47-vm-sshkey-egressall.png){ width="600" }
+
 
 설정이 완료되었다면 다시 한번 가상머신 콘솔을 통해 네트워크 상태를 확인하여 인터넷 연결이 활성화 되었는지 확인합니다.
 
@@ -152,9 +158,10 @@ http://10.10.0.202:81/cloudinit/Cloudbase-Init.zip
 
 현재 가상머신을 일반화 하기 위해서 가상머신 콘솔에서 PowerShell을 다음의 그림과 같이 실행합니다.
 
-<center>
+
 ![windows-14-vm-install-step22](../../assets/images/windows-14-vm-install-step22.png){ width="600" }
-</center>
+
+
 
 PowerShell을 실행 한 후 명령창에 다음의 명령을 입력하여 가상머신의 이미지를 일반화 합니다.
 
@@ -218,7 +225,8 @@ ABLESTACK은 가상머신의 비밀번호를 자동으로 생성하는 기능 �
 
 위와 같이 비밀번호 관리 기능이 설정된 가상머신 템플릿 이미지를 이용해 가상머신을 만듭니다. 가상머신을 생성하면 다음과 같이 생성된 비밀번호가 Mold 화면에 표시됩니다.
 
-<center>![windows-50-vm-sshkey-editpassword](../../assets/images/windows-50-vm-sshkey-editpassword.png){ width="300" }</center>
+![windows-50-vm-sshkey-editpassword](../../assets/images/windows-50-vm-sshkey-editpassword.png){ width="300" }
+
 
 가상머신 콘솔에 접속하여 Administrator 계정에 대해 화면에 표시된 비밀번호를 이용해 로그인할 수 있습니다.
 
@@ -394,7 +402,8 @@ Windows 운영체제에서 사용자 데이터는 가상머신 생성 시에 한
 
 가상머신이 생성되면 가상머신 콘솔에 접속하여 바탕화면에 메모장 바로가기가 다음과 같이 생성되었는지 확인합니다.
 
-<center>![windows-62-vm-userdata-result](../../assets/images/windows-62-vm-userdata-result.png){ style="margin-top: 20px;" width="600" }</center>
+![windows-62-vm-userdata-result](../../assets/images/windows-62-vm-userdata-result.png){ style="margin-top: 20px;" width="600" }
+
 
 !!! info "사용자 데이터 전송 지원 네트워크"
     ABLESTACK은 사용자 데이터를 전송하기 위해 가상머신의 네트워크를 사용합니다. 따라서 사용자 데이터 전송을 위해서는 이에 적합한 네트워크를 사용해야 합니다.

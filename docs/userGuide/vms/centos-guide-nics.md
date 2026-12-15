@@ -36,7 +36,8 @@ ABLSTACK은 가상머신에 서로 다른 네트워크에 연결되는 여러 NI
 
 가상머신 상세 화면에서 다음과 같이 NIC가 연결된 것을 확인할 수 있습니다.
 
-<center>![centos-74-vm-add-nics-detail](../../assets/images/centos-74-vm-add-nics-detail.png){ width="600" }</center>
+![centos-74-vm-add-nics-detail](../../assets/images/centos-74-vm-add-nics-detail.png){ width="600" }
+
 
 가상머신의 콘솔에 접속하여 실제 해당 NIC가 같은 정보로 설정되어 있는지 확인합니다. 가상머신에 접속하여 다음의 명령을 실행하여 네트워크 정보를 확인합니다. (아래의 예제 명령에서 ens3 부분은 가상머신에 할당된 NIC의 디바이스명으로 가상머신에 따라 다를 수 있습니다.)
 
@@ -142,15 +143,18 @@ default         r-652-vm.cs2clo 0.0.0.0         UG    100    0        0 ens3
 
 기본 네트워크 NIC를 변경하고자 하는 경우, 예제의 경우 `ens8`로 기본 네트워크를 변경하고자 하는 경우, 먼저 Mold의 `컴퓨트 > 가상머신` 화면에서 NIC 설정을 하고자 하는 가상머신을 선택한 후 해당 가상머신의 상세 화면에서 NIC 탭을 선택합니다.
 
-<center>![centos-78-vm-nics-list](../../assets/images/centos-78-vm-nics-list.png){ width="600" }</center>
+![centos-78-vm-nics-list](../../assets/images/centos-78-vm-nics-list.png){ width="600" }
+
 
 기본 네트워크로 설정하고자 하는 NIC를 선택하여 `+` 버튼을 클릭하면 다음과 같이 상세 내용이 표시됩니다.
 
-<center>![centos-79-vm-nic-details](../../assets/images/centos-79-vm-nic-details.png){ width="600" }</center>
+![centos-79-vm-nic-details](../../assets/images/centos-79-vm-nic-details.png){ width="600" }
+
 
 표시된 상세 화면에서 `기본 NIC 설정` 아이콘 버튼을 클릭하여 해당 NIC를 기본 NIC로 설정합니다. 가상머신의 NIC 상세 화면을 확인하면 선택한 NIC가 0번 장치, 즉 기본 NIC로 변경된 것을 확인할 수 있습니다.
 
-<center>![centos-80-vm-nic-default](../../assets/images/centos-80-vm-nic-default.png){ width="600" }</center>
+![centos-80-vm-nic-default](../../assets/images/centos-80-vm-nic-default.png){ width="600" }
+
 
 이제 가상머신에서 해당 NIC(예제에서는 `ens8`)를 기본 NIC로 설정해야 합니다. `ens3`의 기본 라우팅 설정을 취소하고, `ens8`의 기본 라우팅 설정을 활성화 한 후 NIC를 재시작합니다. 다음과 같습니다.
 
@@ -185,7 +189,8 @@ default         _gateway        0.0.0.0         UG    101    0        0 ens8
 
 NIC를 삭제하기 위해 먼저 가상머신의 상세 화면에서 NIC 탭을 클릭하고 삭제하고자 하는 NIC의 `+` 버튼을 클릭합니다.
 
-<center>![centos-81-vm-nic-non-default](../../assets/images/centos-81-vm-nic-non-default.png){ width="600" }</center>
+![centos-81-vm-nic-non-default](../../assets/images/centos-81-vm-nic-non-default.png){ width="600" }
+
 
 상세 화면에서 휴지통 모양의 `NIC 제거` 아이콘 버튼을 클릭하여 가상머신에서 해당 NIC를 제거합니다.
 

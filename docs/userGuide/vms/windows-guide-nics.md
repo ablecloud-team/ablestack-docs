@@ -36,21 +36,25 @@ ABLSTACK은 가상머신에 서로 다른 네트워크에 연결되는 여러 NI
 
 가상머신 상세 화면에서 다음과 같이 NIC가 연결된 것을 확인할 수 있습니다.
 
-<center>![ubuntu-74-vm-add-nics-detail](../../assets/images/centos-74-vm-add-nics-detail.png){ width="600" }</center>
+![ubuntu-74-vm-add-nics-detail](../../assets/images/centos-74-vm-add-nics-detail.png){ width="600" }
+
 
 가상머신의 콘솔에 접속하여 실제 해당 NIC가 같은 정보로 설정되어 있는지 확인합니다. 가상머신에 접속하여 다음의 명령을 실행하여 네트워크 정보를 확인합니다.
 
 먼저 제어판 > 네트워크 및 인터넷 > 네트워크 및 공유 센터 화면을 실행합니다.
 
-<center>![windows-78-vm-add-nics-ip](../../assets/images/windows-78-vm-add-nics-ip.png){ width="600" }</center>
+![windows-78-vm-add-nics-ip](../../assets/images/windows-78-vm-add-nics-ip.png){ width="600" }
+
 
 네트워크 인터페이스(예제에서 Ethernet Instance 0 2)를 선택하고 자세히를 클릭하여 정보를 확인합니다. (예제에서 Ethernet Instance 0 2 부분은 가상머신에 할당된 NIC의 디바이스명으로 가상머신에 따라 다를 수 있습니다.)
 
-<center>![windows-78-vm-add-nics-ip1](../../assets/images/windows-78-vm-add-nics-ip1.png){ style="margin-top: 20px;" width="400" }</center>
+![windows-78-vm-add-nics-ip1](../../assets/images/windows-78-vm-add-nics-ip1.png){ style="margin-top: 20px;" width="400" }
+
 
 연결된 NIC는 가상머신의 기본 NIC로 사용됩니다. 기본 NIC 라는 것은 가상머신 내부의 라우팅 테이블에서 주요 트래픽을 처리하는 NIC라는 의미입니다. 해당 가상머신에서 cmd 창을 열어 다음의 명령을 실행하면 기본 NIC 설정을 확인할 수 있습니다.
 
-<center>![windows-78-vm-add-nics-route1](../../assets/images/windows-78-vm-add-nics-route1.png){ style="width="600" }</center>
+![windows-78-vm-add-nics-route1](../../assets/images/windows-78-vm-add-nics-route1.png){ style="width="600" }
+
 
 위의 실행 결과에서 default(0.0.0.0)로 설정된 NIC는 `Ethernet Instance 0 2`인 것을 확인할 수 있습니다. 해당 NIC의 IP 서브넷 대역을 제외한 나머지 IP 트래픽도 모두 Ethernet Instance 0 2를 통해 처리되도록 설정되어 있습니다.
 
@@ -71,7 +75,8 @@ ABLSTACK은 가상머신에 서로 다른 네트워크에 연결되는 여러 NI
 
 추가된 NIC를 가상머신 내부에서 확인하기 위해 제어판 > 네트워크 및 인터넷 > 네트워크 및 공유 센터 화면을 실행하여 NIC 정보를 확인합니다.
 
-<center>![windows-78-vm-add-nics-ip2](../../assets/images/windows-78-vm-add-nics-ip2.png){ width="600" }</center>
+![windows-78-vm-add-nics-ip2](../../assets/images/windows-78-vm-add-nics-ip2.png){ width="600" }
+
 
 위의 예에서 첫번째 연결한 NIC(Ethernet Instance 0 2)와 추가 연결한 NIC(Ethernet Instance 0)는 DHCP 서버를 통해 IP가 자동으로 할당되어 표시됩니다.
 
@@ -86,7 +91,8 @@ ABLSTACK은 가상머신에 서로 다른 네트워크에 연결되는 여러 NI
 
 먼저 IP를 설정할 NIC 디바이스명(예: Ethernet Instance 0)을 이용해 다음과 같이 네트워크 정보를 추가(add) 설정합니다.
 
-<center>![windows-78-vm-add-nics-ip3](../../assets/images/windows-78-vm-add-nics-ip3.png){ style="margin-top: 20px;" width="400" }</center>
+![windows-78-vm-add-nics-ip3](../../assets/images/windows-78-vm-add-nics-ip3.png){ style="margin-top: 20px;" width="400" }
+
 
 설정한 NIC는 자동으로 활성화 됩니다.
 
@@ -102,25 +108,30 @@ ABLSTACK은 가상머신에 서로 다른 네트워크에 연결되는 여러 NI
 
 가상머신의 NIC 중 기본 네트워크로 설정되는 NIC는 가상머신 생성 시 처음 연결되는 NIC를 기본 네트워크용 NIC로 사용합니다. 기본 네트워크 설정의 확인은 다음과 같이 cmd 창에서 `route print` 명령을 이용합니다.
 
-<center>![windows-78-vm-add-nics-route2](../../assets/images/windows-78-vm-add-nics-route2.png){ style="width="600" }</center>
+![windows-78-vm-add-nics-route2](../../assets/images/windows-78-vm-add-nics-route2.png){ style="width="600" }
+
 
 실행 결과를 보면 `Destination`이 `0.0.0.0`으로 설정된 NIC가 두개이지만 Metric(우선순위)이 높은 것이 `Ethernet Instance 0 2` 인 것을 확인할 수 있습니다.
 
 기본 네트워크 NIC를 변경하고자 하는 경우, 예제의 경우 `Ethernet Instance 0`로 기본 네트워크를 변경하고자 하는 경우, 먼저 Mold의 `컴퓨트 > 가상머신` 화면에서 NIC 설정을 하고자 하는 가상머신을 선택한 후 해당 가상머신의 상세 화면에서 NIC 탭을 선택합니다.
 
-<center>![ubuntu-78-vm-nics-list](../../assets/images/centos-78-vm-nics-list.png){ width="600" }</center>
+![ubuntu-78-vm-nics-list](../../assets/images/centos-78-vm-nics-list.png){ width="600" }
+
 
 기본 네트워크로 설정하고자 하는 NIC를 선택하여 `+` 버튼을 클릭하면 다음과 같이 상세 내용이 표시됩니다.
 
-<center>![ubuntu-79-vm-nic-details](../../assets/images/centos-79-vm-nic-details.png){ width="600" }</center>
+![ubuntu-79-vm-nic-details](../../assets/images/centos-79-vm-nic-details.png){ width="600" }
+
 
 표시된 상세 화면에서 `기본 NIC 설정` 아이콘 버튼을 클릭하여 해당 NIC를 기본 NIC로 설정합니다. 가상머신의 NIC 상세 화면을 확인하면 선택한 NIC가 0번 장치, 즉 기본 NIC로 변경된 것을 확인할 수 있습니다.
 
-<center>![ubuntu-80-vm-nic-default](../../assets/images/centos-80-vm-nic-default.png){ width="600" }</center>
+![ubuntu-80-vm-nic-default](../../assets/images/centos-80-vm-nic-default.png){ width="600" }
+
 
 이제 가상머신에서 해당 NIC(예제에서는 `Ethernet Instance 0`)를 기본 NIC로 설정하기 위해 네트워크 또는 가상머신을 재시작 한 후 라우팅 테이블을 조회하면 다음과 같습니다.
 
-<center>![windows-78-vm-add-nics-route3](../../assets/images/windows-78-vm-add-nics-route3.png){ style="width="600" }</center>
+![windows-78-vm-add-nics-route3](../../assets/images/windows-78-vm-add-nics-route3.png){ style="width="600" }
+
 
 ## 가상머신 NIC 삭제
 
@@ -134,13 +145,15 @@ ABLSTACK은 가상머신에 서로 다른 네트워크에 연결되는 여러 NI
 
 NIC를 삭제하기 위해 먼저 가상머신의 상세 화면에서 NIC 탭을 클릭하고 삭제하고자 하는 NIC의 `+` 버튼을 클릭합니다.
 
-<center>![ubuntu-81-vm-nic-non-default](../../assets/images/centos-81-vm-nic-non-default.png){ width="600" }</center>
+![ubuntu-81-vm-nic-non-default](../../assets/images/centos-81-vm-nic-non-default.png){ width="600" }
+
 
 상세 화면에서 휴지통 모양의 `NIC 제거` 아이콘 버튼을 클릭하여 가상머신에서 해당 NIC를 제거합니다.
 
 NIC를 제거한 후 가상머신 내에서 디바이스를 확인하면 해당 NIC가 삭제된 것을 확인할 수 있습니다.
 
-<center>![windows-78-vm-add-nics-ip](../../assets/images/windows-78-vm-add-nics-ip.png){ width="600" }</center>
+![windows-78-vm-add-nics-ip](../../assets/images/windows-78-vm-add-nics-ip.png){ width="600" }
+
 
 !!! warning "NIC 삭제 후 재부팅 시 디바이스 명칭 및 ID 변경 이슈"
     NIC를 Hot Plug로 등록 후, 삭제하는 경우 가상머신을 정지하고 다시 시작하게 되면 NIC 디바이스의 명칭이 변경됩니다.
