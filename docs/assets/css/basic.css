@@ -15,7 +15,8 @@ img[src*="/images/architecture/europa/"] {
         color-scheme: dark;
     }
 
-    .md-main__inner:has(.architecture-figure) {
+    /* 아키텍처에서는 헤더, 탭, 양쪽 메뉴를 포함한 본문과 푸터의 폭을 맞춘다. */
+    body:has(.architecture-figure) .md-grid {
         max-width: 72rem;
     }
 
