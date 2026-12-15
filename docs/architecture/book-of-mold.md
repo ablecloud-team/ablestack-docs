@@ -1,31 +1,31 @@
 
-Mold는 '주형, 뼈대' 등의 의미를 가진 명사로, 틀에 부어 만드는 것을 가리키는 단어입니다. 이러한 단어의 의미를 담아 Cloud 관리 플랫폼에 Mold 라는 이름을 붙였습니다. 말 그대로 사용자에게 자동화 또는 오케스트레이션 등을 통해 일정한 틀을 만들어 제공하고, 사용자는 그 틀 안에서 가상자원을 생성하고 사용하도록 하는 플랫폼입니다.
+Mold는 '주형, 뼈대' 등의 의미를 가진 명사로, 정해진 틀에 부어 형태를 만드는 것을 의미합니다. 말 그대로 사용자에게 자동화 또는 오케스트레이션 등을 통해 일정한 틀을  제공하고, 사용자는 틀 안에서 가상자원을 생성하고 사용할 수 있습니다.
 
-Mold는 이러한 클라우드의 기본적인 사상과 ABLESTACK의 특성을 조합하여, 사용자에게 최상의 클라우드 환경을 제공하기 위해 개발되었습니다.
+Mold는 클라우드의 기본적인 사상과 ABLESTACK의 특성을 조합하여, 사용자에게 최상의 클라우드 환경을 제공하기 위해 개발되었습니다.
 
 ## Mold의 설계 목표
 
-Mold는 실제 사용자의 입장에서 ABLESTACK을 사용해 가상머신과 네트워크를 만들고, 서비스를 배포하기 위한 핵심 플랫폼입니다. 즉, 사용자가 가장 많이 사용하는 플랫폼입니다. 따라서 사용자가 편리하게 사용할 수 있는 사용자 환경을 제공해야 하는데, 이를 실현하기 위해 다음과 같은 목표로 지속적인 플랫폼 개발 및 업그레이드를 계획하고 실행합니다.
+Mold는 실제 사용자의 입장에서 ABLESTACK을 사용해 가상머신과 네트워크를 만들고, 서비스를 배포하기 위한 핵심 플랫폼입니다. 즉, 사용자가 가장 많이 사용하는 플랫폼입니다. 따라서 사용자가 편리하게 사용하는 환경을 제공할 수 있도록 다음과 같은 목표를 가지고 지속적인 개발 및 업그레이드 중에 있습니다.
 
-- 간결하고 직관적인 웹 기반, 멀티 플랫폼, 완벽한 모바일 환경 대응 제품
+- 간결하고 직관적인 웹 기반, 멀티 플랫폼, 완벽한 모바일 환경 대응
 - 완벽한 Private Cloud 환경 제공을 위해 다양한 가상화 플랫폼을 통합하여 관리
 - 다양한 환경에 대한 자동화, 오케스트레이션 제공
-- 가상머신 및 컨테이너 환경에 능동적으로 대응할 뿐 아니라, 지속적으로 다양한 가상화 환경 대응
+- 가상머신 및 컨테이너 환경에 능동적으로 대응
 - 높은 확장성과 유연성, 안정성 제공
 
-본 문서에서는 이러한 설계 목표를 달성하기 위한 Mold의 아키텍처 및 각종 기능, 사용법 등에 대한 간단한 소개를 제공합니다.
+본 문서에서는 이러한 설계 목표를 달성하기 위한 Mold의 아키텍처 및 각종 기능, 사용법 등을 소개합니다.
 
 ## 아키텍처
 
-Mold는 클라우드 플랫폼으로, Mold으로 구성된 HCI 클러스터 및 로컬 또는 외부에서 호스팅 되는 또 다른 ABLESTACK 클러스터, VMWare/Citrix Hypervisor/Hyper-V 클러스터의 개체 및 서비스를 관리하고 모니터링 할 수 있습니다. 이러한 기능은 ABLESTACK 클러스터 상에서 실행되는 Mold Cloud VM에 의해 서비스됩니다.
+Mold는 클라우드 플랫폼으로, 로컬 또는 외부에서 호스팅되는 ABLESTACK 클러스터뿐 아니라, VMware/Citrix/Hyper-V 클러스터의 개체 및 서비스를 관리하고 모니터링할 수 있습니다. 이러한 기능은 ABLESTACK 클러스터 상에서 실행되는 Mold Cloud VM에 의해 서비스됩니다.
 
 ### Mold Cloud VM
 
-Mold는 ABLESTACK 내에서 실행되는 Mold Cloud VM에 의해서 서비스됩니다. 해당 가상머신은 Mold 서비스가 모두 내장되어 있는 가상 어플라이언스입니다. Mold Cloud VM은 ABLESTACK 클러스터를 구성하는 호스트 상에 고가용성 클러스터를 구성하고, 해당 클러스터 내에 1개의 가상머신을 이용해 구성됩니다.
+Mold는 ABLESTACK 내에서 실행되는 Mold Cloud VM에 의해서 서비스됩니다. 해당 가상머신은 Mold 서비스가 모두 내장되어 있는 가상 어플라이언스입니다. Mold Cloud VM은 ABLESTACK 클러스터 호스트 상에 고가용성 클러스터를 구성하고, 해당 클러스터 내에 1개의 가상머신을 통해 서비스됩니다.
 
-<center>
-![mold-software-architecture](../assets/images/mold-software-architecture.png)
-</center>
+<p align="center">
+<img src="../<img src="../../assets/images/mold-software-architecture.png" alt="mold-software-architecture">
+</p>
 
 최소 3대로 구성된 ABLESTACK 호스트는 각각에 Failover Cluster를 구성할 수 있는 Agent가 설치되어 있습니다. 이를 통해 Mold VM에 대한 장애 조치 클러스터 서비스를 운영합니다.
 
@@ -43,9 +43,9 @@ Mold Cloud VM은 Mold 소프트웨어 플랫폼을 모두 포함하고 있기 �
 
 Mold Platform은 크게 5가지의 구성요소로 이루어지며 각각의 구성요소의 상관관계를 그려보면 다음과 같습니다.
 
-<center>
-![mold-platform-architecture](../assets/images/mold-platform-architecture.png)
-</center>
+<p align="center">
+<img src="../../assets/images/mold-platform-architecture.png" alt="mold-platform-architecture"> 
+</p>
 
 각각의 구성요소를 설명하면 다음과 같습니다.
 
@@ -59,16 +59,16 @@ Mold Platform은 크게 5가지의 구성요소로 이루어지며 각각의 구
 
 Mold는 완벽한 클라우드 환경을 구성하기 위해 다양한 개념의 인프라스트럭트 관리 체계를 제공합니다. 이러한 Full Scope Cloud 기능을 제공하기 위한 인프라 구성을 개념적으로 그려보면 다음과 같습니다.
 
-<center>
-![mold-infra-structure](../assets/images/mold-infra-structure.png)
-</center>
+<p align="center">
+<img src="../../assets/images/mold-infra-structure.png" alt="mold-infra-structure">
+</p>
 
 각각의 인프라 구성요소의 의미 및 역할은 다음과 같습니다.
 
 - Zone : 물리적인 데이터센터를 의미합니다. 수많은 Rack과 ABLESTACK 서버, 네트워크 장비 등으로 구성되어 있는 공간을 생각할 수 있습니다. 네트워크 토폴로지 상에 여러 North-West Traffic과 East-West Traffic을 포함합니다.
 - Pod : 물리적으로 여러 개의 Rack으로 구성된 인프라 전체를 나타냅니다. 네트워크 토폴로지 상에 동일 East-West Traffic을 사용하는 서버와 네트워크 장비가 하나의 Pod입니다.
 - Cluster : 물리적으로 여러 개의 Host로 구성된 인프라를 나타냅니다. 일반적으로 동일 ToR 스위치 상에 연결되어 있는 호스트의 집합으로 구성됩니다.
-- Host : Mold Cube가 설치된 단일 서버를 나타내거나, VMWare ESXi, Citrix Hypervisor 등이 설치된 호스트일 수 있습니다. 클러스터 내의 Host는 반드시 동일한 클러스터 스위치(ToR 스위치)에 연결돼 있어야 합니다.
+- Host : Mold Cube가 설치된 단일 서버를 나타내거나, VMware ESXi, Citrix Hypervisor 등이 설치된 호스트일 수 있습니다. 클러스터 내의 Host는 반드시 동일한 클러스터 스위치(ToR 스위치)에 연결돼 있어야 합니다.
 - Primary Storage : Mold가 가상머신을 만들 때 가상머신의 디스크로 사용하기 위해 연결하는 주스토리지입니다. ABLESTACK은 기본적으로 Glue 스토리지를 사용하며, 이때 Glue의 Block Storage GW를 사용합니다.
 - Secondary Storage : 가상머신을 생성하기 위한 ISO 및 템플릿 이미지 파일을 관리하거나, 스냅샷 백업을 저장하는 백업스토리지입니다. ABLESTACK은 이미지만을 관리하는 목적으로 Glue 스토리지를 사용하며, 이때 Glue의 Filesystem GW를 사용합니다. 만약 스냅샷 백업을 저장하는 백업 용도인 경우 반드시 NFS를 지원하는 별도의 외장 백업 스토리지를 사용해야 합니다.
 - Console Proxy VM : 가상머신의 콘솔을 표시하기 위한 시스템 가상머신입니다.
@@ -90,9 +90,9 @@ Console Proxy VM은 이름 그대로, 가상머신의 콘솔을 사용자에게 
 
 Console Proxy VM의 구조를 그림으로 표현하면 다음과 같습니다.
 
-<center>
-![console-proxy-vm-structure](../assets/images/console-proxy-vm-structure.png)
-</center>
+<p align="center">
+<img src="../../assets/images/console-proxy-vm-structure.png" alt="console-proxy-vm-structure">
+</p>
 
 Console Proxy VM은 내부에 크게 2개의 구성요소를 포함하고 있습니다. 살펴보면 다음과 같습니다.
 
@@ -113,9 +113,9 @@ Secondary Storage VM은 이미지를 저장하거나 스냅샷을 백업하기 �
 
 Secondary Storage VM의 구조를 그림으로 표현하면 다음과 같습니다.
 
-<center>
-![secondary-storage-vm-structure](../assets/images/secondary-storage-vm-structure.png)
-</center>
+<p align="center">
+<img src="../../assets/images/secondary-storage-vm-structure.png" alt="secondary-storage-vm-structure">
+</p>
 
 Secondary Storage VM은 2개의 구성요소를 포함하고 있습니다. 살펴보면 다음과 같습니다.
 
@@ -146,9 +146,9 @@ Mold는 사용자의 조직 내에서 다양한 사용자가 접속하여 자신
 
 다음의 그림은 Mold가 어떤 체계로 사용자의 정보를 관리하는지를 표현합니다.
 
-<center>
-![mold-organization-users](../assets/images/mold-organization-users.png)
-</center>
+<p align="center">
+<img src="../../assets/images/mold-organization-users.png" alt="mold-organization-users"> 
+</p>
 
 Mold는 자체적으로 User Directory를 관리합니다. Mold의 User Directory는 다음과 같이 구성됩니다.
 
@@ -184,9 +184,9 @@ Mold는 자체적인 사용자 디렉토리 서비스를 이용해 Mold GUI에�
 
 다음의 그림은 Mold가 제공하는 통합 인증 체계를 개념적으로 표현합니다.
 
-<center>
-![mold-sso-authentication](../assets/images/mold-sso-authentication.png)
-</center>
+<p align="center">
+<img src="../../assets/images/mold-sso-authentication.png" alt="mold-sso-authentication">
+</p>
 
 SSO 지원은 SAML2 표준을 기반으로 지원합니다. 해당 기능은 Mold UI에서 SSO 로그인 탭을 이용해 서비스 제공자를 선택하여 해당 서비스 제공자의 인증 페이지를 통해 인증을 수행합니다. SAML2를 지원하는 Google, Microsoft 등의 환경을 이용할 수 있으며, 최종적으로 Mold의 사용자 정보와 일치하면 로그인이 이루어집니다.
 
@@ -202,23 +202,23 @@ SAML2 표준을 이용하는 방법 외에, Mold는 별도의 Proxy Server를 �
 Mold는 관리자가 하이퍼바이저 및 HCI 구성 여부와 관계없이, Mold가 관리하는 모든 클라우드 인프라 상에서 실행되는 모든 가상머신의 생명주기를 완벽하게 제어할 수 있는 기능을 제공합니다. Mold의 가상머신 관리 기능의 특징은 다음과 같습니다.
 
 - 가상머신의 생명주기를 웹 기반 UI 및 API를 통해 완벽하게 관리
-- Multi Hypervisor 지원 : Cell, KVM (CentOS, Ubuntu, RHEL), VMWare ESXi, Citrix Hypervisor, XCP-ng 등
+- Multi Hypervisor 지원 : Cell, KVM (CentOS, Ubuntu, RHEL), VMware ESXi, Citrix Hypervisor, XCP-ng 등
 
 Mold의 가장 강력한 기능을 바로 ABLESTACK으로 구성된 클러스터 외에도, 일반 가상화 구성까지 폭넓게 가상화를 지원한다는 것입니다. 이러한 기능을 통해 ABLESTACK을 도입하게 되면 현재 운영 중인 모든 가상화 환경을 클라우드로 전환하고, 통합할 수 있게 됩니다.
 
 다음의 그림은 Mold가 어떻게 다양한 하이퍼바이저 환경에서 동일한 가상머신 생명주기 관리를 제공할 수 있는지를 나타냅니다.
 
-<center>
-![mold-vm-management](../assets/images/mold-vm-management.png)
-</center>
+<p align="center">
+<img src="../../assets/images/mold-vm-management.png" alt="mold-vm-management">
+</p>
 
 Mold는 GUI 및 CLI와 같은 사용자 인터페이스에서 모두 Mold API를 호출합니다. 그리고 이 API는 Mold의 하이퍼바이저 플러그인을 사용해 가상머신과 관련된 관리를 실행합니다.
 
-Mold의 하이퍼바이저 플러그인은 Cell/KVM, Linux KVM, VMWare, Citrix 등의 다양한 하이퍼바이저를 지원할 수 있도록 각각의 하이퍼바이저에 대한 플러그인이 포함되어 있습니다.
+Mold의 하이퍼바이저 플러그인은 Cell/KVM, Linux KVM, VMware, Citrix 등의 다양한 하이퍼바이저를 지원할 수 있도록 각각의 하이퍼바이저에 대한 플러그인이 포함되어 있습니다.
 
 Cell 및 KVM 하이퍼바이저의 경우에는 플러그인과 상호작용을 위해 각각의 호스트에 Mold Agent가 설치되고 해당 Agent가 libvirt 명령을 호출하여 사용자가 원하는 작업을 실행하도록 설계되어 있습니다.
 
-VMWare ESXi 하이퍼바이저의 경우는 ESXi 호스트 클러스터를 관리하는 vCenter의 Web Service API를 이용해 가상머신 작업을 실행합니다.
+VMware ESXi 하이퍼바이저의 경우는 ESXi 호스트 클러스터를 관리하는 vCenter의 Web Service API를 이용해 가상머신 작업을 실행합니다.
 
 Citrix Hypervisor의 경우는 XenServer 클러스터의 마스터 호스트의 xapi를 이용해 가상머신 작업을 실행합니다. 사용자는 이러한 플러그인과 각 하이퍼바이저의 API 호출의 내부 동작에 의해 복잡한 과정을 신경 쓰지 않고 투명하게 가상머신 관리 기능을 사용할 수 있게 됩니다.
 
@@ -238,11 +238,11 @@ Mold를 통해 ABLESTACK 또는 다른 하이퍼바이저 클러스터의 스토
 
 다음의 그림은 Mold가 어떻게 다양한 스토리지를 연결하고 볼륨 서비스를 제공하는지를 나타냅니다.
 
-<center>
-![mold-storage-management](../assets/images/mold-storage-management.png)
-</center>
+<p align="center">
+<img src="../../assets/images/mold-storage-management.png" alt="mold-storage-management">
+</p>
 
-Mold GUI 또는 CLI를 이용해 ABLESTACK Cell, VMWare, Citrix Hypervisor 등의 호스트에 스토리지를 연결하고, 가상머신을 위한 볼륨을 만들거나, 가상머신의 데이터를 백업하는 등의 스토리지 요청을 플러그인에 요청하게 됩니다.
+Mold GUI 또는 CLI를 이용해 ABLESTACK Cell, VMware, Citrix Hypervisor 등의 호스트에 스토리지를 연결하고, 가상머신을 위한 볼륨을 만들거나, 가상머신의 데이터를 백업하는 등의 스토리지 요청을 플러그인에 요청하게 됩니다.
 
 스토리지 플러그인은 크게 다음과 같이 구성됩니다.
 
@@ -296,9 +296,9 @@ Basic Network 구성상에서 Mold는 1개의 가상 네트워크를 제공할 �
 
 다음의 그림은 일반적인 Basic Network의 구성을 예시로 보여줍니다.
 
-<center>
-![basic-network-architecture](../assets/images/basic-network-architecture.png)
-</center>
+<p align="center">
+<img src="../../assets/images/basic-network-architecture.png" alt="basic-network-architecture">
+</p>
 
 Basic Network는 L3, VPN, Firewall Load Balancer 등의 네트워크 인프라가 Underlay에 위치하는 구조입니다. 즉, 사용자가 기존의 네트워크 인프라를 물리적으로 보유하고 있고, 이러한 인프라를 이용해서 가상화 네트워크를 구성하고자 할 때 사용할 수 있습니다.
 
@@ -331,9 +331,9 @@ Advanced Network 구성상에서 Mold는 다수의 가상 네트워크를 제공
 
 다음의 그림은 가상네트워크의 격리방식을 VLAN만을 이용해 Advanced Network를 구성할 때의 예시를 보여줍니다.
 
-<center>
-![vlan-advanced-network-architecture](../assets/images/vlan-advanced-network-architecture.png)
-</center>
+<p align="center">
+<img src="../../assets/images/vlan-advanced-network-architecture.png" alt="vlan-advanced-network-architecture">
+</p>
 
 위의 그림처럼, 사용자의 물리적인 네트워크 환경은 2개의 퍼블릭 네트워크(인터넷 연결)로 구성되어 있고, 그 중 하나는 방화벽 및 로드밸런서 등의 모든 네트워크 자원이 물리적으로 구성되어 있는 네트워크입니다. 그리고 나머지 하나는 인터넷으로 연결된 망과 외부와는 단절된 L2 네트워크로만 구성되어 있는 네트워크입니다. 그리고 각각의 네트워크의 게스트 네트워크는 모두 VLAN을 지원하도록 설정되어 있습니다.
 
@@ -347,9 +347,9 @@ VLAN으로 격리된 Advanced Network는 가장 유연한 네트워크 구성 �
 
 다음의 그림은 가상네트워크의 격리방식을 VLAN 및 Security Group을 이용해 Advanced Network를 구성할 때의 예시를 보여줍니다.
 
-<center>
-![sg-advanced-network-architecture](../assets/images/sg-advanced-network-architecture.png)
-</center>
+<p align="center">
+<img src="../../assets/images/sg-advanced-network-architecture.png" alt="sg-advanced-network-architecture">
+</p>
 
 위의 그림처럼, 사용자의 물리적인 네트워크 환경은 2개의 퍼블릭 네트워크(인터넷 연결)로 구성되어 있고, 그 중 하나는 방화벽 및 로드밸런서 등의 모든 네트워크 자원이 물리적으로 구성되어 있는 네트워크입니다. 그리고 나머지 하나는 인터넷 연결만 제공하고 나머지 네트워크 인프라는 없는 간단한 구조입니다.
 
@@ -373,9 +373,10 @@ Mold는 위에서 설명한 다양한 가상머신 격리 방법을 이용해 �
 
 다음의 그림은 Mold의 마이크로 세그멘테이션 기술에 대한 아키텍처를 보여줍니다.
 
-<center>
-![mold-micro-segmentation](../assets/images/mold-micro-segmentation.png)
-</center>
+<p align="center">
+alt="mold-micro-segmentation](<img src="../../assets/images/mold-micro-segmentation.png)
+
+</p>
 
 Mold는 다음과 같은 방식의 Micro Segmentation을 지원합니다.
 
@@ -389,7 +390,7 @@ Mold는 시스템의 안정적 운영을 제공하고, 불의의 사고에 대�
 Mold가 지원하는 백업 정책은 다음과 같습니다.
 
 - Snapshot 백업 : 외부의 NFS 스테이징 스토리지에 가상머신의 스냅샷 이미지를 백업합니다. 사용자가 수동으로, 또는 스케줄에 의한 자동 백업을 지원합니다.
-- Veeam 백업 : 써드파티 백업 솔루션은 Veeam을 이용해 VMWare Hypervisor를 기반으로 구성된 ABLESTACK Mold에 대해 가상머신의 수동, 자동 백업을 지원합니다.
+- Veeam 백업 : 써드파티 백업 솔루션은 Veeam을 이용해 VMware Hypervisor를 기반으로 구성된 ABLESTACK Mold에 대해 가상머신의 수동, 자동 백업을 지원합니다.
 
 ### 스냅샷 백업
 
@@ -399,9 +400,10 @@ Mold가 지원하는 백업 정책은 다음과 같습니다.
 
 다음의 그림은 Mold의 스냅샷 백업 아키텍처를 설명합니다.
 
-<center>
-![mold-snapshot-backup](../assets/images/mold-snapshot-backup.png)
-</center>
+<p align="center">
+alt="mold-snapshot-backup](<img src="../../assets/images/mold-snapshot-backup.png)
+
+</p>
 
 ABLESTACK Cell 기반의 HCI 환경에서 스냅샷을 사용하기 위해서는 다음의 항목에 대한 설정을 Mold의 전역 설정 기능을 이용해 활성화해야 합니다.
 
@@ -416,17 +418,17 @@ ABLESTACK Cell 기반의 HCI 환경에서 스냅샷을 사용하기 위해서는
 
 ### Veeam 백업
 
-Mold는 VMWare 기반의 하이퍼바이저를 사용하여 ABLESTACK을 구성한 사용자 환경에 대해 Veeam 플러그인을 이용한 백업을 지원합니다.
-
-위의 기능을 사용하기 위해서는 먼저 하이퍼바이저를 VMWare로 설치해야 하고, Veeam Backup & Recovery Enterprise Edition을 설치해야 합니다. ABLESTACK Veeam Backup Plubin은 Veeam B&R 9.5 u4b Enterprise Edition에서 테스트 되었습니다.
+Mold는 VMware 기반의 하이퍼바이저를 사용하여 ABLESTACK을 구성한 사용자 환경에 대해 Veeam 플러그인을 이용한 백업을 지원합니다.
+ 
+위의 기능을 사용하기 위해서는 먼저 하이퍼바이저를 VMware로 설치해야 하고, Veeam Backup & Recovery Enterprise Edition을 설치해야 합니다. ABLESTACK Veeam Backup Plubin은 Veeam B&R 9.5 u4b Enterprise Edition에서 테스트 되었습니다.
 
 다음의 그림은 Mold의 Veeam 백업 아키텍처를 설명합니다.
 
-<center>
-![mold-veeam-backup](../assets/images/mold-veeam-backup.png)
-</center>
+<p align="center">
+<img src="../../assets/images/mold-veeam-backup.png" alt="mold-veeam-backup">
+</p>
 
-ABLESTACK을 VMWare 하이퍼바이저와 함께 구성한 경우 Veeam 백업/복구 솔루션을 사용할 수 있으며, 해당 기능을 사용하기 위해서는 플러그인 설정 정보를 먼저 등록해 줘야 합니다. 글로벌 설정에서 다음의 항목을 설정할 수 있습니다.
+ABLESTACK을 VMware 하이퍼바이저와 함께 구성한 경우 Veeam 백업/복구 솔루션을 사용할 수 있으며, 해당 기능을 사용하기 위해서는 플러그인 설정 정보를 먼저 등록해 줘야 합니다. 글로벌 설정에서 다음의 항목을 설정할 수 있습니다.
 
 - backup.framework.enabled : 백업 프레임워크를 활성화할지의 여부를 설정합니다. 기본값 : false
 - backup.framework.provider.plugin : 백업 프레임워크 사용 시 어떤 플러그인을 사용할지를 설정합니다. Veeam을 사용할 경우 veeam으로 값을 변경합니다. 기본값 : dummy
@@ -440,7 +442,7 @@ ABLESTACK을 VMWare 하이퍼바이저와 함께 구성한 경우 Veeam 백업/�
 
 그리고 만들어진 백업 정책을 각각의 가상머신별로 설정하여 백업을 수행하도록 할 수 있으며, 백업 내역을 확인할 수 있고, 또 Mold UI에서 백업된 디스크를 복원할 수 있습니다.
 
-백업을 요청하게 되면 Veeam 서버는 VMWare 호스트 상에 있는 가상머신의 볼륨에 대한 백업을 실시하고, 해당 데이터는 Veeam 서버의 백엔드 스토리지로 저장됩니다.
+백업을 요청하게 되면 Veeam 서버는 VMware 호스트 상에 있는 가상머신의 볼륨에 대한 백업을 실시하고, 해당 데이터는 Veeam 서버의 백엔드 스토리지로 저장됩니다.
 
 ## 고가용성 제공
 
@@ -461,9 +463,9 @@ Mold는 단순한 이중화가 아닌 분산 개체기술을 이용해 단일실
 
 다음의 그림은 Mold의 고가용성 아키텍처를 설명합니다.
 
-<center>
-![mold-high-availability](../assets/images/mold-high-availability.png)
-</center>
+<p align="center">
+<img src="../../assets/images/mold-high-availability.png" alt="mold-high-availability">
+</p>
 
 가상머신에 대한 고가용성 정책은 'Compute Offering"에서 가상머신의 HA 설정을 적용함으로써 가능합니다. HA 설정이 적용된 가상머신은 'Cell HA Investigator'에 의해 가상머신이 실행 중인지 계속 점검하고, 가상머신이 정지된 것이 확인되면 자동으로 가상머신을 다시 시작하게 됩니다.
 
@@ -486,9 +488,9 @@ Mold는 ABLESTACK의 소프트웨어 스택의 업데이트가 필요하고, 그
 
 다음의 그림은 Mold의 호스트 롤링 업데이트 아키텍처를 설명합니다.
 
-<center>
-![mold-rolling-maintenance](../assets/images/mold-rolling-maintenance.png)
-</center>
+<p align="center">
+<img src="../../assets/images/mold-rolling-maintenance.png" alt="mold-rolling-maintenance">
+</p>
 
 Mold를 이용해 호스트에 대한 롤링 유지 관리를 실행하면, 위의 그림에서 표시된 절차에 따라 유지관리가 실행됩니다. 유지관리 실행 단계는 다음과 같습니다.
 
