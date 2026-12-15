@@ -24,7 +24,7 @@ Mold는 클라우드 플랫폼으로, 로컬 또는 외부에서 호스팅되는
 Mold는 ABLESTACK 내에서 실행되는 Mold Cloud VM에 의해서 서비스됩니다. 해당 가상머신은 Mold 서비스가 모두 내장되어 있는 가상 어플라이언스입니다. Mold Cloud VM은 ABLESTACK 클러스터 호스트 상에 고가용성 클러스터를 구성하고, 해당 클러스터 내에 1개의 가상머신을 통해 서비스됩니다.
 
 <p align="center">
-<img src="../<img src="../../assets/images/mold-software-architecture.png" alt="mold-software-architecture">
+<img src="../../assets/images/mold-software-architecture.png" alt="mold-software-architecture">
 </p>
 
 최소 3대로 구성된 ABLESTACK 호스트는 각각에 Failover Cluster를 구성할 수 있는 Agent가 설치되어 있습니다. 이를 통해 Mold VM에 대한 장애 조치 클러스터 서비스를 운영합니다.
