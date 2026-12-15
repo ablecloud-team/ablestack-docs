@@ -32,6 +32,7 @@ class ArchitectureTests(unittest.TestCase):
         for page in PAGES:
             with self.subTest(page=page):
                 source = (DOCS / page).read_text(encoding="utf-8")
+                self.assertNotRegex(source, r"\{g\d+\s|\[\[\d+|@fig\b")
                 for line in source.splitlines():
                     if "**" in line and not line.startswith("    "):
                         self.assertNotIn("**", md.reset().convert(line))

@@ -28,7 +28,7 @@ Zone, Pod, 클러스터, 호스트는 자원의 물리·관리 범위를 나타�
 
 사내 디렉터리와 인증을 연동하는 환경이라면 인증 시스템의 사용자 식별자, Mold의 도메인과 계정, 프로젝트 소속, 역할을 차례로 대조합니다. 예를 들어 인증은 성공했지만 특정 VM이 보이지 않는다면 먼저 VM의 소유 계정과 선택한 프로젝트를 확인합니다. 목록에는 보이지만 작업을 선택할 수 없다면 역할의 API 권한과 현재 자원의 상태를 비교합니다.
 
-{g357 LDAP 설정} · {g358 OAuth 설정} · {g326 역할 관리}
+[LDAP 설정](../admin-guide/mold/mold-admin-guide-configration-ldap.md) · [OAuth 설정](../admin-guide/mold/mold-admin-guide-configration-oauth.md) · [역할 관리](../admin-guide/mold/mold-admin-guide-roles.md)
 
 ### 네트워크와 스토리지 제공자
 
