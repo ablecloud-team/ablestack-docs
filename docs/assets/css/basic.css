@@ -4,6 +4,142 @@
     margin-right: auto;
 }
 
+/* 외부 SVG와 확대 화면이 운영체제 대신 Material에서 선택한 테마를 따른다. */
+img[src*="/images/architecture/europa/"] {
+    color-scheme: light;
+    border-radius: .5rem;
+}
+
+@media screen {
+    body[data-md-color-scheme="slate"] img[src*="/images/architecture/europa/"] {
+        color-scheme: dark;
+    }
+
+    .md-main__inner:has(.architecture-figure) {
+        max-width: 72rem;
+    }
+
+    .md-typeset:has(.architecture-figure),
+    .md-main__inner:has(.architecture-figure) .md-nav__link {
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure) {
+        --md-typeset-a-color: #91caff;
+        --md-accent-fg-color: #94efec;
+        color: #e1e8f3;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure) :is(h1, h2, h3, th) {
+        color: #f3f7ff;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure) th {
+        background-color: #293850;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure) :is(th, td) {
+        border-color: #42516a;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure) td {
+        background-color: #1e2129;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure) tr:nth-child(even) td {
+        background-color: #222b3b;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure) tr:hover td {
+        background-color: #2a3b54;
+    }
+
+    [data-md-color-scheme="slate"] .md-main__inner:has(.architecture-figure) .md-nav__link--active {
+        color: #91caff;
+    }
+}
+
+.md-typeset img.architecture-figure,
+.md-typeset:has(.architecture-figure) table:not([class]) {
+    width: 75%;
+    margin-inline: auto;
+}
+
+.md-typeset img.architecture-figure {
+    display: block;
+    height: auto;
+}
+
+/* Material이 표를 감싸는 두 요소의 좌우 보정 여백을 제거한다. */
+.md-typeset:has(.architecture-figure) :is(.md-typeset__scrollwrap, .md-typeset__table) {
+    display: block;
+    width: 100%;
+    margin-inline: 0;
+    padding-inline: 0;
+}
+
+.md-typeset:has(.architecture-figure) table:not([class]) {
+    display: table;
+    max-height: none;
+    border-collapse: collapse;
+}
+
+.md-typeset:has(.architecture-figure) table:not([class]) :is(th, td) {
+    min-width: 0;
+    padding: .65em .8em;
+    text-align: left;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 640px) {
+    .md-typeset:has(.architecture-figure) .headerlink {
+        display: none;
+    }
+
+    .md-typeset:has(.architecture-figure) table:not([class]) :is(th, td) {
+        padding: .45em;
+        word-break: normal;
+    }
+
+    .md-typeset:has(.architecture-figure) table[data-stacked] {
+        display: block;
+        border: 0;
+    }
+
+    .md-typeset table[data-stacked] thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .md-typeset table[data-stacked] :is(tbody, tr, td) {
+        display: block;
+    }
+
+    .md-typeset table[data-stacked] tbody tr + tr {
+        margin-top: .8em;
+    }
+
+    .md-typeset table[data-stacked] td::before {
+        content: attr(data-column);
+        display: block;
+        color: var(--md-typeset-a-color);
+        font-size: .92em;
+        font-weight: 700;
+    }
+}
+
+@media print {
+    img.architecture-figure {
+        break-inside: avoid;
+        color-scheme: only light;
+    }
+}
+
 .imgBorder {
     border: 2px solid #ccc; /* 테두리 색상 */
     padding: 5px; /* 테두리 안쪽 여백 */

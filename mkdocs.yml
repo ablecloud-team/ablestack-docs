@@ -17,6 +17,13 @@ repo_url: https://github.com/ablecloud-team/ablestack-docs
 # Copyright
 copyright: Copyright &copy; 2021-2026 ABLECLOUD Co. Ltd.
 
+# 이전 제품 문서는 기존 Mike 버전에 보존하고 Europa 사이트와 검색에서 제외합니다.
+exclude_docs: |
+  /architecture/book-of-powerflex.md
+  /architecture/book-of-works.md
+  /getting-started/install-guide-powerflex-*.md
+  /getting-started/install-guide-works.md
+
 validation:
   absolute_links: ignore
   unrecognized_links: ignore
@@ -138,6 +145,9 @@ extra:
 extra_css:
   - assets/css/basic.css
 
+extra_javascript:
+  - assets/javascripts/architecture.js
+
 # Extensions
 markdown_extensions:
   - admonition
@@ -152,7 +162,8 @@ markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.betterem:
-      smart_enable: all
+      # 별표 뒤에 한글 조사가 바로 붙어도 강조를 유지한다.
+      smart_enable: underscore
   - pymdownx.caret
   - pymdownx.critic
   - pymdownx.details
@@ -183,24 +194,47 @@ markdown_extensions:
 nav:
   - 환영합니다: index.md
   - 아키텍처:
-    - ABLESTACK의 탄생:
-      - 데이터센터의 역사와 문제점: architecture/architecture-overview.md
-      - 문제해결방법-ABLESTACK: architecture/birth-of-ablestack.md
-      - ABLESTACK 제품 및 구성 : architecture/product-and-component.md
-    - ABLESTACK 물리 아키텍처:
-      - ABLESTACK의 기본구조 : architecture/ablestack-basic-structure.md
-      - 호스트 아키텍처 : architecture/host-architecture.md
-      - 네트워크 아키텍처 : architecture/network-architecture.md
-    - ABLESTACK 구성요소:
-      - Cube 알아보기 : architecture/book-of-cube.md
-      - Cell 알아보기 : architecture/book-of-cell.md
-      - Glue 알아보기 :
-        - Glue (ABLESTACK HCI) : architecture/book-of-glue.md
-        - Glue (ABLESTACK PowerFlex) : architecture/book-of-powerflex.md
-      - Mold 알아보기 : architecture/book-of-mold.md
-      - Wall 알아보기 : architecture/book-of-wall.md
-      - Koral 알아보기 : architecture/book-of-koral.md
-      - Genie 알아보기 : architecture/book-of-genie.md
+    - 데이터센터 혁신과 ABLESTACK:
+      - 기업 데이터센터의 진화와 운영 과제: architecture/architecture-overview.md
+      - 서버 가상화와 프라이빗 클라우드: architecture/birth-of-ablestack.md
+      - AI 시대의 Europa 설계 원칙: architecture/europa-design.md
+    - 제품 및 시스템 아키텍처:
+      - ABLESTACK VM과 HCI 선택: architecture/product-and-component.md
+      - 논리 구조와 11개 구성요소: architecture/ablestack-basic-structure.md
+      - 물리 배치와 장애 도메인: architecture/physical-topology.md
+      - 가상머신 요청부터 서비스까지: architecture/vm-lifecycle.md
+    - 소프트웨어 정의 인프라:
+      - 컴퓨팅과 서버 가상화: architecture/host-architecture.md
+      - 스토리지와 데이터 경로: architecture/storage-architecture.md
+      - 물리망과 가상 네트워크: architecture/network-architecture.md
+      - 자원 관리와 워크로드 배치: architecture/resource-placement.md
+    - 인공지능 기반 인프라:
+      - 데이터 준비부터 학습과 추론까지: architecture/ai-infrastructure.md
+      - GPU 할당과 사용량 관측: architecture/gpu-architecture.md
+      - AI 데이터와 네트워크 설계: architecture/ai-data-network.md
+      - VM과 Kubernetes 실행 환경: architecture/ai-runtime.md
+      - AI 서비스 구성 예시와 자원 격리: architecture/ai-scenarios.md
+    - 지능형 인프라 운영 및 자동화:
+      - 랙에서 가상머신까지 관측: architecture/observability.md
+      - 장애 분석과 AI 운영 지원: architecture/intelligent-operations.md
+      - 정책 자동화와 API 연동: architecture/operations-automation.md
+    - 가용성·데이터 보호·인프라 전환:
+      - 장애 대응과 고가용성: architecture/high-availability.md
+      - FT·백업·재해복구 설계: architecture/data-protection.md
+      - VMware·Nutanix에서 전환: architecture/infrastructure-migration.md
+      - 라이브 마이그레이션과 순차 유지보수: architecture/rolling-maintenance.md
+    - 구성요소 상세:
+      - Cube · 호스트 운영체제: architecture/book-of-cube.md
+      - Cell · 서버 가상화: architecture/book-of-cell.md
+      - Glue · HCI 분산 스토리지: architecture/book-of-glue.md
+      - Mold · 가상화와 프라이빗 클라우드 관리: architecture/book-of-mold.md
+      - Wall · 모니터링과 알람: architecture/book-of-wall.md
+      - Track · 가상 네트워크: architecture/book-of-track.md
+      - Koral · Kubernetes 관리: architecture/book-of-koral.md
+      - Genie · 인프라 자동화: architecture/book-of-genie.md
+      - Link · VNF와 보안그룹: architecture/book-of-link.md
+      - Over · DR, FT, 백업: architecture/book-of-over.md
+      - Silo · 오브젝트 스토리지와 SharedFS: architecture/book-of-silo.md
   - 시작하기:
     - ABLESTACK HCI 설치 가이드:
       - 설치전 준비사항: getting-started/getting-started-overview.md
@@ -212,14 +246,6 @@ nav:
         - Genie 설치 가이드: getting-started/install-guide-genie.md
       - ABLESTACK HCI 구성관리:
         - 호스트 추가 가이드: getting-started/install-guide-add-host.md
-    # - ABLESTACK PowerFlex 설치 가이드:
-    #   - 설치전 준비사항: getting-started/install-guide-powerflex-overview.md
-    #   - 구성요소별 설치 가이드:
-    #     - Cube 설치 가이드: getting-started/install-guide-powerflex-cube.md
-    #     - Glue 설치 가이드: getting-started/install-guide-powerflex-glue.md
-    #     - PFMP 설치 가이드: getting-started/install-guide-powerflex-pfmp.md
-    #     - Mold 설치 가이드: getting-started/install-guide-powerflex-mold.md
-    #     - Wall 설치 가이드: getting-started/install-guide-powerflex-wall.md
     - ABLESTACK VM 설치 가이드:
       - 설치전 준비사항: getting-started/install-guide-general-virtualization-overview.md
       - 구성요소별 설치 가이드:
@@ -483,6 +509,7 @@ nav:
     #     - 버킷: admin-guide/glue/glue-admin-guide-og-buckets.md
     #     - Multi-Site: admin-guide/glue/glue-admin-guide-og-multi-site.md
   - 레퍼런스 가이드 :
+    - 호스트 GPU 직접 할당: userGuide/host-pci-paththrough/host-pci-paththrough-guide.md
     - CentOS 가상머신 가이드 :
       - ISO를 이용한 VM/템플릿 생성 : userGuide/vms/centos-guide-prepare-vm.md
       - 템플릿을 이용한 VM 생성 : userGuide/vms/centos-guide-add-and-use-vm.md

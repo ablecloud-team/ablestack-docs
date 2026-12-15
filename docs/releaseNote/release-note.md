@@ -38,11 +38,7 @@ Works는 다음과 같은 특징 및 기능을 포함합니다.
 - 사용자에게 전용으로 할당된 데스크톱 서비스를 제공합니다.
 - 모든 구성요소가 자동으로 배포되어, 사용자가 별도의 수동 배포작업을 진행할 필요가 없습니다.
 
-Works의 아키텍처 및 주요 기능의 사용 방법은 다음의 문서를 참고하십시오.
-
-- Works 아키텍처 : [아키텍처 문서 바로가기](../../architecture/book-of-works){:target="_blank"}
-- Works 설치 : [시작하기 문서 바로가기](../../getting-started/install-guide-works){:target="_blank"}
-- Works 관리자/사용자 가이드 : [관리자가이드 바로가기](../../administration/works/admin-login){:target="_blank"}, [사용자가이드 바로가기](/administration/works/user-login){:target="_blank"}
+이 기능의 아키텍처와 설치 방법은 버전 선택기에서 당시 릴리즈의 문서를 선택해 확인하세요.
 
 ### ABLESTACK Wall
 

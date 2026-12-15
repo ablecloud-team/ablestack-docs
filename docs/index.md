@@ -8,9 +8,9 @@ hide:
 
 # ABLESTACK
 
-ABLESTACK VM/HCI {{ config.extra.release.version }}로 클라우드를 구축하세요.
+ABLESTACK VM/HCI {{ config.extra.release.version }}로 사내 서버를 가상화하고 프라이빗 클라우드를 구축하세요.
 
-VM은 외장 스토리지를 활용하고, HCI는 여러 서버의 내장 디스크를 하나의 스토리지로 통합합니다.
+VM은 외장 스토리지를 활용하고, HCI는 서버의 내장 디스크를 통합합니다.
 
 <div class="home-actions" markdown="span">
 [ABLESTACK 시작하기 :material-arrow-right:](getting-started/getting-started-overview.md){ .md-button .md-button--primary }
