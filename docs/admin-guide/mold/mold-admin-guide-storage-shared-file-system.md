@@ -14,6 +14,9 @@ NFS를 통해 마운트할 수 있는 관리 공유 파일 시스템을 설정�
 파일 시스템은 데이터 볼륨에 생성되고 NFS를 통해 내보내집니다.
 게스트 네트워크의 모든 인스턴스는 공유 파일 시스템을 마운트하고 읽고 쓸 수 있습니다.
 
+!!! info
+    공유 파일 시스템 생성을 위해선 [L2 Network(with Config)](./mold-admin-guide-network-guest-networks.md/#l2-생성) 와 [고정 컴퓨트 오퍼링](./mold-admin-guide-offerings-compute-offerings.md/#공유-파일-시스템-전용-컴퓨트-오퍼링-추가)이 먼저 필요합니다.
+
 ## 공유 파일 시스템 목록 조회
 1. 공유 파일 시스템 목록을 확인하는 화면입니다. 생성된 공유 파일 시스템 목록을 확인하거나 공유 파일 시스템 생성 버튼을 클릭하여 공유 파일 시스템을 생성하실 수 있습니다.
     ![공유 파일 시스템 목록 조회](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-dashboard.png){ .imgCenter .imgBorder }

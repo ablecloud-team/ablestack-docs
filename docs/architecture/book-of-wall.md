@@ -9,9 +9,9 @@ Wall은 오픈소스 대시보드 프로젝트인 Grafana를 커스터마이징 
 
 Wall은 시계열 데이터베이스인 Prometheus를 기반으로 데이터를 쿼리하고, 시각화 하고, 경고하는 모니터링 플랫폼입니다. Wall은 유연한 대시보드를 통해 모든 데이터를 생성, 탐색 및 공유할 수 있습니다.
 
-<center>
-![wall-dashboard-overview](../assets/images/wall-dashboard-overview.png)
-</center>
+<p align="center">
+<img src="../../assets/images/wall-dashboard-overview.png" alt="wall-dashboard-overview">
+</p>
 
 ### 플랫폼 제공 목적
 
@@ -72,9 +72,9 @@ Wall은 각각의 호스트 및 가상머신의 실시간 상태 값을 가져�
 
 각각의 구성요소는 ABLESTACK을 구성하는 각 호스트 및 가상머신 등에 필요에 따라 자동으로 배포되어 모니터링됩니다. 다음의 그림은 Wall의 소프트웨어의 구성을 묘사합니다.
 
-<center>
-![wall-software-architecture](../assets/images/wall-software-architecture.png)
-</center>
+<p align="center">
+<img src="../../assets/images/wall-software-architecture.png" alt="wall-software-architecture">
+</p>
 
 node-exporter는 호스트 또는 SCVM, CCVM의 CPU, Memory 등의 자원의 상태를 수집하기 위해 사용됩니다. libvirt-exporter는 호스트에서 실행 중인 가상머신의 상태를 수집하기 위해 사용됩니다. process-exporter는 호스트 및 SCVM, CCVM에서 실행 중인 필수적인 프로세스의 실행 상태를 확인하기 위해 사용됩니다. blackbox-exporter는 CCVM에서 다른 호스트 및 SCVM에서 실행 중인 에이전트 및 서버 등이 정상적으로 실행되고, 접근할 수 있는지를 확인하기 위해 사용됩니다.
 
@@ -118,9 +118,9 @@ Wall의 접속 정보는 Mold를 통해 접속이 가능하도록 Mold의 글로
 
 관리자는 Mold에서 제공하는 바로가기 링크를 통해 관리자용 모니터링 센터에 접속할 수 있습니다.
 
-<center>
-![wall-mold-admin-link](../assets/images/wall-mold-admin-link.png)
-</center>
+<p align="center">
+<img src="../../assets/images/wall-mold-admin-link.png" alt="wall-mold-admin-link">
+</p>
 
 또는 Mold 가상머신의 IP 주소를 웹 브라우저에 입력하여 직접 접속할 수 있습니다.
 
@@ -190,8 +190,8 @@ Mold의 일반사용자는 사용자가 생성한 가상머신에 대한 실시�
 
 가상머신 실시간 모니터링 정보는 해당 가상머신의 상세 정보 조회 화면에서 "실시간 모니터링 연결" 아이콘을 클릭하여 조회할 수 있습니다.
 
-<center>
-![wall-vm-realtime-monitoring](../assets/images/wall-vm-realtime-monitoring.png)
-</center>
+<p align="center">
+<img src="../../assets/images/wall-vm-realtime-monitoring.png" alt="wall-vm-realtime-monitoring">
+</p>
 
 사용자는 조회한 가상머신 외의 다른 가상머신의 조회는 불가능하여 안전한 모니터링 자료 조회가 가능합니다.
