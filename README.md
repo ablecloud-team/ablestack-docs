@@ -91,13 +91,14 @@ mike set-default latest
 
 ## GitHub Actions 자동 배포
 
-자동 배포는 `.github/workflows/deploy-docs.yml`에서 수행합니다. 이 workflow는 문서 빌드, `mike` 버전 산출물 생성, nginx 운영 서버 동기화, air-gapped 환경용 nginx 컨테이너 이미지 생성을 한 흐름으로 검증합니다.
+자동 배포는 `.github/workflows/deploy-docs.yml`에서 수행합니다. 문서·PDF·nginx 이미지 빌드는 GitHub-hosted runner에서, 운영 SSH 동기화만 제한된 내부 runner에서 실행합니다. 운영 검증에 성공한 뒤 GitHub-hosted runner가 Release를 게시합니다. 공개 SSH stream은 사용하지 않으며 계속 차단합니다.
 
 실행 모드는 다음과 같습니다.
 
-- `codex/**` 브랜치 push: 빌드 검증, `mike` 산출물 생성, nginx 컨테이너 이미지 빌드/검증, 이미지 artifact 업로드
+- PR: 단위·보안 회귀시험과 strict HTML 빌드만 수행하며 내부 runner와 운영 Secret을 사용하지 않음
+- `codex/**`, `dhslove/**` 브랜치 push: 전체 빌드·이미지 검증, 운영 반영 없음
 - `master` 브랜치 push: 날짜/시간 기반 release id 생성, `gh-pages` 반영, 운영 서버 동기화, GitHub Release 생성
-- `workflow_dispatch`: 수동 입력값을 사용해 버전, alias, 기본 alias, `dry_run` 값을 override
+- `workflow_dispatch`: 입력값을 override하며 upstream `master`에서 실행한 경우에만 운영 반영 가능
 
 1. `master` 브랜치 변경 또는 수동 실행으로 workflow 시작
 2. Python, MkDocs, Material, `mike`, PDF export 의존성 설치
@@ -122,13 +123,23 @@ PR이 병합되어 `master` 브랜치에 push되면 자동 release mode가 적�
 
 release version, release id, 빌드 일시, commit 정보는 workflow에서 `DOCS_RELEASE_VERSION`, `DOCS_RELEASE_ID`, `DOCS_RELEASE_BUILT_AT`, `DOCS_RELEASE_COMMIT` 환경변수로 MkDocs에 전달됩니다. `mkdocs.yml`은 이 값을 `extra.release`로 주입합니다. 시작 페이지(`docs/index.md`)에는 날짜형 release id 대신 version, 빌드 일시, commit만 표시하고, release id는 이미지/artifact 식별에 사용합니다.
 
-운영 서버 접속 비밀번호는 GitHub Secrets로만 관리합니다. 비밀번호, API key, SSH key 등 민감한 값은 저장소 파일에 기록하지 않습니다.
+운영 비밀번호는 `docs-production` GitHub environment의 Secret으로만 관리합니다. 이 environment의 배포 브랜치는 `master`로 제한합니다. 비밀번호, API key, SSH 개인 키는 저장소 파일이나 runner의 평문 자격 파일에 기록하지 않습니다.
 
 필요한 Secrets 예시는 다음과 같습니다.
 
 - `DOCS_DEPLOY_PASSWORD`: 운영 서버 SSH 접속 비밀번호
 
-배포 대상 host, port, user, path와 `mike` 버전/alias 기본값은 `.github/docs-deploy.yml`에서 관리합니다. 기본 설정은 실제 반영 전 검증을 위해 `dry_run: true`이며, GitHub Actions 수동 실행 입력값으로 `dry_run=false`를 지정하면 운영 서버에 동기화합니다. 운영 서비스 검증은 `https://docs.ablecloud.io`를 기준으로 수행합니다.
+같은 environment에 다음 Variables를 설정합니다.
+
+- `DOCS_DEPLOY_HOST`: 새로 검증한 내부 관리 IPv4 주소
+- `DOCS_DEPLOY_HOST_KEY`: 콘솔에서 독립 확인한 `ssh-ed25519 <공개키>`
+- `DOCS_DEPLOY_VM_UUID`: 새 VM의 UUID
+
+내부 runner는 `docs-production-deploy` 조직 runner 그룹과 `docs-deploy` label을 사용합니다. 그룹은 이 저장소 하나와 `ablecloud-team/ablestack-docs/.github/workflows/deploy-docs.yml@refs/heads/master`만 허용하도록 반드시 제한합니다. 비관리 서비스 계정으로 실행하고 sudo·Docker 권한을 부여하지 않습니다. PR이나 임의 브랜치에 runner를 개방하지 않습니다.
+
+배포는 관리망의 TCP 22만 사용하며 공개 IP·proxy·다른 SSH port를 거부합니다. 호스트 키는 고정 검증하고 SSH 키·agent 인증은 사용하지 않습니다. 빌드 산출물의 SHA-256, VM UUID, 배포 경로를 확인한 뒤 기존 사이트를 별도 백업하고 동기화합니다. 실패하면 그 백업으로 되돌립니다. 백업은 `/var/backups/ablestack-docs-deploy/<run>-<attempt>`에 보존되며 증거용 IR 스냅샷·덤프는 건드리지 않습니다. 운영자는 정상 배포를 확인한 뒤 이 배포 백업의 보존 기간과 디스크 사용량을 관리해야 합니다.
+
+`dry_run: true` 기본값과 수동 `dry_run=false` override는 유지합니다. `master` 자동 release는 `release.dry_run: false`를 사용합니다. 서비스 검증은 `https://docs.ablecloud.io`, `/latest/`, PDF와 배포한 commit 표시를 기준으로 수행합니다. 기존 공인 IP의 `10022` 경로와 오래된 저장소 수준 Secret은 더 이상 사용하지 않습니다.
 
 주요 설정 항목은 다음과 같습니다.
 
@@ -157,8 +168,8 @@ release:
   dry_run: false
 
 deploy:
-  host: 211.115.222.251
-  port: 10022
+  host: ""  # docs-production environment Variable에서 지정
+  port: 22
   user: root
   path: /usr/share/nginx/html
   dry_run: true

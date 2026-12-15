@@ -174,6 +174,9 @@ def main():
         "image_archive": str(image_archive).lower(),
         "verify_base_url": str(verify.get("base_url") or "").rstrip("/"),
     }
+    # One immutable build configuration is handed to the deployment/release jobs.
+    # Credentials and the private deployment host/key are never included here.
+    outputs["config_json"] = json.dumps(outputs, ensure_ascii=False)
     emit_outputs(outputs)
 
 
