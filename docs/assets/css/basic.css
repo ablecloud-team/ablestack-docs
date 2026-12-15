@@ -11,6 +11,11 @@ img[src*="/images/architecture/europa/"] {
 }
 
 @media screen {
+    /* 짧은 홈과 긴 문서 사이를 이동해도 스크롤바 때문에 좌우 기준선이 바뀌지 않게 한다. */
+    html {
+        scrollbar-gutter: stable;
+    }
+
     body[data-md-color-scheme="slate"] img[src*="/images/architecture/europa/"] {
         color-scheme: dark;
     }
@@ -353,6 +358,10 @@ article ul ul ul {
         flex-direction: column;
         align-items: center;
         text-align: center;
+    }
+
+    .md-footer-meta__inner .md-copyright {
+        width: auto;
     }
 }
 
