@@ -25,43 +25,43 @@ img[src*="/images/architecture/europa/"] {
         max-width: 72rem;
     }
 
-    .md-typeset:has(.architecture-figure, .release-note),
-    .md-main__inner:has(.architecture-figure, .release-note) .md-nav__link {
+    .md-typeset:has(.architecture-figure, .release-note, .settings-reference),
+    .md-main__inner:has(.architecture-figure, .release-note, .settings-reference) .md-nav__link {
         word-break: keep-all;
         overflow-wrap: anywhere;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note) {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference) {
         --md-typeset-a-color: #91caff;
         --md-accent-fg-color: #94efec;
         color: #e1e8f3;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note) :is(h1, h2, h3, th) {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference) :is(h1, h2, h3, th) {
         color: #f3f7ff;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note) th {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference) th {
         background-color: #293850;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note) :is(th, td) {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference) :is(th, td) {
         border-color: #42516a;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note) td {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference) td {
         background-color: #1e2129;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note) tr:nth-child(even) td {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference) tr:nth-child(even) td {
         background-color: #222b3b;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note) tr:hover td {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference) tr:hover td {
         background-color: #2a3b54;
     }
 
-    [data-md-color-scheme="slate"] .md-main__inner:has(.architecture-figure, .release-note) .md-nav__link--active {
+    [data-md-color-scheme="slate"] .md-main__inner:has(.architecture-figure, .release-note, .settings-reference) .md-nav__link--active {
         color: #91caff;
     }
 }
@@ -114,7 +114,7 @@ img[src*="/images/architecture/europa/"] {
 }
 
 .md-typeset img.architecture-figure,
-.md-typeset:has(.architecture-figure, .release-note) table:not([class]) {
+.md-typeset:has(.architecture-figure, .release-note, .settings-reference) table:not([class]) {
     width: 75%;
     margin-inline: auto;
 }
@@ -125,20 +125,20 @@ img[src*="/images/architecture/europa/"] {
 }
 
 /* Material이 표를 감싸는 두 요소의 좌우 보정 여백을 제거한다. */
-.md-typeset:has(.architecture-figure, .release-note) :is(.md-typeset__scrollwrap, .md-typeset__table) {
+.md-typeset:has(.architecture-figure, .release-note, .settings-reference) :is(.md-typeset__scrollwrap, .md-typeset__table) {
     display: block;
     width: 100%;
     margin-inline: 0;
     padding-inline: 0;
 }
 
-.md-typeset:has(.architecture-figure, .release-note) table:not([class]) {
+.md-typeset:has(.architecture-figure, .release-note, .settings-reference) table:not([class]) {
     display: table;
     max-height: none;
     border-collapse: collapse;
 }
 
-.md-typeset:has(.architecture-figure, .release-note) table:not([class]) :is(th, td) {
+.md-typeset:has(.architecture-figure, .release-note, .settings-reference) table:not([class]) :is(th, td) {
     min-width: 0;
     padding: .65em .8em;
     text-align: left;
@@ -147,16 +147,16 @@ img[src*="/images/architecture/europa/"] {
 }
 
 @media screen and (max-width: 640px) {
-    .md-typeset:has(.architecture-figure, .release-note) .headerlink {
+    .md-typeset:has(.architecture-figure, .release-note, .settings-reference) .headerlink {
         display: none;
     }
 
-    .md-typeset:has(.architecture-figure, .release-note) table:not([class]) :is(th, td) {
+    .md-typeset:has(.architecture-figure, .release-note, .settings-reference) table:not([class]) :is(th, td) {
         padding: .45em;
         word-break: normal;
     }
 
-    .md-typeset:has(.architecture-figure, .release-note) table[data-stacked] {
+    .md-typeset:has(.architecture-figure, .release-note, .settings-reference) table[data-stacked] {
         display: block;
         border: 0;
     }
@@ -443,4 +443,118 @@ article ul ul ul {
         font-size: .75rem;
         line-height: 1.55;
     }
+}
+
+/* 설정 색인과 상세 항목 */
+.md-typeset:has(.settings-reference),
+.md-main__inner:has(.settings-reference) .md-nav__link {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.md-typeset .cfg-entry {
+    padding-bottom: 1em;
+    border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .cfg-entry .cfg-key,
+.md-typeset .cfg-results code {
+    background: none;
+    padding: 0;
+    color: var(--md-typeset-a-color);
+    font: 600 .94em/1.5 Consolas, monospace;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.md-typeset .cfg-entry dl {
+    display: grid;
+    grid-template-columns: 6.6em minmax(0, 1fr);
+    gap: .45em 1em;
+    margin: 1em 0 .4em;
+    padding: .85em 1em;
+    background: var(--md-code-bg-color);
+    font-size: .92em;
+    border-radius: .24rem;
+}
+
+.md-typeset .cfg-entry :is(dt, dd) {
+    margin: 0;
+}
+
+.cfg-tag, .cfg-source, .cfg-note, .cfg-status {
+    font-size: .85em;
+}
+
+.cfg-tag {
+    margin-left: .75em;
+    padding: .12em .55em;
+    color: var(--md-typeset-a-color);
+    border: 1px solid;
+    border-radius: .85em;
+    white-space: nowrap;
+}
+
+.cfg-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    gap: .6em;
+    padding: 1em;
+    border-radius: .25rem;
+    background-color: var(--md-code-bg-color);
+    font-size: .9em;
+    font-weight: 600;
+}
+
+.cfg-controls :is(input, select) {
+    display: block;
+    width: 100%;
+    margin-top: .32em;
+    padding: .54em;
+    border-radius: .16rem;
+    color: var(--md-default-fg-color);
+    background-color: var(--md-default-bg-color);
+    border: 1px solid var(--md-default-fg-color--lighter);
+    font: inherit;
+    font-weight: 400;
+    min-height: 2.8em;
+}
+
+.cfg-controls :is(input, select):focus-visible,
+.cfg-results a:focus-visible {
+    outline: 2px solid var(--md-typeset-a-color);
+}
+
+.cfg-status { margin: 1.15em 0 .35em; }
+.md-typeset .cfg-results, .md-typeset .cfg-results li { margin: 0; padding: 0; list-style: none; }
+.md-typeset .cfg-results a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: .22em 1em;
+    padding: .75em .5em;
+    border-bottom: 1px solid var(--md-default-fg-color--lightest);
+    color: var(--md-default-fg-color);
+}
+.md-typeset .cfg-results a:is(:hover, :focus-visible) { background: var(--md-code-bg-color); }
+.md-typeset .cfg-results small { grid-column: 1 / -1; color: var(--md-default-fg-color--light); }
+@media screen {
+    [data-md-color-scheme="slate"] .cfg-results small { color: #b3c1d4; }
+    [data-md-color-scheme="slate"] .cfg-controls input::placeholder { color: #afbdd1; }
+    [data-md-color-scheme="default"] .cfg-results small { color: #4a596b; }
+}
+.cfg-finder button { margin-top: 1em; }
+.cfg-finder [hidden], .cfg-finder[hidden] { display: none; }
+@media screen and (max-width: 78em) {
+    .cfg-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 40em) {
+    .md-typeset .cfg-results a, .md-typeset .cfg-entry dl { grid-template-columns: minmax(0, 1fr); }
+    .md-typeset .cfg-entry dt:not(:first-child) { margin-top: .45em; }
+    .cfg-controls { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+    .cfg-finder { display: none; }
+    .md-typeset:has(.settings-reference) h2 { break-after: avoid; }
+    .cfg-entry { break-inside: avoid; }
+    .md-typeset .cfg-entry dl { gap: .18em .65em; }
 }

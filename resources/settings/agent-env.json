@@ -1,0 +1,57 @@
+[
+  {
+    "key": "paths.pid",
+    "name": "프로세스 ID 경로",
+    "description": "호스트에서 서비스의 프로세스 ID를 기록할 기준 위치입니다.",
+    "type": "String",
+    "default": "설치 시 결정 (PIDDIR)",
+    "allowed": "디렉터리",
+    "path": "/etc/cloudstack/agent/environment.properties",
+    "source": "agent/conf/environment.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "paths.script",
+    "name": "공용 스크립트 경로",
+    "description": "서비스가 패키지로 설치한 작업 스크립트를 찾는 기준 디렉터리입니다.",
+    "type": "String",
+    "default": "설치 시 결정 (COMMONLIBDIR)",
+    "allowed": "디렉터리",
+    "path": "/etc/cloudstack/agent/environment.properties",
+    "source": "agent/conf/environment.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "CLASSPATH",
+    "name": "호스트 Java 클래스 경로",
+    "description": "서비스가 클래스, 라이브러리 및 설정 파일을 찾을 경로입니다.",
+    "type": "String",
+    "default": "/usr/share/cloudstack-agent/lib/*:/usr/share/cloudstack-agent/plugins/*:/etc/cloudstack/agent:/usr/share/cloudstack-common/scripts",
+    "allowed": "콜론으로 구분한 경로",
+    "path": "/etc/default/cloudstack-agent",
+    "source": "packaging/systemd/cloudstack-agent.default",
+    "dynamic": false
+  },
+  {
+    "key": "JAVA_CLASS",
+    "name": "호스트 시작 클래스",
+    "description": "서비스 프로세스의 진입점을 지정합니다.",
+    "type": "String",
+    "default": "com.cloud.agent.AgentShell",
+    "allowed": "Java 클래스 전체 이름",
+    "path": "/etc/default/cloudstack-agent",
+    "source": "packaging/systemd/cloudstack-agent.default",
+    "dynamic": false
+  },
+  {
+    "key": "JAVA_OPTS",
+    "name": "호스트 JVM 실행 옵션",
+    "description": "서비스 시작 시 JVM에 전달할 메모리 및 런타임 옵션입니다.",
+    "type": "String",
+    "default": "-Djava.io.tmpdir=/usr/share/cloudstack-agent/tmp -Xms256m -Xmx2048m",
+    "allowed": "공백으로 구분한 JVM 인자",
+    "path": "/etc/default/cloudstack-agent",
+    "source": "packaging/systemd/cloudstack-agent.default",
+    "dynamic": false
+  }
+]

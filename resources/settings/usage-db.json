@@ -1,0 +1,192 @@
+[
+  {
+    "key": "db.usage.autoReconnect",
+    "name": "사용량 DB 자동 재연결",
+    "description": "DB 연결을 잃었을 때 드라이버의 자동 재연결을 사용할지 정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "db.usage.connectionPoolLib",
+    "name": "사용량 DB 연결 풀 구현",
+    "description": "연결을 재사용할 풀 라이브러리를 선택합니다. 적용 가능한 옵션은 구현별로 다릅니다.",
+    "type": "String",
+    "default": "hikaricp",
+    "allowed": "설치된 풀 구현 이름",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "db.usage.connectionTimeout",
+    "name": "사용량 DB 연결 획득 제한 시간",
+    "description": "HikariCP 연결 획득 요청에서 기다릴 수 있는 시간입니다.",
+    "type": "Integer",
+    "default": "30000",
+    "allowed": "정수(밀리초)",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "db.usage.driver",
+    "name": "사용량 DB JDBC 드라이버",
+    "description": "데이터베이스 연결에 사용할 드라이버 또는 JDBC 접두사입니다.",
+    "type": "String",
+    "default": "설치 시 결정 (DBDRIVER)",
+    "allowed": "설치된 JDBC 드라이버 설정",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "db.usage.host",
+    "name": "사용량 DB 서버 주소",
+    "description": "데이터베이스 서버의 주소입니다.",
+    "type": "String",
+    "default": "설치 시 결정 (DBHOST)",
+    "allowed": "서버 이름 또는 IP",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "db.usage.keepAliveTime",
+    "name": "사용량 DB 유휴 연결 유지 주기",
+    "description": "HikariCP가 유휴 연결을 확인해 연결 종료를 방지하는 간격입니다.",
+    "type": "Integer",
+    "default": "600000",
+    "allowed": "정수(밀리초)",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "db.usage.maxActive",
+    "name": "사용량 DB 최대 활성 연결",
+    "description": "동시에 사용할 수 있는 DB 연결 수의 상한입니다. 모든 관리 서버의 합산 연결 수를 검토합니다.",
+    "type": "Integer",
+    "default": "100",
+    "allowed": "정수(개)",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "db.usage.maxIdle",
+    "name": "사용량 DB 최대 유휴 연결",
+    "description": "유휴 상태로 남길 수 있는 연결 수의 상한입니다.",
+    "type": "Integer",
+    "default": "30",
+    "allowed": "정수(개)",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false,
+    "note": "DBCP 계열의 풀 옵션입니다. 선택한 연결 풀 구현에서 지원하는지 확인합니다."
+  },
+  {
+    "key": "db.usage.maxWait",
+    "name": "사용량 DB 풀 대기 제한",
+    "description": "풀이 소진되었을 때 연결을 빌리기 위해 기다릴 수 있는 시간입니다.",
+    "type": "Integer",
+    "default": "10000",
+    "allowed": "정수(밀리초)",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false,
+    "note": "DBCP 계열의 풀 옵션입니다. 선택한 연결 풀 구현에서 지원하는지 확인합니다."
+  },
+  {
+    "key": "db.usage.minIdleConnections",
+    "name": "사용량 DB 최소 유휴 연결",
+    "description": "HikariCP가 유지할 유휴 연결 수의 하한입니다.",
+    "type": "Integer",
+    "default": "5",
+    "allowed": "정수(개)",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "db.usage.name",
+    "name": "사용량 DB 스키마 이름",
+    "description": "연결할 데이터베이스 이름입니다.",
+    "type": "String",
+    "default": "cloud_usage",
+    "allowed": "스키마 이름",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "db.usage.password",
+    "name": "사용량 DB 접속 암호",
+    "description": "접속 계정의 암호를 설치 환경의 암호화 정책에 맞춰 관리합니다.",
+    "type": "String",
+    "default": "보안상 비공개",
+    "allowed": "설치 도구가 지원하는 암호 형식",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "db.usage.port",
+    "name": "사용량 DB 수신 포트",
+    "description": "대상 DB 서비스의 접속 포트입니다.",
+    "type": "Integer",
+    "default": "13306",
+    "allowed": "TCP 포트 번호",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false,
+    "note": "설치 도구에서 지정한 접속 정보가 기본 파일보다 우선할 수 있습니다."
+  },
+  {
+    "key": "db.usage.username",
+    "name": "사용량 DB 접속 계정",
+    "description": "서비스가 데이터베이스에 연결할 때 사용할 계정입니다.",
+    "type": "String",
+    "default": "설치 시 결정 (DBUSER)",
+    "allowed": "DB 사용자 이름",
+    "path": "/etc/cloudstack/usage/db.properties",
+    "source": "usage/conf/db.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "CLASSPATH",
+    "name": "사용량 서버 Java 클래스 경로",
+    "description": "서비스가 클래스, 라이브러리 및 설정 파일을 찾을 경로입니다.",
+    "type": "String",
+    "default": "/usr/share/cloudstack-usage/*:/usr/share/cloudstack-usage/lib/*:/usr/share/cloudstack-mysql-ha/lib/*:/etc/cloudstack/usage",
+    "allowed": "콜론으로 구분한 경로",
+    "path": "/etc/default/cloudstack-usage",
+    "source": "packaging/systemd/cloudstack-usage.default",
+    "dynamic": false
+  },
+  {
+    "key": "JAVA_CLASS",
+    "name": "사용량 서버 시작 클래스",
+    "description": "서비스 프로세스의 진입점을 지정합니다.",
+    "type": "String",
+    "default": "com.cloud.usage.UsageServer",
+    "allowed": "Java 클래스 전체 이름",
+    "path": "/etc/default/cloudstack-usage",
+    "source": "packaging/systemd/cloudstack-usage.default",
+    "dynamic": false
+  },
+  {
+    "key": "JAVA_OPTS",
+    "name": "사용량 서버 JVM 실행 옵션",
+    "description": "서비스 시작 시 JVM에 전달할 메모리 및 런타임 옵션입니다.",
+    "type": "String",
+    "default": "-Xms256m -Xmx2048m --add-opens=java.base/java.lang=ALL-UNNAMED",
+    "allowed": "공백으로 구분한 JVM 인자",
+    "path": "/etc/default/cloudstack-usage",
+    "source": "packaging/systemd/cloudstack-usage.default",
+    "dynamic": false
+  }
+]

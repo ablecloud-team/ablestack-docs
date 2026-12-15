@@ -1,0 +1,74 @@
+[
+  {
+    "key": "guest.loader.legacy",
+    "name": "일반 부팅 펌웨어",
+    "description": "보안 부팅을 사용하지 않는 UEFI VM의 로더를 선택합니다.",
+    "type": "String",
+    "default": "설치 시 결정 (GUESTLOADERLEGACY)",
+    "allowed": "펌웨어 파일 경로",
+    "path": "/etc/cloudstack/agent/uefi.properties",
+    "source": "agent/conf/uefi.properties.in",
+    "dynamic": null,
+    "apply": "펌웨어 설정을 다시 읽은 후 새 VM의 부팅 정의에 사용"
+  },
+  {
+    "key": "guest.loader.secure",
+    "name": "보안 부팅 펌웨어",
+    "description": "보안 부팅 VM에 적용할 서명 및 키 체계에 맞는 로더를 지정합니다.",
+    "type": "String",
+    "default": "설치 시 결정 (GUESTLOADERSECURE)",
+    "allowed": "펌웨어 파일 경로",
+    "path": "/etc/cloudstack/agent/uefi.properties",
+    "source": "agent/conf/uefi.properties.in",
+    "dynamic": null,
+    "apply": "펌웨어 설정을 다시 읽은 후 새 VM의 부팅 정의에 사용"
+  },
+  {
+    "key": "guest.nvram.path",
+    "name": "VM별 NVRAM 디렉터리",
+    "description": "VM별 펌웨어 변수 파일을 보관합니다. 기존 변수 파일을 임의로 삭제하지 마세요.",
+    "type": "String",
+    "default": "설치 시 결정 (GUESTNVRAMPATH)",
+    "allowed": "디렉터리",
+    "path": "/etc/cloudstack/agent/uefi.properties",
+    "source": "agent/conf/uefi.properties.in",
+    "dynamic": null,
+    "apply": "펌웨어 설정을 다시 읽은 후 새 VM의 부팅 정의에 사용"
+  },
+  {
+    "key": "guest.nvram.template.legacy",
+    "name": "일반 부팅 NVRAM 원본",
+    "description": "보안 부팅을 사용하지 않는 VM의 UEFI 변수 저장소를 초기화할 때 복사합니다.",
+    "type": "String",
+    "default": "설치 시 결정 (GUESTNVRAMTEMPLATELEGACY)",
+    "allowed": "NVRAM 템플릿 파일 경로",
+    "path": "/etc/cloudstack/agent/uefi.properties",
+    "source": "agent/conf/uefi.properties.in",
+    "dynamic": null,
+    "apply": "펌웨어 설정을 다시 읽은 후 새 VM의 부팅 정의에 사용"
+  },
+  {
+    "key": "guest.nvram.template.secure",
+    "name": "보안 부팅 NVRAM 원본",
+    "description": "보안 부팅 VM의 UEFI 변수 저장소를 초기화할 원본입니다.",
+    "type": "String",
+    "default": "설치 시 결정 (GUESTNVRAMTEMPLATESECURE)",
+    "allowed": "보안 부팅용 NVRAM 파일 경로",
+    "path": "/etc/cloudstack/agent/uefi.properties",
+    "source": "agent/conf/uefi.properties.in",
+    "dynamic": null,
+    "apply": "펌웨어 설정을 다시 읽은 후 새 VM의 부팅 정의에 사용"
+  },
+  {
+    "key": "host.tpm.enable",
+    "name": "호스트 TPM 연동",
+    "description": "호스트가 가상 TPM을 제공할 수 있는지 확인할 때 읽습니다. false이면 TPM 사용을 명시적으로 비활성화합니다.",
+    "type": "Boolean",
+    "default": "파일이 없으면 사용 불가",
+    "allowed": "true / false",
+    "path": "/etc/cloudstack/agent/tpm.properties",
+    "source": "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java",
+    "dynamic": null,
+    "apply": "호스트의 TPM 기능을 감지할 때"
+  }
+]

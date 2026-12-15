@@ -22,7 +22,7 @@ class ReleaseNotesTests(unittest.TestCase):
         titles = [next(iter(item)) for item in NAV]
         self.assertEqual(titles.count("릴리즈 노트"), 1)
         index = titles.index("아키텍처") + 1
-        self.assertEqual(titles[index:index + 2], ["릴리즈 노트", "시작하기"])
+        self.assertEqual(titles[index:index + 3], ["릴리즈 노트", "설정", "시작하기"])
         pages = [next(iter(item.values())) for item in NAV[index]["릴리즈 노트"]]
         self.assertEqual(pages[:2], ["releaseNote/release-europa.md", "releaseNote/release-diplo.md"])
         for page in pages:

@@ -1,0 +1,272 @@
+[
+  {
+    "key": "concurrent.snapshots.threshold.perhost",
+    "name": "호스트별 동시 스냅샷 한도",
+    "description": "호스트 한 대에서 동시에 처리할 최대 스냅샷 수입니다. 값이 없거나 0 이하이면 제한하지 않습니다.",
+    "type": "Long",
+    "default": "미지정",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/api/ApiServer.java"
+  },
+  {
+    "key": "create.volume.from.snapshot.wait",
+    "name": "스냅샷에서 볼륨 생성 시 제한 시간",
+    "description": "스냅샷에서 볼륨을 생성하는 작업의 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "10800",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "disk.provisioning.type.strictness",
+    "name": "디스크 프로비저닝 유형 엄격 적용",
+    "description": "true이면 컴퓨트 또는 디스크 오퍼링에 지정된 프로비저닝 유형을 지원하는 스토리지 풀에서만 디스크를 생성합니다. false이면 스토리지 풀이 지원하는 유형으로 디스크를 생성할 수 있습니다. 기본값은 false이며 VMware에 적용됩니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java"
+  },
+  {
+    "key": "snapshot.delta.max",
+    "name": "전체 스냅샷 사이 최대 증분 스냅샷 수",
+    "description": "두 전체 스냅샷 사이에 유지할 증분 스냅샷의 최대 수입니다. KVM과 XenServer에 적용합니다.",
+    "type": "Integer",
+    "default": "16",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/storage/snapshot/SnapshotManager.java",
+    "change": "변경",
+    "previous": "재시작 필요"
+  },
+  {
+    "key": "snapshot.max.daily",
+    "name": "매일 정기 볼륨 스냅샷 최대 보존 수",
+    "description": "매일 정책으로 볼륨에 보존할 정기 스냅샷의 최대 개수입니다. 한도를 넘으면 오래된 스냅샷부터 삭제합니다. 수동 스냅샷에는 적용하지 않으며, 0이면 이 주기로 예약할 수 없습니다.",
+    "type": "Integer",
+    "default": "8",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/storage/snapshot/SnapshotManager.java"
+  },
+  {
+    "key": "snapshot.max.hourly",
+    "name": "매시간 정기 볼륨 스냅샷 최대 보존 수",
+    "description": "매시간 정책으로 볼륨에 보존할 정기 스냅샷의 최대 개수입니다. 한도를 넘으면 오래된 스냅샷부터 삭제합니다. 수동 스냅샷에는 적용하지 않으며, 0이면 이 주기로 예약할 수 없습니다.",
+    "type": "Integer",
+    "default": "8",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/storage/snapshot/SnapshotManager.java"
+  },
+  {
+    "key": "snapshot.max.monthly",
+    "name": "매월 정기 볼륨 스냅샷 최대 보존 수",
+    "description": "매월 정책으로 볼륨에 보존할 정기 스냅샷의 최대 개수입니다. 한도를 넘으면 오래된 스냅샷부터 삭제합니다. 수동 스냅샷에는 적용하지 않으며, 0이면 이 주기로 예약할 수 없습니다.",
+    "type": "Integer",
+    "default": "8",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/storage/snapshot/SnapshotManager.java"
+  },
+  {
+    "key": "snapshot.max.weekly",
+    "name": "매주 정기 볼륨 스냅샷 최대 보존 수",
+    "description": "매주 정책으로 볼륨에 보존할 정기 스냅샷의 최대 개수입니다. 한도를 넘으면 오래된 스냅샷부터 삭제합니다. 수동 스냅샷에는 적용하지 않으며, 0이면 이 주기로 예약할 수 없습니다.",
+    "type": "Integer",
+    "default": "8",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/storage/snapshot/SnapshotManager.java"
+  },
+  {
+    "key": "snapshot.poll.interval",
+    "name": "스냅샷 예약 작업 확인 간격",
+    "description": "관리 서버가 실행 시각이 된 스냅샷 일정을 확인하는 간격(초)입니다.",
+    "type": "Integer",
+    "default": "300",
+    "allowed": "양의 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "snapshot.show.chain.size",
+    "name": "증분 스냅샷 체인 크기 표시",
+    "description": "증분 스냅샷과 상위 스냅샷 전체의 실제 크기 합계를 API 스냅샷 응답에 포함할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/storage/snapshot/SnapshotManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "storpool.list.snapshots.delete.after.interval",
+    "name": "StorPool 지연 삭제 스냅샷 조회 간격",
+    "description": "지연 삭제가 지정된 StorPool 스냅샷을 조회하는 간격(초)입니다.",
+    "type": "Integer",
+    "default": "360",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/storage/volume/storpool/src/main/java/org/apache/cloudstack/storage/snapshot/StorPoolConfigurationManager.java"
+  },
+  {
+    "key": "storpool.snapshot.recovery.from.remote.check",
+    "name": "StorPool 원격 스냅샷 복구 확인 간격",
+    "description": "StorPool 스냅샷을 원격 위치에서 찾아 복구할 수 있는지 확인하는 최소 간격(초)입니다. 양수일 때 정기 작업을 예약합니다.",
+    "type": "Integer",
+    "default": "300",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/storage/volume/storpool/src/main/java/org/apache/cloudstack/storage/collector/StorPoolAbandonObjectsCollector.java",
+    "change": "추가"
+  },
+  {
+    "key": "storpool.snapshot.tags.checkup",
+    "name": "StorPool 스냅샷 태그 확인 간격",
+    "description": "StorPool 스냅샷의 태그로 CloudStack 데이터베이스에 대응 기록이 있는지 확인하고 보고하는 최소 간격(초)입니다.",
+    "type": "Integer",
+    "default": "86400",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/storage/volume/storpool/src/main/java/org/apache/cloudstack/storage/collector/StorPoolAbandonObjectsCollector.java"
+  },
+  {
+    "key": "vmsnapshot.create.wait",
+    "name": "가상머신 스냅샷 생성 제한 시간",
+    "description": "가상머신 스냅샷을 생성하는 작업이 끝나기를 기다리는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "1800",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "vmsnapshot.expire.interval",
+    "name": "가상머신 스냅샷 만료 간격",
+    "description": "가상머신 스냅샷이 만료되기까지의 기간(시간 단위)입니다.",
+    "type": "Integer",
+    "default": "-1",
+    "allowed": "정수",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/vm/snapshot/VMSnapshotManager.java"
+  },
+  {
+    "key": "vmsnapshot.max",
+    "name": "가상머신당 최대 스냅샷 수",
+    "description": "가상머신 한 대에 만들 수 있는 최대 가상머신 스냅샷 수입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/vm/snapshot/VMSnapshotManager.java",
+    "change": "변경",
+    "previous": "범위 Global"
+  },
+  {
+    "key": "volume.allocation.algorithm",
+    "name": "볼륨 스토리지 풀 할당 알고리즘",
+    "description": "볼륨을 할당할 때 클러스터의 스토리지 풀을 검토할 순서를 설정합니다. random, firstfit, userdispersing, firstfitleastconsumed 중에서 선택합니다.",
+    "type": "String",
+    "default": "random",
+    "allowed": "random,firstfit,userdispersing,firstfitleastconsumed",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/api/src/main/java/org/apache/cloudstack/engine/orchestration/service/VolumeOrchestrationService.java",
+    "change": "추가"
+  },
+  {
+    "key": "volume.check.and.repair.leaks.before.use",
+    "name": "볼륨 사용 전 누수 검사 및 복구",
+    "description": "볼륨을 연결하거나 가상머신을 시작하기 전에 볼륨에 누수가 있는지 확인하고 복구할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "StoragePool"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/storage/VolumeApiServiceImpl.java"
+  },
+  {
+    "key": "volume.resize.allowed.beyond.allocation",
+    "name": "볼륨 확장 시 일반 할당 한도 초과 허용",
+    "description": "볼륨 크기를 늘릴 때 스토리지 풀의 일반 할당 한도(pool.storage.allocated.capacity.disablethreshold)를 초과할 수 있는지 설정합니다. 초과를 허용하면 크기 조정 전용 한도(pool.storage.allocated.resize.capacity.disablethreshold)를 적용합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "StoragePool",
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java",
+    "change": "변경",
+    "previous": "범위 Zone"
+  },
+  {
+    "key": "volume.url.check",
+    "name": "볼륨 다운로드 URL 사전 확인",
+    "description": "관리 서버에서 볼륨 다운로드 URL에 접근할 수 있는지 사전에 확인할지 설정합니다. 비활성화하면 이 사전 확인만 생략합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/storage/VolumeApiServiceImpl.java"
+  }
+]

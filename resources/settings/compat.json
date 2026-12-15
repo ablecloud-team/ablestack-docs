@@ -1,0 +1,547 @@
+[
+  {
+    "key": "baremetal.internal.storage.server.ip",
+    "name": "베어메탈 프로비저닝 파일 서버 IP 주소",
+    "description": "고급 네트워크의 베어메탈 프로비저닝에 필요한 Kickstart 파일, 커널, initrd, ISO를 제공하는 내부 서버의 IP 주소입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "baremetal.ipmi.fail.retry",
+    "name": "베어메탈 IPMI 최대 재시도 횟수",
+    "description": "전원 작업 직후 IPMI 인터페이스가 일시적으로 응답하지 않을 때 오류로 처리하기 전에 명령을 재시도할 횟수입니다.",
+    "type": "String",
+    "default": "5",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "baremetal.ipmi.lan.interface",
+    "name": "베어메탈 IPMI 인터페이스",
+    "description": "ipmitool의 인터페이스 옵션(-I)에 전달할 값입니다. open, bmc, lipmi, lan, lanplus, free, imb 중에서 선택합니다. default이면 ipmitool의 기본 인터페이스를 사용합니다.",
+    "type": "String",
+    "default": "default",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "baremetal.provision.done.notification.enabled",
+    "name": "베어메탈 프로비저닝 완료 알림",
+    "description": "베어메탈 프로비저닝의 완료 알림을 사용할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java",
+    "change": "변경",
+    "previous": "기본값 true"
+  },
+  {
+    "key": "baremetal.provision.done.notification.port",
+    "name": "베어메탈 프로비저닝 완료 알림 포트",
+    "description": "베어메탈 프로비저닝 완료 알림을 보낼 포트입니다. 관리 서버의 수신 포트와 동일한 값을 사용하며 기본값은 18443입니다.",
+    "type": "Integer",
+    "default": "18443",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java",
+    "change": "변경",
+    "previous": "기본값 8080"
+  },
+  {
+    "key": "baremetal.provision.done.notification.timeout",
+    "name": "베어메탈 프로비저닝 완료 알림 제한 시간",
+    "description": "베어메탈 프로비저닝을 실패로 처리하기 전에 완료 알림을 기다리는 최대 시간(초)입니다.",
+    "type": "Integer",
+    "default": "1800",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "check.txn.before.sending.agent.commands",
+    "name": "에이전트 명령 전송 전 트랜잭션 검사",
+    "description": "에이전트에 명령을 전송하는 코드가 트랜잭션 안에서 실행되는지 검사하는 개발용 설정입니다. 운영 환경에서는 비활성화합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/AgentManagerImpl.java",
+    "note": "개발 환경 전용이며 일반 운영 화면에서는 표시가 제한될 수 있습니다."
+  },
+  {
+    "key": "cloud.desktop.service.enabled",
+    "name": "데스크톱 서비스 활성화",
+    "description": "데스크톱 서비스 플러그인을 활성화할지 설정합니다. 설정을 변경하면 관리 서버를 재시작해야 합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/desktop-service/src/main/java/com/cloud/desktop/cluster/DesktopClusterService.java"
+  },
+  {
+    "key": "cloud.desktop.service.works.portal.port",
+    "name": "데스크톱 서비스 Works 포털 포트",
+    "description": "데스크톱 서비스의 Works 포털과 연결할 때 사용하는 포트 번호입니다.",
+    "type": "String",
+    "default": "8080",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/desktop-service/src/main/java/com/cloud/desktop/cluster/DesktopClusterService.java"
+  },
+  {
+    "key": "cloudbyte.management.apikey",
+    "name": "CloudByte 관리 API 인증 키",
+    "description": "CloudByte Elastistor 관리 API에 연결할 때 사용할 인증 키입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": null,
+    "source": "plugins/storage/volume/cloudbyte/src/main/java/org/apache/cloudstack/storage/datastore/util/ElastistorUtil.java",
+    "note": "설치한 모듈과 DB 초기화 이력에 따라 등록 여부가 다릅니다."
+  },
+  {
+    "key": "cloudbyte.management.ip",
+    "name": "CloudByte 관리 IP 주소",
+    "description": "CloudByte Elastistor 관리 API 서버의 IP 주소입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": null,
+    "source": "plugins/storage/volume/cloudbyte/src/main/java/org/apache/cloudstack/storage/datastore/util/ElastistorUtil.java",
+    "note": "설치한 모듈과 DB 초기화 이력에 따라 등록 여부가 다릅니다."
+  },
+  {
+    "key": "cloudian.admin.host",
+    "name": "Cloudian 관리 API 호스트 이름",
+    "description": "Cloudian 관리 API에 연결할 때 사용할 호스트 이름입니다.",
+    "type": "String",
+    "default": "s3-admin.cloudian.com",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/cloudian/src/main/java/org/apache/cloudstack/cloudian/CloudianConnector.java"
+  },
+  {
+    "key": "cloudian.admin.password",
+    "name": "Cloudian 관리 API 관리자 비밀번호",
+    "description": "Cloudian 관리 API에 연결할 때 사용할 관리자 비밀번호입니다.",
+    "type": "String",
+    "default": "보안상 비공개",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/cloudian/src/main/java/org/apache/cloudstack/cloudian/CloudianConnector.java"
+  },
+  {
+    "key": "cloudian.admin.port",
+    "name": "Cloudian 관리 API 포트 번호",
+    "description": "Cloudian 관리 API에 연결할 때 사용할 포트 번호입니다.",
+    "type": "Integer",
+    "default": "19443",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/cloudian/src/main/java/org/apache/cloudstack/cloudian/CloudianConnector.java"
+  },
+  {
+    "key": "cloudian.admin.protocol",
+    "name": "Cloudian 관리 API 프로토콜",
+    "description": "Cloudian 관리 API에 연결할 때 사용할 프로토콜입니다.",
+    "type": "String",
+    "default": "https",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/cloudian/src/main/java/org/apache/cloudstack/cloudian/CloudianConnector.java"
+  },
+  {
+    "key": "cloudian.admin.user",
+    "name": "Cloudian 관리 API 관리자 사용자 이름",
+    "description": "Cloudian 관리 API에 연결할 때 사용할 관리자 사용자 이름입니다.",
+    "type": "String",
+    "default": "sysadmin",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/cloudian/src/main/java/org/apache/cloudstack/cloudian/CloudianConnector.java"
+  },
+  {
+    "key": "cloudian.api.request.timeout",
+    "name": "Cloudian 관리 API 요청 제한 시간",
+    "description": "Cloudian 관리 API 요청이 처리되기를 기다리는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "5",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/cloudian/src/main/java/org/apache/cloudstack/cloudian/CloudianConnector.java"
+  },
+  {
+    "key": "cloudian.cmc.admin.user",
+    "name": "Cloudian 관리 콘솔 관리자 사용자 이름",
+    "description": "Cloudian 관리 콘솔에 연결할 때 사용할 관리자 사용자 이름입니다.",
+    "type": "String",
+    "default": "admin",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/cloudian/src/main/java/org/apache/cloudstack/cloudian/CloudianConnector.java"
+  },
+  {
+    "key": "cloudian.cmc.host",
+    "name": "Cloudian 관리 콘솔 호스트 이름",
+    "description": "Cloudian 관리 콘솔에 연결할 때 사용할 호스트 이름입니다.",
+    "type": "String",
+    "default": "cmc.cloudian.com",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/cloudian/src/main/java/org/apache/cloudstack/cloudian/CloudianConnector.java"
+  },
+  {
+    "key": "cloudian.cmc.port",
+    "name": "Cloudian 관리 콘솔 포트 번호",
+    "description": "Cloudian 관리 콘솔에 연결할 때 사용할 포트 번호입니다.",
+    "type": "String",
+    "default": "8443",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/cloudian/src/main/java/org/apache/cloudstack/cloudian/CloudianConnector.java"
+  },
+  {
+    "key": "cloudian.cmc.protocol",
+    "name": "Cloudian 관리 콘솔 프로토콜",
+    "description": "Cloudian 관리 콘솔에 연결할 때 사용할 프로토콜입니다.",
+    "type": "String",
+    "default": "https",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/cloudian/src/main/java/org/apache/cloudstack/cloudian/CloudianConnector.java"
+  },
+  {
+    "key": "cloudian.connector.enabled",
+    "name": "Cloudian 커넥터 활성화",
+    "description": "true로 설정하면 Cloudian 커넥터를 활성화합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/cloudian/src/main/java/org/apache/cloudstack/cloudian/CloudianConnector.java"
+  },
+  {
+    "key": "cloudian.sso.key",
+    "name": "Cloudian 관리 콘솔 공유 SSO 키",
+    "description": "Cloudian 관리 콘솔에서 사용할 단일 로그인(SSO) URL을 생성할 때 쓰는 공유 키입니다. 콘솔에 설정한 키를 사용합니다.",
+    "type": "String",
+    "default": "보안상 비공개",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/cloudian/src/main/java/org/apache/cloudstack/cloudian/CloudianConnector.java"
+  },
+  {
+    "key": "cloudian.validate.ssl",
+    "name": "Cloudian 관리 API 인증서 검증",
+    "description": "true로 설정하면 Cloudian 관리 API에 HTTPS로 연결할 때 서버 인증서를 검증합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/cloudian/src/main/java/org/apache/cloudstack/cloudian/CloudianConnector.java"
+  },
+  {
+    "key": "integration.veeam.control.developer.logs",
+    "name": "Veeam 통합 API 개발용 상세 로그",
+    "description": "개발이나 문제 해결에 필요한 API 요청, 응답 및 내부 작업의 상세 로그를 기록할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/veeam-control-service/src/main/java/org/apache/cloudstack/veeam/VeeamControlService.java",
+    "note": "개발 환경 전용이며 일반 운영 화면에서는 표시가 제한될 수 있습니다."
+  },
+  {
+    "key": "ovm3.heartbeat.interval",
+    "name": "OVM3 하트비트 확인 간격",
+    "description": "OVM3의 checkheartbeat 스크립트가 시간 초과를 판단하기 전에 사용할 하트비트 확인 간격입니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "양의 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "ovm3.heartbeat.timeout",
+    "name": "OVM3 자체 펜싱 하트비트 제한 시간",
+    "description": "OVM3의 자체 펜싱 동작을 판단하도록 checkheartbeat 스크립트에 전달하는 하트비트 제한 시간입니다.",
+    "type": "Integer",
+    "default": "120",
+    "allowed": "양의 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "powerflex.block.sdc.unprepare",
+    "name": "볼륨이 연결된 PowerFlex SDC 준비 해제 제한",
+    "description": "호스트에 볼륨이 매핑되어 있고 MDM을 제거하려면 SDC 서비스를 재시작해야 할 때, 해당 스토리지 클라이언트의 준비 해제를 막을지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "plugins/storage/volume/scaleio/src/main/java/org/apache/cloudstack/storage/datastore/manager/ScaleIOSDCManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "powerflex.connect.on.demand",
+    "name": "PowerFlex 클라이언트 필요 시 연결",
+    "description": "true이면 첫 볼륨을 SDC에 매핑할 때 호스트 클라이언트를 연결하고, 마지막 매핑을 해제할 때 연결을 끊습니다. false이면 호스트가 스토리지 풀에 연결될 때 클라이언트를 연결하고, 호스트가 풀에서 분리되며 매핑된 볼륨이 없을 때 연결을 끊습니다. 연결 시 storage.pool.connected.clients.limit를 적용합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "plugins/storage/volume/scaleio/src/main/java/org/apache/cloudstack/storage/datastore/manager/ScaleIOSDCManager.java"
+  },
+  {
+    "key": "powerflex.mdm.change.apply.wait",
+    "name": "PowerFlex MDM 변경 반영 대기 시간",
+    "description": "호스트에서 MDM을 추가한 뒤와 제거하기 전후에 기다리는 시간(밀리초)입니다. 기본값은 3,000밀리초입니다.",
+    "type": "Integer",
+    "default": "3000",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "plugins/storage/volume/scaleio/src/main/java/org/apache/cloudstack/storage/datastore/manager/ScaleIOSDCManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "powerflex.mdm.validate.on.connect",
+    "name": "PowerFlex 스토리지 연결 시 MDM 검증",
+    "description": "에이전트에 스토리지 풀을 등록할 때 호스트의 구성 파일과 관리 명령으로 PowerFlex MDM을 검증할지 설정합니다. 기본값은 비활성화입니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "plugins/storage/volume/scaleio/src/main/java/org/apache/cloudstack/storage/datastore/manager/ScaleIOSDCManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "ucs.sync.blade.interval",
+    "name": "UCS 블레이드 목록 동기화 간격",
+    "description": "CloudStack에 알리지 않고 섀시에서 제거한 블레이드를 감지하도록 UCS 관리자의 가용 블레이드 목록을 동기화하는 간격(초)입니다.",
+    "type": "Integer",
+    "default": "3600",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "xen.vm.vcpu.max",
+    "name": "XenServer 가상머신 최대 vCPU 수",
+    "description": "XenServer 가상머신 한 대에 할당할 수 있는 최대 vCPU 수입니다.",
+    "type": "Integer",
+    "default": "16",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/xenserver/src/main/java/com/cloud/hypervisor/XenServerGuru.java"
+  },
+  {
+    "key": "xenserver.bond.storage.nics",
+    "name": "구형 XenServer 스토리지 네트워크 본딩",
+    "description": "두 스토리지 네트워크가 있으면 본딩하도록 등록된 구형 설정입니다. 현재 XenServer 호스트 구성에 이 값을 읽는 경로는 확인되지 않습니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "xenserver.create.full.clone",
+    "name": "XenServer 가상머신 전체 복제",
+    "description": "true이면 XenServer에서 연결 복제 방식인 VDI.clone 대신 VDI.copy를 사용해 원본과 독립된 전체 복제본을 만듭니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "StoragePool"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "xenserver.heartbeat.interval",
+    "name": "XenServer 자체 펜싱 하트비트 확인 간격",
+    "description": "XenServer 자체 펜싱 여부를 판단할 때 적용할 하트비트 확인 간격입니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "양의 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "xenserver.heartbeat.timeout",
+    "name": "XenServer 자체 펜싱 하트비트 제한 시간",
+    "description": "XenServer 자체 펜싱 스크립트에 전달할 하트비트 제한 시간입니다.",
+    "type": "Integer",
+    "default": "120",
+    "allowed": "양의 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "xenserver.hotfix.enabled",
+    "name": "구형 XenServer 핫픽스 적용 설정",
+    "description": "XenServer 핫픽스 사용 여부로 등록된 구형 설정입니다. 현재 호스트 설정 코드에서 이 키에 따라 핫픽스를 적용하는 경로는 확인되지 않습니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "xenserver.nics.max",
+    "name": "XenServer 가상머신 최대 NIC 수",
+    "description": "XenServer에서 생성하는 가상머신에 연결할 수 있는 최대 NIC 수입니다.",
+    "type": "Integer",
+    "default": "7",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "xenserver.pvdriver.version",
+    "name": "XenServer 템플릿 기본 PV 드라이버 버전",
+    "description": "등록할 템플릿에 적용하는 Xen PV 드라이버의 기본 버전입니다. xenserver56 또는 xenserver61을 지정할 수 있습니다.",
+    "type": "String",
+    "default": "xenserver61",
+    "allowed": "xenserver56,xenserver61",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "xenserver.setup.multipath",
+    "name": "XenServer 호스트 스토리지 다중 경로 구성",
+    "description": "등록하는 XenServer 호스트에서 스토리지 다중 경로를 구성할지 설정합니다.",
+    "type": "String",
+    "default": "false",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  }
+]

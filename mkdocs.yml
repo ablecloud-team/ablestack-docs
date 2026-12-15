@@ -80,6 +80,7 @@ theme:
 
 hooks:
   - pdf-title-hook.py
+  - scripts/settings_reference.py
 
 # Plugin
 plugins:
@@ -148,6 +149,7 @@ extra_css:
 extra_javascript:
   - assets/javascripts/architecture.js
   - assets/javascripts/scrollbars.js
+  - assets/javascripts/settings.js
 
 # Extensions
 markdown_extensions:
@@ -241,6 +243,65 @@ nav:
     - 4.0 Diplo 전체 기능: releaseNote/release-diplo.md
     - Cerato: releaseNote/release-cerato.md
     - Bronto: releaseNote/release-note.md
+  - 설정:
+    - 설정 찾기: settings/index.md
+    - 적용 범위와 변경 절차: settings/apply.md
+    - Diplo에서 달라진 설정: settings/changes.md
+    - Mold 글로벌 설정:
+      - 계정과 프로젝트: settings/accounts.md
+      - 인증과 디렉터리 연동: settings/identity.md
+      - 보안·암호·인증서: settings/security.md
+      - API와 요청 처리: settings/api.md
+      - 자원 한도: settings/quota.md
+      - 가상머신과 서비스 규격: settings/compute.md
+      - 자원 배치와 용량: settings/allocation.md
+      - GPU와 vGPU: settings/gpu.md
+      - 이관과 마이그레이션: settings/migration.md
+      - 호스트와 관리 서버: settings/host.md
+      - 하이퍼바이저: settings/hypervisors.md
+      - 시스템 VM과 콘솔: settings/systemvm.md
+      - 스토리지와 공유 서비스: settings/storage.md
+      - 이미지와 2차 스토리지: settings/images.md
+      - 볼륨과 스냅샷: settings/snapshots.md
+      - 네트워크와 IP 주소: settings/network.md
+      - 가상 라우터와 VPC: settings/routers.md
+      - 네트워크 서비스와 보안: settings/netservices.md
+      - HA·DR·FT: settings/recovery.md
+      - 백업·검증·복원: settings/backup.md
+      - 백업 제공자 연동: settings/backup-vendor.md
+      - Kubernetes와 CSI: settings/containers.md
+      - 통계·이벤트·알림: settings/observability.md
+      - Wall과 외부 연동: settings/integrations.md
+      - 명령·작업·정리 주기: settings/lifecycle.md
+      - 확장 모듈과 처리 순서: settings/plugins.md
+      - 관리 환경과 공통 동작: settings/management.md
+      - 선택 모듈과 호환 설정: settings/compat.md
+    - 호스트 에이전트:
+      - 관리 서버 연결: settings/agent-connect.md
+      - 명령과 작업 스레드: settings/agent-threads.md
+      - VM 실행과 자원: settings/agent-vm.md
+      - 라이브 이동과 이관: settings/agent-move.md
+      - 디스크와 백업: settings/agent-storage.md
+      - 호스트 네트워크: settings/agent-network.md
+      - 호스트 보호와 순차 정비: settings/agent-ha.md
+      - 작업 스크립트와 훅: settings/agent-hooks.md
+      - NetBackup 연동 파일: settings/agent-netbackup.md
+      - Veeam 작업별 파일: settings/agent-veeam.md
+      - 에이전트 실행 환경: settings/agent-env.md
+      - 에이전트 로그: settings/agent-log.md
+    - Mold 관리 서버:
+      - 웹 서버와 API 접속: settings/server.md
+      - 운영 DB 연결: settings/database.md
+      - 사용량 및 시험 DB 연결: settings/db-aux.md
+      - 관리 서버 실행 환경: settings/server-env.md
+      - 관리 서버 로그: settings/server-log.md
+      - 사용량 서비스: settings/usage-db.md
+      - 사용량 서비스 로그: settings/usage-log.md
+    - 하이퍼바이저 연동:
+      - UEFI와 TPM: settings/uefi.md
+      - libvirt와 QEMU: settings/libvirt.md
+    - 호환성 확인:
+      - 이전 키와 대체 설정: settings/retired.md
   - 시작하기:
     - ABLESTACK HCI 설치 가이드:
       - 설치전 준비사항: getting-started/getting-started-overview.md

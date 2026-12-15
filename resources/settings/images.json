@@ -1,0 +1,667 @@
+[
+  {
+    "key": "allow.public.user.templates",
+    "name": "사용자의 공개 템플릿 생성 허용",
+    "description": "일반 사용자가 공개 템플릿을 만들 수 있는지 설정합니다. false이면 일반 사용자가 템플릿을 공개로 지정할 수 없습니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/template/TemplateManager.java"
+  },
+  {
+    "key": "copy.public.templates.from.other.storages",
+    "name": "다른 보조 스토리지에서 공개 템플릿 복사",
+    "description": "보조 스토리지 가상머신이 공개 템플릿을 원본에서 다운로드하기 전에 다른 보조 스토리지의 사본을 사용할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "copy.templates.from.other.secondary.storages",
+    "name": "보조 스토리지 추가 시 기존 템플릿 복사",
+    "description": "새 보조 스토리지를 추가할 때 같은 존 또는 다른 존의 보조 스토리지에서 템플릿을 복사할지 설정합니다. 복사가 실패하면 원본 URL에서 다운로드합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "create.private.template.from.snapshot.wait",
+    "name": "스냅샷에서 비공개 템플릿 생성 제한 시간",
+    "description": "스냅샷으로 비공개 템플릿을 생성하는 명령이 완료되기를 기다리는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "10800",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "create.private.template.from.volume.wait",
+    "name": "구형 볼륨 기반 비공개 템플릿 생성 제한 시간",
+    "description": "볼륨으로 비공개 템플릿을 만드는 명령의 제한 시간(초)으로 등록된 구형 설정입니다. 현재 템플릿 생성 경로는 이 값을 읽지 않습니다.",
+    "type": "Integer",
+    "default": "10800",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "direct.download.connect.timeout",
+    "name": "직접 다운로드 연결 제한 시간",
+    "description": "직접 다운로드 서버에 연결하기까지 기다리는 제한 시간(밀리초)입니다.",
+    "type": "Integer",
+    "default": "5000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/direct/download/DirectDownloadManager.java"
+  },
+  {
+    "key": "direct.download.metalink.allowed.hosts.and.cidrs",
+    "name": "메탈링크 직접 다운로드 허용 호스트 및 CIDR",
+    "description": "메탈링크 파일 내부 URL에 허용할 호스트 이름, IP 주소, CIDR 또는 와일드카드 도메인 접미사를 쉼표로 구분해 입력합니다. 사설 주소는 기본적으로 차단되며 루프백 및 링크 로컬 주소는 항상 차단됩니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/direct/download/DirectDownloadManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "direct.download.socket.timeout",
+    "name": "직접 다운로드 소켓 제한 시간",
+    "description": "직접 다운로드 시 소켓 읽기 대기에 적용할 제한 시간(SO_TIMEOUT)을 밀리초로 지정합니다.",
+    "type": "Integer",
+    "default": "5000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/direct/download/DirectDownloadManager.java"
+  },
+  {
+    "key": "disable.extraction",
+    "name": "템플릿·ISO·스냅샷·볼륨 추출 비활성화",
+    "description": "템플릿, ISO, 스냅샷 및 볼륨의 추출을 차단할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "image.store.allocation.algorithm",
+    "name": "이미지 스토어 할당 알고리즘",
+    "description": "읽기 전용이 아닌 이미지 스토어를 선택할 때 random은 목록을 섞고, firstfitleastconsumed는 여유 용량을 기준으로 정렬합니다.",
+    "type": "String",
+    "default": "firstfitleastconsumed",
+    "allowed": "firstfitleastconsumed,random",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/storage/image/src/main/java/org/apache/cloudstack/storage/image/manager/ImageStoreProviderManagerImpl.java"
+  },
+  {
+    "key": "image.store.imbalance.threshold",
+    "name": "이미지 스토어 사용률 불균형 임계값",
+    "description": "이미지 스토어 사용률 지표의 표준편차와 비교할 임계값입니다. 백분율을 소수 형식으로 지정합니다.",
+    "type": "Double",
+    "default": "0.3",
+    "allowed": "실수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/storage/ImageStoreServiceImpl.java"
+  },
+  {
+    "key": "max.template.iso.size",
+    "name": "템플릿·ISO 다운로드 최대 크기",
+    "description": "다운로드할 수 있는 템플릿 또는 ISO의 최대 크기(GB)입니다.",
+    "type": "Long",
+    "default": "50",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "minreq.sysvmtemplate.version",
+    "name": "가상 라우터 최소 시스템 가상머신 템플릿 버전",
+    "description": "가상 라우터에서 보고한 템플릿 버전이 이 버전 이상인지 검사합니다.",
+    "type": "String",
+    "default": "4.10.0",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "engine/api/src/main/java/org/apache/cloudstack/engine/orchestration/service/NetworkOrchestrationService.java"
+  },
+  {
+    "key": "primary.storage.download.wait",
+    "name": "기본 스토리지 템플릿 다운로드 제한 시간",
+    "description": "템플릿을 기본 스토리지로 내려받는 작업이 끝나기를 기다리는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "10800",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java"
+  },
+  {
+    "key": "router.template.hyperv",
+    "name": "Hyper-V 가상 라우터 기본 템플릿",
+    "description": "Hyper-V에서 가상 라우터를 배포할 때 사용할 기본 템플릿의 이름입니다.",
+    "type": "String",
+    "default": "SystemVM Template (HyperV)",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "router.template.kvm",
+    "name": "KVM 가상 라우터 기본 템플릿",
+    "description": "KVM에서 가상 라우터를 배포할 때 사용할 기본 템플릿의 이름입니다.",
+    "type": "String",
+    "default": "SystemVM Template (KVM)",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "router.template.lxc",
+    "name": "LXC 가상 라우터 기본 템플릿",
+    "description": "LXC에서 가상 라우터를 배포할 때 사용할 기본 템플릿의 이름입니다.",
+    "type": "String",
+    "default": "SystemVM Template (LXC)",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "router.template.ovm3",
+    "name": "OVM3 가상 라우터 기본 템플릿",
+    "description": "OVM3에서 가상 라우터를 배포할 때 사용할 기본 템플릿의 이름입니다.",
+    "type": "String",
+    "default": "SystemVM Template (Ovm3)",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "s3.singleupload.max.size",
+    "name": "S3 단일 파트 업로드 크기 기준",
+    "description": "객체 크기가 이 값(GiB)보다 작으면 S3 단일 파트 업로드를 사용합니다. 0이면 항상 멀티파트를 사용하며, 음수이면 항상 단일 파트를 사용합니다.",
+    "type": "Integer",
+    "default": "5",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "secondary.storage.capacity.threshold",
+    "name": "보조 스토리지 사용률 상한",
+    "description": "보조 스토리지를 선택할 때 허용하는 최대 사용량을 0과 1 사이의 비율로 지정합니다.",
+    "type": "Float",
+    "default": "0.90",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/capacity/CapacityManager.java"
+  },
+  {
+    "key": "secstorage.allowed.internal.sites",
+    "name": "보조 스토리지 다운로드 허용 내부 CIDR",
+    "description": "템플릿 다운로드 서버를 둘 수 있는 데이터 센터 내부 CIDR 목록입니다. 여러 CIDR은 쉼표로 구분합니다. 0.0.0.0은 허용되지 않습니다.",
+    "type": "String",
+    "default": "0.0.0.0/0",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "secstorage.capacity.standby",
+    "name": "보조 스토리지 예비 명령 실행 세션 수",
+    "description": "보조 스토리지에서 명령 실행 요청을 즉시 처리할 수 있도록 유지할 최소 예비 세션 수입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "secstorage.capacityscan.interval",
+    "name": "보조 스토리지 가상머신 용량 검사 간격",
+    "description": "최소 대기 용량을 유지하는 데 보조 스토리지 가상머신(SSVM)이 더 필요한지 확인하는 간격(밀리초)입니다.",
+    "type": "Long",
+    "default": "30000",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/storage/secondary/SecondaryStorageVmManager.java"
+  },
+  {
+    "key": "secstorage.cmd.execution.time.max",
+    "name": "보조 스토리지 명령 최대 실행 시간",
+    "description": "보조 스토리지 명령을 실행할 수 있는 최대 시간(분)입니다.",
+    "type": "Integer",
+    "default": "30",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "secstorage.encrypt.copy",
+    "name": "존 간 보조 스토리지 복사 트래픽 암호화",
+    "description": "존 간 보조 스토리지 복사 트래픽을 TLS로 보호할지 설정합니다. 외부 연결용 링크를 생성할 때 존에 지정된 인증서에 맞는 주소를 사용합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "secstorage.nfs.version",
+    "name": "보조 스토리지 마운트 NFS 버전",
+    "description": "보조 스토리지를 마운트할 때 사용할 NFS 버전입니다. 비워 두면 기본 방식으로 버전을 선택합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "ImageStore"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/capacity/CapacityManager.java"
+  },
+  {
+    "key": "secstorage.private.template.copy.max",
+    "name": "비공개 템플릿 최대 보조 스토리지 복사 대상 수",
+    "description": "비공개 템플릿을 복사할 수 있는 최대 보조 스토리지 풀 수입니다. 기본값은 1개입니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/template/TemplateManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "secstorage.proxy",
+    "name": "보조 스토리지 가상머신 HTTP 프록시",
+    "description": "보조 스토리지 가상머신이 사용할 HTTP 프록시 주소입니다. 인증이 필요하면 사용자 이름, 비밀번호, 서버 및 포트를 URL 형식으로 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "secstorage.public.template.copy.max",
+    "name": "공개 템플릿 최대 보조 스토리지 복사 대상 수",
+    "description": "공개 템플릿을 복사할 최대 보조 스토리지 풀 수입니다. 기본값인 0이면 모든 보조 스토리지 풀에 복사합니다.",
+    "type": "Integer",
+    "default": "0",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/template/TemplateManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "secstorage.service.offering",
+    "name": "보조 스토리지 가상머신 컴퓨트 오퍼링",
+    "description": "보조 스토리지 가상머신에 사용할 컴퓨트 오퍼링의 UUID입니다. 비워 두면 시스템 오퍼링을 사용합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "secstorage.session.max",
+    "name": "보조 스토리지 가상머신 최대 명령 세션 수",
+    "description": "보조 스토리지 가상머신(SSVM) 한 대가 처리할 수 있는 최대 명령 실행 세션 수입니다.",
+    "type": "Integer",
+    "default": "50",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "secstorage.ssl.cert.domain",
+    "name": "보조 스토리지 TLS 인증서 도메인",
+    "description": "보조 스토리지의 업로드 등 외부 연결용 URL을 만들 때 사용할 TLS 인증서 도메인입니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "도메인 이름",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "secstorage.vm.auto.scale.down",
+    "name": "보조 스토리지 가상머신 자동 축소",
+    "description": "true이면 필요량에 맞춰 보조 스토리지 가상머신(SSVM)의 수를 자동으로 줄일 수 있습니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java"
+  },
+  {
+    "key": "secstorage.vm.mtu.size",
+    "name": "보조 스토리지 가상머신 스토리지 네트워크 MTU",
+    "description": "보조 스토리지 가상머신에서 스토리지 네트워크에 사용하는 MTU입니다. 단위는 바이트입니다.",
+    "type": "Integer",
+    "default": "1500",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "secstorage.vm.userdata",
+    "name": "보조 스토리지 가상머신 사용자 데이터",
+    "description": "보조 스토리지 가상머신에 전달할 사용자 데이터의 UUID입니다. systemvm.userdata.enabled가 true일 때 적용합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/storage/secondary/SecondaryStorageVmManager.java",
+    "note": "기본 관리자만 변경할 수 있습니다.",
+    "change": "추가"
+  },
+  {
+    "key": "share.public.templates.with.other.domains",
+    "name": "공개 템플릿을 다른 도메인과 공유",
+    "description": "이 도메인의 공개 템플릿을 다른 도메인에 표시할지 설정합니다. false이면 다른 도메인의 템플릿 목록에 표시하지 않습니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/query/QueryService.java"
+  },
+  {
+    "key": "sharedfsvm.compute.template.uuid",
+    "name": "공유 파일 시스템 KVM 컴퓨트 템플릿",
+    "description": "이 존에서 새 온라인 컴퓨트 방식의 공유 파일 시스템 가상머신을 만들 때 사용할 준비된 비공개 SHAREDFS KVM 템플릿의 UUID입니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "plugins/storage/sharedfs/storagevm/src/main/java/org/apache/cloudstack/storage/sharedfs/provider/StorageVmSharedFSProvider.java",
+    "parent": "sharedfs.feature.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "sp.bypass.secondary.storage",
+    "name": "StorPool 스냅샷의 보조 스토리지 백업 생략",
+    "description": "true로 설정하면 관리형 StorPool 스냅샷을 보조 스토리지에 복사하지 않고 StorPool에 보관하는 방식으로 처리합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/storage/volume/storpool/src/main/java/org/apache/cloudstack/storage/snapshot/StorPoolConfigurationManager.java"
+  },
+  {
+    "key": "storage.max.volume.upload.size",
+    "name": "볼륨 업로드 최대 크기",
+    "description": "업로드할 수 있는 볼륨의 최대 크기(GiB)입니다.",
+    "type": "Integer",
+    "default": "500",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "storage.template.cleanup.enabled",
+    "name": "스토리지의 템플릿 정리 활성화",
+    "description": "스토리지를 정리할 때 미사용 템플릿도 정리할지 설정합니다. 스토리지 정리 작업이 활성화된 경우에만 적용합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java",
+    "parent": "storage.cleanup.enabled"
+  },
+  {
+    "key": "store.download.follow.redirects",
+    "name": "스토리지 다운로드의 HTTP 리디렉션 따르기",
+    "description": "스토리지에서 템플릿과 볼륨 등의 다운로드를 수행할 때 HTTP 리디렉션을 따라갈지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java"
+  },
+  {
+    "key": "template.delete.from.primary.storage",
+    "name": "템플릿 삭제 시 기본 스토리지에서도 정리",
+    "description": "활성화하면 템플릿을 삭제할 때 기본 스토리지에 있는 템플릿 사본도 즉시 삭제하도록 요청합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/template/TemplateManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "template.preloader.pool.size",
+    "name": "템플릿 사전 로드 작업자 수",
+    "description": "템플릿을 미리 준비하는 TemplateManager의 스레드 풀 크기입니다.",
+    "type": "Integer",
+    "default": "8",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/components-api/src/main/java/com/cloud/template/TemplateManager.java"
+  },
+  {
+    "key": "upload.operation.timeout",
+    "name": "HTTP POST 볼륨 업로드 제한 시간",
+    "description": "HTTP POST 볼륨 업로드를 포기하기까지 기다리는 시간(분)입니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/storage/ImageStoreUploadMonitorImpl.java"
+  },
+  {
+    "key": "use.https.to.upload",
+    "name": "HTTPS 업로드 링크 사용",
+    "description": "ISO, 볼륨, 템플릿을 업로드하는 링크의 프로토콜을 설정합니다. 기본값인 true는 HTTPS를 사용하며 false는 HTTP를 사용합니다. 설정을 변경하면 보조 스토리지 가상머신(SSVM)을 다시 생성해야 합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/com/cloud/storage/VolumeApiService.java",
+    "change": "변경",
+    "previous": "기본값 false · 범위 StoragePool"
+  },
+  {
+    "key": "validate.url.is.resolvable.before.registering.template",
+    "name": "템플릿·ISO 등록 전 URL 확인",
+    "description": "템플릿이나 ISO를 데이터베이스에 등록하기 전에 제공된 URL의 주소를 확인할 수 있는지 검사할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/template/TemplateManager.java"
+  },
+  {
+    "key": "vm.iso.max.count",
+    "name": "가상머신에 연결할 최대 ISO 수",
+    "description": "가상머신에 연결할 수 있는 최대 ISO 수입니다. 하이퍼바이저가 지원하는 CD-ROM 수를 함께 적용하며, KVM에서 구성 드라이브를 사용하면 한 개만 연결할 수 있습니다.",
+    "type": "Integer",
+    "default": "2",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/template/TemplateManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "vm.process.tools.iso.catalog",
+    "name": "가상머신 프로세스 도구 ISO 목록",
+    "description": "등록된 ABLESTACK Tools ISO의 UUID를 JSON 배열로 지정합니다. ISO의 제품군은 등록된 ISO 이름으로 식별합니다.",
+    "type": "String",
+    "default": "[]",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/vm/process/VmProcessCapabilityServiceImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "vnf.template.appliance.enabled",
+    "name": "VNF 템플릿·어플라이언스 생성 허용",
+    "description": "VNF 템플릿과 VNF 어플라이언스를 생성할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/storage/template/VnfTemplateManager.java"
+  },
+  {
+    "key": "zone.secstorage.capacity.notificationthreshold",
+    "name": "존 보조 스토리지 사용률 알림 임계값",
+    "description": "보조 스토리지 사용량을 0과 1 사이의 비율로 지정합니다. 이 값을 넘으면 보조 스토리지 여유 공간 부족 경고를 보냅니다.",
+    "type": "Float",
+    "default": "0.75",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  }
+]

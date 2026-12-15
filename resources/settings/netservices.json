@@ -1,0 +1,441 @@
+[
+  {
+    "key": "network.loadbalancer.basiczone.elb.enabled",
+    "name": "기본 존의 탄력적 부하 분산 활성화",
+    "description": "기본 네트워크 존에서 탄력적 부하 분산 서비스를 사용할지 설정합니다.",
+    "type": "String",
+    "default": "false",
+    "allowed": "true,false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "network.loadbalancer.basiczone.elb.gc.interval.minutes",
+    "name": "미사용 탄력적 부하 분산 가상머신 정리 간격",
+    "description": "사용하지 않는 탄력적 부하 분산 가상머신을 정리하는 간격(분)입니다. 최소 5분을 적용합니다.",
+    "type": "Integer",
+    "default": "30",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "network.loadbalancer.basiczone.elb.network",
+    "name": "기본 존의 탄력적 부하 분산 IP 공급 네트워크",
+    "description": "탄력적 부하 분산 서비스에 사용할 IP를 공용 네트워크와 게스트 네트워크 중 어디에서 가져올지 지정합니다.",
+    "type": "String",
+    "default": "guest",
+    "allowed": "guest,public",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "network.loadbalancer.basiczone.elb.vm.cpu.mhz",
+    "name": "탄력적 부하 분산 가상머신 CPU 속도",
+    "description": "탄력적 부하 분산 가상머신에 적용할 CPU 속도(MHz)입니다.",
+    "type": "Integer",
+    "default": "128",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "network.loadbalancer.basiczone.elb.vm.ram.size",
+    "name": "탄력적 부하 분산 가상머신 RAM 용량",
+    "description": "탄력적 부하 분산 가상머신의 메모리 용량(MB)입니다.",
+    "type": "Integer",
+    "default": "512",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "network.loadbalancer.basiczone.elb.vm.vcpu.num",
+    "name": "탄력적 부하 분산 가상머신 vCPU 수",
+    "description": "탄력적 부하 분산 가상머신에 할당할 vCPU 개수입니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "network.loadbalancer.haproxy.client.timeout",
+    "name": "HAProxy 클라이언트 제한 시간",
+    "description": "HAProxy에서 클라이언트 쪽에 적용할 제한 시간(밀리초)입니다.",
+    "type": "Integer",
+    "default": "50000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "network.loadbalancer.haproxy.connect.timeout",
+    "name": "HAProxy 연결 제한 시간",
+    "description": "HAProxy가 백엔드 서버에 연결하기까지 기다리는 제한 시간(밀리초)입니다.",
+    "type": "Integer",
+    "default": "5000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "network.loadbalancer.haproxy.idle.timeout",
+    "name": "HAProxy 유휴 연결 제한 시간",
+    "description": "HAProxy 유휴 연결의 제한 시간(밀리초)입니다. 0이면 시간 제한을 적용하지 않습니다.",
+    "type": "Long",
+    "default": "50000",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/api/src/main/java/org/apache/cloudstack/engine/orchestration/service/NetworkOrchestrationService.java",
+    "change": "추가"
+  },
+  {
+    "key": "network.loadbalancer.haproxy.max.conn",
+    "name": "HAProxy 최대 동시 연결 수",
+    "description": "HAProxy 전체에 적용할 최대 동시 연결 수입니다.",
+    "type": "Integer",
+    "default": "4096",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/api/src/main/java/org/apache/cloudstack/engine/orchestration/service/NetworkOrchestrationService.java",
+    "change": "변경",
+    "previous": "재시작 필요"
+  },
+  {
+    "key": "network.loadbalancer.haproxy.server.timeout",
+    "name": "HAProxy 서버 제한 시간",
+    "description": "HAProxy에서 백엔드 서버 쪽에 적용할 제한 시간(밀리초)입니다.",
+    "type": "Integer",
+    "default": "50000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "network.securitygroups.defaultadding",
+    "name": "사용자 가상머신을 기본 보안 그룹에 자동 추가",
+    "description": "true로 설정하면 사용자 가상머신을 기본 보안 그룹의 구성원으로 자동 추가합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "network.securitygroups.work.cleanup.interval",
+    "name": "완료된 보안 그룹 작업 정리 간격",
+    "description": "작업 테이블에서 완료된 보안 그룹 작업을 정리하는 간격(초)입니다.",
+    "type": "Integer",
+    "default": "120",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "network.securitygroups.work.lock.timeout",
+    "name": "보안 그룹 작업 대기열 잠금 대기 시간",
+    "description": "보안 그룹 작업 대기열을 갱신할 때 잠금을 얻기까지 기다리는 시간(초)입니다.",
+    "type": "Integer",
+    "default": "300",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "network.securitygroups.work.per.agent.queue.size",
+    "name": "호스트별 보안 그룹 대기 작업 한도",
+    "description": "호스트 한 대의 대기열에 넣을 수 있는 보안 그룹 작업 수입니다. 한도를 넘긴 항목은 메모리 사용을 줄이기 위해 버리고 이후 동기화에서 호스트의 보안 그룹을 갱신합니다.",
+    "type": "Integer",
+    "default": "100",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "network.securitygroups.workers.pool.size",
+    "name": "보안 그룹 작업자 스레드 수",
+    "description": "보안 그룹 갱신 대기열을 처리할 작업자 스레드 수입니다.",
+    "type": "Integer",
+    "default": "50",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "nsx.api.failure.interval",
+    "name": "NSX API 실패 후 재시도 간격",
+    "description": "NSX API 작업이 실패한 뒤 다시 시도하기까지 기다리는 시간(초)입니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/com/cloud/network/nsx/NsxService.java"
+  },
+  {
+    "key": "nsx.api.failure.retries",
+    "name": "NSX API 최대 재시도 횟수",
+    "description": "NSX API 작업이 실패했을 때 다시 시도할 횟수입니다.",
+    "type": "Integer",
+    "default": "30",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/com/cloud/network/nsx/NsxService.java"
+  },
+  {
+    "key": "nsx.plugin.enable",
+    "name": "NSX 플러그인 활성화",
+    "description": "NSX 플러그인을 사용할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": false,
+    "source": "engine/api/src/main/java/org/apache/cloudstack/engine/orchestration/service/NetworkOrchestrationService.java"
+  },
+  {
+    "key": "remote.access.vpn.client.iprange",
+    "name": "원격 접속 VPN 클라이언트 IP 범위",
+    "description": "원격 접속 VPN 클라이언트에 할당할 IP 주소 범위입니다. 범위의 첫 주소는 VPN 서버가 사용합니다.",
+    "type": "String",
+    "default": "10.1.2.1-10.1.2.8",
+    "allowed": "문자열",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/network/vpn/RemoteAccessVpnManagerImpl.java"
+  },
+  {
+    "key": "remote.access.vpn.psk.length",
+    "name": "원격 접속 VPN 사전 공유 키 길이",
+    "description": "원격 접속 VPN의 IPsec 사전 공유 키 길이입니다. 8자에서 256자까지 지정할 수 있습니다.",
+    "type": "Integer",
+    "default": "24",
+    "allowed": "8~256",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "remote.access.vpn.user.limit",
+    "name": "계정별 최대 VPN 사용자 수",
+    "description": "계정 하나에 생성할 수 있는 VPN 사용자의 최대 수입니다.",
+    "type": "String",
+    "default": "8",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "sdn.ovs.controller.default.label",
+    "name": "OVS GRE 엔드포인트 기본 네트워크 레이블",
+    "description": "OVS에서 GRE 터널 엔드포인트 인터페이스를 찾을 때 사용할 기본 네트워크 레이블입니다.",
+    "type": "String",
+    "default": "cloud-public",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "site2site.vpn.customergateway.subnets.limit",
+    "name": "사이트 간 VPN 고객 게이트웨이당 최대 서브넷 수",
+    "description": "사이트 간 VPN 고객 게이트웨이에 연결할 수 있는 최대 서브넷 수입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "site2site.vpn.vpngateway.connection.limit",
+    "name": "사이트 간 VPN 게이트웨이당 최대 연결 수",
+    "description": "사이트 간 VPN 게이트웨이 한 대에 구성할 수 있는 최대 VPN 연결 수입니다.",
+    "type": "Integer",
+    "default": "4",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "tungsten.plugin.enable",
+    "name": "Tungsten 플러그인 활성화",
+    "description": "Tungsten 네트워크 플러그인을 사용할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": false,
+    "source": "engine/api/src/main/java/org/apache/cloudstack/engine/orchestration/service/NetworkOrchestrationService.java"
+  },
+  {
+    "key": "vpn.customer.gateway.excluded.dh.group",
+    "name": "VPN 고객 게이트웨이 제외할 Diffie-Hellman 그룹",
+    "description": "VPN 고객 게이트웨이에서 일반 사용자가 선택할 수 없게 제외할 Diffie-Hellman 그룹입니다. IKE와 ESP에 모두 적용합니다. modp1024, modp1536, modp2048, modp3072, modp4096, modp6144, modp8192 중 필요한 값을 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/vpn/Site2SiteVpnManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "vpn.customer.gateway.excluded.hashing.algorithms",
+    "name": "VPN 고객 게이트웨이 제외할 해시 알고리즘",
+    "description": "VPN 고객 게이트웨이에서 일반 사용자가 선택할 수 없게 제외할 해시 알고리즘입니다. IKE와 ESP에 모두 적용합니다. sha1, sha256, sha384, sha512, md5 중 필요한 값을 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/vpn/Site2SiteVpnManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "vpn.customer.gateway.excluded.ike.versions",
+    "name": "VPN 고객 게이트웨이 제외할 IKE 버전",
+    "description": "VPN 고객 게이트웨이에서 일반 사용자가 선택할 수 없게 제외할 IKE 버전입니다. ikev, ikev1, ikev2 중 필요한 값을 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/vpn/Site2SiteVpnManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "vpn.customer.gateway.obsolete.check.interval",
+    "name": "VPN 고객 게이트웨이 구형 구성 검사 간격",
+    "description": "VPN 고객 게이트웨이에 오래되거나 제외된 설정이 있는지 확인해 이벤트와 경고를 생성하는 간격(시간 단위)입니다. 기본값인 0은 정기 검사를 비활성화합니다.",
+    "type": "Long",
+    "default": "0",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/vpn/Site2SiteVpnManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "vpn.customer.gateway.obsolete.dh.group",
+    "name": "VPN 고객 게이트웨이 구형으로 표시할 Diffie-Hellman 그룹",
+    "description": "VPN 고객 게이트웨이에서 오래되거나 안전하지 않은 것으로 표시할 Diffie-Hellman 그룹입니다. IKE와 ESP에 모두 적용합니다. modp1024, modp1536, modp2048, modp3072, modp4096, modp6144, modp8192 중 필요한 값을 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/vpn/Site2SiteVpnManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "vpn.customer.gateway.obsolete.hashing.algorithms",
+    "name": "VPN 고객 게이트웨이 구형으로 표시할 해시 알고리즘",
+    "description": "VPN 고객 게이트웨이에서 오래되거나 안전하지 않은 것으로 표시할 해시 알고리즘입니다. IKE와 ESP에 모두 적용합니다. sha1, sha256, sha384, sha512, md5 중 필요한 값을 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/vpn/Site2SiteVpnManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "vpn.customer.gateway.obsolete.ike.versions",
+    "name": "VPN 고객 게이트웨이 구형으로 표시할 IKE 버전",
+    "description": "VPN 고객 게이트웨이에서 오래되거나 안전하지 않은 것으로 표시할 IKE 버전입니다. ikev, ikev1, ikev2 중 필요한 값을 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/vpn/Site2SiteVpnManagerImpl.java",
+    "change": "추가"
+  }
+]

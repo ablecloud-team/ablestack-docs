@@ -1,0 +1,74 @@
+[
+  {
+    "key": "gpu.detach.on.stop",
+    "name": "가상머신 중지 시 GPU 장치 분리",
+    "description": "가상머신을 중지할 때 할당된 GPU 장치를 분리할지 유지할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/gpu/GpuService.java",
+    "change": "추가"
+  },
+  {
+    "key": "gpu.kvm.live.migration.enabled",
+    "name": "KVM vGPU 라이브 마이그레이션 허용",
+    "description": "동일 클러스터에서 호환성을 검증한 KVM 호스트 간에 실행 중인 vGPU VM의 이동을 허용합니다. 다음 이동 요청 시 두 호스트가 Up·Enabled 상태이고 대상에 가용 자원이 있는지도 검사합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/gpu/GpuService.java",
+    "note": "물리 GPU를 통째로 할당한 VM에는 적용되지 않습니다.",
+    "change": "추가",
+    "apply": "다음 vGPU VM 라이브 마이그레이션 조건 검사"
+  },
+  {
+    "key": "max.account.gpus",
+    "name": "계정 기본 GPU 장치 수 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 GPU 장치 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/com/cloud/user/ResourceLimitService.java",
+    "change": "추가"
+  },
+  {
+    "key": "max.domain.gpus",
+    "name": "도메인 기본 GPU 장치 수 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 GPU 장치 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/com/cloud/user/ResourceLimitService.java",
+    "change": "추가"
+  },
+  {
+    "key": "max.project.gpus",
+    "name": "프로젝트 기본 GPU 장치 수 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 GPU 장치 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/com/cloud/user/ResourceLimitService.java",
+    "change": "추가"
+  }
+]

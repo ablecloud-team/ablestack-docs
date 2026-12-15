@@ -1,0 +1,546 @@
+[
+  {
+    "key": "agent.load.threshold",
+    "name": "에이전트 부하 임계값",
+    "description": "부하 분산을 시작하기 전에 관리 서버 한 대가 담당할 수 있는 직접 연결 에이전트의 비율입니다.",
+    "type": "Double",
+    "default": "0.7",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/ClusteredAgentManagerImpl.java",
+    "parent": "agent.lb.enabled"
+  },
+  {
+    "key": "apply.allocation.algorithm.to.pods",
+    "name": "팟에 리소스 배치 알고리즘 우선 적용",
+    "description": "true로 설정하면 가상머신 리소스를 할당할 때 대상 존에서 먼저 팟에 배치 판단 기준을 적용합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "autoscale.errored.instance.threshold",
+    "name": "자동 확장 그룹의 오류 인스턴스 허용 수",
+    "description": "스케일 아웃할 때 자동 확장 그룹에 허용할 Error 상태 인스턴스 수입니다. 이 수를 초과하면 스케일 아웃을 진행하지 않습니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "양의 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/as/AutoScaleManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "capacity.admission.actual.cluster.cpu.disablethreshold",
+    "name": "클러스터 실사용 CPU 차단 임계치",
+    "description": "클러스터에서 배치 가능한 호스트 전체의 예상 물리 CPU 사용량 상한입니다. 입력값은 0과 1 사이의 비율입니다.",
+    "type": "Double",
+    "default": "0.85",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/capacity/CapacityAdmissionPolicy.java",
+    "change": "추가"
+  },
+  {
+    "key": "capacity.admission.actual.cluster.memory.disablethreshold",
+    "name": "클러스터 실사용 메모리 차단 임계치",
+    "description": "클러스터에서 배치 가능한 호스트 전체의 예상 물리 메모리 사용량 상한입니다. 입력값은 0과 1 사이의 비율입니다.",
+    "type": "Double",
+    "default": "0.85",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/capacity/CapacityAdmissionPolicy.java",
+    "change": "추가"
+  },
+  {
+    "key": "capacity.admission.actual.cpu.notificationthreshold",
+    "name": "실사용 CPU 알림 임계치",
+    "description": "실사용량 기준에서 물리 CPU 사용률이 이 값을 넘으면 알림을 보냅니다. 입력값은 0과 1 사이의 비율입니다.",
+    "type": "Double",
+    "default": "0.75",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/capacity/CapacityAdmissionPolicy.java",
+    "change": "추가"
+  },
+  {
+    "key": "capacity.admission.actual.host.cpu.disablethreshold",
+    "name": "호스트 실사용 CPU 차단 임계치",
+    "description": "호스트의 예상 물리 CPU 사용량 상한입니다. 입력값은 0과 1 사이의 비율입니다.",
+    "type": "Double",
+    "default": "0.85",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/capacity/CapacityAdmissionPolicy.java",
+    "change": "추가"
+  },
+  {
+    "key": "capacity.admission.actual.host.memory.disablethreshold",
+    "name": "호스트 실사용 메모리 차단 임계치",
+    "description": "호스트의 예상 물리 메모리 사용량 상한입니다. 입력값은 0과 1 사이의 비율입니다.",
+    "type": "Double",
+    "default": "0.85",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/capacity/CapacityAdmissionPolicy.java",
+    "change": "추가"
+  },
+  {
+    "key": "capacity.admission.actual.memory.notificationthreshold",
+    "name": "실사용 메모리 알림 임계치",
+    "description": "실사용량 기준에서 물리 메모리 사용률이 이 값을 넘으면 알림을 보냅니다. 입력값은 0과 1 사이의 비율입니다.",
+    "type": "Double",
+    "default": "0.75",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/capacity/CapacityAdmissionPolicy.java",
+    "change": "추가"
+  },
+  {
+    "key": "capacity.admission.mode",
+    "name": "배치 기준",
+    "description": "지원되는 KVM 가상머신 및 1차 스토리지 작업의 용량을 할당량 기준 또는 물리 자원의 실사용량 기준으로 판정합니다.",
+    "type": "String",
+    "default": "actual",
+    "allowed": "allocated,actual",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/capacity/CapacityAdmissionPolicy.java",
+    "change": "추가"
+  },
+  {
+    "key": "capacity.calculate.workers",
+    "name": "용량 계산 작업자 수",
+    "description": "호스트와 스토리지 풀의 용량을 계산할 때 사용할 작업자 스레드 수입니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/capacity/CapacityManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "capacity.check.period",
+    "name": "용량 검사 간격",
+    "description": "용량을 주기적으로 검사하는 간격(밀리초)입니다. 0 이하의 값은 기본 간격으로 처리합니다.",
+    "type": "Integer",
+    "default": "300000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "capacity.skipcounting.hours",
+    "name": "중지된 가상머신의 CPU·메모리 예약 해제 대기 시간",
+    "description": "중지된 가상머신의 CPU와 메모리 예약을 해제하기 전까지 기다리는 시간(초)입니다.",
+    "type": "Integer",
+    "default": "5",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "cluster.cpu.allocated.capacity.disablethreshold",
+    "name": "클러스터 CPU 할당 제한 임계값",
+    "description": "0과 1 사이의 비율입니다. CPU 할당 비율이 이 값을 넘으면 배치 계획에서 해당 클러스터를 제외합니다. 사전 경고를 받으려면 알림 임계값을 더 낮게 설정합니다.",
+    "type": "Float",
+    "default": "0.85",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/com/cloud/deploy/DeploymentClusterPlanner.java"
+  },
+  {
+    "key": "cluster.cpu.allocated.capacity.notificationthreshold",
+    "name": "클러스터 CPU 할당 알림 임계값",
+    "description": "CPU 할당의 비율을 0과 1 사이의 값으로 지정합니다. 이 값을 넘으면 가용 CPU가 부족하다는 경고를 보냅니다.",
+    "type": "Double",
+    "default": "0.75",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/alert/AlertManager.java"
+  },
+  {
+    "key": "cluster.memory.allocated.capacity.disablethreshold",
+    "name": "클러스터 메모리 할당 제한 임계값",
+    "description": "0과 1 사이의 비율입니다. 메모리 할당 비율이 이 값을 넘으면 배치 계획에서 해당 클러스터를 제외합니다. 사전 경고를 받으려면 알림 임계값을 더 낮게 설정합니다.",
+    "type": "Float",
+    "default": "0.85",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/com/cloud/deploy/DeploymentClusterPlanner.java"
+  },
+  {
+    "key": "cluster.memory.allocated.capacity.notificationthreshold",
+    "name": "클러스터 메모리 할당 알림 임계값",
+    "description": "메모리 할당량의 비율을 0과 1 사이의 값으로 지정합니다. 이 값을 넘으면 가용 메모리 부족 경고를 보냅니다.",
+    "type": "Double",
+    "default": "0.75",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/alert/AlertManager.java"
+  },
+  {
+    "key": "cluster.message.timeout.seconds",
+    "name": "관리 서버 간 메시지 전송 제한 시간",
+    "description": "관리 서버 간 메시지 전송이 완료되기를 기다리는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "300",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/cluster/src/main/java/com/cloud/cluster/ClusterServiceAdapter.java"
+  },
+  {
+    "key": "cluster.threshold.enabled",
+    "name": "클러스터 배치 임계값 적용",
+    "description": "가상머신을 시작할 때 클러스터의 용량 임계값을 적용할지 설정합니다. 비활성화하면 임계값을 넘긴 클러스터에도 가상머신을 시작할 수 있습니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/com/cloud/deploy/DeploymentClusterPlanner.java"
+  },
+  {
+    "key": "cpu.overprovisioning.factor",
+    "name": "CPU 오버프로비저닝 배율",
+    "description": "CPU 오버프로비저닝 계산에 사용하는 배율입니다. 사용 가능한 CPU 용량은 actualCpuCapacity * cpu.overprovisioning.factor로 계산합니다.",
+    "type": "Float",
+    "default": "1.0",
+    "allowed": "0보다 큰 배수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/capacity/CapacityManager.java"
+  },
+  {
+    "key": "drs.algorithm",
+    "name": "클러스터 DRS 알고리즘",
+    "description": "클러스터에서 DRS를 수행할 때 사용할 알고리즘입니다. condensed 또는 balanced를 선택합니다.",
+    "type": "String",
+    "default": "balanced",
+    "allowed": "condensed,balanced",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/cluster/ClusterDrsService.java"
+  },
+  {
+    "key": "drs.automatic.enable",
+    "name": "클러스터 자동 DRS",
+    "description": "클러스터에서 자동 DRS를 실행할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/cluster/ClusterDrsService.java"
+  },
+  {
+    "key": "drs.automatic.interval",
+    "name": "자동 DRS 실행 간격",
+    "description": "클러스터의 자동 DRS 실행을 계획하는 최소 간격(분)입니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/cluster/ClusterDrsService.java"
+  },
+  {
+    "key": "drs.imbalance",
+    "name": "DRS 클러스터 불균형 기준값",
+    "description": "클러스터의 불균형 허용 수준을 0.0부터 1.0까지의 값으로 지정합니다. 1.0은 불균형을 허용하지 않으며, 0.0은 불균형을 최대한 허용합니다. 알고리즘에 따라 이 값을 사용하는 방식이 다릅니다.",
+    "type": "Float",
+    "default": "0.4",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/cluster/ClusterDrsService.java"
+  },
+  {
+    "key": "drs.imbalance.condensed.skip.threshold",
+    "name": "집중 배치 DRS의 호스트 지표 제외 임계값",
+    "description": "집중 배치 알고리즘에서 값이 극단적인 호스트 지표를 불균형 계산에서 제외하는 임계 비율(0.0~1.0)입니다. drs.metric.type이 free이면 여유 비율이 임계값보다 낮은 호스트를, used이면 사용 비율이 임계값보다 높은 호스트를 제외합니다.",
+    "type": "Float",
+    "default": "0.95",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/cluster/ClusterDrsService.java"
+  },
+  {
+    "key": "drs.plan.expire.interval",
+    "name": "DRS 계획 보존 기간",
+    "description": "DRS 계획을 정리하기 전에 보존할 기간(일)입니다.",
+    "type": "Integer",
+    "default": "15",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/cluster/ClusterDrsService.java"
+  },
+  {
+    "key": "heuristics.script.timeout",
+    "name": "휴리스틱 규칙 실행 제한 시간",
+    "description": "배치 판단에 사용하는 규칙 스크립트가 이 시간(밀리초)을 초과하면 시간 초과로 처리합니다.",
+    "type": "Long",
+    "default": "3000",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java"
+  },
+  {
+    "key": "host.capacityType.to.order.clusters",
+    "name": "클러스터 정렬 기준 자원",
+    "description": "가상머신에 리소스를 할당할 때 클러스터를 정렬하는 기준 용량입니다. CPU, RAM, COMBINED 중에서 선택합니다.",
+    "type": "String",
+    "default": "CPU",
+    "allowed": "CPU,RAM,COMBINED",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "host.capacityType.to.order.clusters.cputomemoryweight",
+    "name": "클러스터 정렬 시 CPU 용량 가중치",
+    "description": "COMBINED 방식에서 팟, 클러스터 또는 호스트를 정렬할 때 CPU에 부여하는 가중치(0~1)입니다. RAM 가중치는 1에서 CPU 가중치를 뺀 값입니다.",
+    "type": "Float",
+    "default": "0.5",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/configuration/ConfigurationManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "management.db.autodelete.enabled.by.threshold",
+    "name": "DB 용량 임계값 초과 시 오래된 이벤트 자동 삭제",
+    "description": "데이터베이스 파일 시스템 사용량이 임계값을 초과했을 때 이벤트 테이블의 가장 오래된 기록부터 자동으로 삭제할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/server/StatsCollector.java"
+  },
+  {
+    "key": "management.server.database.capacity.notificationthreshold",
+    "name": "관리 서버 DB 스토리지 용량 알림 임계값",
+    "description": "관리 서버 DB 스토리지 사용량을 0과 1 사이의 비율로 지정합니다. 이 값을 넘으면 DB 스토리지 여유 공간 부족 경고를 보냅니다.",
+    "type": "Float",
+    "default": "0.75",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "mem.overprovisioning.factor",
+    "name": "메모리 오버프로비저닝 배율",
+    "description": "호스트 메모리의 오버프로비저닝 용량을 계산할 때 사용하는 배율입니다.",
+    "type": "Float",
+    "default": "1.0",
+    "allowed": "0보다 큰 배수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/capacity/CapacityManager.java"
+  },
+  {
+    "key": "pod.privateip.capacity.notificationthreshold",
+    "name": "팟 사설 IP 사용량 알림 임계값",
+    "description": "팟의 사설 IP 주소 사용량을 0과 1 사이의 비율로 지정합니다. 이 값을 넘으면 가용 주소가 부족하다는 경고를 보냅니다.",
+    "type": "Float",
+    "default": "0.75",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "resource.count.running.vms.only",
+    "name": "실행 중인 가상머신의 리소스만 집계",
+    "description": "리소스 한도를 계산할 때 실행 중인 가상머신의 리소스만 포함할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/api/src/main/java/com/cloud/vm/VirtualMachineManager.java"
+  },
+  {
+    "key": "resource.reservation.cleanup.delay",
+    "name": "리소스 예약 자동 정리 대기 시간",
+    "description": "오래된 리소스 예약을 삭제하기까지 기다리는 시간(초)입니다. 기본값은 3,600초이며, 0이면 정리 작업을 실행하지 않습니다.",
+    "type": "Long",
+    "default": "3600",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/com/cloud/user/ResourceLimitService.java"
+  },
+  {
+    "key": "vm.allocation.algorithm",
+    "name": "가상머신 호스트 할당 알고리즘",
+    "description": "클러스터에서 가상머신을 배치할 호스트를 검토하는 순서를 결정합니다. random, firstfit, userdispersing, firstfitleastconsumed 중에서 선택합니다.",
+    "type": "String",
+    "default": "random",
+    "allowed": "random,firstfit,userdispersing,firstfitleastconsumed",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/com/cloud/deploy/DeploymentClusterPlanner.java"
+  },
+  {
+    "key": "vm.deployment.planner",
+    "name": "가상머신 배포 계획 방식",
+    "description": "가상머신을 배포할 때 리소스를 선택하는 계획 방식입니다. FirstFitPlanner, UserDispersingPlanner, UserConcentratedPodPlanner 중에서 선택합니다.",
+    "type": "String",
+    "default": "FirstFitPlanner",
+    "allowed": "FirstFitPlanner,UserDispersingPlanner,UserConcentratedPodPlanner",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "vm.min.cpu.speed.equals.cpu.speed.divided.by.cpu.overprovisioning.factor",
+    "name": "CPU 오버프로비저닝 배율을 최소 CPU 속도에 적용",
+    "description": "true로 설정하면 가상머신의 CPU 속도를 cpu.overprovisioning.factor로 나눈 값을 최소 CPU 속도로 적용합니다. 확장 가능한 컴퓨트 오퍼링 사용 여부와 무관하게 적용됩니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/hypervisor/HypervisorGuruBase.java"
+  },
+  {
+    "key": "vm.min.memory.equals.memory.divided.by.mem.overprovisioning.factor",
+    "name": "메모리 오버프로비저닝 배율을 최소 메모리에 적용",
+    "description": "true로 설정하면 가상머신의 메모리 용량을 mem.overprovisioning.factor로 나눈 값을 최소 메모리 용량으로 적용합니다. 확장 가능한 컴퓨트 오퍼링 사용 여부와 무관하게 적용됩니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/hypervisor/HypervisorGuruBase.java"
+  },
+  {
+    "key": "vm.user.dispersion.weight",
+    "name": "가상머신 배치 시 사용자 분산 가중치",
+    "description": "가상머신을 배치할 때 사용자별 분산에 부여하는 가중치입니다. 0과 1 사이의 값을 사용하며 용량 기준의 가중치는 1에서 이 값을 뺀 값입니다.",
+    "type": "Float",
+    "default": "1",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "zone.vlan.capacity.notificationthreshold",
+    "name": "존 VLAN 사용률 알림 임계값",
+    "description": "VLAN 사용량을 0과 1 사이의 비율로 지정합니다. 이 값을 넘으면 가용 VLAN 부족 경고를 보냅니다.",
+    "type": "Float",
+    "default": "0.75",
+    "allowed": "0~1의 비율",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  }
+]
