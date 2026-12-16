@@ -81,6 +81,7 @@ theme:
 hooks:
   - pdf-title-hook.py
   - scripts/settings_reference.py
+  - scripts/video_guide.py
 
 # Plugin
 plugins:
@@ -145,11 +146,13 @@ extra:
 
 extra_css:
   - assets/css/basic.css
+  - assets/css/video-guide.css
 
 extra_javascript:
   - assets/javascripts/architecture.js
   - assets/javascripts/scrollbars.js
   - assets/javascripts/settings.js
+  - assets/javascripts/video-guide.js
 
 # Extensions
 markdown_extensions:
@@ -665,5 +668,16 @@ nav:
       - 학과별 도메인 분리 방안: userGuide/using-domain/using-domain-guide.md
     - ABLESTACK VM IP 변경 가이드: userGuide/change-ip/ablestack-vm-change-ip-guide.md
     - NAS 백업 구성 가이드: userGuide/nas-backup/nas-backup-guide.md
-  - 지식베이스 :
-    - 문제해결사례 : troubleshooting/troubleshooting.md
+  - 동영상 가이드:
+    - 전체 영상 찾기: video-guide/index.md
+    - 인프라 현황과 운영: video-guide/infrastructure.md
+    - 오퍼링 관리: video-guide/offerings.md
+    - 설치 이미지와 템플릿: video-guide/images.md
+    - 가상머신 운영: video-guide/virtual-machines.md
+    - 스토리지 관리: video-guide/storage.md
+    - 네트워크: video-guide/network.md
+    - 계정과 접근 관리: video-guide/access.md
+    - 컴퓨트 서비스: video-guide/compute.md
+    - 공유 볼륨과 고가용성: video-guide/high-availability.md
+    - 백업·재해복구·장애보호: video-guide/protection.md
+    - 외부 가상머신 이전: video-guide/migration.md

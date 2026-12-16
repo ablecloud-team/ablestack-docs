@@ -76,6 +76,14 @@ mkdocs build
 
 문서 링크 품질까지 엄격하게 확인할 때는 `mkdocs build --strict`를 별도로 실행합니다. `--strict`는 경고도 실패로 처리하므로, 운영 배포 전 품질 게이트로 사용하는 것을 권장합니다.
 
+## 동영상 가이드
+
+동영상 가이드는 `resources/video-guide.json`의 단계 코드별로 화면을 구성합니다. 같은 작업을 두 환경에서 시연한 경우 하나의 주제에 GFS2와 Glue 영상을 함께 등록합니다. 영상 한 편의 식별자는 해당 영상의 MP4 파일과 WebP 표지의 파일명으로 사용합니다.
+
+영상을 갱신할 때는 `docs/video-guide/media/`의 원본과 표지, 목록의 재생 시간·설명·SHA-256을 함께 갱신합니다. 새 분류는 `docs/video-guide/`에 Markdown 페이지를 추가하고 `mkdocs.yml`의 동영상 가이드 메뉴에 등록합니다. 빌드 시 `scripts/video_guide.py`가 목록과 분류 페이지를 생성합니다.
+
+Mike가 영상과 표지를 각 버전의 `video-guide/media/`에 포함합니다. 로컬 배포 후 `python scripts/serve_mike.py 8001`을 실행하면 현재 저장소의 `gh-pages`에서 직접 읽어 [동영상 가이드](http://127.0.0.1:8001/latest/video-guide/)를 제공합니다. 이 서버는 루프백 주소에서만 수신하며 MP4 구간 요청을 지원합니다.
+
 ## 버전 배포 방식
 
 운영 사이트는 `mike`를 사용해 문서 버전과 alias를 관리합니다. 루트 `index.html`은 기본 alias로 redirect하고, `versions.json`과 버전별 디렉터리는 `mike`가 생성합니다.
