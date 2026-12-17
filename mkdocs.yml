@@ -98,6 +98,8 @@ plugins:
           concurrency: 1
           stylesheets:
             - resources/stylesheets/pdf.scss
+          scripts:
+            - resources/scripts/pdf-images.js
           covers:
             front: resources/templates/covers/front.html.j2
             back: resources/templates/covers/back.html.j2
