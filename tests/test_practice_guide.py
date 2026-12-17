@@ -29,13 +29,15 @@ class PracticeGuideTests(unittest.TestCase):
                 text = (DOCS / path).read_text("utf8")
                 with self.subTest(path=path):
                     self.assertIn("# " + title, text)
-                    steps = re.findall(r"^## (\d+)\. ", text, re.M)
-                    self.assertGreaterEqual(len(steps), 4)
+                    steps = re.findall(r"^(?:### |\*\*)(\d+)\.(?:\*\*)? ", text, re.M)
+                    self.assertGreaterEqual(len(steps), 8)
                     self.assertEqual(list(map(int, steps)), list(range(1, len(steps) + 1)))
                     for heading in ("시작 전 확인", "결과 확인", "예상과 다를 때", "실습 자원 정리"):
                         self.assertIn("## " + heading, text)
                     self.assertIn("검증 범위", text)
                     self.assertNotIn("조치가 필요한 경보", text)
+                    self.assertNotIn("client_configuration_token_2026", text)
+                    self.assertEqual(text.count("```") % 2, 0)
                     self.assertNotRegex(text, r"10\.10\.(?:21|22|31|32)\.|192\.168\.1\.110")
                     self.assertGreaterEqual(text.count(".gui-screen"), 2)
                     for ref in re.findall(r"\]\(([^)]+)\)", text):
