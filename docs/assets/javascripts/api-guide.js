@@ -141,7 +141,7 @@
     search(cmd || 'listVirtualMachines')
   }
 
-  document$.subscribe(async () => {
+  async function init() {
     const root = document.querySelector('.api-browser')
     if (!root || root.dataset.ready || location.protocol === 'file:') return
     root.dataset.ready = 'true'
@@ -153,5 +153,7 @@
     } catch {
       root.textContent = '목록을 불러오지 못했습니다. 아래 명령 목록 JSON을 확인하세요.'
     }
-  })
-})
+  }
+  if (typeof document$ !== 'undefined') document$.subscribe(init)
+  else init()
+})()

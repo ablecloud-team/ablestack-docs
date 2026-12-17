@@ -152,16 +152,18 @@ body {
   text-rendering: geometricPrecision;
 }
 
-.md-typeset:has(h1.api-guide) {
-  .api-browser { display: none; }
-  .api-print-line {
-    display: block;
-    min-height: 1.46em;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    break-inside: avoid;
-    color: #12233b;
-  }
+/* Paged.js separates the heading from code on continuation pages. */
+.api-browser { display: none; }
+.md-typeset pre > code > .api-print-line {
+  display: block;
+  min-height: 1.46em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+  font: 8.5pt/1.48 "Noto Sans Mono", monospace;
+  color: #12233b;
+}
+.md-typeset:has(h1.api-guide), .md-typeset:has(.api-print-line) {
   .highlight, pre, pre > code {
     break-inside: auto;
     overflow: visible;
