@@ -34,4 +34,4 @@
 
 시험 결과가 RTO를 초과하면 시간이 가장 오래 걸린 복구 단계부터 개선합니다. RPO를 충족하지 못했다면 사본을 만드는 주기와 전송 지연을 점검합니다. 두 목표를 나누어 평가하면 업무에 미치는 영향을 줄이기 위해 무엇을 바꿔야 할지 결정할 수 있습니다.
 
-[Over · DR, FT, 백업](book-of-over.md) · [VM 스냅샷](../admin-guide/mold/mold-admin-guide-compute-vm-snapshots.md) · [백업 관리](../admin-guide/mold/mold-admin-guide-storage-backup.md) · [재해복구 관리](../administration/mold/dr-mngt-guide.md)
+[Over · DR, FT, 백업](book-of-over.md) · [VM 스냅샷](../admin-guide/mold/mold-admin-guide-compute-vm-snapshots.md) · [백업 관리](../admin-guide/mold/mold-admin-guide-storage-backup.md) · [재해복구 관리](../practice/08-4.md)

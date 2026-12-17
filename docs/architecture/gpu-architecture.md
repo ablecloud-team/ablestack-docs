@@ -36,4 +36,4 @@
 
 측정값이 정상적으로 들어오는데도 GPU 사용률과 처리량이 모두 낮다면 CPU 전처리 시간과 데이터 읽기 지연을 비교합니다. GPU가 입력을 기다리는 시간이 길다는 점을 확인하면 연산 장치를 추가하기 전에 데이터 공급 경로부터 개선할 수 있습니다.
 
-[컴퓨트 오퍼링](../admin-guide/mold/mold-admin-guide-offerings-compute-offerings.md) · [호스트 GPU 직접 할당 가이드](../userGuide/host-pci-paththrough/host-pci-paththrough-guide.md) · [자원 관리와 워크로드 배치](resource-placement.md)
+[컴퓨트 오퍼링](../admin-guide/mold/mold-admin-guide-offerings-compute-offerings.md) · [호스트 GPU 직접 할당 가이드](../practice/11-1.md) · [자원 관리와 워크로드 배치](resource-placement.md)

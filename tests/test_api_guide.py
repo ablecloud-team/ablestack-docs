@@ -25,7 +25,7 @@ class GuideTests(unittest.TestCase):
     def test_navigation(self):
         config = yaml.load((ROOT / "mkdocs.yml").read_text("utf-8"), Loader=yaml.BaseLoader)
         nav = {name: pages for item in config["nav"] for name, pages in item.items()}
-        self.assertEqual(list(nav)[-3:], ["레퍼런스 가이드", "API 가이드", "동영상 가이드"])
+        self.assertEqual(list(nav)[-3:], ["활용 가이드", "API 가이드", "동영상 가이드"])
         entries = [ROOT / "docs" / p for section in nav["API 가이드"] for p in section.values()]
         self.assertEqual(len(entries), 11)
         self.assertEqual(set(entries), set(GUIDE.glob("*.md")))

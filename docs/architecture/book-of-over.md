@@ -38,4 +38,4 @@
 
 전산팀은 복구에 걸린 시간과 마지막으로 복원된 데이터의 시점을 기록하고, 업무 부서는 실제 거래가 정상적으로 처리되는지 확인합니다. 이어서 하나의 환경에서만 쓰기가 이루어지고 다음 백업과 복제까지 정상적으로 수행되는지 확인하면 서비스 재개와 보호 상태 복구를 모두 판정할 수 있습니다.
 
-[FT·백업·재해복구 설계](data-protection.md) · [재해복구 클러스터](../admin-guide/mold/mold-admin-guide-infrastructure-dr-cluster.md) · [DR 관리](../administration/mold/dr-mngt-guide.md) · [백업 오퍼링](../admin-guide/mold/mold-admin-guide-offerings-backup-offerings.md) · [백업과 복원](../admin-guide/mold/mold-admin-guide-storage-backup.md)
+[FT·백업·재해복구 설계](data-protection.md) · [재해복구 클러스터](../admin-guide/mold/mold-admin-guide-infrastructure-dr-cluster.md) · [DR 관리](../practice/08-4.md) · [백업 오퍼링](../admin-guide/mold/mold-admin-guide-offerings-backup-offerings.md) · [백업과 복원](../admin-guide/mold/mold-admin-guide-storage-backup.md)

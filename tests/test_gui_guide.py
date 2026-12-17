@@ -33,7 +33,7 @@ class GUIReferenceTests(unittest.TestCase):
     def test_gui_in_main_navigation(self):
         self.assertNotIn("관리 가이드", self.menu)
         self.assertEqual(list(self.menu)[-5:],
-                         ["시작하기", "GUI 가이드", "레퍼런스 가이드", "API 가이드", "동영상 가이드"])
+                         ["시작하기", "GUI 가이드", "활용 가이드", "API 가이드", "동영상 가이드"])
         self.assertEqual(self.files[0], "gui-guide/index.md")
         self.assertEqual(Counter(self.files), Counter(self.pages.keys()))
         self.assertTrue(all(n == 1 for n in Counter(self.files).values()))

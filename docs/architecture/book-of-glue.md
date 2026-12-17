@@ -61,4 +61,4 @@ VM이 디스크에 데이터를 쓰면 Glue는 데이터를 객체 단위로 처
 
 전산팀은 클라이언트와 호환되는 인터페이스를 선택하고 업무 부서의 접근 범위를 정합니다. Mold에서 사용하는 버킷과 공유 파일 시스템의 구성 방법은 [Silo](book-of-silo.md)에서 설명합니다.
 
-[OSD](../admin-guide/glue/glue-admin-guide-cluster-osds.md) · [CRUSH 맵](../admin-guide/glue/glue-admin-guide-cluster-crush-map.md) · [풀](../admin-guide/glue/glue-admin-guide-pools.md) · [블록 이미지](../admin-guide/glue/glue-admin-guide-block-images.md) · [파일시스템](../admin-guide/glue/glue-admin-guide-file-systems.md) · [오브젝트 게이트웨이](../admin-guide/glue/glue-admin-guide-og-gateways.md) · [NVMe-oF](../userGuide/glue/nvmeof-manage-feature.md) · [압축과 중복제거](../userGuide/compress_dedup/compress_dedup_guide.md)
+[OSD](../admin-guide/glue/glue-admin-guide-cluster-osds.md) · [CRUSH 맵](../admin-guide/glue/glue-admin-guide-cluster-crush-map.md) · [풀](../admin-guide/glue/glue-admin-guide-pools.md) · [블록 이미지](../admin-guide/glue/glue-admin-guide-block-images.md) · [파일시스템](../admin-guide/glue/glue-admin-guide-file-systems.md) · [오브젝트 게이트웨이](../admin-guide/glue/glue-admin-guide-og-gateways.md) · [NVMe-oF](../practice/06-3.md) · [압축과 중복제거](../practice/06-4.md)

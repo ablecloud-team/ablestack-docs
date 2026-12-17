@@ -28,4 +28,4 @@
 
 전산팀은 교체한 워커가 클러스터에 참여한 뒤 시험용 파드에서 GPU를 인식하고 기존 데이터를 읽을 수 있는지 확인합니다. 실제 연산이 정상적으로 끝나면 같은 조건으로 다음 워커를 교체합니다.
 
-[Kubernetes 관리](../admin-guide/mold/mold-admin-guide-compute-kubernetes.md) · [ISO 등록](../admin-guide/mold/mold-admin-guide-image-kubernetes-iso.md) · [클러스터 생성](../userGuide/kubernetes/kubernetes-cluster-create.md) · [공유 볼륨](../userGuide/kubernetes/kubernetes-cluster-shared-volume-create.md) · [VM과 Kubernetes 실행 환경](ai-runtime.md)
+[Kubernetes 관리](../admin-guide/mold/mold-admin-guide-compute-kubernetes.md) · [ISO 등록](../admin-guide/mold/mold-admin-guide-image-kubernetes-iso.md) · [클러스터 생성](../practice/10-1.md) · [공유 볼륨](../practice/10-2.md) · [VM과 Kubernetes 실행 환경](ai-runtime.md)

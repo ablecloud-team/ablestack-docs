@@ -30,4 +30,4 @@ Koral이 관리하는 클러스터에서는 워커 VM에 할당된 자원을 파
 
 VM을 교체하는 경우에는 게스트 이미지와 드라이버, 모델 경로를 복원합니다. 파드를 교체하는 경우에는 컨테이너 이미지와 배포 선언, 장치 요청, 네트워크 서비스와 영구 볼륨 연결을 재현합니다. 두 경우 모두 같은 입력으로 시험해 예상한 모델 버전이 정상 응답하는지 확인하면 선택한 방식으로 업무를 다시 시작할 수 있는지 판단할 수 있습니다.
 
-[Koral · Kubernetes 관리](book-of-koral.md) · [공유 볼륨 설정](../userGuide/kubernetes/kubernetes-cluster-shared-volume-create.md) · [서비스 배포](../userGuide/kubernetes/kubernetes-cluster-service-add.md)
+[Koral · Kubernetes 관리](book-of-koral.md) · [공유 볼륨 설정](../practice/10-2.md) · [서비스 배포](../practice/10-2.md)

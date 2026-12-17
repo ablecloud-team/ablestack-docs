@@ -35,4 +35,4 @@
 
 새 웹 서버를 추가하면 먼저 [Track](book-of-track.md)에서 가상 포트와 업무망의 연결을 확인합니다. 이어서 새 VM이 기존 웹 서버와 같은 보안그룹에 속하고 VNF를 거쳐 요청을 받는지 확인합니다. 마지막으로 직원의 로그인과 애플리케이션 호출은 정상적으로 처리되면서 불필요한 데이터베이스 직접 접근은 제한되는지 시험합니다.
 
-[VNF 기기 관리](../admin-guide/mold/mold-admin-guide-network-vnf.md) · [보안그룹 관리](../admin-guide/mold/mold-admin-guide-network-security-group.md) · [VPC](../admin-guide/mold/mold-admin-guide-network-vpc.md) · [3계층 서비스 네트워크 예시](../userGuide/3tiers/linux/3tiers-linux-guide-network.md)
+[VNF 기기 관리](../admin-guide/mold/mold-admin-guide-network-vnf.md) · [보안그룹 관리](../admin-guide/mold/mold-admin-guide-network-security-group.md) · [VPC](../admin-guide/mold/mold-admin-guide-network-vpc.md) · [3계층 서비스 네트워크 예시](../practice/03-1.md)
