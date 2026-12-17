@@ -152,6 +152,32 @@ body {
   text-rendering: geometricPrecision;
 }
 
+.md-typeset:has(h1.api-guide) {
+  .api-browser { display: none; }
+  .api-print-line {
+    display: block;
+    min-height: 1.46em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    break-inside: avoid;
+    color: #12233b;
+  }
+  .highlight, pre, pre > code {
+    break-inside: auto;
+    overflow: visible;
+    max-height: none;
+  }
+  pre > code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 4;
+    font: 8.5pt/1.48 "Noto Sans Mono", monospace;
+  }
+  h2, h3, .filename { break-after: avoid; }
+  tr { break-inside: avoid; }
+  th, td { word-break: normal; overflow-wrap: anywhere; }
+}
+
 .md-main .md-main__inner {
   margin: 0;
 }

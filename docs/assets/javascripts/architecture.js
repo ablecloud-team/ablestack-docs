@@ -1,6 +1,6 @@
 // Material의 즉시 탐색으로 본문이 바뀔 때도 모바일 표에 원래 열 이름을 표시한다.
 document$.subscribe(() => {
-  const article = document.querySelector('article:has(.architecture-figure, .release-note, .settings-reference)')
+  const article = document.querySelector('article:has(.architecture-figure, .release-note, .settings-reference, .api-guide)')
   if (!article) return
 
   // Mike 사이트에서는 같은 서버의 Diplo 문서를 열고, 단독 미리보기에서는 공식 주소를 유지한다.

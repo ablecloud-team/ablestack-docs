@@ -82,6 +82,7 @@ hooks:
   - pdf-title-hook.py
   - scripts/settings_reference.py
   - scripts/video_guide.py
+  - scripts/api_guide.py
 
 # Plugin
 plugins:
@@ -147,12 +148,14 @@ extra:
 extra_css:
   - assets/css/basic.css
   - assets/css/video-guide.css
+  - assets/css/api-guide.css
 
 extra_javascript:
   - assets/javascripts/architecture.js
   - assets/javascripts/scrollbars.js
   - assets/javascripts/settings.js
   - assets/javascripts/video-guide.js
+  - assets/javascripts/api-guide.js
 
 # Extensions
 markdown_extensions:
@@ -668,6 +671,18 @@ nav:
       - 학과별 도메인 분리 방안: userGuide/using-domain/using-domain-guide.md
     - ABLESTACK VM IP 변경 가이드: userGuide/change-ip/ablestack-vm-change-ip-guide.md
     - NAS 백업 구성 가이드: userGuide/nas-backup/nas-backup-guide.md
+  - API 가이드:
+    - 처음 시작하기: api-guide/index.md
+    - Mold API: api-guide/mold.md
+    - CMK CLI: api-guide/cmk.md
+    - Java 연동: api-guide/java.md
+    - Python 연동: api-guide/python.md
+    - Go 연동: api-guide/go.md
+    - Ansible 연동: api-guide/ansible.md
+    - Terraform 연동: api-guide/terraform.md
+    - Europa 운영 예제: api-guide/operations.md
+    - 운영 자동화와 오류 처리: api-guide/automation.md
+    - API 레퍼런스: api-guide/reference.md
   - 동영상 가이드:
     - 전체 영상 찾기: video-guide/index.md
     - 인프라 현황과 운영: video-guide/infrastructure.md

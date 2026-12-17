@@ -29,7 +29,7 @@ class VideoGuideTests(unittest.TestCase):
                                      extra={"release": {"version": "4.10 Europa"}})
 
     def test_navigation(self):
-        self.assertEqual(list(self.nav)[-2:], ["레퍼런스 가이드", "동영상 가이드"])
+        self.assertEqual(list(self.nav)[-3:], ["레퍼런스 가이드", "API 가이드", "동영상 가이드"])
         self.assertNotIn("지식베이스", self.nav)
         self.assertTrue((DOCS / "troubleshooting/troubleshooting.md").is_file())
         self.assertEqual(self.files[0], "video-guide/index.md")
