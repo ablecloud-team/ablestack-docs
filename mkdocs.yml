@@ -615,6 +615,7 @@ nav:
       - Genie에서 조회 작업을 검증하고 예약하기: practice/12-1.md
       - Mold API와 CMK로 자원 현황표 만들기: practice/12-2.md
       - Terraform과 Ansible로 시험 환경 재현하기: practice/12-3.md
+    - 특화 실습 · Oracle RAC 26ai: practice/rac26.md
   - API 가이드:
     - 처음 시작하기: api-guide/index.md
     - Mold API: api-guide/mold.md

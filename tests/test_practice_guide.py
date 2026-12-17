@@ -15,7 +15,8 @@ class PracticeGuideTests(unittest.TestCase):
         config = yaml.load((ROOT / "mkdocs.yml").read_text("utf8"), Loader=yaml.BaseLoader)
         nav = {k: v for section in config["nav"] for k, v in section.items()}
         self.assertNotIn("레퍼런스 가이드", nav)
-        intro, *topics = nav["활용 가이드"]
+        intro, *topics, rac = nav["활용 가이드"]
+        self.assertEqual(list(rac.values()), ["practice/rac26.md"])
         self.assertEqual(list(intro.values()), ["practice/index.md"])
         self.assertEqual(len(topics), 12)
         index = (DOCS / "practice/index.md").read_text("utf8")
@@ -45,3 +46,17 @@ class PracticeGuideTests(unittest.TestCase):
                             target = (DOCS / path).parent / ref.split("#")[0]
                             self.assertTrue(target.is_file(), ref)
         self.assertEqual(len(seen), 42)
+
+    def test_rac_supplement(self):
+        practice = DOCS / "practice"
+        self.assertIn("](rac26.md)", (practice / "index.md").read_text("utf8"))
+        text = (practice / "rac26.md").read_text("utf8")
+        numbers = re.findall(r"^### (\d+)\. ", text, re.M)
+        self.assertGreaterEqual(len(numbers), 21)
+        self.assertEqual(list(map(int, numbers)), list(range(1, len(numbers) + 1)))
+        for term in ("검증 범위", "실습 자원 정리", "createSharedVolumeReference", "crsctl", "LABPDB"):
+            self.assertIn(term, text)
+        self.assertEqual(text.count("```") % 2, 0)
+        for path in re.findall(r"\]\(([^)]+)\)", text):
+            if not path.startswith("https://"):
+                self.assertTrue((practice / path).is_file(), path)
