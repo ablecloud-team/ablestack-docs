@@ -1,4 +1,4 @@
-<%@ Page Language="C#" %>
+﻿<%@ Page Language="C#" %>
 <%@ Import Namespace="System.Net" %>
 <script runat="server">
 protected string content;
