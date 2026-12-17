@@ -1,97 +1,57 @@
+# Mold · 인스턴스 가져오기와 이관 { .gui-guide }
 
-# 인스턴스 가져오기-내보내기
+VMware와 Nutanix에서 사내 업무 VM을 이전할 때는 원본이 아직 서비스를 제공하는 단계와 최종 전환 단계를 구분합니다.
 
-## 개요
-인스턴스 가져오기-내보내기 메뉴는 기존 VMware 또는 ABLESTACK 클러스터에서 인스턴스를 가져오거나 내보낼 수 있는 기능을 제공합니다. 이를 통해 이미 사용 중인 인스턴스를 관리하거나, 관리 해제하여 ABLESTACK 관리 기능을 제거할 수 있습니다.
-관리 해제된 인스턴스는 실행 상태를 그대로 유지하며, 하이퍼바이저의 VM 자체에는 영향을 주지 않습니다.
+**화면 경로**　Mold → 도구 → 인스턴스-볼륨 가져오기
 
-![인스턴스 가져오기-내보내기 개요](../../assets/images/admin-guide/mold/tools/import-export-instances/mold-admin-guide-tools-import-export-instances-1-1.png){ .imgCenter .imgBorder }
+## 대상과 작업 범위 확인
 
-## 기능 및 사용 방법
-1. 소스 하이퍼바이저 선택
-   * VMware 또는 ABLESTACK 중 가져오거나 내보낼 소스를 선택합니다.
-   * 선택된 하이퍼바이저에 따라 관리 또는 관리 해제 동작을 수행할 수 있습니다.
-   * 동작 옵션:
-      * VMware
-           * Manage/Unmanage existing instances: VMware에서 이미 관리 중인 인스턴스를 ABLESTACK 관리로 가져오거나 해제합니다.
-           * Migrate existing instances to ABLESTACK: VMware에서 실행 중인 인스턴스를 ABLESTACK 환경으로 마이그레이션합니다.
-      * ABLESTACK
-           * Manage/Unmanage existing instances: ABLESTACK에서 이미 관리 중인 인스턴스를 관리하거나 해제합니다.
-           * Import Instance from remote KVM host: 원격 KVM 호스트에서 인스턴스를 가져옵니다.
-           * Import QCOW2 image from Local Storage: 로컬 스토리지에서 QCOW2 이미지를 가져옵니다.
-           * Import QCOW2 image from Shared Storage: 공유 스토리지에서 QCOW2 이미지를 가져옵니다.
+원본에서 사용할 접근 권한, 대상 Zone과 클러스터, 임시 공간과 전환 시간을 정합니다. 원본마다 디스크 순서와 NIC 연결, 업무가 복구되는 기준을 기록합니다.
 
-2. 목적지 설정
-    * Zone, Pod, 클러스터를 설정하여 인스턴스가 배치될 위치를 지정합니다.
+![Mold → 도구 → 인스턴스-볼륨 가져오기 화면](../../assets/images/gui-europa/m71.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-3. 인스턴스 목록 관리
-    * 비관리 인스턴스 목록:
-        * 비관리 인스턴스: 현재 VMware 또는 ABLESTACK에서 관리하고 있지 않은 인스턴스 목록을 보여줍니다.
-    * 관리 인스턴스 목록:
-        * 관리 인스턴스: 현재 VMware 또는 ABLESTACK에서 관리 중인 인스턴스 목록을 보여줍니다.
+## VMware 인스턴스 가져오기
 
-4. 작업 수행
-    * 인스턴스 선택:
-        * 비관리 인스턴스 목록에서 가져오려는 인스턴스를 선택합니다.
-    * 작업 버튼 클릭:
-        * 비관리 인스턴스 우측 하단에 있는 "인스턴스 가져오기" 버튼을 클릭합니다.
-        * 선택한 인스턴스가 관리 인스턴스 목록으로 이동합니다.
-    * 가져오기 확인:
-        * 인스턴스를 가져오면 ABLESTACK에서 해당 인스턴스를 관리할 수 있습니다.
-        * 비관리 인스턴스 목록에 나열된 인스턴스 중 "PowerOn" 상태의 인스턴스를 가져오는 경우, 가져오기 완료 후 상태를 확인하여 정상적으로 관리되는지 확인해야 합니다.
+인스턴스-볼륨 가져오기에서 VMware 버튼 또는 Nutanix 아이콘을 선택합니다. 원본 연결과 가상머신 선택을 마친 뒤 기본 정보, 컴퓨트·스토리지, 네트워크를 검토합니다.
 
-## 인스턴스 가져오기
-비관리 인스턴스 우측 하단에 있는 "인스턴스 가져오기" 버튼을 클릭하면 선택한 인스턴스의 상세 정보를 확인하고 설정할 수 있는 화면이 나타납니다.
+![VMware 인스턴스 가져오기 입력 화면](../../assets/images/gui-europa/m71f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-![인스턴스 가져오기-내보내기 인스턴스 가져오기](../../assets/images/admin-guide/mold/tools/import-export-instances/mold-admin-guide-tools-import-export-instances-1-2.png){ .imgCenter .imgBorder }
+## 이전할 원본 선택
 
-* 기본 정보
-    * 상태: 인스턴스의 현재 상태 (예: PowerOn)
-    * CPU: 할당된 CPU 정보
-    * 메모리: 할당된 메모리 크기
-    * 네트워크: NIC 및 IP 정보
-    * 호스트: 인스턴스가 속한 호스트
-    * 클러스터: 인스턴스가 속한 클러스터
-* 이름 표시
-    * 가져올 인스턴스의 이름을 설정할 수 있습니다.
-* 호스트 이름
-    * 가져올 인스턴스가 속한 호스트의 이름을 입력합니다.
-* 도메인 아이디
-    * 인스턴스가 속한 도메인 ID를 지정합니다.
-* 프로젝트 선택
-    * 인스턴스를 특정 프로젝트에 포함시킬 수 있습니다.
-* 템플릿 선택
-    * 가져올 인스턴스의 OS 템플릿을 선택합니다.
-    * 기존 템플릿을 선택하거나 새로운 템플릿을 지정할 수 있습니다.
-* 컴퓨트 오퍼링
-    * 인스턴스에 할당할 CPU와 메모리 리소스를 선택할 수 있습니다.
-    * 다양한 컴퓨트 오퍼링 중 선택 가능합니다.
-* 네트워크 선택
-    * 가져올 인스턴스의 IP 주소를 지정할 네트워크를 선택합니다.
-    * IP 주소를 자동 할당하거나 수동으로 설정할 수 있습니다.
-    * VM nic to network id 매핑: 키 값으로 NIC와 네트워크를 사용하여 매핑합니다.
-* 마이그레이션 허용
-    * 체크 시 인스턴스와 볼륨이 서로 다른 호스트 또는 풀로 마이그레이션할 수 있습니다.
-    * 비호환성 문제 해결: 현재 호스트 또는 풀과 호환되지 않는 오퍼링이 전달될 경우에도 마이그레이션이 허용됩니다.
-* 강제
-    * 체크 시 가져오는 VM의 일부 NIC의 MAC 주소가 이미 존재하더라도 인스턴스를 가져옵니다.
-    * MAC 주소 중복 처리: 중복된 MAC 주소가 있을 경우 새로운 MAC 주소가 자동으로 생성됩니다.
+| 도구 | 선택할 때 확인하는 조건 |
+| --- | --- |
+| VMware 인스턴스 가져오기 | 연결 대상, 원본 VM, 디스크 순서와 증분 추적 조건 |
+| Nutanix 인스턴스 가져오기 | Prism 환경, 클러스터, 원본 VM과 복구 지점 |
+| KVM 인스턴스 가져오기 | 원본 호스트와 기존 디스크, 관리 대상 등록 여부 |
+| 저장소에서 이미지 가져오기 | 원본 파일 형식과 연결할 이미지 종류 |
+| 데이터 볼륨 가져오기 | 개별 디스크와 목적지 풀 |
+| 인스턴스 관리 해제·지정 | 실제 VM 전원 상태와 Mold 관리 관계 |
+| 원본 측 Credential 관리 | 원본에 접속하는 전용 계정의 범위와 만료 시각 |
 
-!!! note "NOTE"
-    * 마이그레이션 허용을 설정할 경우 리소스 관리에 유의해야 합니다.
-    * MAC 주소 중복 문제가 발생할 수 있으므로 강제 가져오기 옵션 사용 시 신중해야 합니다.
-    * 설정한 네트워크와 컴퓨트 오퍼링이 클라우드 환경에 적합한지 사전에 검토가 필요합니다
+다음은 원본 연결 단계입니다. 각 화면의 입력 항목은 원본 유형에 따라 달라집니다. 실제 업무의 전환은 운영 승인과 원복 계획을 갖춘 경우에만 수행합니다.
 
-## 비관리 인스턴스
-관리 인스턴스의 우측 하단에 있는 비관리 인스턴스 버튼을 클릭하면 ABLESTACK 클라우드에서 관리 중인 해당 인스턴스를 다시 외부 관리 상태로 되돌리는 작업을 수행합니다.
+![원본과 작업 이력을 찾기 위한 검색 범위](../../assets/images/gui-europa/m71search.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-![인스턴스 가져오기-내보내기 비관리 인스턴스](../../assets/images/admin-guide/mold/tools/import-export-instances/mold-admin-guide-tools-import-export-instances-1-3.png){ .imgCenter .imgBorder }
+### Nutanix의 변경분 이관
 
+도구 모음의 Nutanix 인스턴스 가져오기 아이콘에서 시작합니다. 원본 연결과 복구 지점, 각 디스크의 복사 결과를 확인합니다. 최종 동기화에 필요한 시간은 최초 복사 이후의 변경량에 따라 달라집니다.
 
-## 용어사전
+![Nutanix의 변경분 이관](../../assets/images/gui-europa/m71fn.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-* QCOW2 이미지 (QEMU Copy-On-Write Version 2)
-    * 클라우드 인프라
-    * QEMU(Quick EMUlator)에서 사용하는 디스크 이미지 파일 형식으로, 가상 머신(VM)의 디스크 저장소로 널리 사용됩니다.
-    * Copy-On-Write(COW) 메커니즘을 사용하여 효율적인 디스크 공간 관리와 스냅샷 기능을 제공합니다.
-    * Mold에서도 KVM 기반 가상 머신의 기본 디스크 포맷으로 사용됩니다.
+### 등록되지 않은 KVM 인스턴스
+
+KVM 인스턴스 가져오기에서는 기존 VM이 있는 호스트와 대상 Zone을 일치시킵니다. 관리 해제·지정은 원본 VM의 관리 범위를 바꾸는 작업이므로 이전과 구분합니다.
+
+![등록되지 않은 KVM 인스턴스](../../assets/images/gui-europa/m71fk.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
+
+## 결과 확인
+
+이관 목록에서 원본과 작업 상태, 결과를 추적합니다. 증분 이관은 초기 복사 뒤 변경분을 동기화하고 최종 전환 전에 원본 쓰기를 중지합니다. 대상 업무 검증 전 원본을 삭제하지 않습니다.
+
+## 동영상으로 따라 하기
+
+- [미관리 인스턴스와 볼륨 등록](../../video-guide/storage.md?v=st-04)
+
+## 이어서 보기
+
+[데이터 볼륨 가져오기](mold-admin-guide-tools-import-data-volumes.md) · [가상머신 생성 6단계](../../gui-guide/europa-create.md) · [이벤트](mold-admin-guide-events.md)

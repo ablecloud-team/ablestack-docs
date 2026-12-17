@@ -1,29 +1,23 @@
+# Glue · 설정 { .gui-guide }
 
-# 설정
+클러스터 전체에 적용되는 설정과 특정 데몬에만 적용되는 값을 구별해 관리합니다.
 
-## 개요
-전체 클러스터에 영향을 미치는 핵심 구성 요소들의 설정 값을 조회하고, 필요 시 수정할 수 있는 메뉴입니다.
+**화면 경로**　Glue → 관리 → 설정
 
-이 메뉴에서는 모니터(MON), OSD, MDS, RGW 등 주요 데몬들의 설정 항목들을 세부적으로 확인할 수 있으며,
-설정 변경은 클러스터의 동작 방식에 직접적인 영향을 미칩니다.
-또한 설정은 데몬 단위 또는 전체 클러스터 단위로 적용할 수 있어, 유연한 구성 변경이 가능합니다.
+## 클러스터와 대상 확인
 
-각 설정 항목은 기본값과 현재 적용된 값을 비교할 수 있으며, 특정 설정 변경시 재시작이 필요한 항목도 안내됩니다.
+설정 이름으로 검색하고 대상 서비스와 현재 유효값을 기록합니다. 기존에 개별 데몬 값이 공통값을 덮어쓰는지 확인합니다.
 
-설정은 잘못 적용 시 서비스 장애로 이어질 수 있으므로, 변경 전 충분한 이해가 필요합니다.
-고급 사용 또는 관리자를 위한 기능으로, 안정성과 성능을 세밀하게 조정할 수 있는 중요한 관리 도구입니다.
+![Glue → 관리 → 설정 화면](../../assets/images/gui-europa/g31.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
+## 구성과 상태 점검
 
-## 설정 목록 조회(Configuration)
-1. Glue에 관한 모든 기본 설정 값들의 목록을 확인할 수 있습니다. 이름, 설명, 기본 값, 현재 값 등 확인할 수 있습니다.
-    ![설정 목록 조회](../../assets/images/admin-guide/glue/cluster/configuration/glue-configuration-check.png){ .imgCenter .imgBorder }
-    - 필터링과 검색 기능을 활용하여 원하는 설정 값을 빠르게 찾아볼 수 있습니다.
+적용 범위를 결정한 후 편집에서 값을 입력합니다. 즉시 적용되는 항목과 서비스 재시작이 필요한 항목을 구분해 작업 시간을 정합니다.
 
-## 편집(Edit)
-1. 편집 가능 항목에 체크되어 있는 경우에만 해당 설정 값을 수정할 수 있습니다. 체크되지 않은 항목은 시스템 보호 또는 기본 설정 유지 목적 등으로 인해 변경이 제한됩니다.
-    ![편집1](../../assets/images/admin-guide/glue/cluster/configuration/glue-configuration-edit-1.png){ .imgCenter .imgBorder }
-    - 변경할 설정 이름을 선택합니다.
-2. 편집 버튼을 클릭한 화면입니다.
-    ![편집2](../../assets/images/admin-guide/glue/cluster/configuration/glue-configuration-edit-2.png){ .imgCenter .imgBorder }
-    - 값에 변경될 설정 값을 선택합니다.
-    - **업데이트** 버튼을 클릭합니다.
+## 결과 확인
+
+변경한 범위에서 값을 다시 읽고 이전 지표와 비교합니다. 기대한 효과가 없으면 다른 범위의 우선순위를 점검한 후 필요한 경우 이전 값으로 복구합니다.
+
+## 이어서 보기
+
+[매니저 모듈](glue-admin-guide-cluster-manager-modules.md) · [서비스](glue-admin-guide-cluster-services.md)

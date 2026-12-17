@@ -1,23 +1,19 @@
+# Mold · 게스트 VLAN { .gui-guide }
 
-# 게스트 VLAN
+부서별 네트워크를 물리적으로 분리할 때는 사용 중인 게스트 VLAN 범위를 먼저 확인합니다.
 
-## 개요
-해당 메뉴에서는 게스트 VLAN은 가상 머신들이 통신할 수 있는 가상 네트워크에 사용된 VLAN 목록 정보를 제공합니다. 해당 기능을 통해 게스트 VLAN이 사용된 물리네트워크, 가상머신용 네트워크 정보를 한눈에 확인할 수 있습니다.
+**화면 경로**　Mold → 네트워크 → 게스트 VLAN
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. 게스트 VLAN 목록을 확인할 수 있습니다.
-    사용 가능하거나 사용한 게스트 VLAN 목록을 확인할 수 있습니다.
-    ![게스트 VLAN 목록 조회](../../assets/images/admin-guide/mold/network/guest-vlan/guest-vlan-list.png){ .imgCenter .imgBorder }
+물리 네트워크, 연결된 스위치의 허용 VLAN과 해당 계정에 전용으로 지정한 범위를 대조합니다.
 
-## 상세 탭
+![Mold → 네트워크 → 게스트 VLAN 화면](../../assets/images/gui-europa/m25.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-1. 게스트 VLAN에 대한 상세정보를 조회하는 화면입니다. 해당 게스트 VLAN의 VLAN/VNI, 할당, 상태, 물리 네트워크 이름, Taken, 계정, 도메인, 전용, Zone 등의 정보를 확인할 수 있습니다.
+## 화면에서 확인하는 순서
 
-    ![게스트 VLAN 상세 탭](../../assets/images/admin-guide/mold/network/guest-vlan/guest-vlan-detail-tab.png){ .imgCenter .imgBorder }
+조회 범위를 Zone과 소유 계정으로 좁혀 사용 중인 번호와 남은 범위를 구분합니다. 새 범위를 할당할 때 기존 트렁크 구성과 중복 여부를 확인합니다.
 
-## 가상머신용 네트워크 탭
+## 결과 확인
 
-1. VPC에 연결된 가상머신용 네트워크 정보를 확인할 수 있는 화면입니다. 해당 게스트 VLAN에 연결된 가상머신용 네트워크의 이름, 유형, 상태, 브로드 캐스트, 도메인, 계정, 프로젝트, VPC 등의 정보를 확인할 수 있습니다.
-
-    ![가상머신용 네트워크 탭](../../assets/images/admin-guide/mold/network/guest-vlan/guest-vlan-network-tab.png){ .imgCenter .imgBorder }
+업무 VM의 네트워크에서 VLAN 연결을 확인합니다. 사용 중인 범위를 회수하기 전에 연결된 네트워크와 VM을 다른 경로로 이동합니다.

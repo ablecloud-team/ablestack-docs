@@ -1,28 +1,19 @@
+# Cube · 응용프로그램 { .gui-guide }
 
-# 응용프로그램
+Cube에서 필요한 관리 화면을 찾지 못하면 현재 호스트에 해당 응용프로그램이 제공되는지 확인합니다.
 
-!!! danger
-    이 문서는 기술지원 용도의 문서입니다. 기술지원 엔지니어가 아닌 사용자가 조작할 때 시스템에 문제가 발생할 수 있습니다.
+**화면 경로**　Cube → 응용프로그램
 
-Cube의 웹 콘솔에서 현재 사용중인 애플리케이션과 사용할 수 있는 애플리케이션 목록을 확인할 수 있고, 각 애플리케이션을 설치 및 제거 할 수 있습니다.
+## 호스트에서 확인할 내용
 
-![cube-app.png](../../assets/images/admin-guide/cube/application/cube-app.png)
+응용프로그램 목록에서 기능 이름과 설명을 확인합니다. 설치된 구성요소와 설치 가능한 항목을 구분합니다.
 
-## 애드온 설치
+![Cube → 응용프로그램 화면](../../assets/images/gui-europa/c10.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-애드온 애플리케이션을 사용하려면 아래의 명령어를 실행하여 별도로 설치해야합니다.
+## 상태와 구성 점검
 
-```
-# dnf install <애드온>
-```
+같은 역할을 가진 다른 호스트와 메뉴를 비교하고 제품 버전 및 로그인 권한을 대조합니다. 추가 설치가 필요한 경우 제품 지원 범위를 먼저 확인합니다.
 
-## 애드온 기능
+## 결과 확인
 
-| 기능 이름                | 패키지 이름                      | 사용                         |
-| -----------------------| ------------------------------| ----------------------------|
-| Podman                 | cockpit-podman                | podman 컨테이너 관리            |
-| Image Builder          | cockpit-composer              | 커스텀 OS 이미지 빌드            |
-| Machines               | cockpit-machines              | 가상머신 관리 (기본적으로 설치됨)   |
-| Session Recording      | cockpit-session-recording     | 사용자 세션 기록 및 관리          |
-| Storage                | cockpit-storaged              | 스토리지 관리 (기본적으로 설치됨)   |
-| Subscription Manager   | subscription-manager-cockpit  | 시스템 구독 관리                |
+구성이 바뀐 뒤 다시 로그인해 메뉴가 표시되고 정상적으로 열리는지 확인합니다. 운영 호스트의 구성요소를 임의로 제거하지 않습니다.

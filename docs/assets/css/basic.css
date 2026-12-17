@@ -25,43 +25,43 @@ img[src*="/images/architecture/europa/"] {
         max-width: 72rem;
     }
 
-    .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide),
-    .md-main__inner:has(.architecture-figure, .release-note, .settings-reference, .api-guide) .md-nav__link {
+    .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide),
+    .md-main__inner:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) .md-nav__link {
         word-break: keep-all;
         overflow-wrap: anywhere;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) {
         --md-typeset-a-color: #91caff;
         --md-accent-fg-color: #94efec;
         color: #e1e8f3;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) :is(h1, h2, h3, th) {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) :is(h1, h2, h3, th) {
         color: #f3f7ff;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) th {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) th {
         background-color: #293850;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) :is(th, td) {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) :is(th, td) {
         border-color: #42516a;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) td {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) td {
         background-color: #1e2129;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) tr:nth-child(even) td {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) tr:nth-child(even) td {
         background-color: #222b3b;
     }
 
-    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) tr:hover td {
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) tr:hover td {
         background-color: #2a3b54;
     }
 
-    [data-md-color-scheme="slate"] .md-main__inner:has(.architecture-figure, .release-note, .settings-reference, .api-guide) .md-nav__link--active {
+    [data-md-color-scheme="slate"] .md-main__inner:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) .md-nav__link--active {
         color: #91caff;
     }
 }
@@ -114,7 +114,7 @@ img[src*="/images/architecture/europa/"] {
 }
 
 .md-typeset img.architecture-figure,
-.md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) table:not([class]) {
+.md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) table:not([class]) {
     width: 75%;
     margin-inline: auto;
 }
@@ -124,21 +124,47 @@ img[src*="/images/architecture/europa/"] {
     height: auto;
 }
 
+/* Keep the full screenshot available in the zoom view, even for tall dialogs. */
+.md-typeset img.gui-screen {
+    display: block;
+    width: 75%;
+    max-width: 75%;
+    height: auto;
+    max-height: 39rem;
+    object-fit: contain;
+    margin: 1.1em auto 1.7em;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: .38rem;
+    background-color: var(--md-default-bg-color);
+    color-scheme: light;
+}
+
+.md-typeset:has(.gui-guide) .glightbox {
+    display: block;
+    width: 100%;
+}
+
+[data-md-color-scheme="slate"] .md-typeset img.gui-screen {
+    border-color: #52617a;
+    background-color: #1d283a;
+    filter: brightness(.92);
+}
+
 /* Material이 표를 감싸는 두 요소의 좌우 보정 여백을 제거한다. */
-.md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) :is(.md-typeset__scrollwrap, .md-typeset__table) {
+.md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) :is(.md-typeset__scrollwrap, .md-typeset__table) {
     display: block;
     width: 100%;
     margin-inline: 0;
     padding-inline: 0;
 }
 
-.md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) table:not([class]) {
+.md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) table:not([class]) {
     display: table;
     max-height: none;
     border-collapse: collapse;
 }
 
-.md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) table:not([class]) :is(th, td) {
+.md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) table:not([class]) :is(th, td) {
     min-width: 0;
     padding: .65em .8em;
     text-align: left;
@@ -147,16 +173,16 @@ img[src*="/images/architecture/europa/"] {
 }
 
 @media screen and (max-width: 640px) {
-    .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) .headerlink {
+    .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) .headerlink {
         display: none;
     }
 
-    .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) table:not([class]) :is(th, td) {
+    .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) table:not([class]) :is(th, td) {
         padding: .45em;
         word-break: normal;
     }
 
-    .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide) table[data-stacked] {
+    .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) table[data-stacked] {
         display: block;
         border: 0;
     }

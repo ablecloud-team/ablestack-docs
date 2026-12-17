@@ -1,88 +1,26 @@
+# Glue · iSCSI { .gui-guide }
 
-# iSCSI
+iSCSI를 사용하는 서버에 블록 장치를 제공하려면 대상 게이트웨이와 접근을 허용할 서버를 연결합니다.
 
-## 개요
-iSCSI는 RBD를 iSCSI 프로토콜로 외부 서버에 제공하기 위한 설정 기능입니다. 게이트웨이를 추가·관리하고 iSCSI 대상을 생성할 수 있으며, 인증 및 접근 제어도 지원합니다. 고가용성을 위해 다중 게이트웨이 구성이 권장됩니다.
+**화면 경로**　Glue → 블록 장치 → iSCSI
 
-## 개요 탭
+!!! note "서비스 제공 조건"
+    서비스를 배치하지 않은 환경에서는 생성 또는 초기 설정 화면부터 열립니다. 제공 대상과 사용 중인 클라이언트는 서비스 구성 후 확인합니다.
 
-!!! info
-    iSCSI 서비스를 사용하기 위해서는 **클러스터 > 서비스** 에서 iSCSI 서비스를 생성하야 합니다.
+## 클러스터와 대상 확인
 
-1. iSCSI 서비스를 위한 게이트웨이 정보 및 이미지 정보를 확인할 수 있습니다.
+게이트웨이가 설치되어 있고 서비스가 실행 중인지 개요에서 확인합니다. 제공할 이미지와 서버의 이니시에이터 식별자, 경로를 준비합니다.
 
-    ![iscsi-overview](../../assets/images/admin-guide/glue/block/iscsi/iscsi-overview.png){ .imgCenter .imgBorder }
+![Glue → 블록 장치 → iSCSI 화면](../../assets/images/gui-europa/g11.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    - 게이트웨이
-        - iSCSI 서비스를 제공하는 게이트웨이 정보를 확인할 수 있습니다.
-        - 게이트웨이의 이름, 상태, 대상(타겟) 수, 세션 수를 확인 할 수 있습니다.
+## 구성과 상태 점검
 
-    - 이미지
-        - iSCSI 서비스를 제공하는 이미지 정보를 확인 할 수 있습니다.
-        - 이미지의 데이터 풀, 이미지 명, 백스토어, 읽기 바이트, 쓰기 바이트, 읽기 Ops, 쓰기 Ops, A/O 이후를 확인할 수 있습니다.
+대상에서 포털과 디스크를 연결하고 허용한 이니시에이터만 접근하도록 제한합니다. 다중 경로가 필요하면 각 경로의 연결을 확인합니다.
 
-## 대상 목록 조회
+## 결과 확인
 
-1. 대상(타겟) 목록을 확인하는 화면입니다.
-    생성된 타겟 목록을 확인하거나 생성 버튼을 클릭하여 새로운 타겟을 생성할 수 있습니다.
-    ![iscsi-target-list](../../assets/images/admin-guide/glue/block/iscsi/iscsi-target-list.png){ .imgCenter .imgBorder }
+서버가 의도한 LUN과 용량을 인식하는지 대조합니다. 클라이언트가 사용 중인 경우 먼저 파일 시스템과 세션을 안전하게 해제한 뒤 연결을 제거합니다.
 
-## 생성
+## 이어서 보기
 
-1. 생성 버튼을 클릭 하여 생성 타겟 화면을 호출합니다.
-
-    ![iscsi-target-add-btn](../../assets/images/admin-guide/glue/block/iscsi/iscsi-target-add-btn.png){ .imgCenter .imgBorder }
-
-2. 타겟 생성을 위한 항목을 입력합니다.
-
-    ![iscsi-target-add](../../assets/images/admin-guide/glue/block/iscsi/iscsi-target-add.png){ .imgCenter .imgBorder }
-
-    * **타겟 IQN:** 타겟 IQN을 입력합니다.
-    * **포털:** 포털을 선택합니다.
-    * **이미지:** 이미지를 선택합니다.
-    * 필요시 **사용자, 비밀번호, 공동 사용자, 공통 암호** 를 입력합니다.
-
-        | 항목        | 방향         | 설명                              |
-        | --------- | ---------- | ------------------------------- |
-        | 사용자/비밀번호  | 클라이언트 → 서버 | 클라이언트가 타겟 인증 시 사용               |
-        | 공동 사용자/암호 | 서버 → 클라이언트 | Mutual CHAP 사용 시, 서버도 클라이언트를 인증 |
-
-    * **생성 대상** 버튼을 클릭하여 대상(타겟)을 생성합니다.
-
-## 편집
-
-1. 대상을 목록에서 선택 후 편집 버튼을 클릭 하여 편집 대상 화면을 호출합니다.
-
-    ![iscsi-target-update-btn](../../assets/images/admin-guide/glue/block/iscsi/iscsi-target-update-btn.png){ .imgCenter .imgBorder }
-
-2. 대상 편집을 위한 항목을 입력합니다.
-
-    ![iscsi-target-update](../../assets/images/admin-guide/glue/block/iscsi/iscsi-target-update.png){ .imgCenter .imgBorder }
-
-    * **타겟 IQN:** 타겟 IQN을 입력합니다.
-    * **포털:** 포털을 선택합니다.
-    * **이미지:** 이미지를 선택합니다.
-    * 필요시 **사용자, 비밀번호, 공동 사용자, 공통 암호** 를 입력합니다.
-
-        | 항목        | 방향         | 설명                              |
-        | --------- | ---------- | ------------------------------- |
-        | 사용자/비밀번호  | 클라이언트 → 서버 | 클라이언트가 타겟 인증 시 사용               |
-        | 공동 사용자/암호 | 서버 → 클라이언트 | Mutual CHAP 사용 시, 서버도 클라이언트를 인증 |
-
-    * **편집 대상** 버튼을 클릭하여 대상(타겟)을 생성합니다.
-
-## 삭제
-
-1. 선택한 대상을 삭제합니다.
-
-    ![iscsi-target-delete-btn](../../assets/images/admin-guide/glue/block/iscsi/iscsi-target-delete-btn.png){ .imgCenter .imgBorder }
-
-    * 목록에서 삭제할 대상를 선택합니다.
-    * **삭제** 버튼을 클릭하여 Delete iSCSI 타겟 화면을 호출합니다.
-
-2. RBD 이미지 삭제를 위한 항목을 입력합니다.
-
-    ![iscsi-target-delete](../../assets/images/admin-guide/glue/block/iscsi/iscsi-target-delete.png){ .imgCenter .imgBorder }
-
-    * **예, 확실합니다.** 를 체크 합니다.
-    * **Delete iSCSI 타겟** 버튼을 클릭하여 대상을 삭제합니다.
+[이미지](glue-admin-guide-block-images.md) · [NVMe/TCP](europa-nvme.md)

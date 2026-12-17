@@ -1,92 +1,26 @@
+# Glue · 파일 NFS { .gui-guide }
 
-# NFS
+사내 서버에 파일 시스템의 일부 경로를 NFS로 공유할 때는 실제 디렉터리와 클라이언트가 사용할 내보내기 경로를 구분합니다.
 
-## 개요
-NFS는 GlueFS를 NFS 프로토콜로 공유하여 NFS 클라이언트가 Glue 스토리지에 접근할 수 있게 하는 서비스입니다. NFS 게이트웨이 데몬이 Glue MDS와 연동해 메타데이터를 관리하며, 클라이언트는 일반 NFS처럼 마운트해 사용합니다. 고가용성 구성이 가능하며, GlueFS가 정상 운영돼야 제대로 작동합니다.
+**화면 경로**　Glue → 파일 → NFS
 
-## 목록 조회
+!!! note "서비스 제공 조건"
+    서비스를 배치하지 않은 환경에서는 생성 또는 초기 설정 화면부터 열립니다. 제공 대상과 사용 중인 클라이언트는 서비스 구성 후 확인합니다.
 
-!!! info
-    NFS 서비스를 사용하기 위해서는 **클러스터 > 서비스** 에서 NFS 서비스를 생성하야 합니다.
+## 클러스터와 대상 확인
 
-1. NFS Export 목록을 조회하고 관리하는 화면입니다.
+파일 시스템과 MDS, NFS 게이트웨이가 동작하는지 확인합니다. 허용할 클라이언트 대역, 쓰기 권한과 사용자 ID 매핑을 결정합니다.
 
-    생성된 NFS Export 목록을 확인하거나 생성 버튼을 클릭하여 새로운 NFS Export를 생성할 수 있습니다.
-    ![nfs-export-list](../../assets/images/admin-guide/glue/nfs/nfs-export-list.png){ .imgCenter .imgBorder }
+![Glue → 파일 → NFS 화면](../../assets/images/gui-europa/g23.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 세부 설명 조회
+## 구성과 상태 점검
 
-1. NFS Export의 세부 설명 정보를 확인할 수 있습니다.
-    ![nfs-export-detail-description-tab](../../assets/images/admin-guide/glue/nfs/nfs-export-detail-description-tab.png){ .imgCenter .imgBorder }
+파일의 NFS 화면에서 클러스터와 파일 시스템을 선택하고 대상 경로와 내보내기 경로를 지정합니다. 오브젝트 게이트웨이의 버킷 공유와 혼동하지 않도록 합니다.
 
-## 클라이언트 조회
+## 결과 확인
 
-1. NFS Export의 클라이언트 정보를 확인할 수 있습니다.
-    ![nfs-export-client-tab](../../assets/images/admin-guide/glue/nfs/nfs-export-client-tab.png){ .imgCenter .imgBorder }
+허용된 클라이언트에서 파일 생성과 읽기를 확인합니다. 접근 거부가 발생하면 내보내기 제한과 파일 시스템 권한을 각각 확인합니다.
 
-    - 클라이언트가 없을 경우 모두 접근 가능합니다.
-    - 특정 CIDR만 허용할 경우 NFS Export 생성시 클라이언트를 입력하세요.
+## 이어서 보기
 
-## 생성
-
-1. 생성 버튼을 클릭 하여 생성 NFS 내보내기 화면을 호출합니다.
-
-    ![nfs-export-add-btn](../../assets/images/admin-guide/glue/nfs/nfs-export-add-btn.png){ .imgCenter .imgBorder }
-
-2. NFS 내보내기 생성을 위한 항목을 입력합니다.
-
-    ![nfs-export-add](../../assets/images/admin-guide/glue/nfs/nfs-export-add.png){ .imgCenter .imgBorder }
-
-    * **클러스터:** NFS 클러스터를 선택합니다.
-    * **스토리지 백엔드:** 스토리지 백엔드를 선택합니다.
-    * **Volume:** Volume을 선택합니다.
-    * **CephFS 경로:** CephFS 경로를 입력합니다. (NFS를 제공할 GlueFS의 경로)
-    * **NFS 프로토콜:** NFS 프로토콜을 체크합니다.
-    * **Pseudo:** Pseudo를 입력합니다. (내보내기 경로)
-    * **접근 형태:** 접근 형태를 선택합니다.
-    * **Squash:** Squash를 선택합니다.
-    * **전송 프로토콜:** 전송 프로토콜를 선택합니다.
-    * 필요시 **클라이언트** 를 설정합니다.
-        - 클라이언트가 없을 경우 모두 접근 가능합니다.
-        - 특정 CIDR만 허용할 경우 NFS Export 생성시 클라이언트를 입력하세요.
-    * **생성 NFS 내보내기** 버튼을 클릭하여 NFS 내보내기를 생성합니다.
-
-## 편집
-
-1. 선택한 NFS 내보내기의 정보를 편집합니다.
-
-    ![nfs-export-update-btn](../../assets/images/admin-guide/glue/nfs/nfs-export-update-btn.png){ .imgCenter .imgBorder }
-
-    * 목록에서 편집할 NFS 내보내기를 선택합니다.
-    * **편집** 버튼을 클릭하여 편집 NFS 내보내기 화면을 호출합니다.
-
-    ![nfs-export-update](../../assets/images/admin-guide/glue/nfs/nfs-export-update.png){ .imgCenter .imgBorder }
-
-    * **클러스터:** NFS 클러스터를 선택합니다.
-    * **스토리지 백엔드:** 스토리지 백엔드를 선택합니다.
-    * **Volume:** Volume을 선택합니다.
-    * **CephFS 경로:** CephFS 경로를 입력합니다. (NFS를 제공할 GlueFS의 경로)
-    * **NFS 프로토콜:** NFS 프로토콜을 체크합니다.
-    * **Pseudo:** Pseudo를 입력합니다. (내보내기 경로)
-    * **접근 형태:** 접근 형태를 선택합니다.
-    * **Squash:** Squash를 선택합니다.
-    * **전송 프로토콜:** 전송 프로토콜를 선택합니다.
-    * 필요시 **클라이언트** 를 설정합니다.
-        - 클라이언트가 없을 경우 모두 접근 가능합니다.
-        - 특정 CIDR만 허용할 경우 NFS Export 생성시 클라이언트를 입력하세요.
-    * **편집 NFS 내보내기** 버튼을 클릭하여 NFS 내보내기를 편집합니다.
-
-## 삭제
-1. 선택한 NFS 내보내기를 삭제합니다.
-
-    ![nfs-export-delete-btn](../../assets/images/admin-guide/glue/nfs/nfs-export-delete-btn.png){ .imgCenter .imgBorder }
-
-    * 목록에서 삭제할 NFS 내보내기를 선택합니다.
-    * **삭제** 버튼을 클릭하여 Delete NFS 내보내기 화면을 호출합니다.
-
-2. NFS 내보내기 삭제를 위한 항목을 입력합니다.
-
-    ![nfs-export-delete](../../assets/images/admin-guide/glue/nfs/nfs-export-delete.png){ .imgCenter .imgBorder }
-
-    * **예, 확실합니다.** 를 체크 합니다.
-    * **Delete NFS 내보내기** 버튼을 클릭하여 NFS 내보내기를 삭제합니다.
+[파일 시스템](glue-admin-guide-file-systems.md) · [오브젝트 NFS](europa-rgw-nfs.md)

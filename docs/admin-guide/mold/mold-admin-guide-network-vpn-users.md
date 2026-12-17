@@ -1,46 +1,25 @@
+# Mold · VPN 사용자 { .gui-guide }
 
-# VPN 사용자
+원격 접속 VPN을 사용하는 담당자에게 개인별 연결 권한을 부여합니다.
 
-## 개요
- VPN을 사용하여 ABLESTACK 클라우드 환경에 접근하는 사용자들을 관리하는 기능입니다. 관리자는 VPN 접속을 허용할 사용자 계정을 생성하고 계정 및 도메인을 설정할 수 있습니다.
+**화면 경로**　Mold → 네트워크 → VPN 사용자
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. VPN 사용자 목록을 확인하는 화면입니다.
-    생성된 VPN 사용자 목록을 확인하거나 VPN 사용자 추가 버튼을 클릭하여 VPN 사용자 추가할 수 있습니다.
-    ![vpn 사용자 목록 조회](../../assets/images/admin-guide/mold/network/vpn-users/vpn-user-list.png){ .imgCenter .imgBorder }
+계정과 프로젝트 범위, 원격 접속을 허용하는 네트워크를 확인합니다. 사이트 간 터널에 사용할 상대 장비는 VPN 고객 게이트웨이에서 관리합니다.
+
+![Mold → 네트워크 → VPN 사용자 화면](../../assets/images/gui-europa/m23.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## VPN 사용자 추가
 
-1. VPN 사용자 추가 버튼 클릭 하여 VPN 사용자 추가 화면을 호출합니다.
+VPN 사용자 추가에서 등록 대상 유형과 사용자 이름을 지정합니다. 초기 인증 정보는 승인된 별도 경로로 전달합니다.
 
-    ![sts vpn 사용자 추가 버튼](../../assets/images/admin-guide/mold/network/vpn-users/vpn-user-add-btn.png){ .imgCenter .imgBorder }
+![VPN 사용자 추가 입력 화면](../../assets/images/gui-europa/m23f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    * **VPN 사용자 추가** 버튼을 클릭하여 VPN 사용자 추가 화면을 호출합니다.
+## 결과 확인
 
-2. VPN 사용자 추가를 위한 항목을 입력합니다.
-    ![vpn 사용자 추가](../../assets/images/admin-guide/mold/network/vpn-users/vpn-user-add.png){ .imgCenter .imgBorder }
+발급한 계정으로 허용된 업무망에만 접속되는지 확인합니다. 담당자가 변경되면 사용 중인 세션을 확인한 후 이전 사용자의 접근을 회수합니다.
 
-    * **사용자 이름:** 사용자 이름을 입력합니다.
-    * **비밀번호:** 비밀번호를 입력합니다.
-    * **도메인 아이디:** 도메인 아이디를 선택합니다.
-    * **계정:** 계정을 선택합니다.
-    * **확인** 버튼을 클릭하여 VPN 사용자를 생성합니다.
+## 이어서 보기
 
-## VPN 사용자 삭제
-
-1. VPN 사용자를 삭제할 수 있습니다.
-
-    ![vpn 사용자 삭제 버튼](../../assets/images/admin-guide/mold/network/vpn-users/vpn-user-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **VPN 사용자 삭제** 버튼을 클릭하여 VPN 사용자 삭제 화면을 호출합니다.
-
-    ![vpn 사용자 삭제 화면](../../assets/images/admin-guide/mold/network/vpn-users/vpn-user-remove.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 VPN 사용자를 삭제합니다.
-
-## 상세 탭
-
-1. VPN 사용자에 대한 상세정보를 조회하는 화면입니다. 해당 VPN 사용자의 이름, 상태, 계정, 도메인 등의 정보를 확인할 수 있습니다.
-
-    ![vpn 사용자 상세 탭](../../assets/images/admin-guide/mold/network/vpn-users/vpn-user-detail-tab.png){ .imgCenter .imgBorder }
+[사이트간 사설네트워크(VPN)](mold-admin-guide-network-sitetosite-vpn.md) · [계정](mold-admin-guide-accounts.md)

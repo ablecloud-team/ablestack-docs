@@ -1,54 +1,29 @@
+# Mold · 이벤트 { .gui-guide }
 
-# 이벤트
+운영 요청이 끝나지 않았거나 같은 VM이 두 개 보이면 작업을 다시 실행하기 전에 이벤트에서 요청 순서를 확인합니다.
 
-## 개요
-이벤트 메뉴는 시스템에서 발생한 다양한 사건을 기록하고 관리하는 기능입니다. 이를 통해 가상 머신 생성, 삭제, 오류 발생 등의 이벤트를 실시간으로 추적할 수 있습니다. 이벤트는 발생 시간, 관련 리소스, 사용자 등의 정보를 포함하며, 필터링 및 검색 기능으로 특정 이벤트를 쉽게 찾을 수 있습니다. 또한, 중요 이벤트에 대한 이벤트 설정을 통해 빠르게 대응할 수 있습니다. 이 메뉴는 클라우드 인프라의 상태를 확인하여 시스템 안정성을 유지하는 데 중요한 역할을 합니다.
+**화면 경로**　Mold → 이벤트
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. 이벤트 목록을 확인하는 화면입니다.
+발생 시각과 계정, VM의 고유 ID를 확보합니다. 이벤트의 생성 시각은 브라우저와 서버의 시간대 차이를 고려해 비교합니다.
 
-    ![events 목록 조회](../../assets/images/admin-guide/mold/events/events-list.png){ .imgCenter .imgBorder }
+![Mold → 이벤트 화면](../../assets/images/gui-europa/m34.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 이벤트 아카이브
+## 화면에서 확인하는 순서
 
-1. 선택한 이벤트을 보관하는 기능입니다.
+기간과 이벤트 유형으로 범위를 좁히고 대상 자원의 상세 이벤트 탭과 대조합니다. 접수, 실행과 완료를 구분하고 가장 먼저 실패한 작업을 찾습니다.
 
-    ![이벤트 아카이브 버튼](../../assets/images/admin-guide/mold/events/archive-events-btn.png){ .imgCenter .imgBorder }
+## 반복되는 작업 찾기
 
-    * **이벤트 아카이브** 버튼을 클릭하여 이벤트 아카이브 화면을 호출합니다.
+고급 검색을 열고 시간과 계정 등의 조건을 줄여가며 범위를 정합니다. 여러 번 실행한 요청은 각 작업의 접수 시각과 대상 자원을 함께 비교합니다.
 
-    ![이벤트 아카이브 화면](../../assets/images/admin-guide/mold/events/archive-events.png){ .imgCenter .imgBorder }
+![이벤트 검색 조건 선택](../../assets/images/gui-europa/m34search.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    * **확인** 버튼을 클릭하여 이벤트을 보관합니다.
+## 결과 확인
 
-## 아카이브 다운로드
+작업이 끝났으면 VM, 볼륨 또는 네트워크 목록에서 실제 상태를 확인합니다. 실패한 경우에는 남은 자원이 있는지 확인하고 동일 요청의 중복 생성을 피합니다.
 
-1. 선택한 이벤트을 다운로드하는 기능입니다.
+## 이어서 보기
 
-    ![아카이브 다운로드 버튼](../../assets/images/admin-guide/mold/events/archive-download-btn.png){ .imgCenter .imgBorder }
-
-    * **아카이브 다운로드** 버튼을 클릭하여 아카이브 다운로드 화면을 호출합니다.
-
-    ![아카이브 다운로드 화면](../../assets/images/admin-guide/mold/events/archive-download.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 이벤트을 cvs로 다운로드합니다.
-
-### 이벤트 삭제
-
-1. 이벤트를 삭제하는 기능입니다.
-
-    ![이벤트 삭제 버튼](../../assets/images/admin-guide/mold/events/events-delete-btn.png){ .imgCenter .imgBorder }
-
-    * **이벤트 삭제** 버튼을 클릭하여 이벤트 삭제 화면을 호출합니다.
-
-    ![이벤트 삭제 화면](../../assets/images/admin-guide/mold/events/events-delete.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 이벤트을 삭제합니다.
-
-
-## 상세 탭
-
-1. 이벤트에 대한 상세정보를 조회하는 화면입니다. 해당 이벤트의 사용자 이름, 아이디, 설명, 리소스 유형, 리소스 ID, 상태, 레벨, 유형, 계정, 도메인, 생성일 등의 정보를 확인할 수 있습니다.
-
-    ![events 상세 탭](../../assets/images/admin-guide/mold/events/events-detail-tab.png){ .imgCenter .imgBorder }
+[경보](mold-admin-guide-infrastructure-alerts.md) · [로그 탐색](../../administration/wall/explore.md)

@@ -1,56 +1,38 @@
+# Mold · 백업 { .gui-guide }
 
-# 백업
+업무 파일을 복구하거나 VM 전체를 되돌릴 때는 먼저 Over가 보관한 복구 시점을 선택합니다. 백업이 등록된 Zone과 해당 제공자에 접근할 권한이 필요합니다.
 
-## 개요
-사용자가 3rd party 백업 솔루션을 통해 Guest Instance(가상머신)를 백업하고 복구할 수 있는 기능을 제공합니다.
+**화면 경로**　Mold → 스토리지 → 백업
 
-VMware with Veeam Backup, KVM with DELL EMC Networker, KVM with NAS, KVM with Commvault 백업 솔루션을 지원합니다.
+!!! note "백업 제공자 필요"
+    backup.framework.enabled와 Zone별 백업 제공자, 사용자 권한을 확인합니다. 연동한 제공자에 따라 등록과 복구 방식이 달라집니다.
 
-## 백업 목록 조회
-1. 모든 백업의 목록을 확인하는 화면입니다. 생성된 백업 목록을 확인하거나 정보를 확인할 수 있습니다..
-    ![백업 목록 조회](../../assets/images/admin-guide/mold/storage/backup/backup-dashboard.png){ .imgCenter .imgBorder }
+## 대상과 작업 범위 확인
 
-## 백업 생성
-1. 백업 생성은 해당 가상머신의 상세 페이지에서 **백업 시작** 버튼을 클릭합니다.
-    ![백업 시작 버튼](../../assets/images/admin-guide/mold/storage/backup/backup-create-01.png){ .imgCenter .imgBorder }
-2. 백업 시작 버튼을 클릭한 화면입니다.
-    ![백업 시작](../../assets/images/admin-guide/mold/storage/backup/backup-create-02.png){ .imgCenter .imgBorder }
-3. 생성된 백업은 스토리지의 백업 목록에서 확인하실 수 있습니다.
+VM에 연결된 백업 오퍼링과 최근 성공한 시각, 보존 기간을 확인합니다. 증분 백업을 사용할 때는 기준 백업과 이어지는 복구 지점이 유효해야 합니다.
 
-## 백업 삭제
-1. 백업 상세 오른쪽 상단의 백업 삭제 버튼을 클릭합니다.
-    ![백업 삭제 버튼](../../assets/images/admin-guide/mold/storage/backup/backup-delete-01.png){ .imgCenter .imgBorder }
-2. 백업 삭제 버튼을 클릭한 화면입니다.
-    ![백업 삭제](../../assets/images/admin-guide/mold/storage/backup/backup-delete-02.png){ .imgCenter .imgBorder }
+![백업 목록](../../assets/images/gui-europa/plus-25.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-!!! warning
-    - 강제: 체크 시 백업 체인을 삭제하지만, 가상머신의 백업 오퍼링은 유지합니다.
+## 화면에서 확인하는 순서
 
-## 가상머신 백업 복원
-1. 백업 상세 오른쪽 상단의 가상머신 백업 복원 버튼을 클릭합니다.
-    ![가상머신 백업 복원 버튼](../../assets/images/admin-guide/mold/storage/backup/backup-restore-01.png){ .imgCenter .imgBorder }
-2. 가상머신 백업 복원 버튼을 클릭한 화면입니다.
-    ![가상머신 백업 복원](../../assets/images/admin-guide/mold/storage/backup/backup-restore-02.png){ .imgCenter .imgBorder }
+새 백업은 대상 VM에서 오퍼링을 지정하고 즉시 실행할지 예약할지 결정합니다. 복원 시에는 원본을 교체하는지 별도 VM으로 만드는지, 어떤 디스크와 네트워크를 사용할지 검토합니다.
 
-    !!! info
-        가상머신 백업 복원할 경우, 가상머신의 상태가 **정지 중** 이어야 실행됩니다.
+## 메뉴가 보이지 않거나 복구 지점이 없을 때
 
-## 백업 볼륨 복원 및 연결
-1. 백업 상세 오른쪽 상단의 백업 볼륨 복원 및 연결버튼을 클릭합니다.
-    ![백업 볼륨 복원 및 연결 버튼](../../assets/images/admin-guide/mold/storage/backup/backup-restore-attach-01.png){ .imgCenter .imgBorder }
-2. 백업 볼륨 복원 및 연결 버튼을 클릭한 화면입니다.
-    ![백업 볼륨 복원 및 연결](../../assets/images/admin-guide/mold/storage/backup/backup-restore-attach-02.png){ .imgCenter .imgBorder }
-    - **볼륨:** 복원할 볼륨을 선택합니다.
-    - **VM:** 복원된 볼륨을 연결할 가상머신을 선택합니다.
+먼저 **구성 → 글로벌 설정**에서 `backup.framework.enabled`와 적용 시점을 확인합니다. 서비스 활성화 후에도 실제 제공자가 연결되어 있어야 복구 지점을 만들 수 있습니다.
 
-    !!! info
-        글로벌 설정의 backup.enable.attach.detach.of.volumes 항목이 활성화 되어있어야 해당 기능 사용이 가능하며, 복원된 볼륨은 해당 가상머신의 데이터 디스크로 연결됩니다.
+![백업 및 복구 프레임워크의 적용 시점](../../assets/images/gui-europa/cfg-backup.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 가상머신에 백업 오퍼링 제거
-1. 백업 상세 오른쪽 상단의 가상머신에 백업 오퍼링 제거 버튼을 클릭합니다.
-    ![가상머신에 백업 오퍼링 제거 버튼](../../assets/images/admin-guide/mold/storage/backup/backup-offering-remove-01.png){ .imgCenter .imgBorder }
-2. 가상머신에 백업 오퍼링 제거 버튼을 클릭한 화면입니다.
-    ![가상머신에 백업 오퍼링 제거](../../assets/images/admin-guide/mold/storage/backup/backup-offering-remove-02.png){ .imgCenter .imgBorder }
+백업 화면에서는 이름, 상태, 크기, 가상 크기, VM 이름과 오퍼링을 함께 확인합니다. 복원은 보존 기간이 남은 정상 복구본을 대상으로 진행합니다. 증분 복원에 필요한 선행 복구 지점을 개별 삭제하지 않습니다.
 
-    !!! danger
-        가상머신에 백업 오퍼링을 제거할 경우 해당 가상머신에서 생성된 백업은 모두 삭제됩니다.
+## 결과 확인
+
+작업 내역과 실제 복구된 VM을 대조합니다. 격리된 네트워크에서 부팅, 파일과 업무 서비스를 검증한 뒤에만 기존 서비스와 전환합니다.
+
+## 동영상으로 따라 하기
+
+- [가상머신 백업과 복원](../../video-guide/protection.md?v=bk-01)
+
+## 이어서 보기
+
+[백업 스케줄](../../gui-guide/europa-schedule.md) · [백업 오퍼링](mold-admin-guide-offerings-backup-offerings.md) · [백업 저장소](mold-admin-guide-configration-backup-repository.md) · [DR 사이트](mold-admin-guide-infrastructure-dr-cluster.md)

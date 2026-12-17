@@ -1,43 +1,29 @@
+# Mold · 사이트간 사설네트워크(VPN) { .gui-guide }
 
-# 사이트간 사설네트워크(VPN)
+본사와 지사 사이에 암호화된 전용 경로가 필요하면 먼저 Mold 쪽 사이트 간 VPN 게이트웨이를 준비합니다.
 
-## 개요
-Site-to-site VPN은 고객의 데이터 센터와 ABLESTACK 클라우드 인프라 간에 안전한 연결을 만들어 줍니다. 이를 통해 데이터 센터의 장치에서 VPN을 이용해 ABLESTACK 클라우드의 가상 라우터와 연결하고 그 안의 가상머신에 접근할 수 있습니다. 또한 두 개의 VPC나 고가용성 영역 간에 안전한 연결을 설정할 수 있어 개별 VM에 직접 연결할 필요가 없습니다. 원격 VPN과의 차이점은 Site-to-site VPN이 전체 네트워크를 연결한다는 점이며, 각 호스트는 VPN 클라이언트 없이 VPN 게이트웨이를 통해 데이터를 주고받습니다.
+**화면 경로**　Mold → 네트워크 → 사이트간 사설네트워크(VPN)
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. Site-to-site VPN 목록을 확인하는 화면입니다.
-    생성된 Site-to-site VPN 목록을 확인하거나 VPN 게이트웨이 추가 버튼을 클릭하여 Site-to-site VPN을 생성할 수 있습니다.
-    ![sts vpn 목록 조회](../../assets/images/admin-guide/mold/network/sitetosite-vpn/stsvpn-list.png){ .imgCenter .imgBorder }
+대상 VPC의 오퍼링에서 VPN 서비스를 지원하는지 확인합니다. 양쪽 내부 대역이 겹치지 않아야 라우팅 대상을 구분할 수 있습니다.
+
+![Mold → 네트워크 → 사이트간 사설네트워크(VPN) 화면](../../assets/images/gui-europa/m20.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## VPN 게이트웨이 추가
 
-1. VPN 게이트웨이 추가 버튼 클릭 하여 VPN 게이트웨이 추가 화면을 호출합니다.
+VPN 게이트웨이 추가에서 대상 VPC를 선택합니다. 생성된 게이트웨이 주소를 기록하고 상대 장비 담당자에게 승인된 경로로 전달합니다.
 
-    ![sts vpn 추가 버튼](../../assets/images/admin-guide/mold/network/sitetosite-vpn/stsvpn-add-btn.png){ .imgCenter .imgBorder }
+![VPN 게이트웨이 추가 입력 화면](../../assets/images/gui-europa/m20f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    * **VPN 게이트웨이 추가** 버튼을 클릭하여 VPN 게이트웨이 추가 화면을 호출합니다.
+## 결과 확인
 
-2. VPN 게이트웨이 추가를 위한 항목을 입력합니다.
-    ![vpn 추가](../../assets/images/admin-guide/mold/network/sitetosite-vpn/stsvpn-add.png){ .imgCenter .imgBorder }
+VPN 고객 게이트웨이에 원격 장비를 등록하고 사이트 간 VPN 연결에서 두 게이트웨이를 연결합니다. 터널 상태와 업무 통신을 함께 확인합니다.
 
-    * **VPC:** VPC를 선택합니다.
-    * **확인** 버튼을 클릭하여 VPN 게이트웨이를 생성합니다.
+## 동영상으로 따라 하기
 
-## VPN 게이트웨이 삭제
+- [VPN 연결과 게이트웨이 관리](../../video-guide/network.md?v=nw-05)
 
-1. VPN 게이트웨이를 삭제할 수 있습니다.
+## 이어서 보기
 
-    ![vpn 게이트웨이 삭제 버튼](../../assets/images/admin-guide/mold/network/sitetosite-vpn/stsvpn-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **VPN 게이트웨이 삭제** 버튼을 클릭하여 VPN 게이트웨이 삭제 화면을 호출합니다.
-
-    ![vpn 게이트웨이 삭제 화면](../../assets/images/admin-guide/mold/network/sitetosite-vpn/stsvpn-remove.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 VPN 게이트웨이를 삭제합니다.
-
-## 상세 탭
-
-1. VPN 게이트웨이에 대한 상세정보를 조회하는 화면입니다. 해당 VPN의 Public IP 주소, 계정, 도메인 등의 정보를 확인할 수 있습니다.
-
-    ![vpn 상세 탭](../../assets/images/admin-guide/mold/network/sitetosite-vpn/stsvpn-detail-tab.png){ .imgCenter .imgBorder }
+[VPN 고객 게이트웨이](mold-admin-guide-network-vpn-customer-gateway.md) · [사이트 간 VPN 연결](europa-vpn-link.md)

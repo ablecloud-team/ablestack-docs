@@ -1,38 +1,36 @@
+# Mold · 백업 저장소 { .gui-guide }
 
-# 백업 저장소
+백업을 보관할 저장소를 준비할 때는 복구 작업을 수행할 호스트에서도 같은 데이터를 읽을 수 있어야 합니다.
 
-## 개요
-Mold의 백업 저장소(NAS)를 추가하여, 이를 통해 공유 스토리지를 KVM 호스트에 임시로 마운트하여 인스턴스 백업 /복원 디스크 작업을 수행합니다.
+**화면 경로**　Mold → 인프라스트럭쳐 → 백업 저장소
 
-!!! note
-    * 백업 활성화 필수: 백업 프레임워크를 활성화해야 백업 저장소 메뉴가 활성화됩니다. (글로벌 설정에서 backup.framework.enabled 옵션 활성화)
+!!! note "백업 제공자 필요"
+    backup.framework.enabled와 Zone별 백업 제공자, 사용자 권한을 확인합니다. 연동한 제공자에 따라 등록과 복구 방식이 달라집니다.
 
-## 목록 조회
-백업 저장소 화면에서는 백업 저장소 목록을 확인하고 관리할 수 있습니다.
+## 대상과 작업 범위 확인
 
-![백업 저장소](../../assets/images/admin-guide/mold/configration/backup/mold-admin-guide-configration-backup-1-1.png){ .imgCenter .imgBorder }
+제공자별 저장소 등록 지원 여부와 대상 Zone을 확인합니다. 네트워크 경로, 접근 권한, 여유 용량과 복구에 필요한 읽기 권한을 준비합니다.
+
+![백업 저장소 목록](../../assets/images/gui-europa/plus-75.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## 백업 저장소 추가
-백업 저장소 추가 버튼을 클릭하여 새로운 백업 저장소를 추가할 수 있습니다.
 
-![백업 저장소 추가](../../assets/images/admin-guide/mold/configration/backup/mold-admin-guide-configration-backup-1-2.png){ .imgCenter .imgBorder }
+백업 저장소에서 사용할 제공자와 경로를 입력합니다. 외부 백업 시스템이 정책과 저장소를 관리하는 경우 해당 시스템의 등록 결과를 연결합니다.
 
-1. 백업 저장소 추가 화면에서 다음 항목을 입력합니다.
-    * **이름**: 이름을 입력합니다.
-    * **주소**: 백업 저장소의 IP와 경로를 입력합니다.
-    * **유형**: 유형을 선택합니다.
-    * **마운트 옵션**: 마운트 옵션을 입력합니다.
-    * **Zone**: Zone을 선택합니다.
+![백업 저장소 추가 입력 화면](../../assets/images/gui-europa/extra-75.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-2. 모든 항목을 입력한 후 확인 버튼을 클릭하여 설정을 완료합니다.
+## 저장소 입력 항목
 
-## 백업 저장소 상세 화면
-추가된 백업 저장소의 상세 정보를 확인하고 관리할 수 있습니다.
+저장소 이름에는 대상 업무와 보호 범위를 표시합니다. **주소**에는 관리 서버 한 대의 로컬 경로가 아니라 해당 제공자가 접근할 수 있는 저장소 주소를 입력합니다. 유형에 맞는 마운트 옵션과 Zone을 지정합니다. 크로스 존 인스턴스 생성을 허용하기 전에는 대상 영역에서 저장소를 읽을 수 있는지 확인합니다.
 
-![백업 저장소 상세 탭](../../assets/images/admin-guide/mold/configration/backup/mold-admin-guide-configration-backup-1-3.png){ .imgCenter .imgBorder }
+## 결과 확인
 
-## 백업 저장소 제거 
-백업 저장소 제거 버튼을 클릭하여 추가된 백업 저장소를 제거할 수 있습니다.
+작은 시험 VM의 백업과 복구로 읽기·쓰기를 검증합니다. 저장소에 보관된 복구본이 있으면 보존 기간과 이전 여부를 확인한 뒤 연결을 해제합니다.
 
-![백업 저장소 제거](../../assets/images/admin-guide/mold/configration/backup/mold-admin-guide-configration-backup-1-4.png){ .imgCenter .imgBorder }
-![백업 저장소 제거](../../assets/images/admin-guide/mold/configration/backup/mold-admin-guide-configration-backup-1-5.png){ .imgCenter .imgBorder }
+## 동영상으로 따라 하기
+
+- [백업 복사 이력과 보존 정책](../../video-guide/protection.md?v=bk-02)
+
+## 이어서 보기
+
+[백업](mold-admin-guide-storage-backup.md) · [백업 오퍼링](mold-admin-guide-offerings-backup-offerings.md)

@@ -1,51 +1,35 @@
+# Mold · SSH 키 쌍 { .gui-guide }
 
-# SSH 키 쌍
+Linux VM을 배포할 때 운영자별 공개 키를 등록하면 공용 비밀번호를 여러 사람이 공유하지 않고 접속할 수 있습니다.
 
-## 개요
-SSH 키 쌍은 Mold 환경에서 가상 머신(VM)에 안전하게 접근할 수 있도록 지원하는 기능입니다. 사용자는 공개 키를 Mold에 등록하고, 해당 키를 사용하여 VM에 비밀번호 없이 SSH 접속할 수 있습니다. 이를 통해 보안성을 높이고, 관리의 편의성을 제공합니다.
+**화면 경로**　Mold → 컴퓨트 → SSH 키 쌍
 
-## SSH 키 쌍 조회
-SSH 키 쌍 목록을 확인하는 화면입니다. 생성된 SSH 키 쌍 목록을 확인하거나 이름, 지문, 계정, 도메인 등의 정보를 조회할 수 있습니다.
-![SSH 키 쌍 목록 조회](../../assets/images/admin-guide/mold/compute/sshkeypairs/mold-admin-guide-compute-sshkeypairs-1.png){ .imgCenter .imgBorder }
+## 대상과 작업 범위 확인
 
-## SSH 키 쌍 등록
-새로운 SSH 키 쌍를 생성할 수 있습니다.
-![SSH 키 쌍 등록](../../assets/images/admin-guide/mold/compute/sshkeypairs/mold-admin-guide-compute-sshkeypairs-2.png){ .imgCenter .imgBorder }
-![SSH 키 쌍 등록](../../assets/images/admin-guide/mold/compute/sshkeypairs/mold-admin-guide-compute-sshkeypairs-3.png){ .imgCenter .imgBorder }
+대상 계정을 선택하고 템플릿이 초기 부팅 때 공개 키를 적용할 수 있는지 확인합니다. 기존 키를 쓸 때는 공개 키 부분만 준비합니다.
 
-- **이름** : SSH 키 쌍의 이름을 입력합니다.
-- **공개 키** : 공개 키를 입력합니다.
-    - 새로운 공개 키를 생성하려면 해당란을 입력하지 않습니다. 사전 생성된 공개 키가 있다면 입력합니다.
-- **도메인 아이디** 를 입력합니다.
+![Mold → 컴퓨트 → SSH 키 쌍 화면](../../assets/images/gui-europa/m06.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-공개 키를 새로 생성할 경우 공개 키를 클립보드에 복사하거나 다운로드할 수 있습니다.
-![SSH 키 쌍 등록](../../assets/images/admin-guide/mold/compute/sshkeypairs/mold-admin-guide-compute-sshkeypairs-3-1.png){ .imgCenter .imgBorder }
+## SSH 키 쌍 생성
 
-!!! warning "공개 키를 입력하지 않을 경우 시 주의사항"
-    공개 키가 설정되어 있지 않으면 ABLESTACK에서 새 SSH 키 쌍을 생성합니다. 이 경우 개인 키를 복사하여 저장하십시오. ABLESTACK은 그것을 유지하지 않습니다.
+SSH 공개 키 등록에서 이름과 공개 키를 입력합니다. 새 키를 생성하는 경우에는 표시되는 개인 키를 승인된 보관소에 즉시 저장하고 다른 사람에게 공유하지 않습니다.
 
-사전 생성된 공개 키가 있을 경우 아래와 같이 입력합니다.
-![SSH 키 쌍 등록](../../assets/images/admin-guide/mold/compute/sshkeypairs/mold-admin-guide-compute-sshkeypairs-3-2.png){ .imgCenter .imgBorder }
+![SSH 키 쌍 생성 입력 화면](../../assets/images/gui-europa/m06f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## SSH 키 쌍 삭제
-SSH 키 쌍 상세 화면 오른쪽 상단의 SSH 키 쌍 삭제 버튼을 클릭하여 SSH 키 쌍를 삭제할 수 있습니다.
-![SSH 키 쌍 삭제](../../assets/images/admin-guide/mold/compute/sshkeypairs/mold-admin-guide-compute-sshkeypairs-4.png){ .imgCenter .imgBorder }
-![SSH 키 쌍 삭제](../../assets/images/admin-guide/mold/compute/sshkeypairs/mold-admin-guide-compute-sshkeypairs-5.png){ .imgCenter .imgBorder }
+### 이미 발급한 공개 키가 있는 경우
 
-## SSH 키 쌍 상세 정보
-SSH 키 쌍에 대한 상세 정보를 확인하는 화면입니다. 좌측 화면의 "가상머신 보기" 버튼을 통해 해당 SSH 키 쌍을 사용중인 가상머신들을 확인할 수 있으며 우측 화면에서는 이름, UUID, 지문, 계정, 도메인등 상세 정보를 확인할 수 있습니다.
-![SSH 키 쌍 상세 정보](../../assets/images/admin-guide/mold/compute/sshkeypairs/mold-admin-guide-compute-sshkeypairs-6.png){ .imgCenter .imgBorder }
+공개 키만 복사해 등록합니다. 개인 키 파일은 관리자 PC의 보호된 위치에 남겨 두고 이름과 지문을 대조합니다.
 
-## SSH 키 쌍 코멘트
-SSH 키 쌍에 대한 코멘트를 확인하는 화면입니다.
-![SSH 키 쌍 이벤트](../../assets/images/admin-guide/mold/compute/sshkeypairs/mold-admin-guide-compute-sshkeypairs-7.png){ .imgCenter .imgBorder }
+![이미 발급한 공개 키가 있는 경우](../../assets/images/gui-europa/m06fp.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
+## 결과 확인
 
-## 용어사전
+VM 생성의 네트워크·접속 단계에서 키를 선택합니다. 재설정 전에 콘솔 등 대체 접속 경로를 확보하고 새 세션에서 로그인한 뒤 이전 접근 권한을 정리합니다.
 
-* 공개키 (Public Key)
-    * 비대칭 키 암호화 방식에서 개인키와 함께 사용되며, 공개키로 암호화한 데이터는 개인키로만 복호화할 수 있습니다.
+## 동영상으로 따라 하기
 
-* 개인키 (Private Key)
-    * SSH 접속 시 이 개인키를 사용하여 서버에 인증합니다.
-    * 개인키가 유출되면 누구나 VM에 접근할 수 있으므로 반드시 안전한 장소에 보관해야 합니다.
+- [사용자 인증 설정과 SSH 키 쌍](../../video-guide/access.md?v=ac-02)
+
+## 이어서 보기
+
+[가상머신 생성 6단계](../../gui-guide/europa-create.md) · [계정](mold-admin-guide-accounts.md)

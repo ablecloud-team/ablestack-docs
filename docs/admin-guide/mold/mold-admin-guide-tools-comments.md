@@ -1,19 +1,25 @@
+# Mold · 코멘트 { .gui-guide }
 
-# 코멘트
+교대 근무자가 앞선 작업의 판단 근거를 확인할 수 있도록 자원별 코멘트를 남깁니다.
 
-## 개요
-코멘트 기능은 가상 머신과 관련된 코멘트를 관리할 수 있는 도구입니다. 관리자와 사용자 간의 커뮤니케이션 기록이나 특정 가상 머신에 대한 메모를 관리하는 데 유용합니다.
+**화면 경로**　Mold → 도구 → 코멘트
 
-![코멘트 개요](../../assets/images/admin-guide/mold/tools/comments/mold-admin-guide-tools-comments-1-1.png){ .imgCenter .imgBorder }
+## 대상과 작업 범위 확인
 
-## 코멘트 메뉴 화면 구성
-생성된 VM에 대해 등록된 코멘트의 전체 목록을 확인할 수 있는 화면입니다.
-엔티티, 엔티티 유형, 코멘트 내용, 생성일, 사용자 이름 등의 정보를 확인할 수 있습니다.
+먼저 해당 VM이나 호스트의 상세 화면에서 이름과 고유 ID를 확인합니다. 이벤트에 이미 남는 정보와 운영자가 보충해야 할 내용을 구분합니다.
 
-!!! info "INFO"
-    코멘트 목록 상단에 위치한 필터링 기준에서 '내가 만든 것' 또는 '모든 코멘트'를 선택할 수 있습니다.
+![Mold → 도구 → 코멘트 화면](../../assets/images/gui-europa/m69.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 코멘트 상세 탭
-코멘트를 선택하면 해당 코멘트가 작성된 가상머신의 코멘트 탭으로 이동되어 코멘트를 확인할 수 있습니다.
+## 화면에서 확인하는 순서
 
-![코멘트 상세 탭](../../assets/images/admin-guide/mold/tools/comments/mold-admin-guide-tools-comments-1-2.png){ .imgCenter .imgBorder }
+코멘트 탭에서 요청 번호, 변경 이유와 확인할 다음 작업을 기록합니다. 접속 정보나 개인 연락처를 넣지 않습니다.
+
+## VM 작업을 인계할 때
+
+해당 VM의 코멘트 탭에서 작업이 끝난 시각, 변경한 항목과 다음 확인 시각을 남깁니다. 예를 들어 데이터 디스크를 분리했다면 보존 여부와 회수 담당자를 남겨 이후 작업자가 원본을 삭제하지 않도록 합니다.
+
+![VM별 코멘트 입력과 조회](../../assets/images/gui-europa/tab12.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
+
+## 결과 확인
+
+도구의 코멘트 목록에서 대상 자원과 작성 시각을 대조합니다. 실제 변경 성공 여부는 이벤트와 현재 상태에서 확인합니다.

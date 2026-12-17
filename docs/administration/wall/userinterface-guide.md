@@ -1,54 +1,40 @@
+# Wall · 종합 대시보드와 화면 안내 { .gui-guide }
 
-# 사용자 인터페이스
+여러 VM이 동시에 느려졌다는 신고가 들어오면 먼저 Wall에서 관리 화면과 수집 상태를 확인합니다. 관측 데이터가 갱신되지 않으면 마지막 정상값만 보일 수 있습니다.
 
-## UI 로그인
-Wall은 관리자와 최종 사용자가 모두 사용할 수 있는 웹 기반 UI를 제공합니다. 관리자는 Wall에 로그인하여 ABLESTACK 모니터링에 필요한 다양한 대시보드를 확인할 수 있으며 장애 이메일 알림서비스를 통해 ABLESTACK 장애상황을 조기에 대처할 수 있습니다. 최종 사용자는 Mold UI를 통해 자신이 소유한 가상머신의 모니터링 정보를 확인할 수 있습니다.
+**화면 경로**　Wall → 대시보드 목록 → 01. 종합 대시보드
 
-관리자 접속하는 URL은 다음과 같습니다.
+## 조회 범위 선택
 
- `http://ccvm-mngt-ip:3000/login`
+로그인 후 종합 대시보드에서 현재 시간과 조회 범위를 맞춥니다. Home, 대시보드 목록, 넷다이브의 위치를 확인합니다.
 
-![wall-login-webui](../../assets/images/wall-login-webui.png)
+![Wall → 대시보드 목록 → 01. 종합 대시보드 화면](../../assets/images/gui-europa/w00.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-이메일 또는 사용자 이름 : 계정의 사용자의 이메일 또는 사용자 이름입니다. 최초 기본 사용자 이름은 admin입니다.
-암호 : 사용자에 대한 암호. 최초 기본 사용자에 대한 암호는 admin입니다.
+## 지표와 대상 비교
 
-최초 로그인 성공화면 입니다.
-![wall-passwd-reset](../../assets/images/wall-passwd-reset.png)
+Mold·Cube·Glue 상태와 호스트·VM 수를 평소 기준과 대조합니다. 경고 수가 늘어난 구간을 찾고 해당 자원과 시작 시각을 기록합니다.
 
-!!! info
-    초기 로그인 후 admin 계정에 대한 비밀번호 변경을 해야 합니다.
+undefined
+## 어떤 대시보드를 열어야 할까요?
 
+| 관측한 증상 | 대시보드 이동 순서 |
+| --- | --- |
+| 호스트 한 대가 느림 | 02 종합 → 03 상세 → 04 장치 정보 |
+| 센터 서비스 응답 지연 | 05 스토리지센터 → 06 클라우드센터 |
+| 사용자 VM 지연 | 07 종합 → 08 상세 → 09·10 자원 추이 |
+| 간헐적인 장애 | 11 종합 로그 → 12 핵심 운영 → 21·22 경고 |
+| 정기 보고 | 31 클러스터 → 32 사용자 VM |
 
-## 관리자 계정 Wall UI 개요
-관리자 계정으로 로그인하면 메인 페이지인 "1. 종합 대시보드" 화면이 나타납니다.
-![wall-admin-page-info](../../assets/images/wall-admin-page-info.png)
+### 대시보드 목록 열기
 
-ABLESTACK Wall 메뉴에 대한 간략한 설명은 다음과 같습니다.
+목록에서 번호와 제목을 확인하고 원하는 업무로 이동합니다. 상세 화면에 들어간 다음에도 같은 기간이 선택됐는지 확인합니다.
 
-* 대시보드 검색 : 최근 본 대시보드, Wall 대시보드, 알람 대시보드를 볼 수 있습니다.
-* 홈 : Wall의 기본 시작 페이지로, 대시보드 목록과 즐겨찾기한 대시보드를 확인할 수 있습니다.
-* 북마크 : 자주 사용하는 대시보드 또는 페이지를 북마크하여 빠르게 접근할 수 있습니다.
-* 즐겨찾기 : 특정 대시보드를 즐겨찾기로 설정하여 빠르게 접근할 수 있는 기능입니다.
-* 탐색 : 데이터 소스를 쿼리로 조회할 수 있습니다.
-* 경고 : 경고 규칙 및 알림 채널을 설정할 수 있습니다.
-* 연결 : 다양한 데이터 소스, 플러그인, 애플리케이션과 Grafana를 연결할 수 있는 설정 메뉴입니다.
-* 더 많은 앱 : Wall의 확장 기능을 제공하는 다양한 앱 및 플러그인을 설치하고 관리할 수 있습니다.
-* 관리 : 사용자 관리, 권한 설정, 데이터 소스 및 플러그인 관리를 수행하고 조직 설정, 인증 설정 등의 고급 관리 기능을 포함하고 있습니다.
+![대시보드 목록 열기](../../assets/images/gui-europa/wall-list.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 관리자 계정 Mold UI에서 Wall UI 접속 방법
-admin 권한의 게정으로 Mold UI로 로그인 하고 ![wall-moldadmin-logon-button](../../assets/images/wall-moldadmin-logon-button.png) 버튼 클릭하면 아래 모달창이 나타납니다.
+## 결과 확인
 
-![wall-mold-logon-button-modal](../../assets/images/wall-mold-logon-button-modal.png)
+같은 시간 범위를 유지하면서 호스트 또는 사용자 VM의 상세 화면으로 이동합니다. 현재 상태를 변경할 때는 해당 제품의 관리 화면에서 실행합니다.
 
-"Monitoring Dashboard" 버튼을 클릭하여 Wall UI 로그인 페이지로 접근 가능 합니다.
+## 이어서 보기
 
-## 최종 사용자 계정 Mold UI에서 Wall UI 접속 방법
-
-!!! info
-    최종 사용자는 별도의 로그인 필요 없이 접근 가능합니다.
-
-최종 사용자 권한의 게정으로 Mold UI로 로그인 하고 (컴퓨트 > 가상머신) 메뉴에서 가상머신을 선택합니다.
-선택 후 ![wall-enduser-monitoring-button](../../assets/images/wall-enduser-monitoring-button.png) 버튼을 클릭하면 해당 가상머신의 모니터링을 확인할 수 있는 Wall UI 대시보드 페이지로 접근 합니다.
-
-![wall-enduser-main-page](../../assets/images/wall-enduser-main-page.png)
+[호스트 종합·상세 현황](dashboard-search.md) · [사용자 VM 종합·상세 현황](dashboard.md) · [핵심 운영 모니터링](europa-pulse.md)

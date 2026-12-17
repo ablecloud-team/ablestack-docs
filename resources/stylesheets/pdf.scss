@@ -152,6 +152,21 @@ body {
   text-rendering: geometricPrecision;
 }
 
+.md-typeset img.gui-screen {
+  display: block;
+  width: 75%;
+  margin: 4mm auto;
+  max-height: 145mm;
+  object-fit: contain;
+  break-inside: avoid;
+  filter: none;
+}
+.md-typeset:has(h1.gui-guide) {
+  h2, h3 { break-after: avoid; }
+  tr, .admonition { break-inside: avoid; }
+  td, th { overflow-wrap: anywhere; }
+}
+
 /* Paged.js separates the heading from code on continuation pages. */
 .api-browser { display: none; }
 .md-typeset pre > code > .api-print-line {

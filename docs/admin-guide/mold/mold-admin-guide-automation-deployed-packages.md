@@ -1,30 +1,36 @@
+# Mold · 배포된 패키지 { .gui-guide }
 
-# 배포된 패키지
+자동화 작업으로 만든 자원의 수명 주기를 관리할 때는 요청 단위와 개별 자원의 상태를 대조합니다.
 
-## 개요
+**화면 경로**　Mold → 오토메이션 → 배포된 패키지
 
-오토메이션 컨트롤러가 구성요소에 대한 접근방법 및 서비스의 상태를 확인할 수 있는 기능을 제공합니다.
+!!! note "서비스 활성화 조건"
+    오토메이션을 사용하려면 cloud.automation.service.enabled와 역할 권한을 확인합니다. 활성 상태가 아니라면 컨트롤러 메뉴가 표시되지 않습니다.
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. 배포된 패키지 목록을 확인하는 화면입니다. 생성된 배포된 패키지 목록을 확인할 수 있습니다.
+배포한 컨트롤러와 작업 이름, 대상 계정 및 요청 시각을 확인합니다. 다른 작업에서 공동 사용하는 네트워크와 이미지도 구분합니다.
 
-    ![배포된 패키지 목록 조회](../../assets/images/admin-guide/mold/automation/deployed-packages-list.png){ .imgCenter .imgBorder }
+![배포된 패키지 목록](../../assets/images/gui-europa/plus-44.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 상세 탭
+## 화면에서 확인하는 순서
 
-1. 배포된 패키지에 대한 상세정보를 조회하는 화면입니다. 해당 배포된 패키지의 이름, 설명, 접근 정보, 상태, 생성일 등의 정보를 확인할 수 있습니다.
+배포된 패키지에서 해당 항목을 열고 구성 자원과 제공되는 식별자를 확인합니다. Mold의 실제 VM과 볼륨, 네트워크 목록을 함께 조회합니다.
 
-    ![배포된 패키지 상세 탭](../../assets/images/admin-guide/mold/automation/deployed-packages-detail-tab.png){ .imgCenter .imgBorder }
+## 결과를 대조할 때
 
-## 패키지 탭
+| 확인 대상 | 확인할 값 |
+| --- | --- |
+| 배포된 패키지 | 이름, 설명, 상태와 소유 계정 |
+| 컨트롤러 작업 | 작업 ID, 실행한 템플릿과 대상, 실패한 단계 |
+| 실제 자원 | 새 VM과 디스크의 고유 ID, 네트워크 연결 |
 
-1. 관리 대상 서비스에 대해 상태정보를 확인할 수 있습니다.
+패키지 목록이 비어 있으면 컨트롤러가 준비됐는지, 이 계정으로 실행해 등록된 패키지가 있는지 확인합니다. 작업이 실행 중이면 상태가 바뀌는지 먼저 확인합니다.
 
-    ![패키지 탭](../../assets/images/admin-guide/mold/automation/deployed-packages-tab.png){ .imgCenter .imgBorder }
+## 결과 확인
 
-## 가상머신 탭
+일부 작업만 실패했으면 이미 생성된 자원을 먼저 확인합니다. 회수할 때는 현재 요청이 소유한 자원만 선택하고 보존할 데이터와 외부 연동을 확인합니다.
 
-1. 관리 대상 가상머신에 대해 상태정보를 확인할 수 있습니다.
+## 이어서 보기
 
-    ![가상머신 탭](../../assets/images/admin-guide/mold/automation/deployed-packages-vm-tab.png){ .imgCenter .imgBorder }
+[오토메이션 컨트롤러](mold-admin-guide-automation-controller.md) · [작업과 일정 확인](../../administration/genie/views.md)

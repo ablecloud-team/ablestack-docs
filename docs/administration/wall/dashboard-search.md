@@ -1,13 +1,29 @@
+# Wall · 호스트 종합·상세 현황 { .gui-guide }
 
-# 대시보드 검색
-대시보드 검색 메뉴는 최근 본 대시보드, Alert 대시보드, Log 대시보드, General 대시보드에 대한 검색을 할 수 있는 기능을 제공합니다.
+전체 호스트의 평균값만으로는 특정 호스트에 집중된 부하를 놓칠 수 있습니다. 호스트 종합과 상세 대시보드를 차례로 사용합니다.
 
-![wall-dashboard-search-menu](../../assets/images/wall-dashboard-search-menu.png)
+**화면 경로**　Wall → 대시보드 목록 → 02. 호스트 종합 현황
 
-메뉴 구조는 전체 대시보드를 검색으로 찾을수 있는 "대시보드 검색"으로 구성되어 있습니다.
+## 조회 범위 선택
 
-![wall-dashboard-search-list](../../assets/images/wall-dashboard-search-list.png)
+대시보드 목록에서 02. 호스트 종합 현황을 선택하고 전체 대수와 실행·정지 수를 확인합니다. 평균 CPU와 메모리 사용률을 같은 구간의 호스트별 지표와 비교합니다.
 
-"이름으로 대시보드 검색" 입력 박스에 검색 하고자 하는 대시보드 명을 입력하여 검색할 수 있습니다.
+![Wall → 대시보드 목록 → 02. 호스트 종합 현황 화면](../../assets/images/gui-europa/w01.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-Sort 기능을 이용하여 대시보드 목록을 알파벳 순으로 오름차순, 내림차순 조회 가능합니다.
+## 지표와 대상 비교
+
+03. 호스트 상세 현황에서 이상이 나타난 호스트로 범위를 좁힙니다. CPU 코어 수, 메모리 합계와 사용률을 함께 살펴보고 가동 시간과 수집 상태를 확인합니다.
+
+### 호스트 한 대로 좁히기
+
+같은 구간에 다른 호스트도 부하가 높았는지 확인한 뒤 문제가 지속되는 호스트를 상세 화면에서 살펴봅니다.
+
+![호스트 한 대로 좁히기](../../assets/images/gui-europa/w02.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
+
+## 결과 확인
+
+특정 장비에서만 지연이 지속되면 04. 호스트 장치 정보 현황의 전원, 센서와 장비 정보를 확인한 후 Cube의 기록과 대조합니다.
+
+## 이어서 보기
+
+[호스트 장치 정보](europa-device.md) · [스토리지센터와 클라우드센터](europa-center.md) · [자원 사용량 추이 예측](europa-trend.md)

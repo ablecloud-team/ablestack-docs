@@ -1,29 +1,22 @@
+# Cube · 진단 보고서 { .gui-guide }
 
-# 진단 보고서
+여러 서비스의 기록을 한 번에 전달해야 할 때는 문제가 발생한 호스트에서 진단 보고서를 수집합니다.
 
-Cube 웹 콘솔에서 호스트의 시스템 구성 및 진단 정보를 수집하고 .xz 압축 형식으로 보고서를 로컬로 다운로드 할 수 있습니다.
+**화면 경로**　Cube → 진단 보고서
 
-![cube-diagnostic.png](../../assets/images/admin-guide/cube/diagnosticreport/cube-diagnostic.png)
+!!! warning "작업 전 확인"
+    보고서에는 시스템 구성과 네트워크 정보가 포함될 수 있습니다. 수집과 공유 범위를 먼저 확인합니다.
 
-## 진단 보고서 다운로드
+## 호스트에서 확인할 내용
 
-진단 정보를 다운로드하려면 :
+장애 시각, 대상 호스트와 파일 저장 공간을 확인합니다. 진단 파일에 주소와 운영 정보가 포함될 수 있어 보관 위치와 수신자를 정합니다.
 
-![cube-diagnostic-create.png](../../assets/images/admin-guide/cube/diagnosticreport/cube-diagnostic-create.png)
+![Cube → 진단 보고서 화면](../../assets/images/gui-europa/c11.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-1. 진단 보고서 메뉴를 클릭합니다.
-2. 보고 이름표를 입력합니다.
-3. 암호화된 암호를 선택적으로 입력합니다.
-4. 필요시 옵션을 입력합니다.
-5. **보고서 실행** 버튼을 클릭하여 보고서를 생성합니다.
+## 상태와 구성 점검
 
-# 보고서 내려받기
-![cube-diagnostic-download.png](../../assets/images/admin-guide/cube/diagnosticreport/cube-diagnostic-download.png)
+시스템 진단 보고서 목록을 열고 같은 시점의 보고서가 있는지 확인합니다. 새 보고서가 필요하면 생성 작업을 시작하고 완료될 때까지 기다립니다.
 
-1. 내려받기 버튼을 클릭하여 시스템 진단 보고서를 다운로드합니다.
+## 결과 확인
 
-
-# 보고서 삭제
-![cube-diagnostic-delete.png](../../assets/images/admin-guide/cube/diagnosticreport/cube-diagnostic-delete.png)
-
-1. 삭제 버튼을 클릭하여 보고서를 삭제합니다.
+생성 시각과 파일 크기를 확인해 승인된 위치에 내려받습니다. 외부로 전달하기 전에 민감한 정보와 접근 권한을 검토합니다.

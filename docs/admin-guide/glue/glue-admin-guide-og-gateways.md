@@ -1,33 +1,26 @@
+# Glue · 게이트웨이 { .gui-guide }
 
-# 게이트웨이
-## 개요
-RADOS Gateway(RGW)를 관리하고 모니터링하는 중심 기능을 제공합니다.
-S3 및 Swift API 호환 서비스를 제공하는 게이트웨이 노드의 상태와 구성을 확인할 수 있습니다.
-RGW는 클러스터의 객체 데이터를 외부 애플리케이션에 제공하는 인터페이스로 작동하며, 사용자와 애플리케이션은 이 경로를 통해 객체 데이터를 저장하거나 조회할 수 있습니다.
+버킷에 접근할 수 없으면 요청을 처리하는 게이트웨이와 저장소 상태를 분리해 점검합니다.
 
-게이트웨이의 상태, 서비스 포트, 바인딩된 인터페이스 정보 등을 확인할 수 있으며, 오류 발생 시 상태 변경이나 재시작 등의 조치가 가능합니다.
-또한 RGW 인스턴스 간의 부하 분산, 고가용성 설정 등도 이 메뉴를 통해 조율할 수 있습니다.
-특히 멀티 사이트 동기화(Multi-Site Sync)를 사용하는 경우, 각 사이트별 게이트웨이 연동 상태 및 복제 현황도 확인할 수 있습니다.
+**화면 경로**　Glue → 오브젝트 → 게이트웨이
 
-RGW가 HTTP RESTful API를 통해 요청을 받아 내부적으로 RADOS에 연산을 수행하며, 이를 통해 객체의 메타데이터 및 실제 데이터를 분산 저장합니다.
-이를 통해 대규모 객체 스토리지 서비스를 안정적으로 운영할 수 있도록 지원합니다.
+!!! note "오브젝트 게이트웨이 필요"
+    접속한 클러스터에 오브젝트 게이트웨이가 없으면 설정 안내가 나타납니다. 관리 → 서비스에서 게이트웨이를 준비한 다음 해당 메뉴를 다시 엽니다.
 
-## 게이트웨이 리스트(Gateway List)
-1. RGW의 인스턴스 목록을 표시하는 메뉴입니다. 해당 목록을 통해 현재 클러스터에 배포된 RGW 인스턴스들의 상태와 구성을 한눈에 확인할 수 있습니다.
-    ![게이트웨이 리스트](../../assets/images/admin-guide/glue/object-storage/gateway/glue-object-storage-gateway-list.png){ .imgCenter .imgBorder }
+## 클러스터와 대상 확인
 
-## 세부설명(Details)
-1. 세부 정보를 제공하는 영역입니다. 개별 게이트웨이 구성 및 상태를 보다 구체적으로 확인할 수 있습니다. 아이디 옆 화살표를 클릭합니다.
-    ![세부설명](../../assets/images/admin-guide/glue/object-storage/gateway/glue-object-storage-gateway-detail.png){ .imgCenter .imgBorder }
+접속 주소가 어떤 게이트웨이와 연결되는지 확인합니다. 게이트웨이가 없는 클러스터에서는 관리의 서비스에서 배치 여부를 먼저 확인합니다.
 
-## 성능 카운터(Performance Counters)
-1. 성능 지표에 따른 세부 성능 설정 값을 확인할 수 있습니다.
-    ![성능 카운터](../../assets/images/admin-guide/glue/object-storage/gateway/glue-object-storage-gateway-performance-counter.png){ .imgCenter .imgBorder }
+![Glue → 오브젝트 → 게이트웨이 화면](../../assets/images/gui-europa/g19.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 성능 세부정보(Performance Details)
-1. 각 게이트웨이의 실시간 성능 상태를 수치로 보여주는 지표 모음입니다. 요청 처리 속도, 지연 시간, 처리된 요청 수, 데이터 입출력 양 등이 있으며, 게이트웨이의 현재 부하 상태 및 처리 효율성을 분석할 수 있습니다.
-    ![성능 세부정보](../../assets/images/admin-guide/glue/object-storage/gateway/glue-object-storage-gateway-performance-detail.png){ .imgCenter .imgBorder }
+## 구성과 상태 점검
 
-## 통합 성능(Overall Performance)
-1. 모든 게이트웨이의 실시간 성능 상태를 수치로 보여주는 지표 모음입니다. 요청 처리 속도, 지연 시간, 처리된 요청 수, 데이터 입출력 양 등이 있으며, 게이트웨이의 현재 부하 상태 및 처리 효율성을 분석할 수 있습니다.
-    ![통합 성능](../../assets/images/admin-guide/glue/object-storage/gateway/glue-object-storage-gateway-performance-all.png){ .imgCenter .imgBorder }
+게이트웨이 목록에서 실행 호스트와 데몬 상태, 서비스 주소를 대조합니다. 여러 인스턴스를 사용하면 일부 경로에서만 오류가 발생하는지 비교합니다.
+
+## 결과 확인
+
+서비스가 회복된 뒤 사용자 인증과 버킷 목록, 시험 오브젝트 읽기를 순서대로 확인합니다.
+
+## 이어서 보기
+
+[서비스](glue-admin-guide-cluster-services.md) · [개요](glue-admin-guide-og-overview.md)

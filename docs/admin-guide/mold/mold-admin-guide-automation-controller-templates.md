@@ -1,61 +1,36 @@
+# Mold · 컨트롤러 템플릿 { .gui-guide }
 
-# 컨트롤러 템플릿
+Genie를 사용할 부서에 컨트롤러를 제공하려면 먼저 Mold에서 지원하는 컨트롤러 템플릿과 배포 조건을 확인합니다.
 
-## 개요
-ABLESTACK에서 제공하는 자동화 기능을 수행하는 컨트롤러 템플릿입니다. 자동화 기능을 사용하려면 해당 템플릿을 사용해야합니다.
+**화면 경로**　Mold → 오토메이션 → 컨트롤러 템플릿
 
-## 목록 조회
+!!! note "서비스 활성화 조건"
+    오토메이션을 사용하려면 cloud.automation.service.enabled와 역할 권한을 확인합니다. 활성 상태가 아니라면 컨트롤러 메뉴가 표시되지 않습니다.
 
-1. 컨트롤러 템플릿 목록을 확인하는 화면입니다.
-    생성된 컨트롤러 템플릿 목록을 확인하거나 컨트롤러 템플릿 버전 생성 버튼을 클릭하여 컨트롤러 템플릿을 생성할 수 있습니다.
-    ![controller template 목록 조회](../../assets/images/admin-guide/mold/automation/automation-list.png){ .imgCenter .imgBorder }
+## 대상과 작업 범위 확인
 
-## 컨트롤러 템플릿 추가
+자동화 서비스의 사용 여부와 템플릿 관리 권한을 확인합니다. 대상 Zone에서 준비된 이미지의 버전, CPU 아키텍처와 최소 자원 조건을 점검합니다.
 
-1. 컨트롤러 템플릿 추가 버튼 클릭 하여 컨트롤러 템플릿 추가 팝업을 호출합니다.
+![컨트롤러 템플릿 목록](../../assets/images/gui-europa/plus-42.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    ![컨트롤러 템플릿 추가 버튼](../../assets/images/admin-guide/mold/automation/automation-add-btn.png){ .imgCenter .imgBorder }
+## 컨트롤러 템플릿 버전 생성
 
-2. 컨트롤러 템플릿 추가를 위한 항목을 입력합니다.
+컨트롤러 템플릿 화면에서 지원 버전과 이미지를 연결합니다. 이미 배포된 컨트롤러가 참조하는 버전은 유지하고 새 버전을 구분할 수 있는 이름을 사용합니다.
 
-    ![컨트롤러 템플릿 추가 화면](../../assets/images/admin-guide/mold/automation/automation-add.png){ .imgCenter .imgBorder }
+![컨트롤러 템플릿 버전 생성 입력 화면](../../assets/images/gui-europa/automation-image.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    * **이름:** 이름을 입력합니다.
-    * **설명:** 설명을 입력합니다.
-    * **컨트롤러 템플릿 버전:** 컨트롤러 템플릿 버전을 입력합니다.
-    * **업로드 유형:** 업로드 유형을 선택합니다.
-    * **템플릿:** 템플릿을 선택합니다.
-    * **확인** 버튼을 클릭하여 컨트롤러 템플릿을 추가합니다.
+## 이미지 등록 방법 선택
 
-## 컨트롤러 템플릿 버전 삭제
+**템플릿**은 Mold에 이미 등록되어 해당 Zone에서 사용할 수 있는 컨트롤러용 이미지를 연결합니다. **URL**은 새 이미지를 내려받아 등록할 때 사용합니다. 일반 Linux 템플릿을 컨트롤러용 이미지로 임의 지정하지 않습니다.
 
-1. 해당 컨트롤러 템플릿을 삭제합니다.
+![URL을 선택한 경우 표시되는 Zone과 하이퍼바이저·형식·OS 유형](../../assets/images/gui-europa/automation-url.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    ![컨트롤러 템플릿 버전 삭제 버튼](../../assets/images/admin-guide/mold/automation/automation-status-delete-btn.png){ .imgCenter .imgBorder }
+지원 버전을 등록하고 템플릿 상태를 확인합니다. 이미지가 준비되지 않았으면 다운로드 위치와 접근 권한, 선택한 형식과 Zone을 확인한 뒤 배포 단계로 이동합니다.
 
-    * **컨트롤러 템플릿 버전 삭제** 버튼을 클릭하여 컨트롤러 템플릿 버전 삭제 화면을 호출합니다.
+## 결과 확인
 
-    ![컨트롤러 템플릿 버전 삭제 화면](../../assets/images/admin-guide/mold/automation/automation-status-delete.png){ .imgCenter .imgBorder }
+컨트롤러 배포의 버전 선택 목록과 대상 Zone의 준비 상태를 확인합니다. 템플릿이 없으면 이미지 등록과 접근 권한부터 검토합니다.
 
-    * **확인** 버튼을 클릭하여 컨트롤러 템플릿을 삭제화합니다.
+## 이어서 보기
 
-
-## 상세 탭
-
-1. 컨트롤러 템플릿에 대한 상세정보를 조회하는 화면입니다. 해당 컨트롤러 템플릿의 이름, 설명, 버전, 템플릿 상태, 템플릿, 생성일 등의 정보를 확인할 수 있습니다.
-
-    ![컨트롤러 템플릿 상세 탭](../../assets/images/admin-guide/mold/automation/automation-detail-tab.png){ .imgCenter .imgBorder }
-
-## 컨트롤러 템플릿 버전 관리
-
-1. 해당 컨트롤러 템플릿을 활성화 또는 비활성화시킵니다.
-
-    ![컨트롤러 템플릿 버전 관리 버튼](../../assets/images/admin-guide/mold/automation/automation-status-change-btn.png){ .imgCenter .imgBorder }
-
-    * **컨트롤러 템플릿 버전 관리** 버튼을 클릭하여 컨트롤러 템플릿 버전 관리 화면을 호출합니다.
-
-    ![컨트롤러 템플릿 버전 관리 화면](../../assets/images/admin-guide/mold/automation/automation-status-change.png){ .imgCenter .imgBorder }
-
-    * **상태:** 상태를 선택합니다.
-        * 상태를 비활성화 하면 오토메이션 컨트롤러 생성시 템플릿에서 안보이게 됩니다.
-    * **확인** 버튼을 클릭하여 컨트롤러 템플릿을 활성화 또는 비활성화합니다.
+[오토메이션 컨트롤러](mold-admin-guide-automation-controller.md) · [Genie 접속과 실행 권한](../../administration/genie/userinterface-guide.md)

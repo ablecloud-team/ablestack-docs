@@ -1,19 +1,23 @@
+# Glue · 미러링 { .gui-guide }
 
-# 미러링
+원격 복구본이 필요한 블록 이미지에 대해 미러링 대상과 동기화 상태를 확인합니다.
 
-## 개요
-Glue RBD 미러링은 두 개의 Glue 클러스터 간에 RBD 이미지를 비동기 방식으로 복제하는 기능입니다. 주로 재해 복구(DR) 및 고가용성을 위해 사용되며 rbd-mirror 데몬이 변경된 데이터를 원격 클러스터로 자동 전송합니다. 풀 또는 이미지 단위로 설정할 수 있습니다.
+**화면 경로**　Glue → 블록 장치 → 미러링
 
-![block-mirroring-overview](../../assets/images/admin-guide/glue/block/mirroring/block-mirroring-overview.png){ .imgCenter .imgBorder }
+## 클러스터와 대상 확인
 
-## 미러링 방식
-* 비동기식(replication mode)
-    * RBD 미러링은 journal-based 방식으로 작동.
-    * 변경된 블록을 로그(journal) 형태로 기록한 뒤, 네트워크를 통해 복제.
-    * 기본적으로는 단방향(one-way) 복제 구조이지만, 양방향으로 설정도 가능 (active-active 구성).
+원본과 원격 클러스터의 역할, 연결할 풀과 권한을 확인합니다. 첫 동기화에 필요한 용량과 전송 시간을 확보합니다.
 
-* Image-based 미러링
-    * RBD 이미지 단위로 미러링 활성화 여부를 설정.
-    * 풀 전체를 미러링할 수도 있고, 특정 이미지에만 적용할 수도 있음.
+![Glue → 블록 장치 → 미러링 화면](../../assets/images/gui-europa/g10.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-미러링을 통한 DR 구성 방법은 "[재난 복구(DR) 관리](/administration/mold/dr-mngt-guide)" 에서 확인 가능합니다.
+## 구성과 상태 점검
+
+미러링 화면에서 풀별 정책과 연결 대상, 미러 데몬 상태를 확인합니다. 개별 이미지의 원본 역할과 마지막 동기화 결과를 대조합니다.
+
+## 결과 확인
+
+지연이 계속 늘면 통신과 원격 여유 공간을 확인합니다. 장애 전환 전에는 원본 쓰기를 차단하고 두 사이트에서 동시에 쓰지 않도록 역할을 확인합니다.
+
+## 이어서 보기
+
+[이미지](glue-admin-guide-block-images.md) · [클러스터 관리](europa-multi-management.md)

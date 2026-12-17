@@ -1,11 +1,19 @@
+# Mold · AS 번호 { .gui-guide }
 
-# AS Numbers
+동적 라우팅을 사용하는 환경에서 자율 시스템 번호(ASN)가 어느 네트워크에 할당됐는지 확인합니다.
 
-## 개요
-AS Numbers는 동적 라우팅을 설정하는 데 필수적인 요소입니다. AS Number를 효율적으로 관리하면, 다양한 네트워크 간의 경로 설정을 최적화하고 안정적인 라우팅을 보장할 수 있습니다. ABLESTACK에서 제공하는 API와 UI 기능을 통해 AS 번호를 생성, 조회, 해제 및 관리할 수 있습니다.
+**화면 경로**　Mold → 네트워크 → AS 번호
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. AS Numbers 목록을 확인할 수 있습니다.
-    Zone에 할당된 AS Number의 AS Number, 할당 상태, AS Rnage, 연결된 네트워크 이름 등 다양한 정보를 확인할 수 있습니다.
-    ![AS Numbers 목록 조회](../../assets/images/admin-guide/mold/network/asnumbers/asnumber-list.png){ .imgCenter .imgBorder }
+네트워크 담당자와 Zone에서 사용할 번호 범위, 라우터의 로컬 ASN과 상대 ASN을 대조합니다.
+
+![Mold → 네트워크 → AS 번호 화면](../../assets/images/gui-europa/m19.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
+
+## 화면에서 확인하는 순서
+
+ASN 범위 관리에서 할당할 범위가 중복되지 않는지 확인합니다. 목록에서 이미 사용 중인 번호와 새로 배정할 번호를 구분합니다.
+
+## 결과 확인
+
+피어의 연결 상태와 광고된 경로를 확인합니다. 번호를 회수할 때는 해당 ASN으로 통신하는 연결이 남지 않았는지 먼저 확인합니다.

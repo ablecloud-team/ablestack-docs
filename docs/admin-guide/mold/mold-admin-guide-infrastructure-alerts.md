@@ -1,42 +1,23 @@
+# Mold · 경보 { .gui-guide }
 
-# 알림
+자원 상태나 임계치 변화가 보고되면 경보의 최초 발생 시각과 영향을 받은 장비를 확인합니다.
 
-## 개요
-ABLESTACK 클라우드 인프라에서 발생하는 시스템 및 사용자 작업 관련하여 문제 발생하는 문제를 확인할 수 있습니다. 또한 관리자는 발생하는 알람을 이메일 형식으로 제공 받을수 있어 운영 및 관리의 편의성을 제공합니다.
+**화면 경로**　Mold → 인프라스트럭쳐 → 경보
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. 알림 목록을 확인하는 화면입니다.
+우선 Zone과 자원 유형을 기준으로 범위를 정합니다. 같은 원인에서 연속으로 발생한 경보와 서로 다른 장애를 구분합니다.
 
-    ![alerts 목록 조회](../../assets/images/admin-guide/mold/infrastructure/alerts/alerts-list.png){ .imgCenter .imgBorder }
+![Mold → 인프라스트럭쳐 → 경보 화면](../../assets/images/gui-europa/m53.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 알림 아카이브
+## 화면에서 확인하는 순서
 
-1. 선택한 알림을 보관하는 기능입니다.
+경보의 발생 시각과 대상을 기록한 뒤 이벤트와 해당 호스트·스토리지의 상태를 대조합니다. Wall에서 발생 전후의 지표 추이를 확인합니다.
 
-    ![알림 아카이브 버튼](../../assets/images/admin-guide/mold/infrastructure/alerts/archive-alerts-btn.png){ .imgCenter .imgBorder }
+## 결과 확인
 
-    * **알림 아카이브** 버튼을 클릭하여 알림 아카이브 화면을 호출합니다.
+원인 조치 후 동일한 경보가 다시 발생하는지 확인합니다. 상태를 확인하기 전에 기록을 일괄 삭제하지 않습니다.
 
-    ![알림 아카이브 화면](../../assets/images/admin-guide/mold/infrastructure/alerts/archive-alerts.png){ .imgCenter .imgBorder }
+## 이어서 보기
 
-    * **확인** 버튼을 클릭하여 알림을 보관합니다.
-
-### 알림 삭제
-
-1. 무결성 검증 결과를 삭제하는 기능입니다.
-
-    ![알림 삭제 버튼](../../assets/images/admin-guide/mold/infrastructure/alerts/alerts-delete-btn.png){ .imgCenter .imgBorder }
-
-    * **알림 삭제** 버튼을 클릭하여 알림 삭제 화면을 호출합니다.
-
-    ![알림 삭제 화면](../../assets/images/admin-guide/mold/infrastructure/alerts/alerts-delete.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 알림을 삭제합니다.
-
-
-## 상세 탭
-
-1. 알림에 대한 상세정보를 조회하는 화면입니다. 해당 알림의 이름, 아이디, 유형, 일자, 설명 등의 정보를 확인할 수 있습니다.
-
-    ![alerts 상세 탭](../../assets/images/admin-guide/mold/infrastructure/alerts/alerts-detail-tab.png){ .imgCenter .imgBorder }
+[경보 규칙](europa-alert-rules.md) · [경고와 세부 지표](../../administration/wall/alerting.md)
