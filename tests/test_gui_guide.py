@@ -79,3 +79,40 @@ class GUIReferenceTests(unittest.TestCase):
         all_pages = "\n".join(self.pages.values())
         for i in range(16):
             self.assertIn("w%02d.png" % i, all_pages)
+
+    def test_reference_tables(self):
+        # Screens are conditional. Check the labels observed in the Europa UI,
+        # including alternatives shown after changing a wizard selection.
+        observed = json.loads((ROOT / "tests/gui_screen_labels.json").read_text("utf8"))
+
+        def normalize(value):
+            return re.sub(r"[\s·*：:]+", "", value)
+
+        self.assertGreaterEqual(len(self.pages), 164)
+        self.assertTrue(set(observed).issubset(self.pages))
+        for path, text in self.pages.items():
+            with self.subTest(path=path):
+                table_width = 0
+                required = set()
+                for line in text.splitlines():
+                    if not line.startswith("|"):
+                        table_width = 0
+                        continue
+                    self.assertTrue(line.endswith("|"), line)
+                    cells = [cell.strip() for cell in re.split(r"(?<!\\)\|", line[1:-1])]
+                    if not table_width:
+                        table_width = len(cells)
+                    self.assertEqual(table_width, len(cells), line)
+                    self.assertTrue(all(cells), line)
+                    if len(cells) == 3 and ("필수" in cells[1] or "기본" in cells[1]):
+                        required.add(normalize(cells[0]))
+                self.assertIn("\n| --- | --- |", text)
+                self.assertNotRegex(text, r"\[object Object\]|(?i:\bundefined\b)")
+                page = normalize(text)
+                for kind, labels in observed.get(path, {}).items():
+                    for name in labels:
+                        label = normalize(name)
+                        self.assertTrue(label in page, f"{path} / {kind} / {name}")
+                        if kind == "required":
+                            self.assertTrue(any(label in field for field in required),
+                                            f"{path} / {name}")
