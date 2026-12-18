@@ -1,116 +1,88 @@
+# Mold · Pod { .gui-guide }
 
-# Pod
+같은 Zone 안에서 호스트의 관리 주소 범위와 시스템용 예약 주소를 구분하려면 Pod 구성을 확인합니다.
 
-## 개요
-Pod는 물리적 리소스를 그룹화하는 논리적 단위로 ABLESTACK 클라우드 인프라를 효율적으로 관리합니다. 각 Pod는 여러 가상화 호스트와 네트워크 리소스를 포함하며 이를 통해 리소스를 분리하고 최적화할 수 있습니다. Pod는 데이터 센터 내에서 리소스를 그룹화하고 장애가 발생해도 다른 Pod에 영향을 미치지 않도록 설계되어 가용성과 확장성을 높이는 데 중요한 역할을 합니다. 이를 통해 클라우드 환경에서 효율적인 자원 배분과 네트워크 격리가 가능합니다.
+**화면 경로**　Mold → 인프라스트럭쳐 → Pod
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. Pod 목록을 확인하는 화면입니다.
-    생성된 Pod 목록을 확인하거나 Pod 추가 버튼을 클릭하여 Pod를 생성할 수 있습니다.
-    ![pod 목록 조회](../../assets/images/admin-guide/mold/infrastructure/pods/pod-list.png){ .imgCenter .imgBorder }
+대상 Zone과 서브넷을 선택합니다. 게이트웨이, 넷마스크와 예약된 시스템 IP 범위가 기존 장비의 고정 주소나 DHCP 범위와 겹치지 않는지 확인합니다.
 
-## Pod추가
+![Mold → 인프라스트럭쳐 → Pod 화면](../../assets/images/gui-europa/m41.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-1. Pod 추가 버튼 클릭 하여 Pod 추가 팝업을 호출합니다.
+## Pod 추가
 
-    ![Pod 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/pods/pod-add-btn.png){ .imgCenter .imgBorder }
+Pod 추가에서 이름과 주소 정보를 입력합니다. 하나의 주소만 입력하는 경우에도 최종 할당 범위를 확인하고 등록합니다.
 
-2. Pod 구성을 위한 항목을 입력합니다.
+![Pod 추가 입력 화면](../../assets/images/gui-europa/m41f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    ![pod 추가 화면](../../assets/images/admin-guide/mold/infrastructure/pods/pod-add.png){ .imgCenter .imgBorder }
+상세 화면의 **상세**, **리소스**, **이벤트**, **코멘트** 탭에서 대상별 정보를 구분합니다.
 
-    * **Zone:** Zone을 선택합니다.
-    * **Pod 이름:** Pod 이름을 입력합니다.
-    * **예약된 시스템 게이트웨이:** 예약된 시스템 게이트웨이을 입력합니다.
-    * **예약된 시스템 넷마스크:** 예약된 시스템 넷마스크를 입력합니다.
-    * **예약된 시스템 시작 IP 주소:** 예약된 시스템 시작 IP 주소를 입력합니다.
-    * **예약된 시스템 종료 IP 주소:** 예약된 시스템 종료 IP 주소를 입력합니다.
-    * **확인** 버튼을 클릭하여 Pod를 추가합니다.
+![Pod 상세 탭](../../assets/images/gui-europa/m41d.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 편집
+## 목록에서 확인할 값
 
-1. 해당 Pod 정보를 편집합니다.
+시험한 관리자 화면에 표시됐으며 일반 사용자 메뉴에는 없었습니다. 접근하려면 해당 역할과 서비스 제공 조건을 확인합니다.
 
-    ![Pod 편집 버튼](../../assets/images/admin-guide/mold/infrastructure/pods/pod-update-btn.png){ .imgCenter .imgBorder }
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 할당 상태 | 현재 배정 여부 또는 신규 배치 허용 상태입니다. 실제 서비스 연결 상태와 대조합니다. |
+| 게이트웨이 | 다른 네트워크로 패킷을 전달할 다음 경로의 IP 주소입니다. |
+| 넷마스크 | 같은 서브넷에 속하는 IPv4 주소의 범위를 결정합니다. |
+| Zone | 배치 또는 서비스 제공 영역입니다. 다른 영역의 자원을 찾으려면 상단 필터도 변경합니다. |
 
-    * **Pod 편집** 버튼을 클릭하여 Pod 편집 화면을 호출합니다.
+## Pod 추가 · 입력 기준
 
-    ![Pod 편집 화면](../../assets/images/admin-guide/mold/infrastructure/pods/pod-update.png){ .imgCenter .imgBorder }
+해당 화면에서 **Pod 추가**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
 
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 Pod를 업데이트합니다.
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| Zone | 필수 | 배치할 영역을 한 곳 선택합니다. 영역을 변경하면 오퍼링, 이미지, 호스트와 네트워크 후보를 다시 확인합니다. |
+| Pod 이름 | 필수 | Zone 안에서 구별할 호스트 묶음의 명칭입니다. |
+| 예약된 시스템 게이트웨이 | 필수 | 관리 주소 대역에서 시스템 VM이 사용하는 게이트웨이입니다. 예약 주소와 같은 서브넷에 있어야 합니다. |
+| 예약된 시스템 넷마스크 | 필수 | 시스템 주소 대역의 IPv4 넷마스크입니다. 시작·종료 주소와 게이트웨이의 범위를 결정합니다. |
+| 예약된 시스템 시작 IP 주소 | 필수 | 시스템용으로 할당할 첫 주소입니다. 이미 장비에 사용 중인 주소와 겹치지 않게 합니다. |
+| 예약된 시스템 종료 IP 주소 | 선택 | 시스템에 예약할 마지막 주소입니다. 시작 주소 이상이며 같은 관리 대역에 있어야 합니다. |
 
-## Pod 비활성화
+## 작업 메뉴와 실행 조건
 
-1. 해당 Pod를 비활성화합니다.
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-    ![Pod 비활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/pods/pod-disable-btn.png){ .imgCenter .imgBorder }
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 편집 | 상세·행 · updatePod | 현재 설정을 불러옵니다. 변경할 값과 적용 범위를 확인한 뒤 저장합니다. |
+| Pod 활성화 | 상세·행 · updatePod | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| Pod 비활성화 | 상세·행 · updatePod | 새 요청이나 사용을 제한합니다. 이미 사용 중인 자원의 상태도 확인합니다. |
+| 롤링 유지 관리 시작 | 상세·행 · startRollingMaintenance | 실행 조건과 사용할 자원을 확인하고 완료 후 현재 상태를 조회합니다. |
+| Pod 삭제 | 상세·행 · deletePod | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
 
-    * **Pod 비활성화** 버튼을 클릭하여 Pod 비활성화 화면을 호출합니다.
+### 작업별 전달값과 선택 조건
 
-    ![Pod 비활성화 화면](../../assets/images/admin-guide/mold/infrastructure/pods/pod-disable.png){ .imgCenter .imgBorder }
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
 
-    * **확인** 버튼을 클릭하여 Pod를 비활성화합니다.
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| Pod 활성화 · Pod 비활성화 | 할당 상태 (선택) | 새로운 배치에 사용할지 결정합니다. 비활성화가 기존 VM의 종료를 의미하지는 않습니다. |
+| 롤링 유지 관리 시작 | 제한 시간 (선택) | 작업을 기다리는 시간입니다. 시간 초과 후에는 요청 상태를 먼저 확인합니다. |
+| 롤링 유지 관리 시작 | 요청 본문 (선택) | 연동이나 작업에 전달할 데이터입니다. 지정한 형식에 맞추고 실제 개인 정보는 제외합니다. |
+| 롤링 유지 관리 시작 | 강제 (선택) | 정상 경로에서 차단되는 변경을 요청합니다. 검사 생략 또는 전원 차단의 영향이 다르므로 동작별 경고를 먼저 확인합니다. |
+| 롤링 유지 관리 시작 | Pod 목록 (선택) | 같은 배치 영역 안에서 대상이 될 호스트 묶음을 지정합니다. |
 
-## Pod 활성화
+## 상세 속성
 
-1. 해당 Pod를 활성화합니다.
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-    ![Pod 활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/pods/pod-enable-btn.png){ .imgCenter .imgBorder }
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 스토리지 액세스 그룹 | 접근을 허용할 스토리지 범위를 제한합니다. 동일한 그룹을 사용해야 하는 풀과 상위 범위를 대조합니다. |
+| 존 스토리지 액세스 그룹 | Zone에서 접근하도록 제한한 저장소 범위입니다. |
 
-    * **Pod 활성화** 버튼을 클릭하여 Pod 활성화 화면을 호출합니다.
+## 결과 확인
 
-    ![Pod 활성화 화면](../../assets/images/admin-guide/mold/infrastructure/pods/pod-enable.png){ .imgCenter .imgBorder }
+Pod 상세의 리소스에서 하위 클러스터를 확인합니다. 시스템 VM의 관리 주소가 부족하면 예약 범위의 사용량을 점검합니다.
 
-    * **확인** 버튼을 클릭하여 Pod를 활성화합니다.
+## 이어서 보기
 
-## 롤링 유지 관리 시작
-
-1. 해당 Pod에 호스트에 대하여 롤링 유지 관리하는 기능입니다.
-
-    ![롤링 유지 관리 시작 버튼](../../assets/images/admin-guide/mold/infrastructure/pods/rolling-maintenance-btn.png){ .imgCenter .imgBorder }
-
-    * **롤링 유지 관리 시작** 버튼을 클릭하여 롤링 유지 관리 시작 화면을 호출합니다.
-
-    ![롤링 유지 관리 시작 화면](../../assets/images/admin-guide/mold/infrastructure/pods/rolling-maintenance.png){ .imgCenter .imgBorder }
-
-    * **시간초과:** 시간초과를 입력합니다.
-    * **payload:** payload에 실행할 명령을 입력합니다.
-    * **확인** 버튼을 클릭하여 롤링 유지 관리를 시작합니다.
-
-## Pod 삭제
-
-1. 해당 Pod를 삭제합니다.
-
-    ![Pod 삭제 버튼](../../assets/images/admin-guide/mold/infrastructure/pods/pod-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **Pod 삭제** 버튼을 클릭하여 Pod 삭제 화면을 호출합니다.
-
-    ![Pod 삭제 화면](../../assets/images/admin-guide/mold/infrastructure/pods/pod-remove.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 Pod를 삭제합니다.
-
-## 상세 탭
-
-1. Pod에 대한 상세정보를 조회하는 화면입니다. 해당 Pod의 이름, 아이디, 할당 상태, 넷마스크, 게이트웨이, Zone, 전용 등의 정보를 확인할 수 있습니다.
-
-    ![pod 상세 탭](../../assets/images/admin-guide/mold/infrastructure/pods/pod-detail-tab.png){ .imgCenter .imgBorder }
-
-## 리소스 탭
-
-1. Pod에 할당된 자원의 상태를 조회하는 화면입니다. 해당 Pod에서 현재 할당량과 할당 가능량을 확인 가능하며 메모리, CPU, 기본 스토리지 사용량, 할당된 기본 스토리지, 관리 IP 주소, GPU, CPU 코어수 등의 정보를 확인할 수 있습니다.
-
-    ![리소스 탭](../../assets/images/admin-guide/mold/infrastructure/pods/pod-allocated-resource-tab.png){ .imgCenter .imgBorder }
-
-## 이벤트 탭
-
-1. Pod에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. Pod에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![pod 이벤트 탭](../../assets/images/admin-guide/mold/infrastructure/pods/pod-events-tab.png){ .imgCenter .imgBorder }
-
-## 코멘트 탭
-
-1. Pod에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 Pod에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.
-
-    ![pod 코멘트 탭](../../assets/images/admin-guide/mold/infrastructure/pods/pod-comments-tab.png){ .imgCenter .imgBorder }
+[Zone](mold-admin-guide-infrastructure-zones.md) · [클러스터](mold-admin-guide-infrastructure-clusters.md)

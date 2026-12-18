@@ -1,428 +1,154 @@
+# Mold · 호스트 { .gui-guide }
 
-# 호스트
+호스트 상태를 점검할 때는 관리 서버와의 연결 여부와 새 VM을 할당할 수 있는 상태를 구분합니다.
 
-## 개요
-호스트는 가상 머신을 실행하는 물리적 서버입니다. 각 호스트는 하이퍼바이저(Cell, KVM, VMware)의 가상화 소프트웨어를 사용해 가상 머신을 관리합니다. 호스트는 CPU, 메모리, 디스크와 같은 리소스를 제공하며 ABLESTACK 클라우드 환경에서 가상 머신을 배치하고 리소스를 분배합니다. 호스트의 상태는 Up, Down, Maintenance로 구분되며 장애 발생 시 가상 머신을 다른 호스트로 이동시켜 서비스 중단을 최소화합니다. 또한 호스트는 그룹화되어 효율적으로 관리될 수 있습니다.
+**화면 경로**　Mold → 인프라스트럭쳐 → 호스트
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. 호스트 목록을 확인하는 화면입니다.
-    생성된 호스트 목록을 확인하거나 호스트 추가 버튼을 클릭하여 호스트를 추가할 수 있습니다.
-    ![host 목록 조회](../../assets/images/admin-guide/mold/infrastructure/hosts/host-list.png){ .imgCenter .imgBorder }
+Zone과 클러스터로 목록을 좁히고 대상의 호스트 이름, 연결 상태, 할당 상태와 자원 사용량을 대조합니다. 점검 예정인 경우 실행 중인 VM과 이동 여유를 먼저 확인합니다.
+
+![Mold → 인프라스트럭쳐 → 호스트 화면](../../assets/images/gui-europa/m43.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## 호스트 추가
 
-1. 호스트 추가 버튼을 클릭 하여 호스트 추가 팝업을 호출합니다.
-
-    ![host 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-add-btn.png){ .imgCenter .imgBorder }
-
-2. 호스트 구성을 위한 항목을 입력합니다.
-
-    ![host 추가 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-add.png){ .imgCenter .imgBorder }
-
-    * **Zone 이름:** Zone 이름을 선택합니다.
-    * **Pod 이름:** Pod 이름을 선택합니다.
-    * **클러스터:** 클러스터를 선택합니다.
-    * **호스트 이름:** 호스트 이름을 입력합니다.
-    * **사용자 이름:** 사용자 이름을 입력합니다.
-    * **인증방법:** 인증방법을 선택합니다.
-    * **비밀번호:** 비밀번호를 입력합니다.
-    * **호스트 태그:** 호스트 태그를 입력합니다.
-    * **확인** 버튼을 클릭하여 호스트를 추가합니다.
-
-## 상세 탭
-
-1. 호스트에 대한 상세정보를 조회하는 화면입니다. 해당 호스트의 이름, 아이디, 리소스 상태, IP 주소, 하이퍼바이저, CPU 아키텍처, 유형, 클러스터, Pod 이름, Zone, 마지막 종료 시점, 생성일, 하이퍼바이저 버전, 보안됨, 볼륨 암호화 지원, 가상머신 변환 지원, 호스트 태그, 원격 관리, 전원 상태, HA 활성화 됨 등의 정보를 확인할 수 있습니다.
-
-    ![host 상세 탭](../../assets/images/admin-guide/mold/infrastructure/hosts/host-detail-tab.png){ .imgCenter .imgBorder }
-
-## 원격 관리 탭
-
-1. 호스트 원격 관리 위한 oobm 설정 정보를 확인할 수 있습니다.
-
-    ![host 원격 관리 탭](../../assets/images/admin-guide/mold/infrastructure/hosts/host-oobm-tab.png){ .imgCenter .imgBorder }
-
-## 호스트 장치
-
-1. Host에 장치를 가상머신에 직접 할당(Pass-through) 하는 기능을 제공합니다.
-
-    ![호스트 장치](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices.png){ .imgCenter .imgBorder }
-
-### PCI 장치 할당
-
-1. 할당할 장치를 **+** 버튼을 클릭 하여 호스트 장치에 할당 팝업을 호출합니다.
-
-    ![호스트 장치 할당 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-pci-list.png){ .imgCenter .imgBorder }
-
-2. 호스트 장치 할당 하기위한 화면입니다.
-
-    !!! warning
-        호스트 장치를 가상머신에 할당하기 위해서는 가상머신을 완전히 정지 후 시작하셔야 적용이 됩니다. (글로벌 설정에서 enable.additional.vm.configuration 을 true로 설정해야합니다.)
-
-    ![host 추가 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-pci.png){ .imgCenter .imgBorder }
-
-    * **가상머신:** 가상머신을 선택합니다.
-    * **확인** 버튼을 클릭하여 가상머신에 호스트 장치를 할당합니다.
-
-1. 할당할 장치를 **+** 버튼을 클릭 하여 호스트 장치에 할당 팝업을 호출합니다.
-
-    ![호스트 장치 할당 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-pci-del.png){ .imgCenter .imgBorder }
-
-    !!! warning
-        호스트 장치를 가상머신에서 해제하기 위해서는 가상머신을 완전히 정지한 후 해제할 수 있습니다.
-
-    ### HBA 장치 할당
-
-1. 할당할 장치를 **+** 버튼을 클릭 하여 호스트 장치에 할당 팝업을 호출합니다.
-
-    ![호스트 장치 할당 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-hba-list.png){ .imgCenter .imgBorder }
-
-2. 호스트 장치 할당 하기위한 화면입니다.
-
-    ![host 추가 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-hba.png){ .imgCenter .imgBorder }
-
-    * **가상머신:** 가상머신을 선택합니다.
-    * **확인** 버튼을 클릭하여 가상머신에 호스트 장치를 할당합니다.
-
-    ### vHBA 장치 할당
-
-1. 할당할 장치를 vHBA 생성 버튼을 클릭 하여 호스트 장치에 할당 팝업을 호출합니다.
-
-    ![호스트 장치 할당 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-vhba-create.png){ .imgCenter .imgBorder }
-
-2. vHBA 생성을 하기위한 화면입니다.
-
-    ![host 추가 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-vhba-cre.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 vHBA를 생성합니다.
-
-3. vHBA를 볼 수 있는 리스트 화면입니다.
-
-    ![host 추가 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-vhba-plus.png){ .imgCenter .imgBorder }
-
-    * **+** 버튼을 클릭하여 vHBA 리스트를 확인 할 수 있습니다.
-
-4. 할당할 장치를 + 버튼을 클릭 하여 호스트 장치에 할당 팝업을 호출합니다.
-    ![host 추가 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-vhba.png){ .imgCenter .imgBorder }
-
-5. 호스트 장치 할당 하기위한 화면입니다.
-    ![host 추가 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-vhba-true.png){ .imgCenter .imgBorder }
-
-    * **가상머신:** 가상머신을 선택합니다.
-    * **확인** 버튼을 클릭하여 가상머신에 호스트 장치를 할당합니다.
-
-6. vHBA를 삭제하기 위해 휴지통 아이콘을 클릭합니다.
-    ![host 추가 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-vhba-del.png){ .imgCenter .imgBorder }
-
-7. vHBA를 삭제하기위한 화면입니다.
-    ![host 추가 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-vhba-delete.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 vHBA를 삭제합니다.
-
-    ### USB 장치 할당
-
-1. 할당할 장치를 **+** 버튼을 클릭 하여 호스트 장치에 할당 팝업을 호출합니다.
-
-    ![호스트 장치 할당 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-usb-list.png){ .imgCenter .imgBorder }
-
-2. 호스트 장치 할당 하기위한 화면입니다.
-
-    ![host 추가 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-usb.png){ .imgCenter .imgBorder }
-
-    * **가상머신:** 가상머신을 선택합니다.
-    * **확인** 버튼을 클릭하여 가상머신에 호스트 장치를 할당합니다.
-
-3. 휴지통 아이콘 클릭해서 USB 장치를 해제 합니다.
-
-    ![호스트 장치 할당 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-usb-del.png){ .imgCenter .imgBorder }
-
-    ### LUN 장치 할당
-
-1. 할당할 장치를 **+** 버튼을 클릭 하여 호스트 장치에 할당 팝업을 호출합니다.
-
-    ![호스트 장치 할당 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-lun-list.png){ .imgCenter .imgBorder }
-
-2. 호스트 장치 할당 하기위한 화면입니다.
-
-    ![host 추가 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-lun.png){ .imgCenter .imgBorder }
-
-    * **가상머신:** 가상머신을 선택합니다.
-    * **확인** 버튼을 클릭하여 가상머신에 호스트 장치를 할당합니다.
-
-3. LUN 장치를 삭제하기 위해 휴지통 아이콘을 클릭합니다.
-
-    ![호스트 장치 할당 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-lun-del.png){ .imgCenter .imgBorder }
-
-    !!! warning
-        호스트 장치를 가상머신에서 해제하기 위해서는 가상머신을 완전히 정지한 후 해제할 수 있습니다.
-
-    ### SCSI 장치 할당
-
-1. 할당할 장치를 **+** 버튼을 클릭 하여 호스트 장치에 할당 팝업을 호출합니다.
-
-    ![호스트 장치 할당 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-scsi-list.png){ .imgCenter .imgBorder }
-
-2. 호스트 장치 할당 하기위한 화면입니다.
-
-    ![host 추가 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-scsi.png){ .imgCenter .imgBorder }
-
-    * **가상머신:** 가상머신을 선택합니다.
-    * **확인** 버튼을 클릭하여 가상머신에 호스트 장치를 할당합니다.
-
-3. SCSI 장치를 삭제하기 위해 휴지통 아이콘을 클릭합니다.
-    ![호스트 장치 할당 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-devices-scsi-del.png){ .imgCenter .imgBorder }
-
-    !!! warning
-        호스트 장치를 가상머신에서 해제하기 위해서는 가상머신을 완전히 정지한 후 해제할 수 있습니다.
-
-
-## 이벤트 탭
-
-1. Host에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. Host에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![host 이벤트 탭](../../assets/images/admin-guide/mold/infrastructure/hosts/host-events-tab.png){ .imgCenter .imgBorder }
-
-## 코멘트 탭
-
-1. Host에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 Host에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.
-
-    ![host 코멘트 탭](../../assets/images/admin-guide/mold/infrastructure/hosts/host-comments-tab.png){ .imgCenter .imgBorder }
-
-## OOBM 포털 연결
-
-1. 호스트에 설정된 OOBM 포털에 접근할 수 있습니다.
-
-    ![OOBM 포털 연결 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/oobm-portal-tab.png){ .imgCenter .imgBorder }
-
-    * **OOBM 포털 연결** 버튼을 클릭하여 OOBM 포털화면을 호출합니다.
-
-    ![OOBM 포털 연결 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/oobm-portal.png){ .imgCenter .imgBorder }
-
-    * OOBM 포털에 로그인하여 호스트를 조작할 수 있습니다.
-
-## 편집
-
-1. 해당 Host 정보를 편집합니다.
-
-    ![host 편집 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-update-btn.png){ .imgCenter .imgBorder }
-
-    * **Host 편집** 버튼을 클릭하여 Host 편집 화면을 호출합니다.
-
-    ![host 편집 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-update.png){ .imgCenter .imgBorder }
-
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 Host 업데이트합니다.
-
-## 호스트 보안 키 프로비저닝
-
-1. 호스트 보안 키를 프로비저닝할 수 있습니다.
-
-    !!! warning
-        새 X509 인증서를 적용한 후 Host Agent 및 libvirtd 프로세스를 다시 시작합니다.
-    ![호스트 보안 키 프로비저닝 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/provision-host-security-keys-btn.png){ .imgCenter .imgBorder }
-
-    * **호스트 보안 키 프로비저닝** 버튼을 클릭하여 호스트 보안 키 프로비저닝 화면을 호출합니다.
-
-    ![호스트 보안 키 프로비저닝 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/provision-host-security-keys.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 호스트 보안 키 프로비저닝 업데이트를 합니다.
-
-## 강제 재연결
-
-1. 호스트를 강제 재연결할 수 있습니다.
-
-    ![강제 재연결 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/force-reconnect-btn.png){ .imgCenter .imgBorder }
-
-    * **강제 재연결** 버튼을 클릭하여 강제 재연결 화면을 호출합니다.
-
-    ![강제 재연결 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/force-reconnect.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 강제 재연결합니다.
-
-## 호스트 비활성화
-
-!!! info
-    호스트를 활성화, 비활성화를 하기 위해서는 enable.kvm.host.auto.enable.disable 설정 값을 true 로 체크해야합니다.
-
-1. 해당 호스트를 비활성화합니다.
-
-    ![호스트 비활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-disable-btn.png){ .imgCenter .imgBorder }
-
-    * **호스트 비활성화** 버튼을 클릭하여 호스트 비활성화 화면을 호출합니다.
-
-    ![호스트 비활성화 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-disable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 호스트를 비활성화합니다.
-
-## 호스트 활성화
-
-1. 해당 호스트를 활성화합니다.
-
-    ![호스트 활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-enable-btn.png){ .imgCenter .imgBorder }
-
-    * **호스트 활성화** 버튼을 클릭하여 호스트 활성화 화면을 호출합니다.
-
-    ![호스트 활성화 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-enable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 호스트를 활성화합니다.
-
-## 유지보수 모드 활성화
-
-!!! info
-    호스트를 유지보수 모드로 설정하면 해당 호스트의 모든 가상머신을 다른 호스트로 마이그레이션합니다.
-
-1. 해당 호스트를 유지보수 모드 활성화합니다.
-
-    ![유지보수 모드 활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-maintenance-mode-enable-btn.png){ .imgCenter .imgBorder }
-
-    * **유지보수 모드 활성화** 버튼을 클릭하여 유지보수 모드 활성화 화면을 호출합니다.
-
-    ![유지보수 모드 활성화 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-maintenance-mode-enable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 유지보수 모드 활성화를 합니다.
-
-## 유지보수 모드 비활성화
-
-1. 해당 호스트를 유지보수 모드를 비활성화합니다.
-
-    ![유지보수 모드 비활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-maintenance-mode-disable-btn.png){ .imgCenter .imgBorder }
-
-    * **유지보수 모드 비활성화** 버튼을 클릭하여 호스트 유지보수 모드 비활성화 화면을 호출합니다.
-
-    ![유지보수 모드 비활성화 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-maintenance-mode-disable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 유지보수 모드를 비활성화합니다.
-
-## 원격 관리 구성
-
-1. 원격 관리 구성 버튼을 클릭하여 원격 관리 구성 팝업을 호출합니다.
-
-    ![원격 관리 구성 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/oobm-management-btn.png){ .imgCenter .imgBorder }
-
-2. 원격 관리 구성을 위한 항목을 입력합니다.
-
-    ![원격 관리 구성 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/oobm-management.png){ .imgCenter .imgBorder }
-
-    * **주소:** 주소를 입력합니다.
-    * **포트:** 포트를 입력합니다.
-    * **사용자 이름:** 사용자 이름을 입력합니다.
-    * **비밀번호:** 비밀번호를 입력합니다.
-    * **드라이버:** 드라이버를 선택합니다.
-    * **관리콘솔 프로토콜:** 관리콘솔 프로토콜을 선택합니다.
-    * **확인** 버튼을 클릭하여 원격 관리 구성을 설정합니다.
-
-## 원격 관리 비활성화
-
-1. 해당 Host 원격 관리를 비활성화합니다.
-
-    ![Host 원격 관리 비활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/out-of-band-disable-btn.png){ .imgCenter .imgBorder }
-
-    * **원격 관리 비활성화** 버튼을 클릭하여 원격 관리 비활성화 화면을 호출합니다.
-
-    ![Host 원격 관리 비활성화 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/out-of-band-disable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 원격 관리를 비활성화합니다.
-
-## 원격 관리 활성화
-
-1. 해당 Host 원격 관리를 활성화합니다.
-
-    !!! info
-        원격 관리 활성화를 위해서는 먼저 [원격 관리 구성 정보](./mold-admin-guide-infrastructure-hosts.md#원격-관리-구성)가 입력되어 있어야 합니다.
-
-    ![Host 원격 관리 활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/out-of-band-enable-btn.png){ .imgCenter .imgBorder }
-
-    * **원격 관리 활성화** 버튼을 클릭하여 원격 관리 활성화 화면을 호출합니다.
-
-    ![Host 원격 관리 활성화 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/out-of-band-enable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 원격 관리를 활성화합니다.
-
-## 원격 관리 전원 조치 실행
-
-1. 원격 관리 전원 조치 실행 버튼을 클릭 하여 호스트를 원격으로 관리할 수 있는 팝업을 호출합니다.
-
-    ![원격 관리 전원 조치 실행 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/oobm-management-power-action-btn.png){ .imgCenter .imgBorder }
-
-2. 원격 관리 전원 조치 실행을 위한 항목을 입력합니다.
-
-    ![원격 관리 전원 조치 실행 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/oobm-management-power-action.png){ .imgCenter .imgBorder }
-
-    * 호스트 원격관리 **동작** 을 선택합니다. ( ON, OFF, CYCLE, RESET, SOFT, STATUS )
-    * **확인** 버튼을 클릭하여 원격 관리 전원 조치를 실행합니다.
-
-## 원격 관리 비밀번호 변경
-
-1. 호스트의 원격 관리 비밀번호를 변경할 수 있습니다.
-
-    ![원격 관리 비밀번호 변경 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/oobm-passwd-reset-btn.png){ .imgCenter .imgBorder }
-
-    * **원격 관리 비밀번호 변경** 버튼을 클릭하여 원격 관리 비밀번호 변경 화면을 호출합니다.
-
-    ![원격 관리 비밀번호 변경 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/oobm-passwd-reset.png){ .imgCenter .imgBorder }
-
-    * **비밀번호:** 비밀번호를 입력합니다.
-    * **확인** 버튼을 클릭하여 원격 관리 비밀번호를 변경합니다.
-
-## HA 구성
-
-1. 호스트의 HA를 구성할 수 있습니다.
-
-    ![HA 구성 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/ha-config-btn.png){ .imgCenter .imgBorder }
-
-    * **HA 구성** 버튼을 클릭하여 HA 구성 변경 화면을 호출합니다.
-
-    ![HA 구성 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/ha-config.png){ .imgCenter .imgBorder }
-
-    * **제공자:** 제공자를 선택합니다.
-    * **확인** 버튼을 클릭하여 HA를 구성합니다.
-
-## HA 활성화
-
-1. 해당 호스트 HA 활성화합니다.
-
-    ![호스트 HA 활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-ha-enable-btn.png){ .imgCenter .imgBorder }
-
-    * **HA 활성화** 버튼을 클릭하여 호스트 HA 활성화 화면을 호출합니다.
-
-    ![호스트 HA 활성화 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-ha-enable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 호스트 HA를 활성화합니다.
-
-## HA 비활성화
-
-1. 해당 Zone HA 비활성화합니다.
-
-    ![호스트 HA 비활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-ha-disable-btn.png){ .imgCenter .imgBorder }
-
-    * **HA 비활성화** 버튼을 클릭하여 호스트 HA 비활성화 화면을 호출합니다.
-
-    ![호스트 HA 비활성화 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-ha-disable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 호스트 HA를 비활성화합니다.
-
-## 롤링 유지 관리 시작
-
-1. 해당 호스트에 호스트에 대하여 롤링 유지 관리하는 기능입니다.
-
-    ![롤링 유지 관리 시작 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/rolling-maintenance-btn.png){ .imgCenter .imgBorder }
-
-    * **롤링 유지 관리 시작** 버튼을 클릭하여 롤링 유지 관리 시작 화면을 호출합니다.
-
-    ![롤링 유지 관리 시작 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/rolling-maintenance.png){ .imgCenter .imgBorder }
-
-    * **시간초과:** 시간(초 단위)을 입력합니다.
-    * **payload:** payload에 실행할 명령을 입력합니다.
-    * **확인** 버튼을 클릭하여 롤링 유지 관리 시작합니다.
-
-##  호스트 삭제
-
-1. 해당 호스트를 삭제합니다.
-
-    ![호스트 삭제 버튼](../../assets/images/admin-guide/mold/infrastructure/hosts/host-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **호스트 삭제** 버튼을 클릭하여 호스트 삭제 화면을 호출합니다.
-
-    ![호스트 삭제 화면](../../assets/images/admin-guide/mold/infrastructure/hosts/host-remove.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 호스트를 삭제합니다.
+신규 호스트는 호스트 추가에서 Zone·Pod·클러스터와 인증 방식을 지정합니다. 상세의 호스트 장치와 GPU 탭에서 필요한 장치를 확인하고 원격 관리 연결은 별도 권한으로 구성합니다.
+
+![호스트 추가 입력 화면](../../assets/images/gui-europa/m43f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
+
+## 대상 호스트를 찾을 때
+
+목록의 고급 검색에서 조건을 좁힙니다. 정비 중인 호스트와 연결이 끊긴 호스트를 동일한 상태로 처리하지 않도록 목록의 연결 상태와 할당 상태를 함께 읽습니다.
+
+![호스트 필터로 대상 범위 지정](../../assets/images/gui-europa/m43search.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
+
+상세 화면의 **상세**, **메트릭**, **원격 관리**, **호스트 장치**, **GPU**, **이벤트** 탭에서 대상별 정보를 구분합니다.
+
+![호스트 상세 탭](../../assets/images/gui-europa/m43d.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
+
+## 목록에서 확인할 값
+
+시험한 관리자 화면에 표시됐으며 일반 사용자 메뉴에는 없었습니다. 접근하려면 해당 역할과 서비스 제공 조건을 확인합니다.
+
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 상태 | 관리 서버와의 연결을 나타냅니다. 연결이 정상이어도 리소스 상태가 유지보수이면 신규 배치가 제한됩니다. |
+| 리소스 상태 | 신규 자원 배치 허용 여부와 유지보수 단계입니다. 관리 서버의 연결 상태와 비교합니다. |
+| IP 주소 | 지정한 네트워크의 미사용 주소입니다. 자동 배정이 가능하면 비워 두고 연결 후 할당 결과를 확인합니다. |
+| CPU 아키텍처 | 명령어 집합의 계열입니다. 이미지와 호스트가 같은 아키텍처를 지원해야 합니다. |
+| 하이퍼바이저 | VM 실행과 이미지 처리를 담당하는 가상화 방식입니다. |
+| 버전 | 실제 설치된 구성요소나 적용한 규격의 릴리즈입니다. |
+| HA 활성화 | 장애 시 자동 복구 대상으로 설정됐는지 나타냅니다. 별도 대기 VM을 사용하는 FT와 구분합니다. |
+| HA 상태 | 장애 감시·복구 절차의 현재 단계입니다. HA 사용 여부와 구분합니다. |
+| 클러스터 | 공통 하이퍼바이저와 저장소 조건으로 묶인 호스트 집합입니다. |
+| Zone | 배치 또는 서비스 제공 영역입니다. 다른 영역의 자원을 찾으려면 상단 필터도 변경합니다. |
+| 관리 서버 | 현재 호스트의 에이전트 연결을 처리하는 서버입니다. |
+
+## 호스트 추가 · 입력 기준
+
+해당 화면에서 **호스트 추가**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| Zone 이름 | 필수 | 등록할 장비의 실제 Zone을 선택합니다. 이후 Pod와 클러스터 후보가 좁혀집니다. |
+| Pod 이름 | 필수 | Zone 안에서 구별할 호스트 묶음의 명칭입니다. |
+| 클러스터 | 필수 | 가상화 방식과 공유 저장소를 함께 사용하는 배치 단위입니다. 선택한 Pod에 속하며 제공할 자원을 갖춘 클러스터를 선택합니다. |
+| 호스트 이름 | 필수 | 관리 서버에서 연결할 수 있는 호스트의 이름 또는 관리 주소입니다. DNS 해석과 인증 경로를 확인합니다. |
+| 사용자 이름 | 필수 | 대상 호스트에서 사용할 관리 계정입니다. Mold 로그인 계정과 구분합니다. |
+| 인증 방법 | 기본 선택 | 호스트 등록에 사용할 인증 수단을 고릅니다. 비밀번호 방식은 로그인 ID와 비밀번호가 필요합니다. |
+| 비밀번호 | 조건부 필수 | 비밀번호 인증을 선택한 경우에만 해당 호스트의 접속 계정에 대응하는 값을 전달합니다. |
+| 호스트 태그 | 선택 | 배치할 서버가 충족해야 하는 조건입니다. 오퍼링의 모든 요구 조건을 만족하는 후보가 있어야 합니다. |
+| 할당 상태 | 기본 선택 | 새로운 배치에 사용할지 결정합니다. 비활성화가 기존 VM의 종료를 의미하지는 않습니다. |
+| 스토리지 액세스 그룹 | 선택 | 접근을 허용할 스토리지 범위를 제한합니다. 동일한 그룹을 사용해야 하는 풀과 상위 범위를 대조합니다. |
+
+### 전용 이후 항목
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 전용 | 선택 | 특정 도메인이나 계정으로 사용 대상을 제한합니다. 켜면 소유 범위를 확인해야 합니다. |
+
+## 작업 메뉴와 실행 조건
+
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
+
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 편집 | 상세·행 · updateHost | 현재 설정을 불러옵니다. 변경할 값과 적용 범위를 확인한 뒤 저장합니다. |
+| 비밀번호 변경 | 상세·행 · updateHostPassword | 대상 계정과 인증 수단을 확인합니다. 변경 후에는 새 세션으로 확인합니다. |
+| 호스트 보안 키 프로비저닝 | 상세·행 · provisionCertificate | 관리 서버가 해당 호스트의 연결 인증을 다시 준비합니다. 진행 중인 작업을 확인합니다. |
+| 강제 재연결 | 상세·행 · reconnectHost | 양쪽 대상의 권한과 호환성을 확인합니다. 연결 뒤 실제 사용 가능 여부를 점검합니다. |
+| 호스트 비활성화 | 상세·행 · updateHost | 새 요청이나 사용을 제한합니다. 이미 사용 중인 자원의 상태도 확인합니다. |
+| 호스트 활성화 | 상세·행 · updateHost | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| 유지보수 모드 활성화 | 상세·행 · prepareHostForMaintenance | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| FT 계획 유지보수 시작 | 상세·행 · prepareFtctlHostForMaintenance | 해당 장비의 새 배치 및 실행 중인 자원에 미치는 영향을 검토합니다. |
+| 유지보수 모드 취소 | 상세·행 · cancelHostMaintenance | 해당 장비의 새 배치 및 실행 중인 자원에 미치는 영향을 검토합니다. |
+
+### 원격 관리 구성 등 후속 작업
+
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 원격 관리 구성 | 상세·행 · configureOutOfBandManagement | 장비의 원격 관리 방식, 주소와 인증을 연결합니다. 물리 호스트 전원 조작 권한을 제한합니다. |
+| 원격 관리 활성화 | 상세·행 · enableOutOfBandManagementForHost | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| 원격 관리 비활성화 | 상세·행 · disableOutOfBandManagementForHost | 새 요청이나 사용을 제한합니다. 이미 사용 중인 자원의 상태도 확인합니다. |
+| 원격 관리 전원 조치 실행 | 상세·행 · issueOutOfBandManagementPowerAction | 물리 서버의 전원 동작을 선택합니다. 해당 호스트의 모든 VM과 서비스에 영향을 줍니다. |
+| 원격 관리 비밀번호 변경 | 상세·행 · changeOutOfBandManagementPassword | 대상 계정과 인증 수단을 확인합니다. 변경 후에는 새 세션으로 확인합니다. |
+| HA 구성 | 상세·행 · configureHAForHost | 대상 호스트의 감시와 장애 조치 제공자를 지정하고 복구 후보를 확인합니다. |
+| HA 활성화 | 상세·행 · enableHAForHost | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| HA 비활성화 | 상세·행 · disableHAForHost | 새 요청이나 사용을 제한합니다. 이미 사용 중인 자원의 상태도 확인합니다. |
+| 롤링 유지 관리 시작 | 상세·행 · startRollingMaintenance | 실행 조건과 사용할 자원을 확인하고 완료 후 현재 상태를 조회합니다. |
+
+### 호스트를 성능 저하 상태로 변경 등 후속 작업
+
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 호스트를 성능 저하 상태로 변경 | 상세·행 · declareHostAsDegraded | 신규 배치와 운영 정책에 영향을 줄 수 있습니다. 이상 징후와 영향 범위를 먼저 기록합니다. |
+| 성능저하 호스트 상태를 취소 | 상세·행 · cancelHostAsDegraded | 원인이 해소됐는지 검증하고 다시 배치 가능한지 확인합니다. |
+| 호스트 삭제 | 상세·행 · deleteHost | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
+
+### 작업별 전달값과 선택 조건
+
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
+
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 호스트 보안 키 프로비저닝 · 원격 관리 활성화 · 원격 관리 비활성화 · 원격 관리 전원 조치 실행 · 원격 관리 비밀번호 변경 · HA 활성화 · HA 비활성화 | 호스트 (자동) | 실행할 서버입니다. 직접 지정하면 해당 호스트의 CPU, 메모리, 장치, 네트워크와 저장소가 모두 조건을 충족해야 합니다. |
+| 호스트 보안 키 프로비저닝 · 롤링 유지 관리 시작 · 호스트 삭제 | 강제 (선택) | 정상 경로에서 차단되는 변경을 요청합니다. 검사 생략 또는 전원 차단의 영향이 다르므로 동작별 경고를 먼저 확인합니다. |
+| 원격 관리 전원 조치 실행 | 전원 동작 (필수) | 제어할 장비와 전원 명령을 확인합니다. 강제 종료는 쓰기를 중단시킵니다. |
+| 원격 관리 비밀번호 변경 | 비밀번호 (선택) | 해당 서비스에서 인증할 비밀값입니다. 인증 방식이 비밀번호일 때 입력하며 기존 값을 화면에서 다시 확인할 수 없는 경우가 있습니다. |
+| 롤링 유지 관리 시작 | 제한 시간 (선택) | 작업을 기다리는 시간입니다. 시간 초과 후에는 요청 상태를 먼저 확인합니다. |
+| 롤링 유지 관리 시작 | 요청 본문 (선택) | 연동이나 작업에 전달할 데이터입니다. 지정한 형식에 맞추고 실제 개인 정보는 제외합니다. |
+| 롤링 유지 관리 시작 | 호스트 목록 (선택) | 동시에 정비할 수 있는 노드 수를 고려해 적용 대상을 지정합니다. |
+
+## 상세 속성
+
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 라이브 마이그레이션 전용 IP 주소 | VM의 실행 상태를 다른 호스트로 전송할 때 사용하는 전용 주소입니다. |
+| 용량 승인 상태 | 신규 자원을 배치할 여유가 있는지 판단한 상태입니다. |
+| 외부 프로비저너 | 실제 자원 생성을 위임받는 외부 시스템입니다. |
+| 유형 | 새 항목의 기능을 정하는 분류입니다. 제공자가 지원하는 조합에서 선택합니다. |
+| Pod 이름 | 관리 네트워크와 시스템 예약 주소를 공유하는 호스트 그룹입니다. |
+| 스토리지 액세스 그룹 | 접근을 허용할 스토리지 범위를 제한합니다. 동일한 그룹을 사용해야 하는 풀과 상위 범위를 대조합니다. |
+| 클러스터 스토리지 액세스 그룹 | 클러스터에서 접근할 수 있는 저장소 그룹입니다. |
+| Pod 스토리지 액세스 그룹 | Pod에서 접근할 수 있도록 지정한 스토리지 그룹입니다. |
+| 존 스토리지 액세스 그룹 | Zone에서 접근하도록 제한한 저장소 범위입니다. |
+| 마지막 종료 시점 | 가장 최근에 실행을 멈춘 시각입니다. |
+| 생성일 | 자원을 등록하거나 만든 시각입니다. 마지막 수정·실행 시각과 구분합니다. |
+
+### 외부 세부 정보 등 추가 정보
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| 외부 세부 정보 | 외부 시스템이 사용할 추가 설정입니다. 제공자가 인식하는 키와 값만 지정하고 인증값은 올리지 않습니다. |
+
+## 결과 확인
+
+연결이 정상이고 할당이 허용됐는지 확인합니다. 연결 불가 상태에서는 Cube의 서비스와 기록에서 Mold 에이전트 상태와 관리 네트워크를 확인합니다.
+
+## 이어서 보기
+
+[서비스](../cube/cube-admin-guide-service.md) · [GPU 카드 유형](europa-gpu.md) · [ABLESTACK 시스템점검](../../administration/system-check.md)

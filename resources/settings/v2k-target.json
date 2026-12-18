@@ -1,0 +1,792 @@
+[
+  {
+    "key": "--dst",
+    "name": "대상 저장 위치",
+    "description": "디스크를 생성할 경로나 저장소를 정합니다. 디스크별 명시적 매핑이 있으면 해당 대상과 대조합니다.",
+    "type": "실행 옵션",
+    "default": "/var/lib/libvirt/images/{VM 이름} (파일 대상)",
+    "allowed": "저장소에 맞는 경로",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2973",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L151"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--apply",
+    "name": "대상 등록 적용",
+    "description": "계획된 대상 구성을 실제로 적용합니다. 원본 쓰기가 멈췄는지와 자동 기동 여부를 확인합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3909",
+      "lib/v2k/orchestrator.sh#L482"
+    ]
+  },
+  {
+    "key": "--define-only",
+    "name": "대상 정의만 생성",
+    "description": "대상 정의를 준비하는 단계에서 멈춥니다. 대상 공급자와 세부 명령에 따라 실제 등록 가능 여부가 다릅니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3908",
+      "lib/v2k/orchestrator.sh#L482"
+    ]
+  },
+  {
+    "key": "--start",
+    "name": "대상 기동",
+    "description": "등록한 대상 VM의 기동을 요청합니다. 원본과 대상에서 동시에 업무 데이터를 갱신하지 않도록 전환 순서를 확인합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3910",
+      "lib/v2k/orchestrator.sh#L482"
+    ]
+  },
+  {
+    "key": "--name",
+    "name": "대상 이름",
+    "description": "실행하는 단계에 따라 생성할 스냅샷이나 대상 VM의 이름입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "해당 단계에서 허용하는 이름",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3299"
+    ]
+  },
+  {
+    "key": "--bridge",
+    "name": "대상 브리지",
+    "description": "libvirt에 연결할 물리 또는 가상 브리지 이름입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "호스트의 브리지 이름",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3914"
+    ]
+  },
+  {
+    "key": "--network",
+    "name": "대상 가상망",
+    "description": "libvirt 네트워크 연결을 사용하는 경우 네트워크 이름을 지정합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "등록된 네트워크 이름",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3913"
+    ]
+  },
+  {
+    "key": "--target-provider",
+    "name": "대상 관리 방식",
+    "description": "libvirt에 직접 등록하거나 Mold가 대상 VM과 볼륨을 관리하도록 선택합니다.",
+    "type": "실행 옵션",
+    "default": "libvirt",
+    "allowed": "libvirt / ablestack-cloud",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "신규 작업에서 매핑과 정책을 결정할 때 적용합니다. 단계 재개 시 확정된 작업 명세와 일치해야 합니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2995",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L161"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--target-storage",
+    "name": "대상 스토리지 종류",
+    "description": "파일, 블록 장치 또는 RBD로 디스크를 저장합니다. 직접 libvirt와 Mold의 지원 조합을 구분합니다.",
+    "type": "실행 옵션",
+    "default": "file",
+    "allowed": "file / block / rbd",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "신규 작업에서 매핑과 정책을 결정할 때 적용합니다. 단계 재개 시 확정된 작업 명세와 일치해야 합니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2993",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L163"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--target-format",
+    "name": "디스크 형식",
+    "description": "파일 기반 qcow2 또는 블록·RBD용 raw를 지정합니다. 저장 방식과 일치해야 합니다.",
+    "type": "실행 옵션",
+    "default": "파일 대상 qcow2",
+    "allowed": "qcow2 / raw",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "신규 작업에서 매핑과 정책을 결정할 때 적용합니다. 단계 재개 시 확정된 작업 명세와 일치해야 합니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2992",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L162"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--target-map-json",
+    "name": "디스크별 매핑",
+    "description": "원본 디스크와 대상의 경로, 풀을 명시합니다. 루트와 데이터 디스크가 뒤바뀌지 않도록 대조합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "디스크 매핑 JSON",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "신규 작업에서 매핑과 정책을 결정할 때 적용합니다. 단계 재개 시 확정된 작업 명세와 일치해야 합니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2994",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L165"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--target-disk-cache",
+    "name": "대상 디스크 캐시",
+    "description": "none과 writeback 중 대상에 적용할 캐시 정책입니다. 기존 작업의 확정된 정책은 유지됩니다.",
+    "type": "실행 옵션",
+    "default": "신규 작업 none",
+    "allowed": "none / writeback",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "신규 작업에서 매핑과 정책을 결정할 때 적용합니다. 단계 재개 시 확정된 작업 명세와 일치해야 합니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2980",
+      "lib/v2k/engine.sh#L3899"
+    ]
+  },
+  {
+    "key": "--target-disk-controller",
+    "name": "대상 디스크 컨트롤러",
+    "description": "부팅 장치와 게스트 드라이버에 맞게 선택합니다. preserve는 원본 조건을 유지하는 경로입니다.",
+    "type": "실행 옵션",
+    "default": "auto",
+    "allowed": "auto / sata / virtio-scsi / preserve",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "신규 작업에서 매핑과 정책을 결정할 때 적용합니다. 단계 재개 시 확정된 작업 명세와 일치해야 합니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2987",
+      "lib/v2k/orchestrator.sh#L270"
+    ]
+  },
+  {
+    "key": "--target-preallocation",
+    "name": "대상 파일 공간 예약",
+    "description": "디스크 파일 생성 시 공간 예약 방식을 지정합니다. metadata는 qcow2에만 적용합니다. RBD 등에서는 동일하게 적용되지 않습니다.",
+    "type": "실행 옵션",
+    "default": "신규 파일 falloc",
+    "allowed": "off / metadata / falloc / full",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "신규 작업에서 매핑과 정책을 결정할 때 적용합니다. 단계 재개 시 확정된 작업 명세와 일치해야 합니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2989",
+      "lib/v2k/orchestrator.sh#L272"
+    ]
+  },
+  {
+    "key": "--guest-config-policy",
+    "name": "게스트 설정 처리",
+    "description": "지원하는 이관 경로에서 preserve는 게스트 구성을 보존하고 검증하며 off는 이 절차를 사용하지 않습니다.",
+    "type": "실행 옵션",
+    "default": "지원하는 신규 Mold 작업 preserve",
+    "allowed": "preserve / off",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2981",
+      "lib/v2k/engine.sh#L3900"
+    ]
+  },
+  {
+    "key": "--guest-config-map-json",
+    "name": "게스트 설정 매핑",
+    "description": "이관 전후의 게스트 네트워크 및 장치 대응 관계를 전달합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "매핑 JSON",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2982",
+      "lib/v2k/engine.sh#L3901"
+    ]
+  },
+  {
+    "key": "--guest-config-timeout",
+    "name": "게스트 검증 대기",
+    "description": "현재 부팅에서 게스트 구성이 적용되었는지 확인할 기한입니다.",
+    "type": "실행 옵션",
+    "default": "600",
+    "allowed": "1~1800초",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2983",
+      "lib/v2k/engine.sh#L3902"
+    ]
+  },
+  {
+    "key": "--source-guest-user",
+    "name": "원본 게스트 계정",
+    "description": "원본 운영체제의 구성을 확인할 때 사용할 계정입니다. 가상화 플랫폼 로그인 계정과 구분합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "게스트 계정 이름",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2984",
+      "lib/v2k/engine.sh#L3903"
+    ]
+  },
+  {
+    "key": "--source-guest-password-fd",
+    "name": "게스트 암호 입력 경로",
+    "description": "암호 내용을 명령행에 직접 넣지 않고 이미 열린 파일 디스크립터로 전달합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "열린 파일 디스크립터 번호",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2985",
+      "lib/v2k/engine.sh#L3904"
+    ]
+  },
+  {
+    "key": "--target-profile",
+    "name": "대상 구성 조합",
+    "description": "마법사에서 관리 방식, 저장소와 디스크 형식을 조합해 선택합니다.",
+    "type": "실행 옵션",
+    "default": "마법사 선택",
+    "allowed": "cloud-rbd / cloud-filesystem / libvirt-rbd / libvirt-qcow2",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/interactive.sh",
+    "readers": [
+      "lib/v2k/interactive.sh#L193"
+    ]
+  },
+  {
+    "key": "--profile",
+    "name": "대상 구성 별칭",
+    "description": "마법사의 --target-profile과 같은 설정입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "대상 구성 이름",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/interactive.sh",
+    "readers": [
+      "lib/v2k/interactive.sh#L193"
+    ]
+  },
+  {
+    "key": "--rbd-pool",
+    "name": "대상 RBD 풀",
+    "description": "마법사가 대상 이미지 경로를 생성할 때 사용할 풀입니다.",
+    "type": "실행 옵션",
+    "default": "rbd",
+    "allowed": "풀 이름",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/interactive.sh",
+    "readers": [
+      "lib/v2k/interactive.sh#L193"
+    ]
+  },
+  {
+    "key": "--file-root",
+    "name": "파일 저장 경로",
+    "description": "마법사에서 libvirt 파일 대상을 구성할 기준 디렉터리입니다.",
+    "type": "실행 옵션",
+    "default": "/var/lib/libvirt/images",
+    "allowed": "디렉터리",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/interactive.sh",
+    "readers": [
+      "lib/v2k/interactive.sh#L193"
+    ]
+  },
+  {
+    "key": "--cloud-account",
+    "name": "대상 계정",
+    "description": "Mold에서 VM을 소유할 계정을 지정합니다. 도메인과 조합해 확인합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "계정 이름",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3010",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L175"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--cloud-allocation-copy",
+    "name": "공간 예약용 복사 허용",
+    "description": "Mold 대상의 예약 방식에 별도 복사가 필요할 때 데이터 보존 복사를 허용합니다. 추가 공간과 시간을 고려합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2988",
+      "lib/v2k/orchestrator.sh#L271"
+    ]
+  },
+  {
+    "key": "--cloud-api-key",
+    "name": "Mold API 키",
+    "description": "대상 Mold API 인증에 씁니다. 명령행 대신 접근이 제한된 인증 파일을 우선합니다.",
+    "type": "실행 옵션",
+    "default": "인증 정보는 표시하지 않음",
+    "allowed": "비밀값",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2997",
+      "lib/v2k/engine.sh#L3952"
+    ]
+  },
+  {
+    "key": "--cloud-secret-key",
+    "name": "Mold 서명 키",
+    "description": "대상 API 요청을 서명합니다. 비밀값이 이력에 남지 않도록 보호된 인증 방식을 사용합니다.",
+    "type": "실행 옵션",
+    "default": "인증 정보는 표시하지 않음",
+    "allowed": "비밀값",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2998",
+      "lib/v2k/engine.sh#L3953"
+    ]
+  },
+  {
+    "key": "--cloud-cred-file",
+    "name": "Mold 인증 파일",
+    "description": "대상 Mold API 주소와 인증 정보를 담은 보호된 파일입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "보호된 파일 경로",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2999",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L168"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--cloud-endpoint",
+    "name": "Mold API 주소",
+    "description": "VM과 볼륨을 등록할 대상 관리 서버의 API 주소입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "Mold API URL",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L2996",
+      "lib/v2k/engine.sh#L3951"
+    ]
+  },
+  {
+    "key": "--cloud-cpu-speed",
+    "name": "대상 CPU 속도",
+    "description": "대상 VM을 생성할 때 전달하는 CPU 속도입니다. 선택한 컴퓨트 오퍼링과 함께 확인합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "정수(MHz)",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3015",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L180"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--cloud-disk-offering-id",
+    "name": "디스크 오퍼링",
+    "description": "가져올 볼륨에 적용할 디스크 규격을 지정합니다. 캐시와 저장소 유형이 일치해야 합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "오퍼링 UUID",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3008",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L173"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--cloud-display-name",
+    "name": "VM 표시 이름",
+    "description": "관리 화면에서 식별할 표시 이름입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "표시 문자열",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3014",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L179"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--cloud-domain-id",
+    "name": "소유 도메인",
+    "description": "대상 계정이 속한 도메인을 정합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "도메인 UUID",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3011",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L176"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--cloud-host-id",
+    "name": "대상 호스트",
+    "description": "로컬 저장소처럼 실행 호스트가 정해져야 하는 경우 해당 호스트를 지정합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "호스트 UUID",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3009",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L174"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--cloud-name",
+    "name": "대상 VM 이름",
+    "description": "Mold에 등록할 가상머신의 이름입니다. 중복 여부와 게스트 이름 정책을 확인합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "VM 이름",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3013",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L178"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--cloud-network-id",
+    "name": "대상 네트워크",
+    "description": "단일 NIC를 연결할 Mold 네트워크입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "네트워크 UUID",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3002",
+      "lib/v2k/engine.sh#L3957"
+    ]
+  },
+  {
+    "key": "--cloud-network-ids",
+    "name": "복수 네트워크",
+    "description": "디스크 매핑과 별도로 원본 NIC 순서에 맞춰 대상 네트워크를 지정합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "네트워크 UUID 목록",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3006",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L171"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--cloud-project-id",
+    "name": "소유 프로젝트",
+    "description": "대상 자원을 프로젝트에서 관리할 때 지정합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "프로젝트 UUID",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3012",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L177"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--cloud-service-offering-id",
+    "name": "컴퓨트 오퍼링",
+    "description": "대상 VM의 CPU와 메모리 규격을 지정합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "오퍼링 UUID",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3001",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L170"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--cloud-storage-id",
+    "name": "대상 기본 스토리지",
+    "description": "가져온 볼륨을 배치할 Mold 저장소입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "기본 스토리지 UUID",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3007",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L172"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--cloud-zone-id",
+    "name": "대상 존",
+    "description": "등록할 VM과 스토리지, 네트워크가 속하는 존입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "존 UUID",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "cutover · init · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3000",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L169"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  }
+]

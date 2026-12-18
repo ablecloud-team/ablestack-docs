@@ -1,0 +1,29 @@
+﻿<%@ Page Language="C#" %>
+<%@ Import Namespace="System.Net" %>
+<script runat="server">
+protected string content;
+protected void Page_Load(object sender, EventArgs e) {
+    Response.Cache.SetCacheability(HttpCacheability.NoCache);
+    const string endpoint = "http://win-app/api.aspx";
+    using (var client = new WebClient()) {
+        client.Encoding = System.Text.Encoding.UTF8;
+        if (Request.HttpMethod == "POST") {
+            var form = new System.Collections.Specialized.NameValueCollection();
+            form["msg"] = Request.Form["msg"];
+            client.UploadValues(endpoint, "POST", form);
+            Response.Redirect("portal.aspx");
+            return;
+        }
+        content = client.DownloadString(endpoint);
+    }
+}
+</script>
+<!doctype html><html lang="ko">
+<meta charset="utf-8"><title>업무 접수</title>
+<h1>시험 업무 접수</h1>
+<form method="post">
+  <label>업무명 <input name="msg" maxlength="80" required></label>
+  <button type="submit">등록</button>
+</form>
+<pre><%= Server.HtmlEncode(content) %></pre>
+</html>

@@ -1,0 +1,368 @@
+[
+  {
+    "key": "V2K_CLOUD_ENDPOINT",
+    "name": "Mold API 접속 주소",
+    "description": "Mold가 대상인 경우 사용하는 관리 서버의 API 주소입니다.",
+    "type": "환경 변수",
+    "default": "미지정",
+    "allowed": "API URL",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/engine.sh",
+    "readers": [
+      "lib/v2k/engine.sh#L3144",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L197"
+    ]
+  },
+  {
+    "key": "V2K_CLOUD_API_KEY",
+    "name": "Mold 인증 키",
+    "description": "대상 계정의 API 인증에 사용합니다. 문서와 로그에 기록하지 마세요.",
+    "type": "환경 변수",
+    "default": "보호된 입력",
+    "allowed": "인증 키",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/cloudstack_api.sh",
+    "readers": [
+      "lib/v2k/cloudstack_api.sh#L43",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L198"
+    ]
+  },
+  {
+    "key": "V2K_CLOUD_SECRET_KEY",
+    "name": "Mold 서명 키",
+    "description": "대상 계정의 요청 서명에 사용합니다. 보호된 인증 파일이나 실행 환경에서만 관리합니다.",
+    "type": "환경 변수",
+    "default": "보호된 입력",
+    "allowed": "서명 키",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/cloudstack_api.sh",
+    "readers": [
+      "lib/v2k/cloudstack_api.sh#L48",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L199"
+    ]
+  },
+  {
+    "key": "V2K_CLOUD_CA_FILE",
+    "name": "Mold 인증 기관 파일",
+    "description": "지정하지 않으면 공통 ABLESTACK_MOLD_CA_FILE 설정도 확인합니다.",
+    "type": "환경 변수",
+    "default": "미지정",
+    "allowed": "CA 파일 경로",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/cloudstack_api.sh",
+    "readers": [
+      "lib/v2k/cloudstack_api.sh#L218",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L204"
+    ]
+  },
+  {
+    "key": "V2K_CLOUD_API_METHOD",
+    "name": "API 전송 방식",
+    "description": "대상 API를 호출할 HTTP 방식을 선택합니다.",
+    "type": "환경 변수",
+    "default": "auto",
+    "allowed": "auto / GET / POST",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/cloudstack_api.sh",
+    "readers": [
+      "lib/v2k/cloudstack_api.sh#L120"
+    ]
+  },
+  {
+    "key": "V2K_CLOUD_GUEST_OS_ID",
+    "name": "Mold 게스트 OS 유형",
+    "description": "Mold가 전달한 게스트 OS ID를 대상 생성 요청에 사용합니다. 가상화 플랫폼의 원본 OS 이름과 구분합니다.",
+    "type": "환경 변수",
+    "default": "원본 및 대상 매핑에 따름",
+    "allowed": "Mold 게스트 OS UUID",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/target_cloud.sh",
+    "readers": [
+      "lib/v2k/target_cloud.sh#L684",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L195"
+    ]
+  },
+  {
+    "key": "V2K_WIZARD_RBD_POOL",
+    "name": "마법사의 RBD 풀",
+    "description": "디스크 경로를 생성할 때 사용할 기본 풀 이름입니다.",
+    "type": "환경 변수",
+    "default": "rbd",
+    "allowed": "풀 이름",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/interactive.sh",
+    "readers": [
+      "lib/v2k/interactive.sh#L177"
+    ]
+  },
+  {
+    "key": "V2K_WIZARD_FILE_ROOT",
+    "name": "마법사의 파일 루트",
+    "description": "libvirt 파일 대상의 기본 디렉터리입니다.",
+    "type": "환경 변수",
+    "default": "/var/lib/libvirt/images",
+    "allowed": "디렉터리",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/interactive.sh",
+    "readers": [
+      "lib/v2k/interactive.sh#L177"
+    ]
+  },
+  {
+    "key": "V2K_WIZARD_DEFAULT_SPLIT",
+    "name": "마법사의 이관 단계",
+    "description": "마법사에서 처음 제시할 이관 구간입니다. 저장된 이관을 이어갈 때는 기존 작업 상태를 확인합니다.",
+    "type": "환경 변수",
+    "default": "phase1",
+    "allowed": "full / phase1 / phase2",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/interactive.sh",
+    "readers": [
+      "lib/v2k/interactive.sh#L179"
+    ]
+  },
+  {
+    "key": "V2K_RUN_DEFAULT_SPLIT",
+    "name": "run 기본 이관 구간",
+    "description": "실행 옵션이 생략되었을 때 사용할 구간입니다. Mold가 명시적으로 넘기는 --split이 우선합니다.",
+    "type": "환경 변수",
+    "default": "full",
+    "allowed": "full / phase1 / phase2",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/orchestrator.sh",
+    "readers": [
+      "lib/v2k/orchestrator.sh#L30"
+    ]
+  },
+  {
+    "key": "V2K_RUN_DEFAULT_DEADLINE_SEC",
+    "name": "전환 목표 기본 시간",
+    "description": "최종 변경분 전송을 결정하는 시간 기준입니다.",
+    "type": "환경 변수",
+    "default": "120",
+    "allowed": "정수(초)",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/orchestrator.sh",
+    "readers": [
+      "lib/v2k/orchestrator.sh#L31"
+    ]
+  },
+  {
+    "key": "V2K_RUN_DEFAULT_MAX_INCR_PHASE2",
+    "name": "최종 단계 증분 상한",
+    "description": "2단계에서 허용할 증분 반복 수의 기본값입니다.",
+    "type": "환경 변수",
+    "default": "20",
+    "allowed": "정수(회)",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/orchestrator.sh",
+    "readers": [
+      "lib/v2k/orchestrator.sh#L32"
+    ]
+  },
+  {
+    "key": "V2K_CLOUD_NIC_SELECTION_JSON",
+    "name": "선택한 NIC",
+    "description": "Mold가 선택한 원본 NIC와 대상 네트워크의 연결 정보를 전달합니다.",
+    "type": "환경 변수",
+    "default": "미지정",
+    "allowed": "JSON",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/target_cloud.sh",
+    "readers": [
+      "lib/v2k/target_cloud.sh#L117",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackV2KConvertInstanceCommandWrapper.java#L191"
+    ]
+  },
+  {
+    "key": "V2K_COMPAT_PROFILE",
+    "name": "기본 호환 프로필",
+    "description": "vCenter와 ESXi에 연결할 호환 환경입니다. --compat-profile을 지정하면 그 값을 사용합니다.",
+    "type": "환경 변수",
+    "default": "auto",
+    "allowed": "호환 프로필 ID 또는 auto",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "bin/ablestack_v2k.sh",
+    "readers": [
+      "bin/ablestack_v2k.sh#L68"
+    ]
+  },
+  {
+    "key": "V2K_RUN_DEFAULT_SHUTDOWN",
+    "name": "원본 종료 기본 정책",
+    "description": "run에서 종료 방식을 생략한 경우의 정책입니다. Mold 일반 전환 요청은 guest를 명시합니다.",
+    "type": "환경 변수",
+    "default": "manual",
+    "allowed": "manual / guest / poweroff",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/orchestrator.sh",
+    "readers": [
+      "lib/v2k/orchestrator.sh#L21"
+    ]
+  },
+  {
+    "key": "V2K_RUN_DEFAULT_KVM_POLICY",
+    "name": "KVM 등록 기본 정책",
+    "description": "최종 단계에서 VM을 정의하고 기동할지 결정합니다.",
+    "type": "환경 변수",
+    "default": "none",
+    "allowed": "none / define-only / define-and-start",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/orchestrator.sh",
+    "readers": [
+      "lib/v2k/orchestrator.sh#L22"
+    ]
+  },
+  {
+    "key": "V2K_RUN_DEFAULT_INCR_INTERVAL",
+    "name": "증분 간격 기본값",
+    "description": "반복 증분 사이의 대기 시간입니다.",
+    "type": "환경 변수",
+    "default": "10",
+    "allowed": "초",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/orchestrator.sh",
+    "readers": [
+      "lib/v2k/orchestrator.sh#L23"
+    ]
+  },
+  {
+    "key": "V2K_RUN_DEFAULT_MAX_INCR",
+    "name": "증분 반복 기본 상한",
+    "description": "초기 단계의 증분 반복 횟수를 제한합니다.",
+    "type": "환경 변수",
+    "default": "6",
+    "allowed": "정수",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/orchestrator.sh",
+    "readers": [
+      "lib/v2k/orchestrator.sh#L24"
+    ]
+  },
+  {
+    "key": "V2K_RUN_DEFAULT_CONVERGE_THRESHOLD_SEC",
+    "name": "수렴 기준 기본값",
+    "description": "최종 전환을 결정하는 기준 시간입니다.",
+    "type": "환경 변수",
+    "default": "120",
+    "allowed": "초",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/orchestrator.sh",
+    "readers": [
+      "lib/v2k/orchestrator.sh#L25"
+    ]
+  },
+  {
+    "key": "V2K_RUN_DEFAULT_INSECURE",
+    "name": "VMware 인증서 검증 기본값",
+    "description": "원본 연결의 인증서 확인을 생략할지 정합니다. 인증서 검증을 요청한 Mold 작업은 0을 전달합니다.",
+    "type": "환경 변수",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/usr/local/bin/ablestack_v2k",
+    "tool": "v2k",
+    "context": "실행 환경 변수",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "호출 프로세스의 환경을 상속한 새 작업에서 사용합니다. 실행 중인 전송이나 저장된 작업 명세는 바뀌지 않습니다.",
+    "source": "lib/v2k/orchestrator.sh",
+    "readers": [
+      "lib/v2k/orchestrator.sh#L26"
+    ]
+  }
+]

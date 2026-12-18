@@ -1,82 +1,48 @@
+# Glue · 알림 { .gui-guide }
 
-# 경고
-## 개요
-클러스터 상태에 이상 징후가 감지되었을 때 관리자에게 경고를 전달하는 시스템입니다.
-이 경고는 Prometheus 기반의 모니터링 구조와 연동되어 실시간으로 수집된 메트릭을 기준으로 트리거됩니다.
-알림은 일반적으로 OSD, MON, MGR, MDS 등의 데몬 상태나 디스크 사용률, PG 상태 불안정, 네트워크 지연 등 주요 이벤트에 대해 발생합니다.
+스토리지 알림을 받으면 경고가 발생한 대상과 현재도 조건이 유지되는지를 확인합니다.
 
-각 알림은 심각도 수준을 가지며, 일반 경고부터 치명적인 장애까지 분류됩니다.
-AlertManager와 연동될 경우 이메일, 슬랙, 웹훅 등 다양한 방식으로 알림을 전송할 수 있습니다.
-알림은 자동 복구 여부, 관리자 조치 필요 여부 등과 함께 메시지 형태로 전달됩니다.
+**화면 경로**　Glue → 모니터링 → 알림
 
-사용자는 경고를 기반으로 사전 대응, 자동화된 복구, 혹은 수동 점검 등의 작업을 수행할 수 있습니다.
+## 클러스터와 대상 확인
 
-클러스터 안정성과 가용성 확보를 위한 중요한 기능으로, 운영 환경에서 빠른 대응을 가능하게 합니다.
-경고 내역은 히스토리로 저장되어 추후 클러스터 분석과 감사 용도로 활용할 수 있습니다.
+조회 중인 클러스터와 모니터링 연결 상태를 확인합니다. 수집기가 중단된 경우 알림 목록이 비어도 정상 상태를 의미하지 않습니다.
 
-UI 또는 CLI를 통해 활성 경고와 해제된 경고를 확인하고, 필터링 및 상세 조회가 가능합니다.
+![Glue → 모니터링 → 알림 화면](../../assets/images/gui-europa/g26.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 경고 조회
-1. 클러스터 상태에 영향을 주는 실시간 경로를 확인하는 기능입니다. 이름, 심각도, 그룹, 기간 등 확인하실 수 있습니다.
-    ![경고 조회](../../assets/images/admin-guide/glue/cluster/alert/glue-alert-check.png){ .imgCenter .imgBorder }
-    - 이름 옆 화살표를 클릭하여 경고 발생 시점, 메시지 등 상세 정보를 확인할 수 있습니다.
+## 구성과 상태 점검
 
-## Silences 조회(Silences)
-1. 현재 무시 처리된 경고를 확인하는 기능입니다. 특정 조건의 경고가 사용자에 의해 일정 시간 동안 표시되지 않도록 차단된 상태를 의미합니다.
-    ![Silences 조회](../../assets/images/admin-guide/glue/cluster/alert/glue-silences-check.png){ .imgCenter .imgBorder }
-    - 아이디 옆 화살표를 클릭하여 경고 발생 시점, 아이디 등 상세 정보를 확인할 수 있습니다.
+알림에서 발생 시각과 대상, 심각도를 확인하고 해당 풀·OSD·호스트의 메트릭을 대조합니다. 계획 정비의 알림 억제는 대상과 종료 시각을 제한합니다.
 
-### 생성(Create)
-1. 특정 경고를 일정 시간 동안 무시하도록 설정하는 기능입니다. 이는 유지보수 작업, 테스트 환경, 혹은 반복적으로 발생하는 경고를 임시로 차단할 때 유용하게 사용됩니다. 아이디 상단의 생성 버튼을 클릭합니다.
-    ![생성1](../../assets/images/admin-guide/glue/cluster/alert/glue-silences-add-1.png){ .imgCenter .imgBorder }
-2. 생성 버튼을 클릭한 화면입니다.
-    ![생성2](../../assets/images/admin-guide/glue/cluster/alert/glue-silences-add-2.png){ .imgCenter .imgBorder }
-    - **생성자** 를 입력합니다.
-    - **설명** 을 입력합니다.
-    - **시작 시간** 을 입력합니다.
-    - **기간** 을 입력합니다.
-    - **종료 시간** 을 입력합니다.
-3. Silences 생성 시, 하나 이상의 Matcher가 필요합니다. Matcher 생성 버튼을 클릭한 화면입니다.
-    ![생성3](../../assets/images/admin-guide/glue/cluster/alert/glue-silences-add-3.png){ .imgCenter .imgBorder }
-    - **이름** 을 선택합니다.
-    - **값** 을 선택 및 입력합니다.
-    - **정규식을 사용하세요.** 을 선택 및 미선택합니다.
-    - **추가** 버튼을 클릭합니다.
-4. 생성 Silence 버튼을 클릭합니다.
-    ![생성4](../../assets/images/admin-guide/glue/cluster/alert/glue-silences-add-4.png){ .imgCenter .imgBorder }
+## 목록에서 확인할 값
 
-### 다시 만들기(ReCreate)
-1. 이미 종료되었거나 삭제된 Silence를 동일한 설정으로 다시 활성화 합니다. 해당 상태가 expired일 경우 활성화됩니다.
-    ![다시 만들기1](../../assets/images/admin-guide/glue/cluster/alert/glue-silences-recreate-1.png){ .imgCenter .imgBorder }
-    - 이미 종료된 Silence를 선택하여 다시 만들기 버튼을 클릭합니다.
-2. 다시 만들기 버튼을 클릭한 화면입니다.
-    ![다시 만들기2](../../assets/images/admin-guide/glue/cluster/alert/glue-silences-recreate-2.png){ .imgCenter .imgBorder }
-    - 변경할 **생성자** 를 수정합니다.
-    - 변경할 **설명** 을 수정합니다.
-    - 변경할 **시작 시간** 을 수정합니다.
-    - 변경할 **기간** 을 수정합니다.
-    - 변경할 **종료 시간** 을 수정합니다.
-    - 변경할 **Matchers** 을 수정합니다.
-    - **다시 만들기 Silence** 버튼을 클릭합니다.
+보기에서 선택한 클러스터를 기준으로 각 열을 읽습니다.
 
-### 편집(Edit)
-1. 실행 중인 Silence를 설정 변경할 수 있는 기능입니다. 해당 상태가 active일 경우 활성화됩니다.
-    ![편집1](../../assets/images/admin-guide/glue/cluster/alert/glue-silences-edit-1.png){ .imgCenter .imgBorder }
-    - 상태가 active인 Silence를 선택하여 편집 버튼을 클릭합니다.
-2. 편집 버튼을 클릭한 화면입니다.
-    ![편집2](../../assets/images/admin-guide/glue/cluster/alert/glue-silences-edit-2.png){ .imgCenter .imgBorder }
-    - 변경할 **생성자** 를 수정합니다.
-    - 변경할 **설명** 을 수정합니다.
-    - 변경할 **시작 시간** 을 수정합니다.
-    - 변경할 **기간** 을 수정합니다.
-    - 변경할 **종료 시간** 을 수정합니다.
-    - 변경할 **Matchers** 를 수정합니다.
-    - **편집 Silence** 버튼을 클릭합니다.
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 요약 | 발생 조건과 영향을 받은 구성요소의 간단한 설명입니다. |
+| 심각도 | 경보의 영향 수준입니다. 대상의 중복성과 실제 서비스 영향도 함께 확인합니다. |
+| 상태 | 현재 조건이 성립하는지 또는 억제된 상태인지 확인합니다. |
+| 시작됨 | 현재 알림 조건이 처음 관측된 시각입니다. |
+| 발생 | 알림 조건에 해당한 시각이나 발생 정보입니다. 현재 상태와 시작 시각을 대조합니다. |
+| URL | 대상 서비스나 파일에 접근할 주소입니다. 인증 토큰이 포함된 주소를 공유하지 않습니다. |
 
-### 만료(Expire)
-1. 실행 중인 Silence를 중지 시킬 숫 있는 기능입니다. 해당 상태가 active일 경우 활성화됩니다.
-    ![만료1](../../assets/images/admin-guide/glue/cluster/alert/glue-silences-expire-1.png){ .imgCenter .imgBorder }
-    - 상태가 active인 Silence를 선택하여 만료 버튼을 클릭합니다.
-2. 만료 버튼을 클릭한 화면입니다.
-    ![만료2](../../assets/images/admin-guide/glue/cluster/alert/glue-silences-expire-2.png){ .imgCenter .imgBorder }
-    - 만료시킬 Silence의 ID를 다시 한 번 확인한 후, **예,확실합니다.** 를 선택하고, **만료 Silence** 버튼을 클릭합니다.
+## 알림 필터와 억제
+
+경보와 억제 내역을 구분합니다. 알림을 억제하더라도 장애 원인이 제거되지는 않습니다.
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 상태·심각도 | 조회 조건 | 현재 조건이 유지되는 경보부터 선택합니다. 최초 시각과 최신 평가를 대조합니다. |
+| 일치 조건 | 억제 시 필수 | 정비 대상의 라벨 이름과 값을 지정합니다. 다른 노드까지 포함되지 않는지 확인합니다. |
+| 시작·종료·사유 | 억제 시 필요 | 정비 기간만 지정합니다. 종료가 시작보다 뒤여야 하며 담당자와 이유를 남깁니다. |
+| 해제 | 동작 | 억제 기간이 끝나기 전 다시 알림을 받으려면 해당 항목만 해제합니다. |
+
+## 결과 확인
+
+조치 후 알림이 해제되고 같은 조건이 반복되지 않는지 확인합니다. 정비용 억제가 남아 있으면 해제 상태를 확인합니다.
+
+## 이어서 보기
+
+[로그](glue-admin-guide-cluster-logs.md) · [경고와 세부 지표](../../administration/wall/alerting.md)

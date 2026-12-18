@@ -1,0 +1,85 @@
+<div class="vg">
+  <div class="vg-meta">
+    <span>ABLESTACK VM/HCI {{ version }}</span><span>{{ topics|length }}개 주제</span>
+    <span>{{ count }}편</span><span>{{ duration }}</span>
+  </div>
+  {% if index %}
+  <p class="vg-summary">Mold 화면에서 작업 순서와 결과를 확인하세요. 같은 절차를 두 환경에서 촬영한 경우 GFS2 또는 Glue를 선택할 수 있습니다.</p>
+  {% else %}
+  <div class="vg-stage">
+    <div class="vg-player">
+      <video controls playsinline preload="none" aria-label="동영상 재생"></video>
+    </div>
+    <div class="vg-now">
+      <div class="vg-variants"></div>
+      <h2 class="vg-active-title" aria-live="polite"></h2>
+      <p class="vg-meaning"></p>
+      <p class="vg-limit" hidden></p>
+      <div class="vg-links">
+        <a class="vg-doc" target="_self">관련 문서</a>
+        <a class="vg-more" target="_self" hidden></a>
+        <a href="../" target="_self">전체 영상 찾기</a>
+      </div>
+    </div>
+  </div>
+  {% if slug == "compute" %}
+  <p class="vg-callout">VNF를 배포하려면 <a href="../network/?v=nw-07" target="_self">네트워크의 VNF 템플릿 등록과 네트워크 기능 검증</a>을 확인하세요.</p>
+  {% elif slug == "protection" %}
+  <p class="vg-callout">기존 VMware·Nutanix 업무를 옮기는 경우 <a href="../migration/" target="_self">외부 가상머신 이전</a>에서 V2K와 N2K 절차를 확인하세요.</p>
+  {% endif %}
+  {% endif %}
+  <div class="vg-controls">
+    <label class="vg-query">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.7"/><path d="M15 15L21 21"/></svg>
+      <input type="search" aria-label="영상 검색" autocomplete="off" placeholder="영상 제목, 작업 또는 단계 코드로 검색">
+    </label>
+    {% if index %}
+    <select aria-label="영상 분류">
+      <option value="">전체 분류</option>
+      {% for key, label in chapters.items() %}
+      <option value="{{ key }}">{{ label }}</option>
+      {% endfor %}
+    </select>
+    {% endif %}
+    <button type="button" class="vg-reset">초기화</button>
+  </div>
+  <div class="vg-count" role="status"></div>
+  <div class="vg-grid">
+    {% for code, topic in topics.items() %}
+    {% set first = topic.clips[0] %}
+    {% set multiple = topic.clips|length > 1 %}
+    <article class="vg-card" data-section="{{ topic.section }}">
+      <a href="{{ prefix }}{{ topic.section }}/?v={{ first.id }}" class="vg-main" aria-label="{{ topic.title }} 영상 보기" target="_self">
+        <span class="vg-art" style="background-image:url({{ prefix }}media/{{ first.id }}.webp)">
+          <span class="vg-play" aria-hidden="true"></span>
+          <span class="vg-time">{{ '환경별 2편' if multiple else first.time }}</span>
+        </span>
+        <span class="vg-cat">{{ chapters[topic.section] }} · {{ code }}</span>
+        <span class="vg-title">{{ topic.title }}</span>
+      </a>
+      <div class="vg-actions">
+        {% for clip in topic.clips %}
+        <a class="vg-option" data-id="{{ clip.id }}" data-time="{{ clip.time }}"
+           data-title="{{ topic.title }}" data-description="{{ clip.description }}"
+           data-environment="{{ clip.get('environment', '') }}" data-note="{{ topic.get('note', '') }}"
+           data-doc="{{ topic.doc }}" data-related-url="{{ clip.get('related_url', '') }}"
+           data-related-title="{{ clip.get('related_title', '') }}"
+           href="{{ prefix }}{{ topic.section }}/?v={{ clip.id }}" target="_self">
+          {%- if multiple -%}
+          {{ clip.environment }} · {{ clip.time }}
+          {%- elif clip.get('environment') -%}
+          {{ clip.environment }} 시연
+          {%- else -%}
+          영상 보기
+          {%- endif -%}
+        </a>
+        {% endfor %}
+      </div>
+      {% if not index %}
+      <p class="vg-indexed">{{ first.description }}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="vg-empty" hidden>검색 결과가 없습니다. 검색어를 줄이거나 분류를 초기화하세요.</p>
+</div>

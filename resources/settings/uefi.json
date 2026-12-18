@@ -1,0 +1,110 @@
+[
+  {
+    "key": "guest.loader.legacy",
+    "name": "일반 부팅 펌웨어",
+    "description": "UEFI의 LEGACY 모드에서 사용할 펌웨어 경로입니다. 일반 BIOS 부팅에는 사용하지 않습니다.",
+    "type": "String",
+    "default": "설치 시 결정 (GUESTLOADERLEGACY)",
+    "allowed": "펌웨어 파일 경로",
+    "path": "/etc/cloudstack/agent/uefi.properties",
+    "source": "agent/conf/uefi.properties.in",
+    "dynamic": false,
+    "apply": "에이전트가 초기화할 때 읽은 속성을 유지합니다. mold-agent.service 재시작 뒤 새로 생성하는 UEFI VM의 부팅 정의에 사용합니다. 이미 실행 중인 VM은 그대로 유지됩니다.",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L2245-L2257",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L4108",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L4125-L4133"
+    ]
+  },
+  {
+    "key": "guest.loader.secure",
+    "name": "보안 부팅 펌웨어",
+    "description": "UEFI의 SECURE 부팅 모드에 맞는 펌웨어 경로입니다. 지정한 경로가 있을 때 로더를 설정합니다.",
+    "type": "String",
+    "default": "설치 시 결정 (GUESTLOADERSECURE)",
+    "allowed": "펌웨어 파일 경로",
+    "path": "/etc/cloudstack/agent/uefi.properties",
+    "source": "agent/conf/uefi.properties.in",
+    "dynamic": false,
+    "apply": "에이전트가 초기화할 때 읽은 속성을 유지합니다. mold-agent.service 재시작 뒤 새로 생성하는 UEFI VM의 부팅 정의에 사용합니다. 이미 실행 중인 VM은 그대로 유지됩니다.",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L2245-L2257",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L4107",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L4125-L4133"
+    ]
+  },
+  {
+    "key": "guest.nvram.path",
+    "name": "VM별 NVRAM 디렉터리",
+    "description": "UEFI 게스트의 NVRAM 경로를 구성합니다. 이 값을 바꿔도 기존 변수 파일이 새 위치로 복사되지는 않습니다.",
+    "type": "String",
+    "default": "설치 시 결정 (GUESTNVRAMPATH)",
+    "allowed": "디렉터리",
+    "path": "/etc/cloudstack/agent/uefi.properties",
+    "source": "agent/conf/uefi.properties.in",
+    "dynamic": false,
+    "apply": "에이전트가 초기화할 때 읽은 속성을 유지합니다. mold-agent.service 재시작 뒤 새로 생성하는 UEFI VM의 부팅 정의에 사용합니다. 이미 실행 중인 VM은 그대로 유지됩니다.",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L2245-L2257",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L4110-L4112",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L4125-L4133"
+    ]
+  },
+  {
+    "key": "guest.nvram.template.legacy",
+    "name": "일반 부팅 NVRAM 원본",
+    "description": "UEFI의 일반 변수 템플릿입니다. 보안 부팅 조건을 만족하지 않거나 보안 템플릿이 없을 때 이 항목을 사용합니다.",
+    "type": "String",
+    "default": "설치 시 결정 (GUESTNVRAMTEMPLATELEGACY)",
+    "allowed": "NVRAM 템플릿 파일 경로",
+    "path": "/etc/cloudstack/agent/uefi.properties",
+    "source": "agent/conf/uefi.properties.in",
+    "dynamic": false,
+    "apply": "에이전트가 초기화할 때 읽은 속성을 유지합니다. mold-agent.service 재시작 뒤 새로 생성하는 UEFI VM의 부팅 정의에 사용합니다. 이미 실행 중인 VM은 그대로 유지됩니다.",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L2245-L2257",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L4114-L4121",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L4125-L4133"
+    ]
+  },
+  {
+    "key": "guest.nvram.template.secure",
+    "name": "보안 부팅 NVRAM 원본",
+    "description": "보안 부팅이 활성화되고 부팅 모드가 SECURE인 VM에 사용할 변수 템플릿입니다. 이 키가 없으면 지정된 일반 템플릿을 확인합니다.",
+    "type": "String",
+    "default": "설치 시 결정 (GUESTNVRAMTEMPLATESECURE)",
+    "allowed": "보안 부팅용 NVRAM 파일 경로",
+    "path": "/etc/cloudstack/agent/uefi.properties",
+    "source": "agent/conf/uefi.properties.in",
+    "dynamic": false,
+    "apply": "에이전트가 초기화할 때 읽은 속성을 유지합니다. mold-agent.service 재시작 뒤 새로 생성하는 UEFI VM의 부팅 정의에 사용합니다. 이미 실행 중인 VM은 그대로 유지됩니다.",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L2245-L2257",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L4114-L4117",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L4125-L4133"
+    ]
+  },
+  {
+    "key": "host.tpm.enable",
+    "name": "호스트 TPM 연동",
+    "description": "false이면 TPM 지원을 보고하지 않습니다. 키나 파일이 없거나 값이 true이면 swtpm, swtpm_setup 및 libvirt의 기능을 검사합니다. 검사에 실패한 호스트에는 vTPM을 할당하지 않습니다.",
+    "type": "Boolean",
+    "default": "명시적 차단 없음 · 기능 검사로 결정",
+    "allowed": "true / false · 미지정 시 기능 검사",
+    "path": "/etc/cloudstack/agent/tpm.properties",
+    "source": "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java",
+    "dynamic": false,
+    "apply": "호스트 에이전트를 재시작해 파일을 읽은 뒤 다음 TPM 기능 검사와 VM 장치 검증에 사용합니다. 실행 중인 VM의 장치를 변경하지 않습니다.",
+    "mode": "restart",
+    "readers": [
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L1389-L1392",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L2199-L2216",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/LibvirtComputingResource.java#L4099"
+    ]
+  }
+]

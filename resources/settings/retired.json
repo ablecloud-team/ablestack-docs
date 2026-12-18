@@ -1,0 +1,104 @@
+[
+  {
+    "key": "api.allowed.source.cidr",
+    "name": "구형 API 호출 출발지 CIDR 프리픽스 길이",
+    "description": "이전 설정과 호환되는지 확인하고 현재 API에서 사용하는 api.allowed.source.cidr.list와 대조합니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "backup.command.timeout",
+    "name": "구형 KVM 백업 명령 제한 시간",
+    "description": "이전 버전에서 KVM 백업 명령에 적용하던 제한 시간(초)입니다. 당시 0은 전역 명령 대기 시간을 사용했습니다. 현재 Europa는 마이그레이션에서 기존 설정을 정리하고 backup.data.operation.timeout을 사용합니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "backup.plugin.ablestack-veeam.stage.root.path",
+    "name": "구형 ABLESTACK Veeam 백업 스테이징 루트",
+    "description": "이전 버전에서 Veeam 호스트 에이전트의 SelectedFiles 루트로 사용하던 KVM 호스트 로컬 경로입니다. 현재 Europa는 공급자별 경로를 정리하고 공용 스테이징을 사용합니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "backup.plugin.ablestack-veeam.staging.path",
+    "name": "구형 Veeam 서버 공유 스테이징 경로",
+    "description": "이전 버전에서 시드 가져오기 전에 디스크를 내보내는 Veeam 서버 공유 디렉터리였습니다. 현재 Europa의 백업 마이그레이션에서 정리되는 설정입니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "backup.plugin.ablestack-veeam.sync.delete.missing.catalog",
+    "name": "구형 Veeam 카탈로그 기반 백업 기록 정리",
+    "description": "이전 버전에서 Veeam 복구 지점 또는 작업이 사라졌을 때 Mold 기록을 정리할지 결정했습니다. 현재 Europa의 백업 마이그레이션은 이 설정을 정리합니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "backup.plugin.ablestack-veeam.sync.delete.rbd.diff",
+    "name": "구형 Veeam RBD_DIFF 백업 기록 정리",
+    "description": "이전 버전에서 대응하는 Veeam 복구 지점이 삭제되거나 에이전트 디스크 카탈로그가 비어 있음이 확인되면 Mold의 RBD_DIFF 기록을 정리했습니다. 복구 지점 식별자가 없는 기록은 확인된 빈 카탈로그에서만 정리했습니다. 현재 Europa의 백업 마이그레이션에서 정리되는 설정입니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "backup.plugin.commvault.stage.root.path",
+    "name": "구형 Commvault 백업 스테이징 루트",
+    "description": "이전 버전에서 Commvault 백업 스테이징에 사용하던 KVM 호스트 로컬 경로입니다. 현재 Europa는 공급자별 설정을 정리하고 공용 스테이징을 사용합니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "backup.plugin.netbackup.stage.root.path",
+    "name": "구형 NetBackup 백업 스테이징 루트",
+    "description": "이전 버전에서 NetBackup의 백업과 웹 UI에서 준비하는 복원에 사용하던 KVM 호스트 로컬 경로입니다. 현재 Europa는 공급자별 설정을 정리하고 공용 스테이징을 사용합니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "backup.restore.timeout",
+    "name": "구형 KVM 백업 복원 명령 제한 시간",
+    "description": "이전 버전에서 KVM 백업 복원 명령에 적용하던 제한 시간(초)입니다. 당시 0은 전역 명령 대기 시간을 사용했습니다. 현재 Europa는 마이그레이션에서 기존 설정을 정리하고 backup.data.operation.timeout을 사용합니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "favicon.stats.red.capacity",
+    "name": "구형 파비콘 빨간색 상태 임계값",
+    "description": "이전 파비콘 설정에서 인프라 상태를 빨간색으로 표시하는 비율 임계값입니다. 현재 헤더는 정상 호스트 비율이 40% 이하이면 빨간색을 표시합니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "favicon.stats.yellow.capacity",
+    "name": "구형 파비콘 노란색 상태 임계값",
+    "description": "이전 파비콘 설정에서 인프라 상태를 노란색으로 표시하는 비율 임계값입니다. 현재 헤더는 정상 호스트 비율이 40%를 초과하고 70% 이하이면 주황색을 표시합니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "kvm.ha.activity.check.failure.ratio",
+    "name": "KVM HA 활동 확인 실패 비율",
+    "description": "이전 방식으로 활동 상태를 판정하던 키입니다. 현재 연속 관측 횟수는 kvm.ha.activity.check.failure.threshold와 kvm.ha.activity.check.success.threshold를 확인합니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "kvm.ha.activity.check.max.attempts",
+    "name": "KVM HA 활동 확인 최대 시도 횟수",
+    "description": "이전 방식으로 활동 상태를 판정하던 키입니다. 현재 연속 관측 횟수는 kvm.ha.activity.check.failure.threshold와 kvm.ha.activity.check.success.threshold를 확인합니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "mold.db.pool.restart.threshold.percent",
+    "name": "구형 Mold DB 커넥션 풀 재시작 임계 비율",
+    "description": "활성 Cloud DB 연결 수를 최대 풀 크기와 비교하는 비율(0~1)로 등록됐던 설정입니다. 현재 설치된 관리 서버에서는 이 설정값을 적용해 서비스를 재시작하는 경로를 확인할 수 없습니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "nas.backup.restore.timeout",
+    "name": "구형 NAS 백업 복원 제한 시간",
+    "description": "이전 버전에서 NAS 백업 복원에 적용하던 제한 시간(초)입니다. 현재 Europa는 마이그레이션에서 기존 설정을 정리하고 backup.data.operation.timeout을 사용합니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  },
+  {
+    "key": "vmscheduler.jobs.expire.interval",
+    "name": "VM 예약 작업 만료 간격",
+    "description": "이전 소스에서 예약 작업 만료 기준에 사용한 키입니다.",
+    "source": "server/src/main/java/org/apache/cloudstack/vm/schedule/VMScheduler.java"
+  },
+  {
+    "key": "xen.heartbeat.timeout",
+    "name": "구형 Xen 자체 펜싱 하트비트 제한 시간",
+    "description": "Xen 호스트의 자체 펜싱용 하트비트 제한 시간으로 등록된 구형 키입니다. 현재 XenServer 에이전트 설정은 xenserver.heartbeat.timeout을 읽습니다.",
+    "source": "ui/src/locales/global-settings/ko_KR.json"
+  }
+]

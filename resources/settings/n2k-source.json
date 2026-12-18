@@ -1,0 +1,796 @@
+[
+  {
+    "key": "--pc",
+    "name": "Prism 주소",
+    "description": "원본 Nutanix 인벤토리와 복구 지점을 조회할 서버입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "Prism 접속 주소",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "init · preflight · run · snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L175",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackN2KConvertInstanceCommandWrapper.java#L138"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--source-api",
+    "name": "원본 API 선택",
+    "description": "v3는 v3 증분 경로를 선택합니다. 자동 탐색으로 찾은 제어 API와 실제 데이터를 읽는 경로를 구분합니다.",
+    "type": "실행 옵션",
+    "default": "run 및 Mold 호출은 v3",
+    "allowed": "auto / v3",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "preflight · run · snapshot · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L589",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackN2KConvertInstanceCommandWrapper.java#L146"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--force-v3",
+    "name": "v3 경로 고정",
+    "description": "원본 API 선택을 v3 경로로 고정합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "init · preflight · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L178",
+      "lib/n2k/engine.sh#L598"
+    ]
+  },
+  {
+    "key": "--force-v3-incremental",
+    "name": "v3 증분 고정",
+    "description": "증분 데이터 수집 경로를 v3로 지정합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "init · preflight · run · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L178",
+      "lib/n2k/engine.sh#L598"
+    ]
+  },
+  {
+    "key": "--nfs-host",
+    "name": "NFS 원본 서버",
+    "description": "스냅샷의 가상 디스크 파일을 읽어 올 Nutanix NFS 주소입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "호스트 이름 또는 IP",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "run · sync · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1258",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackN2KConvertInstanceCommandWrapper.java#L150"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--nfs-mount-root",
+    "name": "NFS 마운트 기준 위치",
+    "description": "이관 호스트에서 원본 컨테이너를 연결할 기준 디렉터리입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "디렉터리",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "run · sync · wizard",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1259",
+      "lib/n2k/engine.sh#L2182"
+    ]
+  },
+  {
+    "key": "--source-map-from-v3-nfs",
+    "name": "NFS 기반 원본 매핑",
+    "description": "v3 스냅샷을 NFS에서 읽을 수 있는 디스크 경로와 연결합니다.",
+    "type": "실행 옵션",
+    "default": "run은 사용 · sync는 별도 지정",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "run · sync",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1256",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackN2KConvertInstanceCommandWrapper.java#L151"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--no-source-map-from-v3-nfs",
+    "name": "NFS 자동 매핑 중지",
+    "description": "자동으로 원본 경로를 만들지 않을 때 사용합니다. 대체 읽기 경로가 필요합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1257"
+    ]
+  },
+  {
+    "key": "--source-map-file",
+    "name": "원본 매핑 파일",
+    "description": "원본 디스크와 읽기 경로의 대응 관계를 파일로 지정합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "JSON 파일",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "sync",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L2171"
+    ]
+  },
+  {
+    "key": "--source-map-json",
+    "name": "원본 매핑 정보",
+    "description": "디스크별 읽기 경로를 전달합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "원본 매핑 JSON",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "sync",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L2170"
+    ]
+  },
+  {
+    "key": "--changed-regions-file",
+    "name": "변경 영역 파일",
+    "description": "증분 전송에 필요한 디스크별 변경 영역 목록을 파일에서 읽습니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "JSON 파일",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "sync",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L2173"
+    ]
+  },
+  {
+    "key": "--changed-regions-json",
+    "name": "변경 영역 정보",
+    "description": "기준 복사 이후 달라진 디스크 범위를 지정합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "변경 영역 JSON",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "sync",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L2172"
+    ]
+  },
+  {
+    "key": "--collect-changed-regions",
+    "name": "변경 영역 수집",
+    "description": "복구 지점 사이의 변경 블록 목록을 수집합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1758"
+    ]
+  },
+  {
+    "key": "--verify-changed-regions",
+    "name": "변경 영역 검증",
+    "description": "수집한 변경 범위가 전송에 적합한지 검사합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1757"
+    ]
+  },
+  {
+    "key": "--capability-json",
+    "name": "원본 기능 정보",
+    "description": "계획 단계에 원본 API와 데이터 읽기 기능 정보를 직접 제공합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "기능 정보 JSON",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "preflight",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L607"
+    ]
+  },
+  {
+    "key": "--inventory-file",
+    "name": "인벤토리 파일",
+    "description": "기존 원본 VM 조사 결과를 파일에서 읽습니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "JSON 파일",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "init",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L184"
+    ]
+  },
+  {
+    "key": "--inventory-json",
+    "name": "인벤토리 정보",
+    "description": "원본 VM의 디스크와 장치 정보를 직접 전달합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "인벤토리 JSON",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "init · run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L183",
+      "lib/n2k/engine.sh#L1211"
+    ]
+  },
+  {
+    "key": "--inventory-source",
+    "name": "인벤토리 출처",
+    "description": "API 조회, 시험 자료, 인벤토리 생략 중 하나를 선택합니다.",
+    "type": "실행 옵션",
+    "default": "run은 api",
+    "allowed": "none / fixture / api",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "init · run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L185",
+      "lib/n2k/engine.sh#L1212"
+    ]
+  },
+  {
+    "key": "--legacy-changed-regions",
+    "name": "이전 방식 변경 영역 지원",
+    "description": "기존 API가 변경 영역을 제공하는지 계획 검사에 전달합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "0 / 1",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "preflight",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L626"
+    ]
+  },
+  {
+    "key": "--legacy-endpoint-verified",
+    "name": "이전 방식 API 검증 여부",
+    "description": "기존 변경 영역 API의 검증 결과를 계획 검사에 전달합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "0 / 1",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "preflight",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L632"
+    ]
+  },
+  {
+    "key": "--probe-legacy-cbt",
+    "name": "이전 CBT 경로 확인",
+    "description": "구형 API에서 변경 블록을 조회할 수 있는지 진단합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "preflight · run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L650",
+      "lib/n2k/engine.sh#L1283"
+    ]
+  },
+  {
+    "key": "--cold-export-available",
+    "name": "정지 이관 가능 여부",
+    "description": "정지 상태의 전체 내보내기를 사용할 수 있는지 계획 검사에 전달합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "0 / 1",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "preflight",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L638"
+    ]
+  },
+  {
+    "key": "--manual-disk-available",
+    "name": "직접 디스크 입력 가능 여부",
+    "description": "준비된 디스크를 직접 사용할 수 있는지 계획 검사에 전달합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "0 / 1",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "preflight",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L644"
+    ]
+  },
+  {
+    "key": "--v4-data-plane",
+    "name": "v4 데이터 경로 확인",
+    "description": "v4에서 디스크 데이터를 읽는 경로를 별도로 검증한 경우에만 사용합니다. 제어 API 응답만으로 활성화하지 마세요.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "0 / 1",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "preflight",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L620"
+    ]
+  },
+  {
+    "key": "--v4-dataprotection",
+    "name": "v4 데이터 보호 기능",
+    "description": "복구 지점과 관련한 v4 데이터 보호 기능 확인 결과를 전달합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "0 / 1",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "preflight",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L614"
+    ]
+  },
+  {
+    "key": "--v4-vmm",
+    "name": "v4 VM 관리 기능",
+    "description": "원본의 v4 VM 관리 API 조회 가능 여부를 계획에 반영합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "0 / 1",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "preflight",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L608"
+    ]
+  },
+  {
+    "key": "--allow-experimental",
+    "name": "시험 경로 허용",
+    "description": "검증 중인 이관 경로를 별도로 선택할 때 사용하는 옵션입니다. 운영 전환과 분리해 시험합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "preflight · run",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L651",
+      "lib/n2k/engine.sh#L1282"
+    ]
+  },
+  {
+    "key": "--create-pd",
+    "name": "보호 도메인 생성",
+    "description": "해당 원본 경로에 필요한 보호 도메인 생성을 요청합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1752"
+    ]
+  },
+  {
+    "key": "--pd-name",
+    "name": "보호 도메인 이름",
+    "description": "보호 대상 VM을 연결할 원본 보호 도메인의 이름입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "보호 도메인 이름",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1751"
+    ]
+  },
+  {
+    "key": "--protect-vm",
+    "name": "보호 대상 등록",
+    "description": "원본 VM을 지정한 보호 범위에 등록합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1753"
+    ]
+  },
+  {
+    "key": "--create-oob-snapshot",
+    "name": "별도 스냅샷 생성",
+    "description": "원본에서 계획 외 스냅샷 생성 작업을 요청합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1754"
+    ]
+  },
+  {
+    "key": "--create-vm-snapshot",
+    "name": "원본 VM 스냅샷 생성",
+    "description": "v3 경로에서 이관용 VM 스냅샷을 생성합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1755"
+    ]
+  },
+  {
+    "key": "--create-recovery-point",
+    "name": "복구 지점 생성",
+    "description": "지원하는 API에서 원본의 복구 지점을 만듭니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1756"
+    ]
+  },
+  {
+    "key": "--recovery-point-id",
+    "name": "복구 지점 ID",
+    "description": "변경분 조회 또는 복원에 사용할 기존 복구 지점을 지정합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "원본 복구 지점 식별자",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot · sync",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1743",
+      "lib/n2k/engine.sh#L2174"
+    ]
+  },
+  {
+    "key": "--snapshot-type",
+    "name": "일관성 방식",
+    "description": "충돌 일관성 또는 애플리케이션 일관성 스냅샷을 선택합니다. 후자는 게스트와 원본의 지원이 필요합니다.",
+    "type": "실행 옵션",
+    "default": "CRASH_CONSISTENT",
+    "allowed": "CRASH_CONSISTENT / APPLICATION_CONSISTENT",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "run · snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1266",
+      "lib/n2k/engine.sh#L1766"
+    ]
+  },
+  {
+    "key": "--app-consistent",
+    "name": "애플리케이션 일관성",
+    "description": "애플리케이션 일관성을 지원하는 복구 지점 생성 경로에서 사용합니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1767"
+    ]
+  },
+  {
+    "key": "--retention-seconds",
+    "name": "원본 보존 기간",
+    "description": "이관용 복구 자료의 보존 기간입니다. 전환 재시도와 검증 기간보다 짧지 않게 설정합니다.",
+    "type": "실행 옵션",
+    "default": "1209600 (14일)",
+    "allowed": "초",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "run · snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1265",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtAblestackN2KConvertInstanceCommandWrapper.java#L148"
+    ],
+    "note": "Mold 이관 화면에서 이 기능을 선택하면 호스트 에이전트가 작업 조건에 따라 인자를 전달합니다."
+  },
+  {
+    "key": "--wait-seconds",
+    "name": "원본 작업 대기 시간",
+    "description": "원본 API 작업 완료를 기다리는 한도입니다.",
+    "type": "실행 옵션",
+    "default": "180",
+    "allowed": "초",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "run · snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1264",
+      "lib/n2k/engine.sh#L1764"
+    ]
+  },
+  {
+    "key": "--restore-cluster-id",
+    "name": "시험 복원 클러스터",
+    "description": "임시 VM을 복원할 원본 측 클러스터를 지정합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "클러스터 UUID",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1762"
+    ]
+  },
+  {
+    "key": "--restore-strict-mode",
+    "name": "복원 엄격 모드",
+    "description": "복원 요청에 적용할 엄격한 검사를 선택합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "0 / 1",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1763"
+    ]
+  },
+  {
+    "key": "--restore-to-temp-vm",
+    "name": "임시 VM 복원",
+    "description": "복구 지점에서 별도 임시 VM으로 복원하는 경로입니다.",
+    "type": "실행 옵션",
+    "default": "사용 안 함",
+    "allowed": "플래그",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1760"
+    ]
+  },
+  {
+    "key": "--temp-vm-name",
+    "name": "임시 VM 이름",
+    "description": "업무 VM과 구분할 별도 복원 VM의 이름입니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "VM 이름",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1761"
+    ]
+  },
+  {
+    "key": "--reference-kind",
+    "name": "참조 객체 종류",
+    "description": "복구 지점과 연결된 원본 객체 종류를 지정합니다.",
+    "type": "실행 옵션",
+    "default": "미지정",
+    "allowed": "사용 중인 원본 API의 참조 유형",
+    "path": "/usr/local/bin/ablestack_n2k",
+    "tool": "n2k",
+    "context": "snapshot",
+    "dynamic": false,
+    "mode": "invocation",
+    "apply": "해당 명령을 시작할 때만 적용합니다. 이미 실행 중인 이관에는 소급되지 않습니다.",
+    "source": "lib/n2k/engine.sh",
+    "readers": [
+      "lib/n2k/engine.sh#L1759"
+    ]
+  }
+]

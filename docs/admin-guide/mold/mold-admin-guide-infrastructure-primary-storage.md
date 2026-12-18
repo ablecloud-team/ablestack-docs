@@ -1,177 +1,134 @@
+# Mold · 기본 스토리지 { .gui-guide }
 
-# 기본 스토리지
+기본 스토리지는 VM의 실행 디스크를 보관합니다. 배포 실패를 조사할 때는 전체 여유량과 선택한 호스트에서의 접근 가능 여부를 함께 확인합니다.
 
-## 개요
-기본 스토리지(Primary Storage)는 가상머신의 ROOT disk(운영 체제), DATA disk(데이터) 등을 저장하는 기본 저장소입니다. 가상머신이 실행될 때 필요한 데이터를 제공하는 중요한 역할을 합니다. 주로 빠른 데이터 접근이 필요한 SSD나 고속 스토리지를 사용하고 Glue Block, Glue FS, NFS, iSCSI와 같은 다양한 스토리지 기술을 지원합니다. 기본 스토리지는 클라우드 환경에서 가상 머신의 데이터를 효율적으로 저장하고 관리하는 핵심 자원입니다.
+**화면 경로**　Mold → 인프라스트럭쳐 → 기본 스토리지
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. 기본 스토리지 목록을 확인하는 화면입니다.
-    생성된 기본 스토리지 목록을 확인하거나 기본 스토리지 추가 버튼을 클릭하여 기본 스토리지를 추가할 수 있습니다.
-    ![primary storage 목록 조회](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-list.png){ .imgCenter .imgBorder }
+범위, 풀 유형과 태그를 확인합니다. 오퍼링의 스토리지 태그와 클러스터에서 접근 가능한 풀이 일치해야 합니다.
+
+![Mold → 인프라스트럭쳐 → 기본 스토리지 화면](../../assets/images/gui-europa/m44.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## 기본 스토리지 추가
 
-1. 기본 스토리지 추가 버튼을 클릭하여 기본 스토리지 추가 팝업을 호출합니다.
+기본 스토리지 추가에서 Zone 또는 클러스터 범위를 지정하고 제공자와 프로토콜을 선택합니다. Glue Block은 대상 모니터와 풀을 확인하고 공유 파일 시스템은 모든 대상 호스트의 연결 경로를 확인합니다.
+
+![기본 스토리지 추가 입력 화면](../../assets/images/gui-europa/m44f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
+
+## 배치 대상을 좁히는 순서
+
+| 확인 범위 | 기준 |
+| --- | --- |
+| 위치 | VM의 Zone, Pod 또는 지정한 클러스터에서 접근할 수 있는 풀인지 확인합니다. |
+| 장치와 형식 | 하이퍼바이저와 이미지 형식이 저장소에서 사용할 수 있는지 확인합니다. |
+| 배치 태그 | 호스트 태그와 스토리지 태그 조건을 모두 만족하는 후보가 남는지 확인합니다. |
+| 사용량 | 전체 여유 공간뿐 아니라 예약된 용량, 성능 제한과 복구에 필요한 여유를 확인합니다. |
+
+풀 상세에서 브라우저와 설정, 이벤트를 확인합니다. 저장소 관리 경로와 운영 데이터에 영향을 주는 삭제 작업을 구분합니다.
+
+![기본 스토리지 상세에서 확인할 항목](../../assets/images/gui-europa/m44d.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
+
+## 목록에서 확인할 값
+
+시험한 관리자 화면에 표시됐으며 일반 사용자 메뉴에는 없었습니다. 접근하려면 해당 역할과 서비스 제공 조건을 확인합니다.
 
-    ![primary storage 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-add-btn.png){ .imgCenter .imgBorder }
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 상태 | 풀과 관리 서비스의 연결 및 정비 상태입니다. 연결이 정상이어도 태그와 가용량에 따라 배치가 제한됩니다. |
+| IP 주소 | 지정한 네트워크의 미사용 주소입니다. 자동 배정이 가능하면 비워 두고 연결 후 할당 결과를 확인합니다. |
+| 범위 | 설정이나 주소의 적용 단위입니다. Zone·도메인·계정 등 표시된 대상에 한정해 해석합니다. |
+| 유형 | 새 항목의 기능을 정하는 분류입니다. 제공자가 지원하는 조합에서 선택합니다. |
+| 경로 | 저장소에 접근하는 파일 시스템 또는 서비스 내 위치입니다. |
+| 클러스터 | 공통 하이퍼바이저와 저장소 조건으로 묶인 호스트 집합입니다. |
+| Zone | 배치 또는 서비스 제공 영역입니다. 다른 영역의 자원을 찾으려면 상단 필터도 변경합니다. |
 
-2. 기본 스토리지 추가를 위한 항목을 입력합니다.
+## 기본 스토리지 추가 · 입력 기준
 
-    !!! info
-        아래 기본 스토리지 추가 화면 이미지는 nfs 추가 방식이며, 스토리지 유형에 따라 입력값은 달라질 수 있습니다.
-    ![primary storage 추가 화면](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-add.png){ .imgCenter .imgBorder }
+클러스터 범위와 Glue Block을 선택한 입력 화면입니다. 저장소 종류나 범위를 바꿨다면 기존 풀의 인증값을 그대로 사용하지 마세요.
 
-    * **범위:** 범위를 선택합니다.
-    * **Zone:** Zone을 선택합니다.
-    * **Pod:** Pod를 선택합니다.
-    * **클러스터:** 클러스터를 선택합니다.
-    * **이름:** 이름을 입력합니다.
-    * **제공자:** 제공자를 선택합니다.
-    * **프로토콜:** 프로토콜을 선택합니다.
-    * **서버:** 서버를 입력합니다.
-    * **경로:** 경로를 입력합니다.
-    * **NFS 마운트 옵션:** NFS 마운트 옵션을 입력합니다.
-    * **기본 스토리지 태그:** 기본 스토리지 태그를 입력합니다.
-    * **확인** 버튼을 클릭하여 기본 스토리지를 추가합니다.
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 범위 | 선택 | 적용할 Zone, 클러스터 또는 조직의 범위입니다. 좁은 범위를 지정하면 상위 범위의 모든 자원에 자동 적용되지 않습니다. |
+| Zone | 필수 | 배치할 영역을 한 곳 선택합니다. 영역을 변경하면 오퍼링, 이미지, 호스트와 네트워크 후보를 다시 확인합니다. |
+| Pod | 필수 | 선택한 Zone의 호스트 묶음입니다. 지정하면 해당 Pod 안에서만 클러스터를 고를 수 있습니다. |
+| 클러스터 | 필수 | 가상화 방식과 공유 저장소를 함께 사용하는 배치 단위입니다. 선택한 Pod에 속하며 제공할 자원을 갖춘 클러스터를 선택합니다. |
+| 이름 | 필수 | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 제공자 | 필수 | 작업을 수행하는 연동 모듈입니다. 선택한 제공자가 요구하는 추가 인증과 연결 항목을 입력합니다. |
+| 프로토콜 | 필수 | 저장소나 보안 장비와 연결할 방식입니다. 선택한 프로토콜에 맞는 경로와 인증 항목이 열립니다. |
+| Glue Block 모니터 | 필수 | 풀 접속에 사용할 모니터 주소입니다. 같은 스토리지 클러스터에 속하고 관리망에서 연결 가능해야 합니다. |
+| Glue Block 풀 | 필수 | VM 디스크를 생성할 실제 RBD 풀 이름입니다. 대소문자까지 일치해야 합니다. |
+| Glue Block 사용자 | 필수 | 풀 접근 전용 사용자입니다. 사용할 이미지에 필요한 권한을 부여합니다. |
 
-## 편집
+### Glue Block 시크릿 이후 항목
 
-1. 해당 기본 스토리지 정보를 편집합니다.
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| Glue Block 시크릿 | 필수 | 등록한 사용자의 인증 키입니다. 연결할 클러스터와 계정이 일치해야 하며 로그에 남기지 않습니다. |
+| Glue Block 경로 | 필수 | 볼륨을 찾는 저장소 경로입니다. 서비스에서 제공하는 풀·경로 구성과 맞춰 지정합니다. |
+| 스토리지 태그 | 선택 | 풀을 고르는 배치 조건입니다. 지정한 태그를 모두 만족하는 풀이 없으면 배치할 수 없습니다. |
+| 스토리지 액세스 그룹 | 선택 | 접근을 허용할 스토리지 범위를 제한합니다. 동일한 그룹을 사용해야 하는 풀과 상위 범위를 대조합니다. |
 
-    ![primary storage 편집 버튼](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-update-btn.png){ .imgCenter .imgBorder }
+## 작업 메뉴와 실행 조건
 
-    * **편집** 버튼을 클릭하여 편집 화면을 호출합니다.
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-    ![primary storage 편집 화면](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-update.png){ .imgCenter .imgBorder }
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 편집 | 상세·행 · updateStoragePool | 현재 설정을 불러옵니다. 변경할 값과 적용 범위를 확인한 뒤 저장합니다. |
+| 스토리지 풀 비활성화 | 상세·행 · updateStoragePool | 새 요청이나 사용을 제한합니다. 이미 사용 중인 자원의 상태도 확인합니다. |
+| 스토리지 풀 활성화 | 상세·행 · updateStoragePool | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| Sync 스토리지 풀 | 상세·행 · syncStoragePool | 관리 서버가 가진 정보와 실제 저장소의 상태를 다시 대조합니다. |
+| 유지보수 모드 활성화 | 상세·행 · enableStorageMaintenance | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| 유지보수 모드 취소 | 상세·행 · cancelStorageMaintenance | 해당 장비의 새 배치 및 실행 중인 자원에 미치는 영향을 검토합니다. |
+| 기본 저장소 범위 변경 | 상세·행 · changeStoragePoolScope | 접근할 수 있는 호스트 집합을 변경합니다. 연결 중인 VM과 디스크의 경로를 확인합니다. |
+| 기본 스토리지 삭제 | 상세·행 · deleteStoragePool | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
 
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 기본 스토리지를 업데이트합니다.
+### 작업별 전달값과 선택 조건
 
-## 스토리지 풀 비활성화
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
 
-1. 해당 스토리지 풀을 비활성화합니다.
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 기본 스토리지 삭제 | 강제 (선택) | 정상 경로에서 차단되는 변경을 요청합니다. 검사 생략 또는 전원 차단의 영향이 다르므로 동작별 경고를 먼저 확인합니다. |
 
-    ![스토리지 풀 비활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-pool-disable-btn.png){ .imgCenter .imgBorder }
+## 상세 속성
 
-    * **스토리지 풀 비활성화** 버튼을 클릭하여 스토리지 풀 비활성화 화면을 호출합니다.
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-    ![스토리지 풀 비활성화 화면](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-pool-disable.png){ .imgCenter .imgBorder }
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 상세 | 유형별 추가 속성의 이름과 값입니다. 민감한 값은 별도로 처리합니다. |
+| NFS 마운트 옵션 | 경로를 연결할 때 사용되는 버전과 전송·접근 옵션입니다. |
+| 태그 | 배치나 분류에 쓰는 키워드입니다. 배치용 태그는 호스트 또는 풀에 등록한 값과 대조합니다. |
+| 스토리지 액세스 그룹 | 접근을 허용할 스토리지 범위를 제한합니다. 동일한 그룹을 사용해야 하는 풀과 상위 범위를 대조합니다. |
+| 제공자 | 서비스를 실제로 처리하는 모듈 또는 외부 시스템입니다. 선택한 제공자별로 허용 동작이 다릅니다. |
+| 하이퍼바이저 | VM 실행과 이미지 처리를 담당하는 가상화 방식입니다. |
+| 용량 승인 상태 | 신규 자원을 배치할 여유가 있는지 판단한 상태입니다. |
+| 오버 프로비저닝 요인 | 물리량보다 크게 논리 자원을 할당할 때 적용하는 배수입니다. |
+| 전체 디스크 크기 | 저장소가 보고한 총 물리 용량입니다. |
+| 할당된 디스크 크기 | VM에 배정한 논리 디스크 용량의 합입니다. 실제 소비한 공간과 구분합니다. |
+| 사용된 디스크 크기 | 저장소에 실제로 사용된 용량입니다. VM에 약속한 논리 용량과 다를 수 있습니다. |
 
-    * **확인** 버튼을 클릭하여 스토리지 풀 비활성화합니다.
+### 전체 IOPS 등 추가 정보
 
-## 스토리지 풀 활성화
+| 항목 | 해석 기준 |
+| --- | --- |
+| 전체 IOPS | 저장소가 제공할 수 있는 초당 작업 수의 설정 기준입니다. |
+| 사용된 IOPS | 저장소의 초당 작업 성능 가운데 사용 또는 할당된 양입니다. |
+| Pod 이름 | 관리 네트워크와 시스템 예약 주소를 공유하는 호스트 그룹입니다. |
+| 생성일 | 자원을 등록하거나 만든 시각입니다. 마지막 수정·실행 시각과 구분합니다. |
 
-1. 해당 스토리지 풀 활성화합니다.
+## 결과 확인
 
-    ![스토리지 풀 활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-pool-enable-btn.png){ .imgCenter .imgBorder }
+목록에서 연결 상태와 실제 여유량을 확인합니다. 시험 볼륨을 연결해 선택한 풀에 배치되는지 검증하고, 정비 전에는 해당 풀을 사용하는 VM을 확인합니다.
 
-    * **스토리지 풀 활성화** 버튼을 클릭하여 스토리지 풀 활성화 화면을 호출합니다.
+## 동영상으로 따라 하기
 
-    ![스토리지 풀 활성화 화면](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-pool-enable.png){ .imgCenter .imgBorder }
+- [호스트 로컬 RAW·QCOW2 가상머신 생성](../../video-guide/virtual-machines.md?v=vm-06)
 
-    * **확인** 버튼을 클릭하여 스토리지 풀 활성화합니다.
+## 이어서 보기
 
-## 유지보수 모드 활성화
-
-!!! warning
-    기본스토리지 유지보수 모드를 실행할 경우 해당 스토리지를 사용하는 가상머신을 모두 정지시킵니다. 확인후 작업이 필요합니다.
-
-1. 해당 기본 스토리지의 유지보수 모드를 활성화합니다.
-
-    ![유지보수 모드 활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-maintenance-mode-enable-btn.png){ .imgCenter .imgBorder }
-
-    * **유지보수 모드 활성화** 버튼을 클릭하여 유지보수 모드 활성화 화면을 호출합니다.
-
-    ![유지보수 모드 활성화 화면](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-maintenance-mode-enable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 기본 스토리지를 비활성화합니다.
-
-## 유지보수 모드 비활성화
-
-1. 해당 기본 스토리지의 유지보수 모드를 비활성화합니다.
-
-    ![유지보수 모드 비활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-maintenance-mode-disable-btn.png){ .imgCenter .imgBorder }
-
-    * **유지보수 모드 비활성화** 버튼을 클릭하여 기본 스토리지 유지보수 모드 비활성화 화면을 호출합니다.
-
-    ![유지보수 모드 비활성화 화면](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-maintenance-mode-disable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 유지보수 모드를 비활성화합니다.
-
-##  기본 스토리지 삭제
-
-!!! warning
-    기본 스토리지 유지보수 모드를 설정해야 삭제 버튼이 활성화됩니다.
-
-1. 해당 기본 스토리지를 삭제합니다.
-
-    ![기본 스토리지 삭제 버튼](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **기본 스토리지 삭제** 버튼을 클릭하여 기본 스토리지 삭제 화면을 호출합니다.
-
-    ![기본 스토리지 삭제 화면](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-remove.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 기본 스토리지를 삭제합니다.
-
-
-## 상세 탭
-
-1. 기본 스토리지에 대한 상세정보를 조회하는 화면입니다. 해당 기본 스토리지의 이름, 아이디, IP 주소, 유형, 범위, 태그, 경로, 하이퍼바이저, 오버 프로비저닝 요인, 전체 디스크 크기, 할당된 디스크 크기, 사용된 디스크 크기, Zone, 생성일 등의 정보를 확인할 수 있습니다.
-
-    ![primary storage 상세 탭](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-detail-tab.png){ .imgCenter .imgBorder }
-
-## 설정 탭
-
-1. 기본 스토리지에서 사용하는 설정을 조회 및 관리하는 화면입니다. 해당 기본 스토리지 설정 정보를 편집하고 초기값으로 원복할 수 있습니다.
-
-    ![설정 탭](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-setting-tab.png){ .imgCenter .imgBorder }
-
-### 편집
-
-1. 기본 스토리지에서 설정 값을 변경합니다.
-
-    ![설정 편집](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-setting-update-btn.png){ .imgCenter .imgBorder }
-
-    * 설정 값을 수정후 확인 버튼을 클릭하여 해당 기본 스토리지에 설정 값을 변경합니다.
-
-### 기본값으로 재설정
-
-1. 기본 스토리지의 설정 값을 초기값으로 재설정합니다.
-
-    ![기본값으로 재설정](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-setting-reset-btn.png){ .imgCenter .imgBorder }
-
-## 브라우저 탭
-
-1. 기본 스토리지에 저장된 디스크 정보를 조회하거나 스토리지에 이미지를 생성할 수 있는 기능을 제공합니다.
-
-    ![브라우저 탭](../../assets/images/admin-guide/mold/infrastructure/primary-storage/browser-tab.png){ .imgCenter .imgBorder }
-
-### 이미지 생성
-
-!!! info
-    이미지 생성은 Glue Block 스토리지인 경우에만 활성화 됩니다.
-
-1. **이미지 생성** 버튼을 클릭 하여 이미지 생성 팝업을 호출합니다.
-
-    ![이미지 생성 버튼](../../assets/images/admin-guide/mold/infrastructure/primary-storage/create-image-btn.png){ .imgCenter .imgBorder }
-
-2. Glue 기본 스토리지에 이미지를 생성하기 위한 화면입니다.
-
-    ![이미지 생성 화면](../../assets/images/admin-guide/mold/infrastructure/primary-storage/create-image.png){ .imgCenter .imgBorder }
-
-    * **이름:** 이름을 입력합니다.
-    * **크기:** 크기를 입력합니다.
-    * **확인** 버튼을 클릭하여 이미지를 생성합니다.
-
-## 이벤트 탭
-
-1. 기본 스토리지에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 기본 스토리지에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![primary storage 이벤트 탭](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-events-tab.png){ .imgCenter .imgBorder }
-
-## 코멘트 탭
-
-1. 기본 스토리지에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 기본 스토리지에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.
-
-    ![primary storage 코멘트 탭](../../assets/images/admin-guide/mold/infrastructure/primary-storage/primary-storage-comments-tab.png){ .imgCenter .imgBorder }
+[스토리지 풀](../glue/glue-admin-guide-pools.md) · [이미지](../glue/glue-admin-guide-block-images.md) · [디스크 오퍼링](mold-admin-guide-offerings-disk-offerings.md)

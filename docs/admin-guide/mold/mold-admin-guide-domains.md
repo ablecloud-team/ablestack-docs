@@ -1,116 +1,85 @@
+# Mold · 도메인 { .gui-guide }
 
-# 도메인
+본사와 지사의 자원을 나눠 관리할 때 도메인 계층을 사용합니다. 어느 상위 도메인 아래에 만들지에 따라 관리 범위가 달라집니다.
 
-## 개요
-도메인은 클라우드 환경에서 계정과 리소스를 계층적으로 관리하는 최상위 단위입니다.
-각 도메인은 하위 도메인과 계정을 포함할 수 있어 멀티테넌시 구조를 지원하며, 관리자는 도메인별로 정책과 리소스 할당을 제어할 수 있습니다.
+**화면 경로**　Mold → 도메인
 
-도메인은 격리된 환경을 제공하여 보안과 독립성을 보장하며, 특정 조직이나 부서 단위로 활용할 수 있습니다.
-도메인 내 계정은 가상머신, 스토리지, 네트워크 등 리소스를 생성하고 운영할 수 있으며, 상위 도메인은 하위 도메인의 리소스를 제어할 수 있습니다.
-또한, 도메인 기반으로 사용자 접근 권한을 설정할 수 있어, 각 계정은 허용된 리소스만 사용할 수 있습니다.
+## 대상과 작업 범위 확인
 
-도메인 계층 구조는 대규모 클라우드 환경에서도 유연한 관리가 가능하도록 설계되었습니다.
-각 도메인에는 리소스 제한을 설정할 수 있어 무분별한 자원 사용을 방지할 수 있습니다.
+왼쪽 트리에서 상위 도메인을 선택하고 경로와 기존 자원 한도를 확인합니다. 같은 이름이 다른 경로에 있는지도 확인합니다.
 
-API 및 UI를 통해 도메인을 생성, 수정, 삭제할 수 있으며, 특정 도메인의 리소스를 조회하고 관리할 수도 있습니다.
-이를 통해, 클라우드 환경에서 효율적인 계층적 리소스 관리와 보안 정책 적용이 가능합니다.
-
-## 도메인 목록 조회
-1. 도메인 목록을 확인하는 화면입니다. 생성된 도메인 목록을 확인하거나 도메인 추가 버튼을 클릭하여 도메인을 생성하실 수 있습니다.
-    ![도메인 목록 조회](../../assets/images/admin-guide/mold/domain/domain-dashboard.png){ .imgCenter .imgBorder }
-2. 최상위 도메인에 포함된 하위 도메인도 확인할 수 있습니다.
-    ![도메인 목록 포함](../../assets/images/admin-guide/mold/domain/domain-dashboard-include.png){ .imgCenter .imgBorder }
-
-    !!! info
-        검색 기능을 활용하여 해당 도메인 목록 조회가 가능합니다.
-        ![도메인 목록 조회](../../assets/images/admin-guide/mold/domain/domain-dashboard-search.png){ .imgCenter .imgBorder }
+![Mold → 도메인 화면](../../assets/images/gui-europa/m38.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## 도메인 추가
-1. 도메인 목록에서 오른쪽 상단의 도메인 추가 버튼을 클릭합니다.
-    ![도메인 추가 버튼](../../assets/images/admin-guide/mold/domain/domain-add-01.png){ .imgCenter .imgBorder }
-2. 도메인 추가 버튼을 클릭한 화면입니다.
-    ![도메인 추가](../../assets/images/admin-guide/mold/domain/domain-add-02.png){ .imgCenter .imgBorder }
-    - **이름:** 이름을 입력합니다.
 
-## 도메인 편집
-1. 도메인 목록에서 오른쪽 상단의 도메인 편집 버튼을 클릭합니다.
-    ![도메인 편집 버튼](../../assets/images/admin-guide/mold/domain/domain-update-01.png){ .imgCenter .imgBorder }
-2. 도메인 편집 버튼을 클릭한 화면입니다.
-    ![도메인 편집](../../assets/images/admin-guide/mold/domain/domain-update-02.png){ .imgCenter .imgBorder }
-    - **네트워크 도메인:** 네트워크 도메인을 입력합니다.
+도메인 추가에서 이름을 지정합니다. 조직 정책에 따라 네트워크 도메인이 필요하면 함께 입력합니다. 생성한 도메인에서 계정 보기로 이동합니다.
 
-## 리소스 수 업데이트
-1. 도메인 목록에서 오른쪽 상단의 리소스 수 업데이트 버튼을 클릭합니다.
-    ![리소스 수 업데이트 버튼](../../assets/images/admin-guide/mold/domain/domain-resource-update-01.png){ .imgCenter .imgBorder }
-2. 리소스 수 업데이트 버튼을 클릭한 화면입니다.
-    ![리소스 수 업데이트](../../assets/images/admin-guide/mold/domain/domain-resource-update-02.png){ .imgCenter .imgBorder }
+![도메인 추가 입력 화면](../../assets/images/gui-europa/m38f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## LDAP에 도메인 연결
-1. 도메인 목록에서 오른쪽 상단의 LDAP에 도메인 연결 버튼을 클릭합니다.
-    ![LDAP에 도메인 연결 버튼](../../assets/images/admin-guide/mold/domain/domain-ldap-connect-01.png){ .imgCenter .imgBorder }
-2. LDAP에 도메인 연결을 클릭한 화면입니다.
-    ![LDAP에 도메인 연결](../../assets/images/admin-guide/mold/domain/domain-ldap-connect-02.png){ .imgCenter .imgBorder }
-    - **유형:** 유형을 선택합니다.
-    - **이름:** 이름을 입력합니다.
-    - **계정 유형:** 계정 유형을 선택합니다.
-    - **관리자:** 관리자를 입력합니다.
+## 화면에서 확인할 항목
 
-## 도메인 탭
-1. 도메인 목록 조회에서 확인하고 싶은 도메인 목록을 조회합니다. 도메인에 대한 상태 및 아이디를 확인하실 수 있으며, 도메인이 포함된 계정, 가상머신 등을 확인할 수 있습니다.
-    ![도메인 탭](../../assets/images/admin-guide/mold/domain/domain-tab.png){ .imgCenter .imgBorder }
+시험한 관리자 화면에 표시됐으며 일반 사용자 메뉴에는 없었습니다. 접근하려면 해당 역할과 서비스 제공 조건을 확인합니다.
 
-### 계정 보기
-1. 도메인 탭의 하단에서 계정 보기로 해당 도메인에 포함된 계정을 확인할 수 있습니다.
-    ![계정 보기 버튼](../../assets/images/admin-guide/mold/domain/domain-account-show-01.png){ .imgCenter .imgBorder }
-2. 계정 보기 버튼을 클릭한 화면입니다.
-    ![계정 보기](../../assets/images/admin-guide/mold/domain/domain-account-show-02.png){ .imgCenter .imgBorder }
+## 도메인 추가 · 입력 기준
 
-### VM 보기
-1. 도메인 탭의 하단에서 VM 보기로 해당 도메인에 포함된 가상머신을 확인할 수 있습니다.
-    ![VM 보기 버튼](../../assets/images/admin-guide/mold/domain/domain-vm-show-01.png){ .imgCenter .imgBorder }
-2. VM 보기 버튼을 클릭한 화면입니다.
-    ![VM 보기](../../assets/images/admin-guide/mold/domain/domain-vm-show-02.png){ .imgCenter .imgBorder }
+해당 화면에서 **도메인 추가**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
 
-### 볼륨 보기
-1. 도메인 탭의 하단에서 볼륨 보기로 해당 도메인에 포함된 볼륨을 확인할 수 있습니다.
-    ![볼륨 보기 버튼](../../assets/images/admin-guide/mold/domain/domain-volume-show-01.png){ .imgCenter .imgBorder }
-2. 볼륨 보기 버튼을 클릭한 화면입니다.
-    ![볼륨 보기](../../assets/images/admin-guide/mold/domain/domain-volume-show-02.png){ .imgCenter .imgBorder }
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 이름 | 필수 | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 네트워크 도메인 | 선택 | 게스트의 이름 해석에 적용할 도메인 접미사입니다. 조직의 DNS 영역과 맞추고 주소나 프로토콜을 붙이지 않습니다. |
 
-### 네트워크 보기
-1. 도메인 탭의 하단에서 네트워크 보기로 해당 도메인에 포함된 네트워크를 확인할 수 있습니다.
-    ![네트워크 보기 버튼](../../assets/images/admin-guide/mold/domain/domain-network-show-01.png){ .imgCenter .imgBorder }
-2. 네트워크 보기 버튼을 클릭한 화면입니다.
-    ![네트워크 보기](../../assets/images/admin-guide/mold/domain/domain-network-show-02.png){ .imgCenter .imgBorder }
+## 작업 메뉴와 실행 조건
 
-### 템플릿 보기
-1. 도메인 탭의 하단에서 템플릿 보기로 해당 도메인에 포함된 템플릿을 확인할 수 있습니다.
-    ![템플릿 보기 버튼](../../assets/images/admin-guide/mold/domain/domain-template-show-01.png){ .imgCenter .imgBorder }
-2. 템플릿 보기 버튼을 클릭한 화면입니다.
-    ![템플릿 보기](../../assets/images/admin-guide/mold/domain/domain-template-show-02.png){ .imgCenter .imgBorder }
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-## 도메인 상세 탭
-1. 도메인 목록 조회에서 확인하고 싶은 도메인 목록을 조회합니다. 도메인에 대한 상세 정보를 확인하는 화면입니다. 이름, 아이디, 경로 등 상세 정보를 확인할 수 있습니다.
-    ![도메인 상세 탭](../../assets/images/admin-guide/mold/domain/domain-info.png){ .imgCenter .imgBorder }
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 도메인 편집 | 목록·상세 · updateDomain | 현재 설정을 불러옵니다. 변경할 값과 적용 범위를 확인한 뒤 저장합니다. |
+| 도메인 이동 | 목록·상세 · moveDomain | 새 상위 조직을 선택합니다. 하위 계정의 가시성과 할당 한도가 바뀔 수 있습니다. |
+| 리소스 수 업데이트 | 목록·상세 · updateResourceCount | 도메인과 계정의 실제 사용량을 다시 계산합니다. 완료 후 한도와 현재 사용량을 대조합니다. |
+| LDAP에 도메인 연결 | 목록·상세 · linkDomainToLdap | 양쪽 대상의 권한과 호환성을 확인합니다. 연결 뒤 실제 사용 가능 여부를 점검합니다. |
+| LDAP에서 도메인 연결 해제 | 목록·상세 · unlinkDomainFromLdap | 현재 연결이나 예약을 풉니다. 다른 사용자와 서비스의 참조를 확인합니다. |
+| 도메인 삭제 | 목록·상세 · deleteDomain | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
 
-## 도메인 제한 탭
-1. 도메인 목록 조회에서 확인하고 싶은 도메인 목록을 조회합니다. 도메인에 할당된 리소스 제한 정보를 확인할 수 있습니다.
-    ![도메인 제한 탭](../../assets/images/admin-guide/mold/domain/domain-limit.png){ .imgCenter .imgBorder }
+### 작업별 전달값과 선택 조건
 
-## 도메인 구성 제한 탭
-1. 도메인 목록 조회에서 확인하고 싶은 도메인 목록을 조회합니다. 도메인에 대해 리소스 자원 제한을 설정할 수 있습니다.
-    ![도메인 구성 제한 탭](../../assets/images/admin-guide/mold/domain/domain-composition-limit.png){ .imgCenter .imgBorder }
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
 
-## 도메인 설정 탭
-1. 도메인 목록 조회에서 확인하고 싶은 도메인 목록을 조회합니다. 도메인에 대한 설정 정보 확인 및 값 변경을 할 수 있습니다.
-    ![도메인 설정 탭](../../assets/images/admin-guide/mold/domain/domain-setting.png){ .imgCenter .imgBorder }
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 도메인 편집 | 네트워크 도메인 (선택) | 게스트의 이름 해석에 적용할 도메인 접미사입니다. 조직의 DNS 영역과 맞추고 주소나 프로토콜을 붙이지 않습니다. |
+| 도메인 편집 | 이름 (선택) | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 도메인 이동 · 리소스 수 업데이트 · LDAP에 도메인 연결 · LDAP에서 도메인 연결 해제 | 도메인 아이디 (필수) | 자원을 소유할 도메인입니다. 하위 계정이 같은 이름을 쓰면 전체 도메인 경로와 ID를 대조합니다. |
+| 도메인 이동 | 상위 도메인 (필수) | 이동 이후의 관리 범위와 자원 한도를 결정합니다. |
+| LDAP에 도메인 연결 | 유형 (필수) | 등록할 대상의 분류를 고릅니다. 선택한 종류의 하위 항목과 적용 대상을 다시 확인합니다. |
+| LDAP에 도메인 연결 | LDAP 도메인 (선택) | 사내 디렉터리에서 인증할 조직의 이름을 지정합니다. |
+| LDAP에 도메인 연결 | 계정 유형 (필수) | 해당 계정으로 허용할 기본 관리 범위입니다. |
+| LDAP에 도메인 연결 | 관리 권한 (선택) | 선택한 사용자가 수행할 수 있는 관리 범위를 조정합니다. |
+| 도메인 삭제 | 정리 (선택) | 재시작 과정에서 기존 네트워크 구성요소를 다시 만들지 결정합니다. 관련 서비스의 중단을 먼저 검토합니다. |
 
-## 도메인 이벤트 탭
-1. 도메인 목록 조회에서 확인하고 싶은 도메인 목록을 조회합니다. 도메인에 대한 이벤트 정보를 확인하는 화면입니다. 해당 이벤트에 대한 유형 및 생성일 등을 확인할 수 있습니다.
-    ![도메인 이벤트 탭](../../assets/images/admin-guide/mold/domain/domain-event.png){ .imgCenter .imgBorder }
+## 상세 속성
 
-## 도메인 코멘트 탭
-1. 도메인 목록 조회에서 확인하고 싶은 도메인 목록을 조회합니다. 도메인에 대한 코멘트 정보를 확인하는 화면입니다. 각 사용자 별로 해당 도메인에 대한 코멘트 정보를 조회 및 관리할 수 있습니다.
-    ![도메인 코멘트 탭](../../assets/images/admin-guide/mold/domain/domain-coment.png){ .imgCenter .imgBorder }
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-## 용어 사전
+| 항목 | 해석 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 경로 | 저장소에 접근하는 파일 시스템 또는 서비스 내 위치입니다. |
+| 상위 도메인 | 선택한 조직의 부모입니다. 권한과 할당 범위가 상속될 수 있습니다. |
+| 레벨 | 이벤트나 경보의 심각도입니다. 높은 심각도부터 발생 시각과 대상을 확인합니다. |
+| 네트워크 도메인 | 게스트의 이름 해석에 적용할 도메인 접미사입니다. 조직의 DNS 영역과 맞추고 주소나 프로토콜을 붙이지 않습니다. |
+| 생성일 | 자원을 등록하거나 만든 시각입니다. 마지막 수정·실행 시각과 구분합니다. |
+
+## 결과 확인
+
+도메인 경로와 하위 계정, 상위 한도에서 배정된 수량을 대조합니다. 도메인을 해제하기 전에 자원과 계정의 이전이 끝났는지 확인합니다.
+
+## 동영상으로 따라 하기
+
+- [도메인 계층과 리소스 한도 관리](../../video-guide/access.md?v=id-01)
+
+## 이어서 보기
+
+[프로젝트](mold-admin-guide-projects.md) · [계정](mold-admin-guide-accounts.md)

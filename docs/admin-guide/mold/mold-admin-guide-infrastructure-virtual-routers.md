@@ -1,195 +1,110 @@
+# Mold · 가상 라우터 { .gui-guide }
+
+격리 네트워크의 DHCP, DNS 또는 라우팅 기능이 동작하지 않으면 해당 서비스를 제공하는 가상 라우터를 확인합니다.
+
+**화면 경로**　Mold → 인프라스트럭쳐 → 가상 라우터
+
+## 대상과 작업 범위 확인
 
-# 가상 라우터
+대상 VM의 네트워크와 연결된 라우터를 찾습니다. L2처럼 해당 기능을 외부 장비에서 제공하는 구성은 먼저 네트워크 오퍼링을 확인합니다.
 
-## 개요
-가상 라우터는 ABLESTACK 클라우드 가상 네트워크에서 중요한 역할을 하는 가상 라우터입니다. 주요 기능으로는 가상머신 간의 네트워크 연결을 위한 라우팅, 외부 네트워크와 연결을 위한 NAT, IP 주소를 자동으로 할당하는 DHCP 서버, VPN 연결, 방화벽 기능 등이 있습니다. 가상 라우터는 가상머신들이 서로 통신하고 외부와 연결될 수 있도록 지원하며 네트워크 관리와 보안을 담당합니다. 이를 통해 안정적인 네트워크 환경을 제공합니다.
+![Mold → 인프라스트럭쳐 → 가상 라우터 화면](../../assets/images/gui-europa/m48.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 목록 조회
+## 화면에서 확인하는 순서
 
-1. 가상 라우터 목록을 확인하는 화면입니다.
-    생성된 가상 라우터 목록을 확인할 수 있습니다.
-    ![virtual routers 목록 조회](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-list.png){ .imgCenter .imgBorder }
+라우터 상세에서 상태, 배치 호스트와 네트워크 연결을 확인합니다. 이중화 구성이라면 활성·대기 상태와 장애 전환 이력을 대조합니다.
 
-## 상세 탭
+## 목록에서 확인할 값
 
-1. 가상 라우터에 대한 상세정보를 조회하는 화면입니다. 해당 가상 라우터의 이름, 아이디, 버전, 소프트웨어 버전, 업그레이드 필요, 네트워크 이름, Public IP 주소, 게스트 IP 주소, 로컬 연결 IP 주소, 컴퓨트 오퍼링, 네트워크 도메인, Redundant 라우터, Redundant 상태, 호스트, 계정, Zone, 생성일, 제어 영역 상태 등의 정보를 확인할 수 있습니다.
+시험한 관리자 화면에 표시됐으며 일반 사용자 메뉴에는 없었습니다. 접근하려면 해당 역할과 서비스 제공 조건을 확인합니다.
 
-    ![virtual routers 상세 탭](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-detail-tab.png){ .imgCenter .imgBorder }
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 상태 | 선택한 자원의 현재 처리 단계입니다. 생성·이동·삭제 중에는 새 작업을 요청하기 전에 이벤트의 완료 여부를 확인합니다. |
+| Public IP 주소 | 조직의 경계망 쪽 주소입니다. 외부에서 접근 가능한 포트는 NAT와 방화벽 규칙이 결정합니다. |
+| 네트워크 | 게이트웨이나 VM이 연결된 통신 범위입니다. |
+| Redundant 상태 | 이중화 구성에서의 활성 또는 대기 역할입니다. |
+| 소프트웨어 버전 | 현재 실행 중인 구성요소 버전입니다. 표준 이미지 버전과 비교합니다. |
+| 템플릿 버전 | 배포 또는 교체할 때 기준이 되는 시스템 이미지의 버전입니다. |
+| 호스트 | 현재 실행하거나 배치된 물리 서버입니다. 이동 후에는 대상이 바뀌었는지 확인합니다. |
+| CPU 아키텍처 | 명령어 집합의 계열입니다. 이미지와 호스트가 같은 아키텍처를 지원해야 합니다. |
+| 계정 | 자원을 소유하거나 사용하는 계정입니다. 로그인 사용자 이름과 다를 수 있습니다. |
+| Zone | 배치 또는 서비스 제공 영역입니다. 다른 영역의 자원을 찾으려면 상단 필터도 변경합니다. |
+| 업그레이드 필요 | 현재 인스턴스와 배포 기준 버전의 차이로 갱신해야 하는지 나타냅니다. |
 
-## 메트릭 탭
+## 작업 메뉴와 실행 조건
 
-1. 가상 라우터에 대한 메트릭 정보를 조회하는 화면입니다. 해당 가상 라우터의 CPU, 메모리, 디스크, 네트워크 등의 사용량 정보를 확인할 수 있습니다.
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-    ![virtual routers 메트릭 탭](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-metric-tab.png){ .imgCenter .imgBorder }
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 라우터 시작 | 상세·행 · startRouter | 실행 조건과 사용할 자원을 확인하고 완료 후 현재 상태를 조회합니다. |
+| 라우터 정지 | 상세·행 · stopRouter | 실행을 멈춥니다. 이용 중인 서비스와 예약 작업의 영향을 먼저 확인합니다. |
+| 라우터 재시작 | 상세·행 · rebootRouter | 해당 서비스를 중단한 뒤 다시 기동합니다. 작업 시간과 의존 서비스의 복귀를 확인합니다. |
+| 시스템 VM 패치 | 상세·행 · restartNetwork | 배포 버전과 서비스 중단 조건을 확인하고 적용 후 에이전트 상태를 대조합니다. |
+| 시스템 VM Patch - VPC 라우터 | 상세·행 · restartVPC | 해당 VPC 계층의 통신을 확인하고 라우터 패치 후 터널과 전달 규칙을 점검합니다. |
+| 서비스 오퍼링 변경 | 상세·행 · scaleSystemVm | 대상 규격과 현재 용량을 비교하고 재기동 필요 여부를 확인합니다. |
+| 최신 템플릿을 사용하도록 라우터 업그레이드 | 상세·행 · upgradeRouterTemplate | 대상 라우터가 사용하는 이미지와 제공 서비스의 복구 순서를 검토합니다. |
+| 라우터 마이그레이션 | 상세·행 · migrateSystemVm | 대상 호스트·풀의 호환성 및 가용량을 확인하고 이동 이력을 점검합니다. |
+| 시스템 VM을 다른 기본 스토리지로 마이그레이션 | 상세·행 · migrateSystemVm | 대상 호스트·풀의 호환성 및 가용량을 확인하고 이동 이력을 점검합니다. |
 
-## NIC 탭
+### 진단 실행 등 후속 작업
 
-1. 가상 라우터에 연결된 네트워크를 조회하는 화면입니다. 해당 가상 라우터 NIC의 장치 ID, 네트워크 이름, MAC 주소, IP 주소, 넷마스크 등의 정보를 확인할 수 있습니다.
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 진단 실행 | 상세·행 · runDiagnostics | 진단 항목과 수집 범위를 선택합니다. 작업 완료 후 결과를 확인합니다. |
+| 진단 데이터 가져오기 | 상세·행 · getDiagnosticsData | 선택한 서비스의 진단 자료만 내려받고 노출 가능한 값을 검토합니다. |
+| 라우터 파기 | 상세·행 · destroyRouter | 일부 자원이 삭제될 수 있습니다. 복구 가능 여부와 연결 대상을 확인합니다. |
 
-    ![virtual routers 상세 탭](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-nic-tab.png){ .imgCenter .imgBorder }
+### 작업별 전달값과 선택 조건
 
-## 상태 체크 탭
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
 
-1. 가상 라우터에 대한 상태 조회 및 헬스 체크 결과를 확인할 수 있습니다. 해당 가상 라우터의 이름 확인, 유형, 성공, 마지막 업데이트, 상세 등의 정보를 확인할 수 있습니다.
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 라우터 정지 · 라우터 재시작 | 강제 (선택) | 정상 경로에서 차단되는 변경을 요청합니다. 검사 생략 또는 전원 차단의 영향이 다르므로 동작별 경고를 먼저 확인합니다. |
+| 서비스 오퍼링 변경 | 컴퓨트 오퍼링 (필수) | VM 또는 네트워크 서비스가 사용할 CPU와 메모리 규격입니다. 대상 Zone·계정·호스트에서 사용 가능해야 합니다. |
+| 진단 실행 · 진단 데이터 가져오기 | 대상 (필수) | 현재 작업을 적용할 자원입니다. 동일한 이름은 ID로 구별합니다. |
+| 진단 실행 | 유형 (필수) | 등록할 대상의 분류를 고릅니다. 선택한 종류의 하위 항목과 적용 대상을 다시 확인합니다. |
+| 진단 실행 | IP 주소 (필수) | 지정한 네트워크의 미사용 주소입니다. 자동 배정이 가능하면 비워 두고 연결 후 할당 결과를 확인합니다. |
+| 진단 실행 | 추가 매개변수 (선택) | 선택한 동작이 요구하는 이름과 값만 전달합니다. |
+| 진단 데이터 가져오기 | 파일 (선택) | 수집할 진단 자료의 종류입니다. 수신자의 열람 범위를 확인합니다. |
 
-    ![상태 체크 탭](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/health-checks-tab.png){ .imgCenter .imgBorder }
+## 상세 속성
 
-### Health check 결과 가져오기
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-1. Health check 결과 가져오기를 수행할 수 있는 기능입니다.
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 버전 | 실제 설치된 구성요소나 적용한 규격의 릴리즈입니다. |
+| 네트워크 이름 | 연결된 네트워크의 표시명입니다. 같은 이름이면 Zone과 ID를 대조합니다. |
+| VPC | 네트워크 또는 게이트웨이를 포함하는 가상 라우팅 경계입니다. |
+| 게스트 IP 주소 | 변환 규칙이나 연결에 사용되는 게스트 측 주소입니다. |
+| 로컬 연결 IP 주소 | 호스트와 시스템 VM 간 로컬 링크 통신에 사용하는 주소입니다. |
+| 컴퓨트 오퍼링 | VM 또는 네트워크 서비스가 사용할 CPU와 메모리 규격입니다. 대상 Zone·계정·호스트에서 사용 가능해야 합니다. |
+| 네트워크 도메인 | 게스트의 이름 해석에 적용할 도메인 접미사입니다. 조직의 DNS 영역과 맞추고 주소나 프로토콜을 붙이지 않습니다. |
+| Redundant 라우터 | 가상 라우터를 이중화하는 구성입니다. 대기 역할이 실제로 준비됐는지 확인합니다. |
+| 생성일 | 자원을 등록하거나 만든 시각입니다. 마지막 수정·실행 시각과 구분합니다. |
+| 제어 영역 상태 | 클러스터를 관리하는 제어 노드와 서비스의 준비 여부입니다. |
 
-    ![Health check 결과 가져오기 버튼](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/health-checks-btn.png){ .imgCenter .imgBorder }
+### 서비스 VM 작업과 변경 대상
 
-    * **볼륨 생성 및 추가** 버튼을 클릭하여 볼륨 생성 및 추가 화면을 호출합니다.
+작업 메뉴에서 해당 장치가 지원하는 작업만 적용합니다. 원래 실행 중이던 서비스의 연결을 다시 시험합니다.
 
-    ![Health check 결과 가져오기 화면](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/health-checks.png){ .imgCenter .imgBorder }
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 인스턴스·영역 | 자동 | 선택한 행의 ID, 담당 네트워크와 Zone을 확인합니다. 같은 장비를 공동 사용하는 대상의 영향도 확인합니다. |
+| 서비스 오퍼링 | 변경 시 필수 | 해당 시스템 VM 유형에 맞는 규격만 사용할 수 있습니다. 정지가 필요한 경우 서비스 중단 시간부터 정합니다. |
+| 대상 호스트·기본 스토리지 | 이동 시 필요 | 이동 가능 후보 안에서 선택합니다. 네트워크 연결과 디스크 접근이 모두 가능한지 확인합니다. |
+| 전원 동작 | 선택 | 시작·정지·재시작 중 허용된 동작을 고릅니다. 시스템 VM의 해당 서비스가 일시적으로 중단될 수 있습니다. |
+| 업데이트·진단 항목 | 제공 시 선택 | 이미지 버전, 진단 파일의 종류와 적용 범위를 검토합니다. 시스템 VM마다 노출되는 작업이 다릅니다. |
 
-    * **확인** 버튼을 클릭하여 Health check 결과를 가져옵니다.
+## 결과 확인
 
-## 볼륨 탭
+게스트에서 주소를 다시 확인하고 목적지까지 통신을 검증합니다. 재시작이 필요한 경우 같은 라우터를 사용하는 다른 업무의 영향도 검토합니다.
 
-1. 가상 라우터에 대한 볼륨을 조회하는 화면입니다. 해당 가상 라우터의 볼륨에 대한 이름, 상태, 유형, 크기, 스토리지 등의 정보를 확인할 수 있습니다.
+## 이어서 보기
 
-    ![virtual routers 볼륨 탭](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-volume-tab.png){ .imgCenter .imgBorder }
-
-## 이벤트 탭
-
-1. 가상 라우터에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 가상 라우터에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![virtual routers 이벤트 탭](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-events-tab.png){ .imgCenter .imgBorder }
-
-## 코멘트 탭
-
-1. 가상 라우터에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 가상 라우터에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.
-
-    ![virtual routers 코멘트 탭](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-comments-tab.png){ .imgCenter .imgBorder }
-
-## 콘솔 보기
-
-1. 가상 라우터의 콘솔에 접근할 수 있습니다.
-
-    ![virtual routers 콘솔 버튼](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-console-view-btn.png){ .imgCenter .imgBorder }
-
-    * **콘솔 보기** 버튼을 클릭하여 가상 라우터 콘솔 화면을 호출합니다.
-
-    ![virtual routers 콘솔 화면](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-console-view.png){ .imgCenter .imgBorder }
-
-    * 콘솔에서 해당 가상머신을 조작할 수 있습니다.
-
-## 클립보드에 콘솔 URL 복사
-
-1. 가상 라우터의 콘솔에 접근할 수 있는 URL을 복사할 수 있습니다.
-
-    ![virtual routers 클립보드에 콘솔 URL 복사](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-console-url-copy-btn.png){ .imgCenter .imgBorder }
-
-## 라우터 정지
-
-1. 가상 라우터를 정지할 수 있습니다.
-
-    ![virtual routers 정지 버튼](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-stop-btn.png){ .imgCenter .imgBorder }
-
-    * **라우터 정지** 버튼을 클릭하여 가상 라우터 정지 화면을 호출합니다.
-
-    ![virtual routers 정지 화면](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-stop.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 가상 라우터를 정지합니다.
-
-## 라우터 시작
-
-1. 가상 라우터를 시작할 수 있습니다.
-
-    ![virtual routers 시작 버튼](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-start-btn.png){ .imgCenter .imgBorder }
-
-    * **라우터 시작** 버튼을 클릭하여 가상 라우터 시작 화면을 호출합니다.
-
-    ![virtual routers 시작 화면](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-start.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 가상 라우터를 시작합니다.
-
-## 가상 라우터 재시작
-
-1. 가상 라우터를 재시작할 수 있습니다.
-
-    ![virtual routers 재시작 버튼](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-restart-btn.png){ .imgCenter .imgBorder }
-
-    * **가상 라우터 재시작** 버튼을 클릭하여 가상 라우터 재시작 화면을 호출합니다.
-
-    ![virtual routers 재시작 화면](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-restart.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 가상 라우터를 재시작합니다.
-
-## 시스템 VM 패치
-
-1. 시스템 VM을 패치하여 가상 라우터의 버전을 변경할 수 있습니다.
-
-    ![시스템 VM 패치 버튼](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/patch-virtual-routers-btn.png){ .imgCenter .imgBorder }
-
-    * **시스템 VM 패치** 버튼을 클릭하여 시스템 VM 패치 화면을 호출합니다.
-
-    ![시스템 VM 패치 화면](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/patch-virtual-routers.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 시스템 VM을 패치합니다.
-
-## 최신 템플릿을 사용하도록 라우터 업그레이드
-
-1. 가상 라우터를 최신 템플릿으로 업그레이드할 수 있습니다.
-
-    ![최신 템플릿을 사용하도록 라우터 업그레이드 버튼](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-upgrade-btn.png){ .imgCenter .imgBorder }
-
-    * **최신 템플릿을 사용하도록 라우터 업그레이드** 버튼을 클릭하여 라우터 업그레이드 화면을 호출합니다.
-
-    ![최신 템플릿을 사용하도록 라우터 업그레이드 화면](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-upgrade.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 가상 라우터를 최신화합니다.
-
-## 가상 라우터 마이그레이션
-
-1. 가상 라우터를 다른 호스트로 마이그레이션할 수 있습니다.
-
-    ![가상 라우터 마이그레이션 버튼](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-migrate-btn.png){ .imgCenter .imgBorder }
-
-    * **가상 라우터 마이그레이션** 버튼을 클릭하여 가상 라우터 마이그레이션 화면을 호출합니다.
-
-    ![가상 라우터 마이그레이션 화면](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-migrate.png){ .imgCenter .imgBorder }
-
-    * **호스트** 를 선택합니다.
-    * **확인** 버튼을 클릭하여 가상 라우터를 다른 호스트로 마이그레이션합니다.
-
-## 진단 실행
-
-1. 가상 라우터에서 ping, traceroute, arping 등 진단을 실행할 수 있습니다.
-
-    ![진단 실행 버튼](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/run-diagnostics-btn.png){ .imgCenter .imgBorder }
-
-    * **진단 실행** 버튼을 클릭하여 진단 실행 화면을 호출합니다.
-
-    ![진단 실행 화면](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/run-diagnostics.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 진단을 실행합니다.
-
-## 진단 가져오기
-
-1. 진단 실행 결과를 가져올 수 있습니다.
-
-    ![진단 가져오기 버튼](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/get-diagnostics-data-btn.png){ .imgCenter .imgBorder }
-
-    * **진단 가져오기** 버튼을 클릭하여 진단 가져오기 화면을 호출합니다.
-
-    ![진단 가져오기 화면](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/get-diagnostics-data.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 진단 가져오기를 수행합니다.
-
-##  가상 라우터 삭제
-
-!!! info
-    가상 라우터를 삭제하더라도 해당 네트워크가 활성화 되어있으면 다시 생성됩니다.
-
-1. 해당 가상 라우터를 삭제합니다.
-
-    ![가상 라우터 삭제 버튼](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **가상 라우터 삭제** 버튼을 클릭하여 가상 라우터 삭제 화면을 호출합니다.
-
-    ![가상 라우터 삭제 화면](../../assets/images/admin-guide/mold/infrastructure/virtual-routers/virtual-routers-remove.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 가상 라우터를 삭제합니다.
+[네트워크 오퍼링](mold-admin-guide-offerings-network-offerings.md) · [가상머신용 네트워크](mold-admin-guide-network-guest-networks.md)

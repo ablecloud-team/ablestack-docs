@@ -1,0 +1,37 @@
+---
+- name: 선택한 영역에서 VM 한 대 확인
+  hosts: localhost
+  gather_facts: false
+  connection: local
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+    zone_id: "{{ lookup('env', 'MOLD_ZONE_ID') }}"
+    vm_id: "{{ lookup('env', 'MOLD_VM_ID') }}"
+  tasks:
+    - name: 조회 조건 확인
+      ansible.builtin.assert:
+        that:
+          - zone_id | length == 36
+          - vm_id | length == 36
+    - name: 접근 가능한 영역 확인
+      ablestack.mold.zone_info:
+        zone: "{{ zone_id }}"
+      register: zones
+      no_log: true
+    - name: 영역의 VM 목록 조회
+      ablestack.mold.instance_info:
+        zone: "{{ zone_id }}"
+      register: result
+      no_log: true
+    - name: UUID와 일치하는 VM 선택
+      ansible.builtin.set_fact:
+        matches: "{{ result.instances | selectattr('id', 'equalto', vm_id) | list }}"
+      no_log: true
+    - name: 대상이 한 대인지 확인
+      ansible.builtin.assert:
+        that:
+          - zones.zones | length == 1
+          - matches | length == 1
+    - name: 식별자와 실행 상태만 출력
+      ansible.builtin.debug:
+        msg: "{{ zones.zones[0].name }} / {{ matches[0].id }} / {{ matches[0].state }}"

@@ -1,110 +1,115 @@
+# Mold · 관리 서버 { .gui-guide }
 
-# 관리 서버
+여러 관리 서버가 같은 환경을 운영할 때는 각 서버의 상태와 버전을 확인한 뒤 정비 대상을 결정합니다.
 
-## 개요
-관리 서버는 ABLESTACK 클라우드 인프라의 중앙 관리 서버로, 클라우드 자원(가상 머신, 네트워크 등)을 관리하고 사용자 요청을 처리합니다. 관리 서버는 리소스를 할당하고 상태를 모니터링하며, 장애 발생 시 알림을 제공합니다. 또한 네트워크와 보안 설정, API 처리, 서비스 배포를 담당하며 클라우드 환경의 효율적인 운영을 지원합니다. 관리 서버는 데이터베이스와 연동하여 클라우드 환경의 상태 정보를 저장하고 관리합니다.
+**화면 경로**　Mold → 인프라스트럭쳐 → 관리 서버
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. 관리 서버 목록을 확인하는 화면입니다.
+관리 서버 목록에서 연결 상태와 마지막 갱신 시각을 비교합니다. 단일 관리 서버를 재시작하면 GUI와 API에 일시적으로 접속할 수 없습니다.
 
-    ![management server 목록 조회](../../assets/images/admin-guide/mold/infrastructure/management-server/management-server-list.png){ .imgCenter .imgBorder }
+![Mold → 인프라스트럭쳐 → 관리 서버 화면](../../assets/images/gui-europa/m50.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## Shutdown 준비
+## 화면에서 확인하는 순서
 
-1. 관리 서버의 서비스를 정지할 준비를 합니다.
+작업 전 실행 중인 배포, 이전과 복구 작업이 없는지 확인합니다. 각 호스트가 어느 관리 서버에 연결되어 있는지와 장애 시 대체할 노드를 확인합니다.
 
-    ![shutdown 준비 버튼](../../assets/images/admin-guide/mold/infrastructure/management-server/prepare-for-shutdown-btn.png){ .imgCenter .imgBorder }
+## 목록에서 확인할 값
 
-    * **Shutdown 준비** 버튼을 클릭하여 관리 서버 Shutdown 준비 화면을 호출합니다.
+시험한 관리자 화면에 표시됐으며 일반 사용자 메뉴에는 없었습니다. 접근하려면 해당 역할과 서비스 제공 조건을 확인합니다.
 
-    ![shutdown 준비 화면](../../assets/images/admin-guide/mold/infrastructure/management-server/prepare-for-shutdown.png){ .imgCenter .imgBorder }
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 상태 | 선택한 자원의 현재 처리 단계입니다. 생성·이동·삭제 중에는 새 작업을 요청하기 전에 이벤트의 완료 여부를 확인합니다. |
+| 서비스 IP | 서비스 요청을 처리하는 인터페이스의 IP 주소입니다. |
+| IP 주소 | 지정한 네트워크의 미사용 주소입니다. 자동 배정이 가능하면 비워 두고 연결 후 할당 결과를 확인합니다. |
+| 버전 | 실제 설치된 구성요소나 적용한 규격의 릴리즈입니다. |
+| OS 배포 | 관리 노드 운영체제의 배포판과 버전입니다. |
+| 대기 중인 작업 수 | 아직 처리하지 못한 요청 수입니다. 증가가 계속되면 처리 지연을 조사합니다. |
+| 연결된 에이전트 수 | 이 관리 서버에 연결된 에이전트 수입니다. 단일 호스트의 VM 수와 다릅니다. |
 
-    * **확인** 버튼을 클릭하여 관리 서버 Shutdown을 준비합니다.
+## 작업 메뉴와 실행 조건
 
-## 안전 종료 트리거
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-!!! warning
-    이 작업을 수행하면 Mold 서비스가 종료 됩니다. 재시작은 Cube에 접속하여 Mold를 시작하거나, 클라우드센터 VM 내에서 systemctl start mold 명령을 통해 시작 가능합니다.
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 유지보수 준비 | 상세·행 · prepareForMaintenance | 해당 장비의 새 배치 및 실행 중인 자원에 미치는 영향을 검토합니다. |
+| 유지보수 취소 | 상세·행 · cancelMaintenance | 해당 장비의 새 배치 및 실행 중인 자원에 미치는 영향을 검토합니다. |
+| Shutdown 준비 | 상세·행 · prepareForShutdown | 신규 관리 작업을 제한하고 남은 작업을 점검합니다. 다른 관리 경로를 먼저 확보합니다. |
+| 안전 종료 트리거 | 상세·행 · triggerShutdown | 종료 준비가 끝난 관리 서버만 선택합니다. 단일 관리 서버의 웹과 API 접속이 중단됩니다. |
+| 종료 취소 | 상세·행 · cancelShutdown | 진행 중인 종료 준비를 해제하고 새 요청을 받을 수 있는지 확인합니다. |
+| 보안 기능 점검 | 상세·행 · runSecurityCheck | 설정 상태와 검사 결과를 확인합니다. 권고 항목은 영향 검토 후 별도 적용합니다. |
+| 무결성 검증 | 상세·행 · runIntegrityVerification | 구성요소와 기준값의 일치 여부를 확인합니다. 결과와 최근 변경 이력을 대조합니다. |
 
-1. 관리 서버의 서비스를 정지시킵니다.
+### 작업별 전달값과 선택 조건
 
-    ![안전 종료 트리거 버튼](../../assets/images/admin-guide/mold/infrastructure/management-server/trigger-safe-shutdown-btn.png){ .imgCenter .imgBorder }
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
 
-    * **안전 종료 트리거** 버튼을 클릭하여 관리 서버 Mold 서비스를 종료하는 안전 종료 트리거 화면을 호출합니다.
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 유지보수 취소 | 배치 재조정 (선택) | 호스트 복귀나 자원 변화 후 VM을 다시 분산할지 결정합니다. |
 
-    ![안전 종료 트리거 화면](../../assets/images/admin-guide/mold/infrastructure/management-server/trigger-safe-shutdown.png){ .imgCenter .imgBorder }
+## 상세 속성
 
-    * **확인** 버튼을 클릭하여 관리 서버의 Mold 서비스를 종료합니다.
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-## 보안 기능 점검
+| 항목 | 해석 기준 |
+| --- | --- |
+| 수집 시간 | 해당 지표가 마지막으로 기록된 시각입니다. |
+| 사용 서버가 로컬에 설치됨 | 사용량 집계 서비스가 같은 서버에 설치됐는지 표시합니다. |
+| DB가 로컬에서 실행 | 데이터베이스가 현재 관리 노드에서 동작하는지 표시합니다. |
+| 관리서버의 마지막 시작 시간 | 관리 프로세스가 가장 최근 시작된 시점입니다. |
+| 관리서버의 마지막 정지 시간 | 마지막 서비스 종료 시점입니다. 이후 시작 시각과 차이를 비교합니다. |
+| 관리서버 시스템의 부팅 시간 | 운영체제가 기동된 시점입니다. 관리 서비스 재시작과 구분합니다. |
+| 로그 파일 정보 | 작업 이력을 확인할 서버 측 기록의 위치입니다. |
+| 모든 코어의 전체 CPU 용량(MHz) | 코어 수와 처리 속도를 합산한 용량입니다. 물리 코어 개수와 구분합니다. |
+| 1, 5, 15분 로드 평균 | 세 구간의 시스템 부하입니다. 짧은 구간만 높으면 순간 부하를, 세 값이 함께 높으면 지속 부하를 살핍니다. |
+| 사용자, 시스템 및 Idle 주기 | 응용프로그램 실행, 운영체제 처리 및 유휴 상태로 나뉜 CPU 시간입니다. |
+| 전체 시스템 메모리 | 관리 노드 운영체제가 인식하는 메모리 총량입니다. |
+| 사용 가능한 시스템 메모리 | 운영체제가 추가로 제공할 수 있는 메모리입니다. |
 
-1. 관리 서버의 보안 기능 점검을 수행할 수 있습니다.
+### 가상 전체 프로세스 크기 등 추가 정보
 
-    ![보안 기능 점검 버튼](../../assets/images/admin-guide/mold/infrastructure/management-server/security-check-btn.png){ .imgCenter .imgBorder }
+| 항목 | 해석 기준 |
+| --- | --- |
+| 가상 전체 프로세스 크기 | 프로세스가 확보한 가상 주소 공간입니다. 실제 물리 메모리 소비량과 다릅니다. |
+| 사용 가능한 프로세서 코어 | 현재 프로세스에 제공되는 CPU 수입니다. |
+| Java Runtime 배포 | 설치된 Java 런타임의 제공 제품입니다. 동일 버전의 다른 배포판과 구분합니다. |
+| Java Runtime Version | 현재 프로세스가 실행되는 Java 런타임 버전입니다. |
+| Kernel Version | 실행 중인 운영체제 커널입니다. 업데이트 후 재부팅 적용 여부를 확인합니다. |
+| Active 클라이언트 세션 | 현재 연결된 클라이언트 세션 수입니다. 고유 사용자 수와 다릅니다. |
+| 사용 Heap-memory | 관리 프로세스가 사용 중인 자바 힙 메모리입니다. |
+| 사용가능 Heap-memory | 현재 힙에서 사용할 수 있는 메모리입니다. |
+| 차단된 스레드 | 잠금 획득을 기다리는 스레드 수입니다. 장시간 증가하면 응답 지연과 대조합니다. |
+| 데몬 스레드 | 백그라운드 처리를 맡은 스레드 수입니다. |
+| 새 스레드 | 생성된 뒤 아직 시작되지 않은 스레드 수입니다. |
+| 실행 가능한 스레드 | 현재 실행 중이거나 CPU를 할당받을 수 있는 스레드 수입니다. |
 
-    * **보안 기능 점검** 버튼을 클릭하여 관리 서버 보안 기능 점검 화면을 호출합니다.
+### 종료된 스레드 등 추가 정보
 
-    ![보안 기능 점검 화면](../../assets/images/admin-guide/mold/infrastructure/management-server/security-check.png){ .imgCenter .imgBorder }
+| 항목 | 해석 기준 |
+| --- | --- |
+| 종료된 스레드 | 실행을 마친 스레드의 수입니다. |
+| 전체 스레드 수 | 프로세스가 유지하는 실행 단위의 합계입니다. |
+| 대기 중인 스레드 | 자원이나 신호를 기다리는 실행 단위 수입니다. 증가가 지속되는지 확인합니다. |
 
-    * **확인** 버튼을 클릭하여 관리 서버의 보안 기능을 점검합니다.
+### 유지보수와 안전 종료
 
-## 무결성 검증
+호스트의 전원이나 게스트의 실행 상태를 바꾸는 작업과 구분합니다.
 
-1. 관리 서버의 무결성 검증을 수행할 수 있습니다.
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 관리 서버 | 대상 확인 | 현재 세션이 연결된 노드인지 대체 접속 가능한 서버인지 구별합니다. |
+| 준비와 요청 대기 | 단계 선택 | 신규 작업을 제한하고 남은 비동기 작업과 연결된 에이전트를 확인합니다. |
+| 취소 | 동작 | 준비 중단 후 신규 요청이 허용됐는지 확인합니다. 이미 종료된 서버까지 자동 복구하지 않습니다. |
+| 안전 종료 | 최종 실행 | 처리 중인 작업이 없는지 확인합니다. 단일 서버에서는 GUI와 API에 다시 로그인할 때까지 기다립니다. |
 
-    ![무결성 검증 버튼](../../assets/images/admin-guide/mold/infrastructure/management-server/integrity-verification-btn.png){ .imgCenter .imgBorder }
+## 결과 확인
 
-    * **무결성 검증** 버튼을 클릭하여 관리 서버 무결성 검증 화면을 호출합니다.
+정비 후 웹 로그인을 새로 수행하고 호스트 수, 시스템 VM 상태, 이벤트 갱신을 확인합니다. 화면 표시와 실제 VM 실행 여부를 함께 검증합니다.
 
-    ![무결성 검증 화면](../../assets/images/admin-guide/mold/infrastructure/management-server/integrity-verification.png){ .imgCenter .imgBorder }
+## 이어서 보기
 
-    * **확인** 버튼을 클릭하여 관리 서버의 무결성을 검증합니다.
-
-## 상세 탭
-
-1. 관리 서버에 대한 상세정보를 조회하는 화면입니다. 해당 관리 서버의 수집 시간, 사용 서버가 로컬에 설치됨, DB가 로컬에서 실행, 관리서버의 마지막 시작 시간, 관리서버의 마지막 정지 시간, 관리서버 시스템의 부팅 시간, 버전, 로그 파일 정보, 모든 코어의 전체 CPU 용량(MHz), 1-5-15분 로드 평균, 사용자, 시스템 및 Idle 주기, 전체 시스템 메모리, 사용 가능한 시스템 메모리, 가상 전체 프로세스 크기, 사용 가능한 프로세서 코어, Java Runtime 배포, Java Runtime Version, OS 배포, Kernel Version, 연결된 에이전트 수, Active 클라이언트 세션, 사용 Heap-memory, 사용가능 Heap-memory, 차단된 스레드, 실행 가능한 스레드, 전체 스레드 수, 대기 중인 스레드 등의 정보를 확인할 수 있습니다.
-
-    ![management server 상세 탭](../../assets/images/admin-guide/mold/infrastructure/management-server/management-server-detail-tab.png){ .imgCenter .imgBorder }
-
-## 보류중인 Jobs 탭
-
-1. 관리 서버에서 발생한 보류중인 작업 목록을 확인하는 화면입니다. 해당 화면에서 보류중인 작업의 커맨드, 리소스 유형, 계정, 도메인, 생성일 정보를 확인할 수 있습니다.
-
-    ![보류중인 Jobs 탭](../../assets/images/admin-guide/mold/infrastructure/management-server/management-server-pending-jobs-tab.png){ .imgCenter .imgBorder }
-
-## 보안 기능 점검
-
-1. 관리 서버의 보안 기능을 점검 결과를 조회하는 화면입니다.
-
-    ![보안 기능 점검 탭](../../assets/images/admin-guide/mold/infrastructure/management-server/management-server-security-check-tab.png){ .imgCenter .imgBorder }
-
-## 무결성 검증
-
-1. 관리 서버의 무결성 검증 결과를 조회하는 화면입니다.
-
-    ![무결성 검증 탭](../../assets/images/admin-guide/mold/infrastructure/management-server/management-server-integrity-verification-tab.png){ .imgCenter .imgBorder }
-
-### 결과 삭제
-
-1. 무결성 검증 결과를 삭제하는 기능입니다.
-
-    ![결과 삭제 버튼](../../assets/images/admin-guide/mold/infrastructure/management-server/integrity-verification-delete-btn.png){ .imgCenter .imgBorder }
-
-    * **결과 삭제** 버튼을 클릭하여 무결성 검증 결과 삭제 화면을 호출합니다.
-
-    ![결과 삭제 화면](../../assets/images/admin-guide/mold/infrastructure/management-server/integrity-verification-delete.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 무결성 검증 결과를 삭제합니다.
-
-## 피어
-
-1. 관리 서버 피어를 조회하는 화면입니다. 피어는 여러 개의 관리서버가 서로 연결되어 함께 작동하는 것을 의미합니다. 관리 서버들은 서로 데이터를 공유하고 부하를 나누어 처리합니다. 한 서버에 문제가 생기면 다른 서버가 대신 처리하여 클라우드 서비스의 안정성을 유지합니다.
-
-    ![피어 탭](../../assets/images/admin-guide/mold/infrastructure/management-server/management-server-peers-tab.png){ .imgCenter .imgBorder }
-
-## 코멘트 탭
-
-1. 관리 서버에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 관리 서버에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.
-
-    ![관리 서버 코멘트 탭](../../assets/images/admin-guide/mold/infrastructure/management-server/management-server-comments-tab.png){ .imgCenter .imgBorder }
+[DB/Usage 서버](mold-admin-guide-infrastructure-db-usage-server.md) · [스토리지센터와 클라우드센터](../../administration/wall/europa-center.md)

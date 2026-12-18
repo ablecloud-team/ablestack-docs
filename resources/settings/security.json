@@ -1,0 +1,869 @@
+[
+  {
+    "key": "alert.smtp.password",
+    "name": "경고 이메일 SMTP 비밀번호",
+    "description": "경고 이메일을 보낼 때 사용할 SMTP 인증 비밀번호입니다. alert.smtp.useAuth가 true일 때 적용합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "alert.smtp.useStartTLS",
+    "name": "경고 이메일 SMTP STARTTLS 사용",
+    "description": "SMTP 인증이 활성화되어 있고 이 설정이 true이면 경고 이메일을 전송할 때 STARTTLS로 연결을 보호합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/alert/AlertManager.java"
+  },
+  {
+    "key": "block.exist.connection",
+    "name": "동시 로그인 제한 시 기존 세션 차단",
+    "description": "보안 기능의 별도 단일 세션 정책이 꺼져 있고 concurrent.connect.enabled가 false일 때 적용합니다. true이면 기존 세션을 종료하고, false이면 새 세션을 차단합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/api/ApiServer.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "ca.framework.background.task.delay",
+    "name": "CA 백그라운드 작업 지연 시간",
+    "description": "인증서 만료를 확인하는 CA 백그라운드 작업의 대기 시간(초)입니다. 자동 갱신이 활성화된 경우 인증서 갱신도 시도합니다.",
+    "type": "Long",
+    "default": "3600",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/ca/CAManager.java"
+  },
+  {
+    "key": "ca.framework.cert.automatic.renewal",
+    "name": "에이전트 인증서 자동 갱신",
+    "description": "구성된 CA 플러그인이 지원하는 경우 에이전트 인증서를 자동으로 갱신하고 배포할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/ca/CAManager.java"
+  },
+  {
+    "key": "ca.framework.cert.expiry.alert.period",
+    "name": "클라이언트 인증서 만료 사전 확인 기간",
+    "description": "만료되기 며칠 전부터 클라이언트 인증서를 갱신할지 확인할지 지정합니다. 자동 갱신이 가능하면 갱신을 시도하고, 비활성화되어 있으면 관리자에게 경고합니다.",
+    "type": "Integer",
+    "default": "15",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/ca/CAManager.java"
+  },
+  {
+    "key": "ca.framework.cert.keysize",
+    "name": "CA 인증서 생성 시 기본 키 크기",
+    "description": "무작위로 인증서 키 쌍을 생성할 때 사용할 키 크기입니다. 루트 CA의 일부 키 생성 경로에서는 이 값의 두 배를 사용합니다.",
+    "type": "Integer",
+    "default": "2048",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/ca/CAManager.java"
+  },
+  {
+    "key": "ca.framework.cert.management.custom.san",
+    "name": "관리 서버 인증서 사용자 지정 대체 이름",
+    "description": "관리 서버 인증서에 추가할 사용자 지정 주체 대체 이름(SAN)입니다. 실제 처리 방법은 구성된 CA 공급자에 따릅니다.",
+    "type": "String",
+    "default": "cloudstack.internal",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/ca/CAManager.java"
+  },
+  {
+    "key": "ca.framework.cert.signature.algorithm",
+    "name": "인증서 기본 서명 알고리즘",
+    "description": "CA에서 인증서를 생성할 때 사용할 기본 서명 알고리즘입니다.",
+    "type": "String",
+    "default": "SHA256withRSA",
+    "allowed": "SHA256withRSA",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/ca/CAManager.java"
+  },
+  {
+    "key": "ca.framework.cert.systemvm.allow.host.ip",
+    "name": "시스템 가상머신 인증서에 호스트 IP 포함",
+    "description": "시스템 가상머신의 에이전트 인증서에 하이퍼바이저 호스트의 IP 주소를 포함할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/ca/CAManager.java"
+  },
+  {
+    "key": "ca.framework.cert.validity.period",
+    "name": "클라이언트 인증서 유효 기간",
+    "description": "클라이언트 인증서의 유효 기간(일)입니다. 인증서 만료 사전 확인 기간보다 길게 설정합니다.",
+    "type": "Integer",
+    "default": "365",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/ca/CAManager.java"
+  },
+  {
+    "key": "ca.framework.inject.default.truststore",
+    "name": "JVM 기본 신뢰 저장소에 CA 인증서 추가",
+    "description": "true이면 관리 서버를 시작할 때 설정된 CA의 인증서를 JVM 기본 신뢰 저장소에 추가합니다. 그러면 관리 서버에서 HTTPS로 연결할 때 해당 CA가 서명한 서버 인증서를 신뢰할 수 있습니다. 설정을 변경하면 관리 서버를 재시작해야 합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/ca/CAManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "ca.framework.provider.plugin",
+    "name": "내부 인증서 관리용 CA 공급자",
+    "description": "관리 서버와 에이전트 통신의 암호화 및 인증에 사용할 CA 플러그인입니다. 기본 root 공급자는 처음 시작할 때 CA를 생성하며, ca.plugin.root.private.key, ca.plugin.root.public.key, ca.plugin.root.ca.certificate의 사용자 지정 자료도 사용할 수 있습니다. 변경하면 관리 서버를 재시작해야 합니다.",
+    "type": "String",
+    "default": "root",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/ca/CAManager.java",
+    "change": "변경",
+    "previous": "동적 적용 가능"
+  },
+  {
+    "key": "ca.plugin.root.allow.expired.cert",
+    "name": "루트 CA의 만료된 클라이언트 인증서 허용",
+    "description": "true로 설정하면 TLS 핸드셰이크에서 만료된 클라이언트 인증서를 허용합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/ca/root-ca/src/main/java/org/apache/cloudstack/ca/provider/RootCAProvider.java"
+  },
+  {
+    "key": "ca.plugin.root.auth.strictness",
+    "name": "루트 CA 클라이언트 인증서 필수",
+    "description": "true로 설정하면 해당 CA 공급자에서 클라이언트를 인증할 때 클라이언트 인증서를 요구합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/ca/root-ca/src/main/java/org/apache/cloudstack/ca/provider/RootCAProvider.java"
+  },
+  {
+    "key": "ca.plugin.root.issuer.dn",
+    "name": "루트 CA 발급자 고유 이름",
+    "description": "루트 CA 인증서에 사용할 발급자의 고유 이름(DN)입니다.",
+    "type": "String",
+    "default": "CN=ca.cloudstack.apache.org",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/ca/root-ca/src/main/java/org/apache/cloudstack/ca/provider/RootCAProvider.java"
+  },
+  {
+    "key": "concurrent.connect.enabled",
+    "name": "같은 계정 동시 접속 허용",
+    "description": "같은 계정에서 동시에 여러 세션으로 접속할 수 있는지 설정합니다. 별도의 보안 기능 단일 세션 정책이 활성화된 경우 해당 정책이 우선합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/api/ApiServer.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "direct.download.certificate.background.task.interval",
+    "name": "직접 다운로드 인증서 동기화 간격",
+    "description": "직접 다운로드를 사용하는 존의 호스트에서 누락된 인증서를 동기화하는 간격(시간 단위)입니다. 해지하지 않은 인증서만 업로드하며 0 이하이면 정기 동기화를 예약하지 않습니다.",
+    "type": "Long",
+    "default": "0",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/direct/download/DirectDownloadManager.java"
+  },
+  {
+    "key": "incorrect.login.attempts.allowed",
+    "name": "사용자 비활성화 전 허용하는 로그인 실패 횟수",
+    "description": "양수이면 로그인 실패 횟수가 이 값에 도달할 때 사용자를 비활성화합니다. 0 이하이면 로그인 실패를 이유로 사용자를 비활성화하지 않습니다.",
+    "type": "Integer",
+    "default": "5",
+    "allowed": "양의 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "incorrect.login.enable.time",
+    "name": "로그인 실패로 비활성화된 사용자 재활성화 시간",
+    "description": "로그인 실패로 비활성화된 사용자를 자동으로 다시 활성화하기까지의 시간(초)입니다. 300초(5분) 이상을 권장합니다.",
+    "type": "Integer",
+    "default": "300",
+    "allowed": "300 이상",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/user/AccountManagerImpl.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "integrity.verification.interval",
+    "name": "무결성 검증 실행 간격",
+    "description": "무결성 검증 작업의 실행 간격(일)입니다. 0이면 정기 실행을 예약하지 않습니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/security/src/main/java/com/cloud/security/IntegrityVerificationServiceImpl.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "kms.dek.size.bits",
+    "name": "데이터 암호화 키 크기",
+    "description": "데이터 암호화 키(DEK)의 크기입니다. 128, 192 또는 256비트를 선택합니다.",
+    "type": "Integer",
+    "default": "256",
+    "allowed": "128 / 192 / 256 비트",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/kms/KMSManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "kms.operation.pool.core.size",
+    "name": "KMS 암호화 작업 기본 스레드 수",
+    "description": "키 관리 서비스(KMS)에서 암호화 작업을 처리하기 위해 유지할 최소 스레드 수입니다.",
+    "type": "Integer",
+    "default": "2",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/kms/KMSManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "kms.operation.pool.max.size",
+    "name": "KMS 암호화 작업 최대 동시 스레드 수",
+    "description": "키 관리 서비스(KMS)의 암호화 작업에 사용할 최대 동시 스레드 수입니다. HSM 또는 외부 KMS가 처리할 수 있는 동시 작업 수에 맞춰 설정합니다.",
+    "type": "Integer",
+    "default": "100",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/kms/KMSManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "kms.operation.timeout.sec",
+    "name": "KMS 암호화 작업 제한 시간",
+    "description": "키 관리 서비스(KMS)의 암호화 작업이 완료되기를 기다리는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "30",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/kms/KMSManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "kms.retry.count",
+    "name": "KMS 일시 오류 재시도 횟수",
+    "description": "키 관리 서비스(KMS) 작업에 일시적인 오류가 발생했을 때 다시 시도할 횟수입니다.",
+    "type": "Integer",
+    "default": "3",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/kms/KMSManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "kms.retry.delay.ms",
+    "name": "KMS 재시도 초기 대기 시간",
+    "description": "키 관리 서비스(KMS) 요청을 재시도하기 전에 기다리는 초기 시간(밀리초)입니다. 연속 실패 시 대기 시간을 지수적으로 늘립니다.",
+    "type": "Integer",
+    "default": "1000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/kms/KMSManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "kms.rewrap.batch.size",
+    "name": "키 래핑 갱신 배치 크기",
+    "description": "백그라운드 작업에서 한 차례에 다시 래핑할 암호화 키 수입니다.",
+    "type": "Integer",
+    "default": "50",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/kms/KMSManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "kms.rewrap.interval.ms",
+    "name": "키 래핑 갱신 작업 간격",
+    "description": "키를 다시 래핑하는 백그라운드 작업의 실행 간격(밀리초)입니다. 기본값은 5분입니다.",
+    "type": "Long",
+    "default": "300000",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/kms/KMSManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "license.check.interval",
+    "name": "라이선스 확인 주기",
+    "description": "라이선스를 확인하는 간격(일)입니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/server/ManagementServerImpl.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "log.hide.password",
+    "name": "비동기 작업 로그 비밀번호 가리기",
+    "description": "true로 설정하면 비동기 작업 결과를 로그에 출력할 때 비밀번호를 가립니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/jobs/src/main/java/org/apache/cloudstack/framework/jobs/impl/AsyncJobManagerImpl.java"
+  },
+  {
+    "key": "password.policy.allowConsecutiveRepetitionsOfSameLettersAndNumbers",
+    "name": "비밀번호에서 같은 문자의 연속 반복 허용",
+    "description": "같은 영문자, 숫자 또는 밑줄이 네 번 이상 연속되는 비밀번호를 허용할지 설정합니다. 기본값은 허용입니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/PasswordPolicy.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "password.policy.allowContinuousLettersAndNumbersInputOnKeyboard",
+    "name": "비밀번호에서 키보드 배열의 연속 문자 허용",
+    "description": "키보드의 같은 행에서 순방향 또는 역방향으로 연속된 네 문자를 비밀번호에 포함할 수 있는지 설정합니다. 기본값은 허용입니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/PasswordPolicy.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "password.policy.allowPasswordToContainUsername",
+    "name": "비밀번호에 사용자 이름 포함 허용",
+    "description": "비밀번호에 사용자 이름을 포함할 수 있는지 설정합니다. 기본값은 허용입니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/PasswordPolicy.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "password.policy.allowUseOfLastUsedPassword",
+    "name": "직전 비밀번호 재사용 허용",
+    "description": "사용자가 바로 직전에 사용한 비밀번호를 다시 선택할 수 있는지 설정합니다. 기본값은 허용입니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/PasswordPolicy.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "password.policy.maximum.length",
+    "name": "사용자 비밀번호 최대 길이",
+    "description": "사용자 비밀번호의 최대 문자 수입니다. 기본값은 15자입니다.",
+    "type": "Integer",
+    "default": "15",
+    "allowed": "1~15",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/PasswordPolicy.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "password.policy.minimum.digits",
+    "name": "사용자 비밀번호 최소 숫자 수",
+    "description": "사용자 비밀번호에 필요한 최소 숫자 개수입니다. 0이면 숫자를 요구하지 않습니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/PasswordPolicy.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "password.policy.minimum.length",
+    "name": "사용자 비밀번호 최소 길이",
+    "description": "사용자 비밀번호의 최소 문자 수입니다. 0이면 최소 길이를 검사하지 않습니다.",
+    "type": "Integer",
+    "default": "9",
+    "allowed": "정수",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/PasswordPolicy.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "password.policy.minimum.lowercase.letters",
+    "name": "사용자 비밀번호 최소 소문자 수",
+    "description": "사용자 비밀번호에 필요한 최소 소문자 개수입니다. 0이면 소문자를 요구하지 않습니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/PasswordPolicy.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "password.policy.minimum.special.characters",
+    "name": "사용자 비밀번호 최소 특수문자 수",
+    "description": "사용자 비밀번호에 필요한 최소 특수문자 개수입니다. 0이면 특수문자를 요구하지 않습니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/PasswordPolicy.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "password.policy.minimum.uppercase.letters",
+    "name": "사용자 비밀번호 최소 대문자 수",
+    "description": "사용자 비밀번호에 필요한 최소 대문자 개수입니다. 0이면 대문자를 요구하지 않습니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/PasswordPolicy.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "password.policy.regex",
+    "name": "사용자 비밀번호 검사 정규식",
+    "description": "사용자 비밀번호가 일치해야 하는 정규식입니다. 기본식 .+는 비어 있지 않은 일반 문자열과 일치합니다.",
+    "type": "String",
+    "default": ".+",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/PasswordPolicy.java"
+  },
+  {
+    "key": "project.smtp.password",
+    "name": "프로젝트 초대 이메일 SMTP 비밀번호",
+    "description": "프로젝트 초대 이메일을 전송할 때 사용할 SMTP 인증 비밀번호이며 project.smtp.useAuth가 true일 때 적용하는 값입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "project.smtp.useStartTLS",
+    "name": "프로젝트 초대 이메일에 SMTP STARTTLS 사용",
+    "description": "project.smtp.useAuth가 활성화되어 있고 이 설정이 true이면 프로젝트 초대 이메일을 전송할 때 STARTTLS로 연결을 보호합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/projects/ProjectManager.java"
+  },
+  {
+    "key": "security.check.interval",
+    "name": "보안 검사 실행 간격",
+    "description": "보안 검사 백그라운드 작업의 실행 간격(일)입니다. 0이면 정기 실행을 예약하지 않습니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/security/src/main/java/com/cloud/security/SecurityCheckServiceImpl.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "security.features.enabled",
+    "name": "추가 보안 기능 활성화",
+    "description": "제품의 추가 보안 기능을 사용할지 설정합니다. 활성화하면 로그인에서 단일 세션 정책을 적용합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/api/ApiServer.java"
+  },
+  {
+    "key": "security.singlesignon.key",
+    "name": "클라우드 단일 로그인 서명 키",
+    "description": "클라우드 단일 로그인(SSO) 요청을 확인할 때 사용하는 공유 서명 키입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "security.singlesignon.tolerance.millis",
+    "name": "단일 로그인 요청 시각 허용 오차",
+    "description": "단일 로그인(SSO) 요청 시각과 서버가 받은 시각 사이에 허용하는 차이(밀리초)입니다.",
+    "type": "Long",
+    "default": "300000",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "system.vm.random.password",
+    "name": "시스템 가상머신 임의 비밀번호 사용",
+    "description": "시스템 가상머신을 구성할 때 임의로 생성한 비밀번호를 사용할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "user.password.reset.email.sender",
+    "name": "비밀번호 재설정 이메일 발신 주소",
+    "description": "비밀번호 재설정 이메일을 보낼 때 사용할 발신자 이메일 주소입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/user/UserPasswordResetManager.java"
+  },
+  {
+    "key": "user.password.reset.enabled",
+    "name": "비밀번호 재설정 이메일 요청 허용",
+    "description": "사용자가 비밀번호 재설정을 위한 이메일을 요청할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/org/apache/cloudstack/user/UserPasswordResetManager.java"
+  },
+  {
+    "key": "user.password.reset.mail.domain.url",
+    "name": "비밀번호 재설정 링크 기본 URL",
+    "description": "비밀번호 재설정 이메일에 포함할 링크의 기본 URL입니다. http:// 또는 https://와 필요한 경우 포트까지 지정합니다. 비워 두면 host의 첫 번째 관리 서버 주소와 server.properties의 https.enabled 값을 기준으로 URL을 구성합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "URL",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/user/UserPasswordResetManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "user.password.reset.mail.template",
+    "name": "비밀번호 재설정 이메일 템플릿",
+    "description": "비밀번호 재설정 이메일의 Mustache 템플릿입니다. username, firstName, lastName, resetLink, token 변수를 사용할 수 있습니다.",
+    "type": "String",
+    "default": "기본 비밀번호 재설정 안내문",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/user/UserPasswordResetManagerImpl.java",
+    "change": "변경",
+    "previous": "기본값 기본 비밀번호 재설정 안내문"
+  },
+  {
+    "key": "user.password.reset.smtp.enabledSecurityProtocols",
+    "name": "비밀번호 재설정 이메일 SMTP 보안 프로토콜",
+    "description": "비밀번호 재설정 이메일을 전송할 SMTP 보안 프로토콜 이름을 공백으로 구분해 지정합니다. 실제 사용 가능 여부는 JVM과 SMTP 서버 구성에 따릅니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "공백 구분 · SSLv2Hello,SSLv3,TLSv1,TLSv1.1,TLSv1.2",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/user/UserPasswordResetManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "user.password.reset.smtp.host",
+    "name": "비밀번호 재설정 이메일 SMTP 호스트",
+    "description": "비밀번호 재설정 이메일을 전송할 SMTP 서버의 호스트 이름입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/org/apache/cloudstack/user/UserPasswordResetManager.java"
+  },
+  {
+    "key": "user.password.reset.smtp.password",
+    "name": "비밀번호 재설정 이메일 SMTP 비밀번호",
+    "description": "비밀번호 재설정 이메일을 전송할 때 사용할 SMTP 비밀번호입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/org/apache/cloudstack/user/UserPasswordResetManager.java"
+  },
+  {
+    "key": "user.password.reset.smtp.port",
+    "name": "비밀번호 재설정 이메일 SMTP 포트",
+    "description": "비밀번호 재설정 이메일을 전송할 SMTP 서버 포트 번호입니다.",
+    "type": "Integer",
+    "default": "25",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/org/apache/cloudstack/user/UserPasswordResetManager.java"
+  },
+  {
+    "key": "user.password.reset.smtp.useAuth",
+    "name": "비밀번호 재설정 이메일 SMTP 인증 활성화",
+    "description": "비밀번호 재설정 이메일을 보낼 때 SMTP 인증을 사용할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/org/apache/cloudstack/user/UserPasswordResetManager.java"
+  },
+  {
+    "key": "user.password.reset.smtp.useStartTLS",
+    "name": "비밀번호 재설정 이메일 SMTP STARTTLS 활성화",
+    "description": "user.password.reset.smtp.useAuth가 활성화되어 있고 이 값이 true이면 비밀번호 재설정 이메일을 보낼 때 STARTTLS로 연결을 보호합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/user/UserPasswordResetManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "user.password.reset.smtp.username",
+    "name": "비밀번호 재설정 이메일 SMTP 사용자 이름",
+    "description": "비밀번호 재설정 이메일을 전송할 때 사용할 SMTP 사용자 이름입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/org/apache/cloudstack/user/UserPasswordResetManager.java"
+  },
+  {
+    "key": "user.password.reset.ttl",
+    "name": "비밀번호 재설정 토큰 유효 시간",
+    "description": "비밀번호 재설정 토큰을 생성한 시점부터 유효한 시간(분)입니다.",
+    "type": "Long",
+    "default": "30",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/user/UserPasswordResetManager.java"
+  },
+  {
+    "key": "vm.password.length",
+    "name": "가상머신 자동 생성 비밀번호 길이",
+    "description": "가상머신에 사용할 임의 생성 비밀번호의 문자 수입니다.",
+    "type": "Integer",
+    "default": "6",
+    "allowed": "6 이상",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/server/ManagementServerImpl.java"
+  },
+  {
+    "key": "vpn.customer.gateway.excluded.encryption.algorithms",
+    "name": "VPN 고객 게이트웨이 제외할 암호화 알고리즘",
+    "description": "VPN 고객 게이트웨이에서 일반 사용자가 선택할 수 없게 제외할 암호화 알고리즘입니다. IKE와 ESP에 모두 적용합니다. aes128, aes192, aes256, 3des 중 필요한 값을 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/vpn/Site2SiteVpnManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "vpn.customer.gateway.obsolete.encryption.algorithms",
+    "name": "VPN 고객 게이트웨이 구형으로 표시할 암호화 알고리즘",
+    "description": "VPN 고객 게이트웨이에서 오래되거나 안전하지 않은 것으로 표시할 암호화 알고리즘입니다. IKE와 ESP에 모두 적용합니다. aes128, aes192, aes256, 3des 중 필요한 값을 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/vpn/Site2SiteVpnManagerImpl.java",
+    "change": "추가"
+  }
+]

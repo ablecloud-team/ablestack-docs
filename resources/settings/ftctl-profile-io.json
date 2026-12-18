@@ -1,0 +1,582 @@
+[
+  {
+    "key": "FTCTL_PROFILE_FENCING_POLICY",
+    "name": "격리 정책",
+    "description": "다른 호스트에서 업무를 시작하기 전 원본의 중복 쓰기를 방지할 정책입니다. 운영 전 격리 절차를 시험합니다.",
+    "type": "문자열",
+    "default": "manual-block",
+    "allowed": "manual-block / ssh / peer-virsh-destroy / ipmi / redfish",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L151",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L28"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_SSH_USER",
+    "name": "격리용 SSH 계정",
+    "description": "호스트 격리 작업에서 사용할 계정을 지정합니다.",
+    "type": "문자열",
+    "default": "FTCTL_FENCING_SSH_USER 상속",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L152",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L680"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_IPMI_USER",
+    "name": "공통 IPMI 계정",
+    "description": "대상별 설정이 없을 때 참조하는 관리 장치 계정입니다.",
+    "type": "문자열",
+    "default": "FTCTL_FENCING_IPMI_USER 상속",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L163",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L158"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_IPMI_PASSWORD",
+    "name": "공통 IPMI 인증 정보",
+    "description": "VM별 격리 정책에 필요한 인증 정보입니다.",
+    "type": "문자열",
+    "default": "보호된 인증 정보 또는 상위 설정",
+    "allowed": "비밀값",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L164",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L159"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_IPMI_INTERFACE",
+    "name": "공통 IPMI 방식",
+    "description": "관리 장치가 지원하는 접속 방식을 지정합니다.",
+    "type": "문자열",
+    "default": "FTCTL_FENCING_IPMI_INTERFACE 상속",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L165",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L160"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_PROXY_ENDPOINT",
+    "name": "프록시 주소",
+    "description": "FT 모드에서 프록시 연결에 사용할 끝점입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L170",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/xcolo.sh#L6996"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_NBD_ENDPOINT",
+    "name": "COLO NBD 주소",
+    "description": "FT 모드에서 디스크 복제에 사용할 끝점입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L171",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/xcolo.sh#L1989"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_MIGRATE_URI",
+    "name": "실행 상태 이동 주소",
+    "description": "FT 모드에서 메모리와 실행 상태를 전송할 URI입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L172",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/xcolo.sh#L661"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_MIRROR_PORT",
+    "name": "미러 포트",
+    "description": "COLO 트래픽을 복제할 포트입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "TCP 포트",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L173",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/profile.sh#L645-L700"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_COMPARE_PORT",
+    "name": "비교 포트",
+    "description": "두 VM에서 생성한 패킷을 비교할 연결입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "TCP 포트",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L174",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/profile.sh#L645-L700"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_COMPARE_LOCAL_PORT",
+    "name": "로컬 비교 포트",
+    "description": "로컬 비교 채널에 지정할 포트입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "TCP 포트",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L175",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/profile.sh#L645-L700"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_COMPARE_OUT_PORT",
+    "name": "비교 출력 포트",
+    "description": "비교 결과를 전달할 포트입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "TCP 포트",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L176",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/profile.sh#L645-L700"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_CONTROL_PORT",
+    "name": "제어 포트",
+    "description": "COLO 제어 연결에 사용할 포트입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "TCP 포트",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L177",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/profile.sh#L645-L700"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_PRIMARY_DISK_NODE",
+    "name": "주 디스크 노드",
+    "description": "주 VM의 블록 장치 그래프에서 사용할 노드 이름입니다.",
+    "type": "문자열",
+    "default": "parent0",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L178",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/xcolo.sh#L6910"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_PARENT_BLOCK_NODE",
+    "name": "부모 블록 노드",
+    "description": "COLO 구성의 부모 블록 장치를 식별합니다.",
+    "type": "문자열",
+    "default": "colo-disk0",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L179",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/xcolo.sh#L6926"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_NBD_NODE",
+    "name": "NBD 노드",
+    "description": "블록 장치 그래프에서 NBD 연결을 구분할 이름입니다.",
+    "type": "문자열",
+    "default": "nbd0",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L180",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/state.sh#L517"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_CHECKPOINT_DELAY",
+    "name": "체크포인트 지연",
+    "description": "실행 상태 동기화에 전달하는 체크포인트 지연값입니다.",
+    "type": "정수",
+    "default": "2000",
+    "allowed": "정수",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L181",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/xcolo.sh#L6829"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_QEMU_ARGS_PRIMARY",
+    "name": "주 VM QEMU 인자",
+    "description": "주 VM을 정의할 때 사용되는 COLO 전용 추가 인자입니다. 기존 프로필과 호환성을 확인합니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L182",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/standby.sh#L1024"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_XCOLO_QEMU_ARGS_SECONDARY",
+    "name": "보조 VM QEMU 인자",
+    "description": "보조 VM에 전달할 COLO 전용 추가 인자입니다. 주 VM의 장치 정의와 대조합니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "FT 모드에서 보호 구성을 다시 만들 때 적용합니다. 현재 실행 중인 QEMU에는 자동 적용되지 않습니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L183",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/standby.sh#L1084"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_IPMI_PRIMARY_HOST",
+    "name": "주 호스트 IPMI 접속 주소",
+    "description": "IPMI 격리 정책에서 주 호스트의 관리 장치와 통신할 때 사용하는 접속 주소입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "BMC 주소",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L153",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L164"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_IPMI_PRIMARY_PORT",
+    "name": "주 호스트 IPMI 접속 포트",
+    "description": "IPMI 격리 정책에서 주 호스트의 관리 장치와 통신할 때 사용하는 접속 포트입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "부호 없는 정수",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L155",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L165"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_IPMI_PRIMARY_USER",
+    "name": "주 호스트 IPMI 계정",
+    "description": "IPMI 격리 정책에서 주 호스트의 관리 장치와 통신할 때 사용하는 계정입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "계정 이름",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L157",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L166"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_IPMI_PRIMARY_PASSWORD",
+    "name": "주 호스트 IPMI 인증 정보",
+    "description": "IPMI 격리 정책에서 주 호스트의 관리 장치와 통신할 때 사용하는 인증 정보입니다.",
+    "type": "문자열",
+    "default": "보호된 인증 정보 또는 상위 설정",
+    "allowed": "비밀값",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L159",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L167"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_IPMI_PRIMARY_INTERFACE",
+    "name": "주 호스트 IPMI 전송 방식",
+    "description": "IPMI 격리 정책에서 주 호스트의 관리 장치와 통신할 때 사용하는 전송 방식입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "IPMI 인터페이스",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L161",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L168"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_IPMI_SECONDARY_HOST",
+    "name": "보조 호스트 IPMI 접속 주소",
+    "description": "IPMI 격리 정책에서 보조 호스트의 관리 장치와 통신할 때 사용하는 접속 주소입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "BMC 주소",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L154",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L156"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_IPMI_SECONDARY_PORT",
+    "name": "보조 호스트 IPMI 접속 포트",
+    "description": "IPMI 격리 정책에서 보조 호스트의 관리 장치와 통신할 때 사용하는 접속 포트입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "부호 없는 정수",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L156",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L157"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_IPMI_SECONDARY_USER",
+    "name": "보조 호스트 IPMI 계정",
+    "description": "IPMI 격리 정책에서 보조 호스트의 관리 장치와 통신할 때 사용하는 계정입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "계정 이름",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L158",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L158"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_IPMI_SECONDARY_PASSWORD",
+    "name": "보조 호스트 IPMI 인증 정보",
+    "description": "IPMI 격리 정책에서 보조 호스트의 관리 장치와 통신할 때 사용하는 인증 정보입니다.",
+    "type": "문자열",
+    "default": "보호된 인증 정보 또는 상위 설정",
+    "allowed": "비밀값",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L160",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L159"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FENCING_IPMI_SECONDARY_INTERFACE",
+    "name": "보조 호스트 IPMI 전송 방식",
+    "description": "IPMI 격리 정책에서 보조 호스트의 관리 장치와 통신할 때 사용하는 전송 방식입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "IPMI 인터페이스",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L162",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/fencing.sh#L160"
+    ]
+  }
+]

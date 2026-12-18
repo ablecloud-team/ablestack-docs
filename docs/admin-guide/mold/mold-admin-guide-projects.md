@@ -1,172 +1,83 @@
+# Mold · 프로젝트 { .gui-guide }
 
-# 프로젝트
+여러 부서가 같은 개발 환경을 운영할 때 프로젝트로 자원과 권한을 구분합니다.
 
-## 개요
-프로젝트는 여러 사용자가 리소스를 공유하고 협력할 수 있도록 하는 단위입니다. 프로젝트 내의 사용자들은 가상 머신, 스토리지 등의 리소스를 함께 사용할 수 있으며 프로젝트 간에는 리소스가 격리됩니다. 관리자는 사용자 권한을 설정하고 프로젝트별로 정책을 적용할 수 있습니다.프로젝트는 팀 단위 협업과 보안 관리, 리소스 공유에 유용하게 활용됩니다.
+**화면 경로**　Mold → 프로젝트
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. 프로젝트 목록을 확인하는 화면입니다.
-    생성된 프로젝트 목록을 확인하거나 새 프로젝트 버튼을 클릭하여 새 프로젝트를 생성할 수 있습니다.
-    ![project 목록 조회](../../assets/images/admin-guide/mold/projects/projects-list.png){ .imgCenter .imgBorder }
+프로젝트 소유자와 참여할 계정, 허용할 자원 범위를 결정합니다. 개인 계정의 기존 VM과 프로젝트 소유 VM을 혼동하지 않도록 이름을 구분합니다.
+
+![Mold → 프로젝트 화면](../../assets/images/gui-europa/m35.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## 새 프로젝트
 
-1. 새 포로젝트 버튼 클릭 하여 프로젝트 추가 팝업을 호출합니다.
+새 프로젝트에서 이름과 설명을 입력하고 소유자를 지정합니다. 참여할 사용자를 추가한 뒤 상단의 보기 선택에서 프로젝트로 전환합니다.
 
-    ![새 프로젝트 버튼](../../assets/images/admin-guide/mold/projects/projects-add-btn.png){ .imgCenter .imgBorder }
+![새 프로젝트 입력 화면](../../assets/images/gui-europa/m35f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-2. 새 프로젝트 추가를 위한 항목을 입력합니다.
+## 목록에서 확인할 값
 
-    ![새 프로젝트 화면](../../assets/images/admin-guide/mold/projects/projects-add.png){ .imgCenter .imgBorder }
+시험한 관리자와 일반 사용자 모두 이 메뉴를 볼 수 있었습니다. 보이는 자원과 변경 권한은 소유 범위에 따라 달라집니다.
 
-    * **이름:** 이름을 입력합니다.
-    * **설명:** 설명을 입력합니다.
-    * **확인** 버튼을 클릭하여 새 프로젝트를 생성합니다.
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 상태 | 선택한 자원의 현재 처리 단계입니다. 생성·이동·삭제 중에는 새 작업을 요청하기 전에 이벤트의 완료 여부를 확인합니다. |
+| 설명 | 등록한 목적과 관리 정보를 담은 메모입니다. 실제 적용값은 상세에서 확인합니다. |
+| 계정 | 자원을 소유하거나 사용하는 계정입니다. 로그인 사용자 이름과 다를 수 있습니다. |
+| 도메인 | 계정이 속하는 조직 경로입니다. 이름이 같은 하위 계정을 구별합니다. |
 
-## 편집
+## 새 프로젝트 · 입력 기준
 
-1. 해당 프로젝트의 정보를 편집합니다.
+해당 화면에서 **새 프로젝트**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
 
-    ![프로젝트 편집 버튼](../../assets/images/admin-guide/mold/projects/projects-update-btn.png){ .imgCenter .imgBorder }
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 이름 | 필수 | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 설명 | 선택 | 용도와 운영 범위를 설명하는 문장입니다. 암호와 접속 키는 넣지 않습니다. |
+| 프로젝트 소유자 | 선택 | 프로젝트의 관리를 책임질 계정입니다. 지정할 권한이 있는 계정만 선택합니다. |
 
-    * **프로젝트 상세 편집** 버튼을 클릭하여 프로젝트 상세 편집 화면을 호출합니다.
+## 작업 메뉴와 실행 조건
 
-    ![프로젝트 편집 화면](../../assets/images/admin-guide/mold/projects/projects-update.png){ .imgCenter .imgBorder }
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 프로젝트 정보를 업데이트합니다.
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 토큰 입력 | 목록 · updateProjectInvitation | 프로젝트 초대에 사용된 유효한 토큰을 입력하고 초대받은 계정을 확인합니다. |
+| 프로젝트 초대장 | 목록 · listProjectInvitations | 초대자와 프로젝트 범위를 확인하고 가입 여부를 선택합니다. |
+| 프로젝트 상세 편집 | 상세·행 · updateProject | 현재 설정을 불러옵니다. 변경할 값과 적용 범위를 확인한 뒤 저장합니다. |
+| 프로젝트 활성화 | 상세·행 · activateProject | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| 프로젝트 일시정지 | 상세·행 · suspendProject | 실행을 멈춥니다. 이용 중인 서비스와 예약 작업의 영향을 먼저 확인합니다. |
+| 프로젝트 삭제 | 상세·행 · deleteProject | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
 
-## 프로젝트 일시정지
+### 작업별 전달값과 선택 조건
 
-1. 해당 프로젝트를 일시정지합니다.
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
 
-    ![프로젝트 일시정지 버튼](../../assets/images/admin-guide/mold/projects/project-disable-btn.png){ .imgCenter .imgBorder }
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 프로젝트 상세 편집 | 이름 (선택) | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 프로젝트 상세 편집 | 표시 문구 (선택) | 목록에서 사용자가 규격이나 자원의 용도를 구분할 설명입니다. |
+| 프로젝트 삭제 | 정리 (선택) | 재시작 과정에서 기존 네트워크 구성요소를 다시 만들지 결정합니다. 관련 서비스의 중단을 먼저 검토합니다. |
 
-    * **프로젝트 일시정지** 버튼을 클릭하여 프로젝트 일시정지 화면을 호출합니다.
+## 상세 속성
 
-    ![프로젝트 일시정지 화면](../../assets/images/admin-guide/mold/projects/project-disable.png){ .imgCenter .imgBorder }
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-    * **확인** 버튼을 클릭하여 프로젝트를 일시정지합니다.
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 프로젝트 계정 이름 | 프로젝트 자원과 연결된 내부 소유 계정입니다. |
 
-## 프로젝트 활성화
+## 결과 확인
 
-1. 해당 프로젝트를 활성화합니다.
+프로젝트의 VM과 네트워크가 의도한 계정에 보이는지 확인합니다. 기본 보기로 되돌렸을 때 다른 범위의 자원을 잘못 변경하지 않도록 현재 소유자를 다시 확인합니다.
 
-    ![프로젝트 활성화 버튼](../../assets/images/admin-guide/mold/projects/project-enable-btn.png){ .imgCenter .imgBorder }
+## 동영상으로 따라 하기
 
-    * **프로젝트 활성화** 버튼을 클릭하여 프로젝트 활성화 화면을 호출합니다.
+- [프로젝트 전환과 리소스 범위 검증](../../video-guide/access.md?v=ac-01)
 
-    ![프로젝트 활성화 화면](../../assets/images/admin-guide/mold/projects/project-enable.png){ .imgCenter .imgBorder }
+## 이어서 보기
 
-    * **확인** 버튼을 클릭하여 프로젝트를 활성화합니다.
-
-## 프로젝트에 계정 추가
-
-1. 해당 프로젝트에 계정 또는 사용자를 추가화합니다.
-
-    ![프로젝트에 계정 추가 버튼](../../assets/images/admin-guide/mold/projects/project-user-add-btn.png){ .imgCenter .imgBorder }
-
-    * **프로젝트에 계정 추가** 버튼을 클릭하여 프로젝트에 계정 추가 화면을 호출합니다.
-
-    ![프로젝트에 계정 추가 화면](../../assets/images/admin-guide/mold/projects/project-user-add.png){ .imgCenter .imgBorder }
-
-    * **계정:** 계정을 선택합니다.
-    * **이메일:** 이메일을 입력합니다.
-    * **프로젝트 역할:** 프로젝트 역할을 선택합니다.
-    * **확인** 버튼을 클릭하여 프로젝트에 계정 또는 사용자를 추가합니다.
-
-## 프로젝트 삭제
-
-1. 해당 프로젝트를 삭제합니다.
-
-    ![프로젝트 삭제 버튼](../../assets/images/admin-guide/mold/projects/projects-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **프로젝트 삭제** 버튼을 클릭하여 프로젝트 삭제 화면을 호출합니다.
-
-    ![프로젝트 삭제 화면](../../assets/images/admin-guide/mold/projects/projects-remove.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 프로젝트를 삭제합니다.
-
-## 상세 탭
-
-1. 프로젝트에 대한 상세정보를 조회하는 화면입니다. 해당 프로젝트의 이름, 아이디, 설명, 프로젝트 계정 이름, 도메인 등의 정보를 확인할 수 있습니다.
-
-    ![프로젝트 상세 탭](../../assets/images/admin-guide/mold/projects/projects-detail-tab.png){ .imgCenter .imgBorder }
-
-## 계정 탭
-
-1. 해당 프로젝트에 포함된 계정 정보를 확인할 수 있습니다.
-
-    ![프로젝트 계정 탭](../../assets/images/admin-guide/mold/projects/projects-account-tab.png){ .imgCenter .imgBorder }
-
-## 프로젝트 역할 탭
-
-1. 프로젝트에서 사용하는 역할을 조회 및 관리하는 화면입니다. 해당 프로젝트의 역할을 생성, 수정, 삭제 할 수 있습니다.
-
-    ![프로젝트 역할 탭](../../assets/images/admin-guide/mold/projects/projects-roles-tab.png){ .imgCenter .imgBorder }
-
-### 프로젝트 역할 생성
-
-1. 프로젝트 역할을 생성할 수 있습니다.
-
-    ![프로젝트 역할 생성 버튼](../../assets/images/admin-guide/mold/projects/projects-role-add-btn.png){ .imgCenter .imgBorder }
-
-    * **프로젝트 역할 생성** 버튼을 클릭하여 프로젝트 역할 생성 화면을 호출합니다.
-
-    ![프로젝트 역할 생성 화면](../../assets/images/admin-guide/mold/projects/projects-role-add.png){ .imgCenter .imgBorder }
-
-    * **이름:** 이름을 입력합니다.
-    * **설명:** 설명을 입력합니다.
-    * **확인** 버튼을 클릭하여 프로젝트 역할을 생성합니다.
-
-### 프로젝트 역할 수정, 삭제
-
-1. 프로젝트 역할을 수정 및 삭제할 수 있습니다.
-
-    ![프로젝트 역할 수정, 삭제 탭](../../assets/images/admin-guide/mold/projects/projects-roles-update-delete-tab.png){ .imgCenter .imgBorder }
-
-    * **프로젝트 역할 업데이트** 버튼을 클릭하여 역할을 업데이트할 수 있습니다.
-    * **프로젝트 역할 삭제** 버튼을 클릭하여 역할을 삭제할 수 있습니다.
-
-### 새 규칙 저장
-
-1. 프로젝트 역할에 새로운 규칙을 등록합니다.
-
-    ![새 규칙 저장 탭](../../assets/images/admin-guide/mold/projects/projects-roles-rule-add-tab.png){ .imgCenter .imgBorder }
-
-    * **Rule:** Rule을 선택합니다.
-    * **Description:** Description을 입력합니다.
-    * **새 규칙 저장** 버튼을 클릭하여 규칙을 추가합니다.
-
-### 규칙 삭제
-
-1. 프로젝트 역할의 규칙을 삭제합니다.
-
-    ![규칙 삭제 탭](../../assets/images/admin-guide/mold/projects/projects-roles-rule-delete-tab.png){ .imgCenter .imgBorder }
-
-    * **규칙 삭제** 버튼을 클릭하여 규칙을 삭제합니다.
-
-## 제한 탭
-
-1. 해당 프로젝트에 할당된 자원에 대하여 ( 사용됨/제한 ) 으로 계산하여 시각적으로 보여주는 화면입니다.
-
-    ![프로젝트 제한 탭](../../assets/images/admin-guide/mold/projects/projects-limits-tab.png){ .imgCenter .imgBorder }
-
-## 구성 제한 탭
-
-1. 해당 프로젝트에 리소스를 할당하는 기능입니다. 해당 기능을 통해 프로젝트에서 사용 가능한 자원의 최대값을 설정할 수 있습니다.
-
-    ![프로젝트 구성제한 탭](../../assets/images/admin-guide/mold/projects/projects-limits-tab1.png){ .imgCenter .imgBorder }
-
-    * 자원 할당 수를 확인 하거나 변경합니다.
-
-    ![프로젝트 구성제한 탭](../../assets/images/admin-guide/mold/projects/projects-limits-tab2.png){ .imgCenter .imgBorder }
-
-    * **보내기** 버튼을 클릭하여 구성 제한을 편경합니다.
-
-## 이벤트 탭
-
-1. 프로젝트에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 프로젝트에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![프로젝트 이벤트 탭](../../assets/images/admin-guide/mold/projects/projects-events-tab.png){ .imgCenter .imgBorder }
+[계정](mold-admin-guide-accounts.md) · [역할](mold-admin-guide-roles.md)

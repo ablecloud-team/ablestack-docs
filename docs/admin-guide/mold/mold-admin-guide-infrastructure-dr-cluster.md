@@ -1,146 +1,108 @@
+# Mold · DR 사이트 { .gui-guide }
 
-# 재난 복구 클러스터
+주 센터의 업무를 복구 센터에서 실행하려면 사이트 연결, VM과 디스크의 복제 상태, 네트워크 매핑을 함께 확인해야 합니다.
 
-!!! info
-    재난 복구 클러스터는 ABLESTACK HCI 기반의 클러스터간 DR 구성이 가능합니다.
+**화면 경로**　Mold → 재해복구 → DR 사이트
 
-## 개요
-ABLESTACK의 가상 인프라 및 애플리케이션에서 발생할 수 있는 다양한 장애 및 재해 상황을 대응하기 위한 복구 관리 기능으로 UI를 통해 가상머신 단위로 DR 설정을 지원하여 효율적인 DR 관리가 가능하며, 가상머신 단위로 상태 모니터링을 지원하고, Mission Critical 애플리케이션이 무중단으로 운영되는 것을 보장하기 위한 서버 이중화를 지원합니다.
+!!! warning "작업 전 확인"
+    원본과 복구 VM이 동일한 데이터에 동시에 쓰지 않도록 원본 격리와 복귀 절차를 먼저 확인합니다.
 
-## 목록 조회
+!!! note "DR 서비스 필요"
+    cloud.dr.service.enabled와 사이트 접근 권한을 확인합니다. 복구 대상 센터와 통신할 수 있어야 복구 계획의 실행 결과를 검증할 수 있습니다.
 
-1. 재난 복구 클러스터 목록을 확인하는 화면입니다.
-    생성된 재난 복구 클러스터 목록을 확인할 수 있습니다.
-    ![dr cluster 목록 조회](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-list.png){ .imgCenter .imgBorder }
+## 대상과 작업 범위 확인
 
-## 재난 복구 클러스터 추가
+두 센터의 시간, 관리 연결, 저장소 접근과 대상 용량을 확인합니다. 하이퍼바이저가 다른 경우 디스크 형식, 부팅 모드와 드라이버 호환성을 먼저 검증합니다.
 
-1. 재난 복구 클러스터 추가을 버튼 클릭 하여 재난 복구 클러스터 추가 팝업을 호출합니다.
+![DR 사이트 목록](../../assets/images/gui-europa/plus-62.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    ![재난 복구 클러스터 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-add-btn.png){ .imgCenter .imgBorder }
+## DR 사이트 추가
 
-2. 재난 복구 클러스터 추가를 위한 항목을 입력합니다.
+대상 사이트와 보호할 VM을 복구 계획에 연결합니다. 초기 동기화 뒤 변경분 반영과 복구 지점을 확인합니다. 복구 연습은 원본과 격리된 네트워크에서 진행합니다.
 
-    ![재난 복구 클러스터 추가 화면](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-add.png){ .imgCenter .imgBorder }
+![DR 사이트 추가 입력 화면](../../assets/images/gui-europa/extra-62.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    * **이름:** 이름을 입력합니다.
-    * **설명:** 설명을 입력합니다.
-    * 재난 복구를 위한 Secondary 클러스터 연결 정보
-    * **Mold URL:** Mold URL을 입력합니다.
-    * **API Key:** API Key를 입력합니다.
-    * **비밀 키:** 비밀 키를 입력합니다.
-    * **Glue URL:** Glue URL을 입력합니다.
-    * **Glue 개인 키:** Glue 개인 키를 입력합니다.
-    * **연결 테스트** 버튼을 Secondary 클러스터와 통신 테스트를 합니다.
-    * 연결 테스트가 정상적인 경우 확인 버튼이 활성화 됨
-    * **확인** 버튼을 클릭하여 Secondary 클러스터를 추가합니다.
+## 원격 사이트 등록 전 확인
 
-## 재난 복구 클러스터 편집
+Mold 유형의 사이트를 선택하면 관리 API 주소와 키 쌍, TLS 인증서 검증 항목이 나타납니다. 양쪽 센터에서 서로 구분되는 이름을 사용합니다. 원격 접속에 필요한 인증서는 관리 조직에서 신뢰한 발급자를 기준으로 확인합니다. 접근 키는 원격 사이트 작업에 필요한 범위로 제한합니다.
 
-1. 재난 복구 클러스터를 편집할 수 있습니다.
+![DR 사이트·계획 서비스 활성화와 적용 시점](../../assets/images/gui-europa/cfg-dr.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    ![재난 복구 클러스터 편집 버튼](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-update-btn.png){ .imgCenter .imgBorder }
+원본 사이트와 대상 사이트가 등록되면 [DR 계획](../../gui-guide/europa-dr-plan.md)에서 복구 순서를 구성합니다. 다른 하이퍼바이저를 연결하는 절차는 지원하는 원본과 디스크 변환 조건을 확인한 뒤 [교차 하이퍼바이저 DR 영상](../../video-guide/protection.md?v=dr-05)에서 확인합니다.
 
-    * **재난 복구 클러스터 편집** 버튼을 클릭하여 재난 복구 클러스터 편집 화면을 호출합니다.
+## 목록에서 확인할 값
 
-    ![재난 복구 클러스터 편집 화면](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-update.png){ .imgCenter .imgBorder }
+서비스를 사용하도록 구성한 뒤 관리자 화면에서 확인한 항목입니다. 연동 제공자와 역할에 따라 메뉴가 달라집니다.
 
-    * **확인** 버튼을 클릭하여 재난 복구 클러스터를 편집합니다.
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 유형 | 새 항목의 기능을 정하는 분류입니다. 제공자가 지원하는 조합에서 선택합니다. |
+| 하이퍼바이저 | VM 실행과 이미지 처리를 담당하는 가상화 방식입니다. |
+| 엔드포인트 | 원격 센터의 관리 API 또는 서비스 접속 주소입니다. |
+| 사이트 상태 | 원격지 연결과 사용 가능 여부입니다. 실행 중인 복구 계획의 결과와 별도입니다. |
+| 상태 | 사이트 객체의 상태입니다. 상대 센터에 실제로 연결되는지는 사이트 상태와 마지막 점검에서 확인합니다. |
+| 마지막 점검 | 사이트의 연결과 상태를 확인한 최근 시각입니다. |
 
-## 재난 복구 클러스터 강제 프로모트
+## DR 사이트 추가 · 입력 기준
 
-1. 재난 복구 클러스터를 강제 프로모트할 수 있습니다.
+해당 서비스가 활성화된 관리 화면을 기준으로 합니다. 외부 제공자와의 실제 연결 및 실행은 대상이 준비된 환경에서 확인해야 합니다.
 
-    ![재난 복구 클러스터 강제 프로모트 버튼](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-force-promote-btn.png){ .imgCenter .imgBorder }
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 이름 | 필수 | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 설명 | 선택 | 용도와 운영 범위를 설명하는 문장입니다. 암호와 접속 키는 넣지 않습니다. |
+| 유형 | 필수 | 복구에 참여하는 원격 플랫폼을 구분합니다. 유형을 먼저 고르면 하이퍼바이저와 접속 정보의 입력란이 바뀝니다. |
+| Mold API URL | 조건부 필수 | 등록하려는 센터의 HTTPS API 주소입니다. GUI 화면 주소 대신 관리자가 제공한 API 경로까지 포함합니다. |
+| Mold API 키 | 조건부 필수 | 원격 센터의 연동용 키입니다. 조회와 복제에 필요한 권한 범위를 확인합니다. |
+| Mold Secret 키 | 조건부 필수 | API 키에 대응하는 서명용 비밀값입니다. 별도 보관소에서 입력하고 문서와 로그에는 남기지 않습니다. |
+| Mold TLS 인증서 검증 | 선택 | 원격 서버의 신원과 인증서 체인을 확인합니다. 신뢰할 CA와 인증서에 포함된 호스트 이름을 사용합니다. |
 
-    * **재난 복구 클러스터 프로모트** 버튼을 클릭하여 재난 복구 클러스터 강제 프로모트 화면을 호출합니다.
+## VMware Direct로 vCenter 연결
 
-    ![재난 복구 클러스터 강제 프로모트 화면](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-force-promote.png){ .imgCenter .imgBorder }
+원본을 vCenter에서 직접 가져오려면 유형을 VMware Direct로 바꿉니다. 새로 등록할 때는 접속 정보 세 가지가 모두 필요합니다. 편집할 때는 모두 비워 기존 값을 유지하거나 세 값을 함께 바꿉니다.
 
-    * **확인** 버튼을 클릭하여 재난 복구 클러스터를 강제 프로모트합니다.
+![VMware Direct로 vCenter 연결](../../assets/images/gui-europa/detail/detail-dr-other.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 재난 복구 클러스터 동기화
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| vCenter URL | 필수 | 관리 서버에서 접속할 vCenter 주소입니다. HTTP 또는 HTTPS 형식의 절대 주소를 검사합니다. 인증 정보를 보낼 때는 신뢰할 수 있는 HTTPS 주소를 사용합니다. |
+| vCenter 사용자 이름 | 필수 | 대상 데이터센터와 VM을 조회하고 계획에 필요한 작업을 수행할 계정입니다. |
+| vCenter 비밀번호 | 필수 | 위 계정의 비밀번호입니다. 암호를 교체할 때는 주소와 사용자 이름도 함께 입력합니다. |
+| vCenter TLS 인증서 검증 | 선택 | 서버가 제시한 인증서를 확인합니다. 인증서에 포함된 이름으로 접속하고 발급 기관이 신뢰되는지 확인합니다. |
 
-!!! info
-    재난 복구 상황 발생 시 Primary 클러스터를 복구한 경우, 강제 디모트 실행 전 복구된 Primary 클러스터의 Glue 이미지를 동기화하는 작업을 실행합니다.
+## Nutanix AHV로 Prism 연결
 
-1. 재난 복구 클러스터 동기화할 수 있습니다.
+중앙 관리 주소와 클러스터 주소를 따로 준비합니다. 새로 등록할 때 네 값이 모두 필요합니다. 편집 중 접속 정보를 그대로 두려면 네 입력란을 함께 비웁니다.
 
-    ![재난 복구 클러스터 동기화 버튼](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-resync-btn.png){ .imgCenter .imgBorder }
+![Nutanix AHV로 Prism 연결](../../assets/images/gui-europa/detail/detail-dr-nutanix.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    * **재난 복구 클러스터 동기화** 버튼을 클릭하여 재난 복구 클러스터 강제 디모트 화면을 호출합니다.
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| Prism Central URL | 필수 | 중앙 관리 엔드포인트입니다. HTTPS로 시작해야 합니다. 화면의 9440은 포트 예시입니다. |
+| Prism Element URL | 필수 | 원본 VM을 보유한 클러스터의 엔드포인트입니다. 이 주소에도 HTTPS를 사용합니다. |
+| 사용자 이름 | 필수 | 선택한 클러스터를 조회하고 DR 작업을 수행할 Prism 계정입니다. |
+| 비밀번호 | 필수 | 위 계정에 대응하는 암호입니다. 주소나 계정을 바꿀 때 네 필드를 함께 입력합니다. |
+| Prism TLS 인증서 확인 | 선택 | 접속할 두 서버의 인증서와 신뢰 경로를 확인합니다. |
 
-    ![재난 복구 클러스터 강제 디모트 화면](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-resync.png){ .imgCenter .imgBorder }
+## ABLESTACK 사이트 편집과 상태 확인
 
-    * **확인** 버튼을 클릭하여 재난 복구 클러스터를 강제 디모트합니다.
+접속 정보를 교체할 때는 기존 계획이 같은 사이트를 참조하는지 먼저 확인합니다.
 
-## 재난 복구 클러스터 가비지 삭제
+| 화면 항목 | 의미와 판단 기준 |
+| --- | --- |
+| Mold API URL·API 키·Secret 키 | 처음 등록할 때 세 값이 모두 필요합니다. 편집할 때는 모두 비우거나 모두 새로 입력합니다. API 주소에는 웹 화면의 메뉴 경로를 붙이지 않습니다. |
+| 연결 상태·최근 확인 시각 | 원격 사이트를 조회한 결과와 시각을 함께 확인합니다. 인증 실패가 반복되면 키 발급 계정과 접근 권한, 인증서 및 API 주소를 확인합니다. |
+| 확인 이력 | 문제가 시작된 시각을 찾고 수동 검사 결과와 정기 검사 결과를 비교합니다. 연결이 정상으로 돌아오면 계획에서 원본 목록을 다시 조회합니다. |
 
-!!! info
-    재난 복구 상황 발생 시 Primary 클러스터를 복구하지 않는 경우, 기존의 재난 복구 클러스터에 대한 Glue 가비지를 삭제합니다.
+## 결과 확인
 
-1. 재난 복구 클러스터 가비지 삭제할 수 있습니다.
+실제 전환 전에 원본의 쓰기 차단과 복구 기준 시각을 확인합니다. 대상에서 부팅과 서비스 검증을 마친 뒤 역방향 동기화와 원복 순서를 결정합니다.
 
-    ![재난 복구 클러스터 가비지 삭제 버튼](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-clear-btn.png){ .imgCenter .imgBorder }
+## 동영상으로 따라 하기
 
-    * **재난 복구 클러스터 가비지 삭제** 버튼을 클릭하여 재난 복구 클러스터 가비지 삭제 화면을 호출합니다.
+- [DR 사이트 등록과 복구 계획 생성](../../video-guide/protection.md?v=dr-01)
 
-    ![재난 복구 클러스터 가비지 삭제 화면](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-clear.png){ .imgCenter .imgBorder }
+## 이어서 보기
 
-    * **확인** 버튼을 클릭하여 재난 복구 클러스터 가비지를 삭제합니다.
-
-## 재난 복구 클러스터 삭제
-
-1. 재난 복구 클러스터 삭제할 수 있습니다.
-
-    ![재난 복구 클러스터 삭제 버튼](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-delete-btn.png){ .imgCenter .imgBorder }
-
-    * **재난 복구 클러스터 삭제** 버튼을 클릭하여 재난 복구 클러스터 삭제 화면을 호출합니다.
-
-    ![재난 복구 클러스터 삭제 화면](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-delete.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 재난 복구 클러스터를 삭제합니다.
-
-## 상세 탭
-
-1. 재난 복구 클러스터에 대한 상세정보를 조회하는 화면입니다. 해당 재난 복구 클러스터의 이름, 아이디, 설명, 클러스터 타입, 클러스터 URL, 클러스터 상태, 미러링 에이전트 상태 등의 정보를 확인할 수 있습니다.
-
-    ![dr cluster 상세 탭](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-detail-tab.png){ .imgCenter .imgBorder }
-
-## 가상머신 탭
-
-1. DR 구성된 Secondary 클러스터와 Primary 클러스터에 동기화된 가상머신 정보를 확인할 수 있습니다.
-
-    ![dr cluster 가상머신 탭](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-vm-tab.png){ .imgCenter .imgBorder }
-
-## 설정 탭
-
-1. 재난 복구 클러스터에서 사용하는 설정을 조회 및 관리하는 화면입니다. 해당 재난 복구 클러스터 설정 정보를 편집하고 초기값으로 원복할 수 있습니다.
-
-    ![설정 탭](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-setting-tab.png){ .imgCenter .imgBorder }
-
-### 편집
-
-1. 재난 복구 클러스터에서 설정 값을 변경합니다.
-
-    ![설정 편집](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-setting-update-btn.png){ .imgCenter .imgBorder }
-
-    * 설정 값을 수정후 확인 버튼을 클릭하여 해당 재난 복구 클러스터의 설정 값을 변경합니다.
-
-### 기본값으로 재설정
-
-1. 기본 스토리지의 설정 값을 초기값으로 재설정합니다.
-
-    ![기본값으로 재설정](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-setting-reset-btn.png){ .imgCenter .imgBorder }
-
-## 이벤트 탭
-
-1. 재난 복구 클러스터에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 재난 복구 클러스터에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![dr cluster 이벤트 탭](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-events-tab.png){ .imgCenter .imgBorder }
-
-## 코멘트 탭
-
-1. 재난 복구 클러스터에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 재난 복구 클러스터에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.
-
-    ![dr cluster 코멘트 탭](../../assets/images/admin-guide/mold/infrastructure/dr-cluster/dr-cluster-comments-tab.png){ .imgCenter .imgBorder }
+[DR 계획](../../gui-guide/europa-dr-plan.md) · [FT 장애보호](europa-fault-tolerance.md) · [백업](mold-admin-guide-storage-backup.md)

@@ -1,0 +1,239 @@
+[
+  {
+    "key": "FTCTL_XCOLO_PROXY_PORT",
+    "name": "기존 COLO 프록시 포트",
+    "description": "기존 방식의 방화벽 서비스 정의에 포함하는 포트입니다. VM별 엔드포인트와 구분합니다.",
+    "type": "정수",
+    "default": "9000",
+    "allowed": "TCP 포트 번호",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "방화벽 서비스 정의를 다시 생성할 때 반영됩니다. 활성 VM 연결 포트를 변경하지 않습니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L44",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "bin/ablestack_vm_ftctl_firewalld.sh#L28"
+    ]
+  },
+  {
+    "key": "FTCTL_XCOLO_MIGRATE_PORT",
+    "name": "기존 COLO 전송 포트",
+    "description": "기존 방식의 마이그레이션 포트를 방화벽 서비스에 포함합니다.",
+    "type": "정수",
+    "default": "9998",
+    "allowed": "TCP 포트 번호",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "policy",
+    "apply": "방화벽 서비스 정의를 다시 생성할 때 반영됩니다. 활성 VM 연결 포트를 변경하지 않습니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L45",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "bin/ablestack_vm_ftctl_firewalld.sh#L29"
+    ]
+  },
+  {
+    "key": "FTCTL_XCOLO_MIRROR_PORT",
+    "name": "COLO 미러 포트",
+    "description": "패킷 미러 연결의 기본 포트입니다. VM별 설정이 있는지 확인합니다.",
+    "type": "정수",
+    "default": "9003",
+    "allowed": "TCP 포트 번호",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L46",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "bin/ablestack_vm_ftctl_firewalld.sh#L30"
+    ]
+  },
+  {
+    "key": "FTCTL_XCOLO_COMPARE_PORT",
+    "name": "COLO 비교 포트",
+    "description": "패킷 비교 연결에 사용하는 포트입니다.",
+    "type": "정수",
+    "default": "9004",
+    "allowed": "TCP 포트 번호",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L47",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "bin/ablestack_vm_ftctl_firewalld.sh#L31"
+    ]
+  },
+  {
+    "key": "FTCTL_XCOLO_COMPARE_LOCAL_PORT",
+    "name": "COLO 로컬 비교 포트",
+    "description": "로컬 패킷 비교 경로의 포트입니다.",
+    "type": "정수",
+    "default": "9001",
+    "allowed": "TCP 포트 번호",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L48",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/profile.sh#L401"
+    ]
+  },
+  {
+    "key": "FTCTL_XCOLO_COMPARE_OUT_PORT",
+    "name": "COLO 비교 출력 포트",
+    "description": "비교한 트래픽을 전달하는 경로의 포트입니다.",
+    "type": "정수",
+    "default": "9005",
+    "allowed": "TCP 포트 번호",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L49",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/profile.sh#L405"
+    ]
+  },
+  {
+    "key": "FTCTL_XCOLO_CONTROL_NET",
+    "name": "COLO 제어망",
+    "description": "기본 설정에 남은 네트워크 식별 항목입니다. 현재 호스트별 제어 IP와 VM별 엔드포인트를 확인합니다.",
+    "type": "문자열",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "ignored",
+    "apply": "이 리비전의 실행 경로에서 별도의 사용 지점을 찾지 못했습니다. 파일 값을 바꿔도 동작 변경을 기대하지 마세요.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L58",
+      "bin/ablestack_vm_ftctl.sh#L874"
+    ]
+  },
+  {
+    "key": "FTCTL_XCOLO_REPL_NET",
+    "name": "COLO 복제망",
+    "description": "기본 설정에 남은 복제망 식별 항목입니다. 실제 호스트별 데이터 IP와 VM별 복제 경로를 확인합니다.",
+    "type": "문자열",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "ignored",
+    "apply": "이 리비전의 실행 경로에서 별도의 사용 지점을 찾지 못했습니다. 파일 값을 바꿔도 동작 변경을 기대하지 마세요.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L59",
+      "bin/ablestack_vm_ftctl.sh#L874"
+    ]
+  },
+  {
+    "key": "FTCTL_XCOLO_QMP_TIMEOUT_SEC",
+    "name": "COLO QMP 응답 대기",
+    "description": "COLO의 QEMU 제어 채널에서 응답을 기다리는 시간입니다.",
+    "type": "정수",
+    "default": "3",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L60",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/xcolo.sh#L243"
+    ]
+  },
+  {
+    "key": "FTCTL_XCOLO_DOMAIN_CREATE_TIMEOUT_SEC",
+    "name": "COLO 도메인 생성 대기",
+    "description": "보호 대상 도메인을 만들 때 허용할 시간입니다.",
+    "type": "정수",
+    "default": "180",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L61",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/xcolo.sh#L11120"
+    ]
+  },
+  {
+    "key": "FTCTL_XCOLO_RBD_COMMANDLINE_BACKEND",
+    "name": "COLO RBD 접근 방식",
+    "description": "COLO 실행에 사용할 RBD 연결 방식을 선택합니다.",
+    "type": "문자열",
+    "default": "librbd",
+    "allowed": "librbd / krbd",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 ftctl 명령이 시작될 때 읽습니다. 이미 시작한 보호 작업과 연결은 유지됩니다.",
+    "source": "etc/ablestack-vm-ftctl.conf",
+    "readers": [
+      "etc/ablestack-vm-ftctl.conf#L83",
+      "bin/ablestack_vm_ftctl.sh#L874",
+      "lib/ftctl/xcolo.sh#L7478"
+    ]
+  },
+  {
+    "key": "FTCTL_XCOLO_MACHINE_TYPE_DEFAULT",
+    "name": "COLO 기본 머신 유형",
+    "description": "기본 머신 유형으로 선언된 호환 항목입니다. 실제 VM의 장치 정의와 실행 인자를 우선 확인합니다.",
+    "type": "문자열",
+    "default": "pc-i440fx-9.2",
+    "allowed": "QEMU 머신 유형",
+    "path": "/etc/ablestack/ablestack-vm-ftctl.conf",
+    "tool": "ftctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "ignored",
+    "apply": "이 리비전의 실행 경로에서 별도의 사용 지점을 찾지 못했습니다. 파일 값을 바꿔도 동작 변경을 기대하지 마세요.",
+    "source": "lib/ftctl/config.sh",
+    "readers": [
+      "lib/ftctl/config.sh#L75",
+      "bin/ablestack_vm_ftctl.sh#L874"
+    ]
+  }
+]

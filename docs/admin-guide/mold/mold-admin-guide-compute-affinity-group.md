@@ -1,43 +1,73 @@
+# Mold · Affinity 그룹 { .gui-guide }
 
-# Affinity 그룹
+같은 서비스의 주 VM과 대기 VM이 한 호스트에 집중되지 않도록 배치 조건을 정합니다.
 
-## 개요
-Affinity 그룹은 클라우드 환경에서 가상 머신(VM) 간의 배치를 제어하는 기능입니다. 이를 통해 특정 VM들이 동일한 호스트에 배치되거나 서로 다른 호스트에 배치되도록 설정할 수 있습니다. 이를 활용하면 성능 최적화, 가용성 향상 및 네트워크 지연 최소화 등의 효과를 얻을 수 있습니다.
+**화면 경로**　Mold → 컴퓨트 → Affinity 그룹
 
-## Affinity 그룹 조회
-Affinity 그룹 목록을 확인하는 화면입니다. 생성된 Affinity 그룹 목록을 확인하거나 Affinity 그룹에 대한 이름, UUID, 설명, 유형, 계정, 도메인 등 정보를 확인할 수 있습니다.
-![Affinity 그룹 목록 조회](../../assets/images/admin-guide/mold/compute/affinity-group/mold-admin-guide-compute-affinity-group-1.png){ .imgCenter .imgBorder }
+## 대상과 작업 범위 확인
+
+두 VM을 수용할 수 있는 호스트 수와 공유 스토리지 접근 범위를 확인합니다. 배치 조건을 모두 지킬 수 없으면 새 VM을 시작하지 못할 수 있습니다.
+
+![Mold → 컴퓨트 → Affinity 그룹 화면](../../assets/images/gui-europa/m09.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## 새 Affinity 그룹 추가
-새로운 Affinity 그룹을 생성할 수 있습니다.
-![Affinity 그룹 만들기](../../assets/images/admin-guide/mold/compute/affinity-group/mold-admin-guide-compute-affinity-group-2.png){ .imgCenter .imgBorder }
-![Affinity 그룹 만들기](../../assets/images/admin-guide/mold/compute/affinity-group/mold-admin-guide-compute-affinity-group-3.png){ .imgCenter .imgBorder }
 
-  - **이름** :Affinity 그룹의 이름을 입력합니다.
-  - **설명** :Affinity 그룹의 설명을 입력합니다.
-  - **유형** :Affinity 그룹의 유형을 선택합니다.
-    - host affinity (Strict)
-        - 동일한 Affinity 그룹 내 VM들이 **반드시** 같은 호스트에 배치됩니다.
-        - 고속 네트워크 통신이 필요한 애플리케이션에 적합합니다.
-    - host affinity (Non-Strict)
-        - 동일한 Affinity 그룹 내 VM들이 **가능하면** 같은 호스트에 배치됩니다.
-        - 리소스 상황에 따라 일부 VM이 다른 호스트로 배치될 수도 있습니다.
-    - host anti-affinity (Strict)
-        - 동일한 Affinity 그룹 내 VM들이 **반드시** 서로 다른 호스트에 배치됩니다.
-        - 고가용성이 필요한 경우, 같은 호스트에 배치되지 않도록 강제합니다.
-    - host anti-affinity (Non-Strict)
-        - 동일한 Affinity 그룹 내 VM들이 **가능하면** 서로 다른 호스트에 배치됩니다.
-        - 리소스 부족 등의 이유로 일부 VM이 동일한 호스트에 배치될 수 있습니다.
+새 Affinity 그룹에서 소유자, 이름과 유형을 선택합니다. 함께 배치할지 분리할지에 따라 유형을 정하고 VM 생성이나 Affinity 변경에서 연결합니다.
 
-## Affinity 그룹 삭제
-Affinity 그룹 상세 오른쪽 상단의 Affinity 그룹 삭제 버튼을 클릭한 화면입니다.
-![Affinity 그룹 삭제](../../assets/images/admin-guide/mold/compute/affinity-group/mold-admin-guide-compute-affinity-group-4.png){ .imgCenter .imgBorder }
-![Affinity 그룹 삭제](../../assets/images/admin-guide/mold/compute/affinity-group/mold-admin-guide-compute-affinity-group-5.png){ .imgCenter .imgBorder }
+![새 Affinity 그룹 추가 입력 화면](../../assets/images/gui-europa/m09f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## Affinity 그룹 상세 탭
-Affinity 그룹에 대한 상세 정보를 확인하는 화면입니다. 좌측 화면의 "가상머신 보기" 버튼을 통해 해당 Affinity 그룹에 속한 가상머신들을 확인할 수 있으며 우측 화면에서는 목록이름, UUID, 설명, 유형, 계정, 도메인 등 상세 정보를 확인할 수 있습니다.
-![Affinity 그룹 상세 정보](../../assets/images/admin-guide/mold/compute/affinity-group/mold-admin-guide-compute-affinity-group-6.png){ .imgCenter .imgBorder }
+## 목록에서 확인할 값
 
-## Affinity 그룹 이벤트
-Affinity 그룹에 대한 이벤트 정보를 확인하는 화면입니다. 해당 Affinity 그룹의 유형 및 생성일 등을 확인할 수 있습니다.
-![Affinity 그룹 이벤트](../../assets/images/admin-guide/mold/compute/affinity-group/mold-admin-guide-compute-affinity-group-7.png){ .imgCenter .imgBorder }
+시험한 관리자와 일반 사용자 모두 이 메뉴를 볼 수 있었습니다. 보이는 자원과 변경 권한은 소유 범위에 따라 달라집니다.
+
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 유형 | 새 항목의 기능을 정하는 분류입니다. 제공자가 지원하는 조합에서 선택합니다. |
+| 연결 VM 수 | 이 설정 또는 자원을 참조하는 VM 대수입니다. 변경·삭제의 영향 범위를 확인합니다. |
+| 설명 | 등록한 목적과 관리 정보를 담은 메모입니다. 실제 적용값은 상세에서 확인합니다. |
+| 계정 | 자원을 소유하거나 사용하는 계정입니다. 로그인 사용자 이름과 다를 수 있습니다. |
+| 도메인 | 계정이 속하는 조직 경로입니다. 이름이 같은 하위 계정을 구별합니다. |
+
+## 새 Affinity 그룹 추가 · 입력 기준
+
+해당 화면에서 **새 Affinity 그룹 추가**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 이름 | 필수 | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 설명 | 선택 | 용도와 운영 범위를 설명하는 문장입니다. 암호와 접속 키는 넣지 않습니다. |
+| 유형 | 필수 | 같은 호스트에 함께 둘지 분리할지를 정합니다. 강제 조건을 충족할 후보가 없으면 배치가 실패할 수 있습니다. |
+| 소유자 유형 | 기본 선택 | 계정 또는 프로젝트를 정합니다. 계정이면 도메인과 계정을, 프로젝트이면 해당 프로젝트를 지정합니다. |
+| 도메인 | 조건부 필수 | 대상 조직의 상위 경로를 선택합니다. 계정 목록은 선택한 경로와 로그인 권한으로 제한됩니다. |
+| 계정 | 조건부 필수 | 자원의 소유 계정입니다. 선택한 도메인에 속한 계정을 지정합니다. 프로젝트 소유 시에는 프로젝트 범위를 사용합니다. |
+
+## 작업 메뉴와 실행 조건
+
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
+
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| Affinity 그룹 삭제 | 상세·행 · deleteAffinityGroup | 호스트 배치 제약을 해제합니다. 같은 장애 영역에 함께 놓이면 안 되는 VM을 먼저 확인합니다. |
+
+## 상세 속성
+
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 프로젝트 | 팀이 공동으로 관리하는 소유 범위입니다. 기본 계정 보기와 결과가 달라질 수 있습니다. |
+| 전용 리소스 | 특정 소유 범위에 한정해 배정한 자원입니다. |
+
+## 결과 확인
+
+배포 후 VM별 호스트를 비교합니다. 조건 때문에 배치가 실패했다면 사용 가능한 호스트와 태그를 점검한 뒤 완화 여부를 결정합니다.
+
+## 동영상으로 따라 하기
+
+- [두 VM에 공유 데이터 볼륨 연결](../../video-guide/high-availability.md?v=ha-02)
+
+## 이어서 보기
+
+[가상머신 그룹](mold-admin-guide-compute-vm-group.md) · [호스트](mold-admin-guide-infrastructure-hosts.md)

@@ -1,69 +1,75 @@
+# Mold · 게스트 OS 매핑 { .gui-guide }
 
-# 게스트 OS 구성
+Mold의 OS 유형을 대상 하이퍼바이저가 사용하는 게스트 유형과 연결합니다. 버전이 바뀌면 동일한 이미지도 연결 방식이 달라질 수 있습니다.
 
-## 개요
-Mold에서 다양한 하이퍼바이저 환경에서 게스트 OS와 하이퍼바이저 OS 간의 호환성을 관리하기 위해 게스트 OS 매핑 기능을 제공합니다.
-게스트 OS 매핑을 통해 특정 하이퍼바이저와 게스트 OS가 정확하게 연결되도록 설정할 수 있습니다.
-이를 통해 가상 머신 생성 및 관리 시 호환성 문제를 줄일 수 있습니다.
+**화면 경로**　Mold → 구성 → 게스트 OS 매핑
 
-## 목록 조회
-현재 등록된 모든 게스트 OS 매핑이 표시됩니다. 목록에는 하이퍼바이저, 하이퍼바이저 버전, OS Display 명, 하이퍼바이저 매핑 이름 정보가 포함됩니다.
+## 대상과 작업 범위 확인
 
-![게스트 OS 하이퍼바이저 매핑 조회](../../assets/images/admin-guide/mold/configration/guest-os-hypervisor-mapping/mold-admin-guide-configrationguest-os-hypervisor-mapping1-1.png){ .imgCenter .imgBorder }
+템플릿의 게스트 OS 유형과 배치할 하이퍼바이저 버전을 확인합니다. 기존 매핑이 있다면 어떤 템플릿에서 사용하는지 먼저 파악합니다.
+
+![Mold → 구성 → 게스트 OS 매핑 화면](../../assets/images/gui-europa/m66.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## 게스트 OS 하이퍼바이저 매핑 추가
-게스트 OS 하이퍼바이저 매핑 추가 버튼을 클릭하여 가상머신에 설치된 운영체제(OS)를 특정 하이퍼바이저와 연결하여 관리할 수 있습니다. 이 설정을 통해 Mold는 하이퍼바이저와 게스트 OS 하이퍼바이저 매핑 간의 호환성을 확인하고 적절히 동작할 수 있도록 지원합니다.
 
-![게스트 OS 하이퍼바이저 매핑 하이퍼바이저 매핑 추가](../../assets/images/admin-guide/mold/configration/guest-os-hypervisor-mapping/mold-admin-guide-configrationguest-os-hypervisor-mapping1-2.png){ .imgCenter .imgBorder }
-![게스트 OS 하이퍼바이저 매핑 하이퍼바이저 매핑 추가](../../assets/images/admin-guide/mold/configration/guest-os-hypervisor-mapping/mold-admin-guide-configrationguest-os-hypervisor-mapping1-3.png){ .imgCenter .imgBorder }
+게스트 OS 하이퍼바이저 매핑 추가에서 OS 유형, 하이퍼바이저, 버전과 대응하는 이름을 입력합니다.
 
-* **하이퍼바이저**: Mold에서 지원하는 하이퍼바이저 유형을 선택합니다.
-    * 지원 유형: XenServer, KVM, VMware
-    * 선택한 하이퍼바이저와 OS 이름이 올바르게 매핑되지 않으면 VM이 정상 작동하지 않을 수 있습니다.
+![게스트 OS 하이퍼바이저 매핑 추가 입력 화면](../../assets/images/gui-europa/m66f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-* **하이퍼바이저 버전**: 매핑에 사용할 하이퍼바이저 버전을 입력합니다.
-    * 'default'로 입력 시 기본 버전으로 설정됩니다.
-    * 기본 버전을 사용할 경우, 실제 운영 환경과 호환성 문제를 일으킬 수 있으므로 적절한 버전을 지정하는 것이 좋습니다.
-    * 하이퍼바이저 기능을 참조하여 올바른 버전을 설정해야 합니다.
+## 목록에서 확인할 값
 
-* **하이퍼바이저 매핑 이름**: 선택한 하이퍼바이저에서 사용하는 OS 이름을 입력합니다.
-    * 올바른 OS 이름을 입력하지 않으면 매핑이 실패할 수 있습니다.
+시험한 관리자 화면에 표시됐으며 일반 사용자 메뉴에는 없었습니다. 접근하려면 해당 역할과 서비스 제공 조건을 확인합니다.
 
-* **하이퍼바이저로 OS 이름 확인**:
-    * 해당 옵션을 활성화하면 선택한 하이퍼바이저에서 올바른 OS 매핑 이름을 확인합니다.
-    * VMware와 XenServer에서만 지원되며, 최소 하나 이상의 호스트가 설정된 버전으로 존재해야 합니다.
-    * 기본 버전에서는 동작하지 않으므로 주의가 필요합니다.
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 하이퍼바이저 | VM 실행과 이미지 처리를 담당하는 가상화 방식입니다. |
+| 하이퍼바이저 버전 | 호스트의 가상화 소프트웨어 버전입니다. 지원 기능과 게스트 매핑을 구분합니다. |
+| OS Display 명 | 이미지 등록 시 선택할 운영체제의 표시 이름입니다. |
+| 하이퍼바이저 매핑 이름 | 대상 하이퍼바이저에서 이 게스트 OS를 인식하는 이름입니다. |
 
-* **강제 추가 옵션**: 기존 사용자 정의 매핑이 있어도 강제로 추가하여 덮어씁니다.
-    * 동일한 OS 매핑이 이미 존재할 경우, 이 옵션을 사용하면 기존 매핑이 덮어쓰기됩니다.
-    * 설정 변경 전 기존 매핑을 확인하는 것이 좋습니다.
+## 게스트 OS 하이퍼바이저 매핑 추가 · 입력 기준
 
+해당 화면에서 **게스트 OS 하이퍼바이저 매핑 추가**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
 
-## 게스트 OS 하이퍼바이저 매핑 상세 탭
-추가된 게스트 OS 하이퍼바이저 매핑의 상세 정보를 확인하고 관리할 수 있습니다. 
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| OS 유형 | 필수 | 게스트의 실제 운영체제 계열과 버전입니다. 가상 장치 및 부팅 방식과의 호환성을 확인합니다. |
+| 하이퍼바이저 | 필수 | 대상 가상화 방식입니다. 선택한 Zone의 호스트와 이미지 형식이 모두 지원하는 유형을 고릅니다. |
+| 하이퍼바이저 버전 | 필수 | 대상 호스트에서 사용하는 가상화 소프트웨어의 버전입니다. 매핑이 적용되는 범위를 결정합니다. |
+| 하이퍼바이저 매핑 이름 | 필수 | 대상 하이퍼바이저가 인식하는 OS 식별명입니다. 임의의 별칭을 사용하지 않습니다. |
+| 하이퍼바이저로 OS 이름 확인 | 선택 | 대상 가상화 플랫폼에서 매핑 이름을 사용할 수 있는지 검사합니다. 검사에 실패하면 지원 목록부터 확인합니다. |
+| 강제 | 선택 | 정상 경로에서 차단되는 변경을 요청합니다. 검사 생략 또는 전원 차단의 영향이 다르므로 동작별 경고를 먼저 확인합니다. |
 
-![게스트 OS 하이퍼바이저 매핑 상세 탭](../../assets/images/admin-guide/mold/configration/guest-os-hypervisor-mapping/mold-admin-guide-configrationguest-os-hypervisor-mapping1-4.png){ .imgCenter .imgBorder }
+## 작업 메뉴와 실행 조건
 
-## 게스트 OS 하이퍼바이저 매핑 편집
-게스트 OS 하이퍼바이저 매핑 상세 화면 오른쪽 상단의 편집 버튼을 클릭하여 해당 게스트 OS 하이퍼바이저 매핑 정보를 편집할 수 있습니다.
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-![게스트 OS 하이퍼바이저 매핑 편집](../../assets/images/admin-guide/mold/configration/guest-os-hypervisor-mapping/mold-admin-guide-configrationguest-os-hypervisor-mapping1-5.png){ .imgCenter .imgBorder }
-![게스트 OS 하이퍼바이저 매핑 편집](../../assets/images/admin-guide/mold/configration/guest-os-hypervisor-mapping/mold-admin-guide-configrationguest-os-hypervisor-mapping1-6.png){ .imgCenter .imgBorder }
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 편집 | 상세·행 · updateGuestOsMapping | 현재 설정을 불러옵니다. 변경할 값과 적용 범위를 확인한 뒤 저장합니다. |
+| 게스트 OS 하이퍼바이저 매핑 삭제 | 상세·행 · removeGuestOsMapping | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
 
-* **하이퍼바이저 매핑 이름**: 선택한 하이퍼바이저에서 사용하는 OS 이름을 입력합니다.
-    * 올바른 OS 이름을 입력하지 않으면 매핑이 실패할 수 있습니다.
-* **하이퍼바이저로 OS 이름 확인**:
-    * 해당 옵션을 활성화하면 선택한 하이퍼바이저에서 올바른 OS 매핑 이름을 확인합니다.
-    * VMware와 XenServer에서만 지원되며, 최소 하나 이상의 호스트가 설정된 버전으로 존재해야 합니다.
-    * 기본 버전에서는 동작하지 않으므로 주의가 필요합니다.
+### 작업별 전달값과 선택 조건
 
-## 게스트 OS 하이퍼바이저 매핑 삭제
-게스트 OS 하이퍼바이저 매핑 상세 화면 오른쪽 상단의 삭제 버튼을 클릭하여 추가된 게스트 OS 하이퍼바이저 매핑을 삭제할 수 있습니다. 하지만 시스템에서 기본적으로 제공하는 시스템 정의 항목은 삭제할 수 없습니다.
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
 
-!!! warning "WARNING"
-* 시스템에서 기본적으로 제공하는 시스템 정의 항목은 삭제할 수 없습니다.
-* 잘못된 OS를 삭제할 경우 가상머신 운영에 영향을 줄 수 있습니다.
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 편집 | 하이퍼바이저 매핑 이름 (필수) | 대상 하이퍼바이저가 인식하는 OS 식별명입니다. 임의의 별칭을 사용하지 않습니다. |
+| 편집 | 하이퍼바이저로 OS 이름 확인 (선택) | 대상 가상화 플랫폼에서 매핑 이름을 사용할 수 있는지 검사합니다. 검사에 실패하면 지원 목록부터 확인합니다. |
 
-![게스트 OS 하이퍼바이저 매핑 삭제](../../assets/images/admin-guide/mold/configration/guest-os-hypervisor-mapping/mold-admin-guide-configrationguest-os-hypervisor-mapping1-7.png){ .imgCenter .imgBorder }
-![게스트 OS 하이퍼바이저 매핑 삭제](../../assets/images/admin-guide/mold/configration/guest-os-hypervisor-mapping/mold-admin-guide-configrationguest-os-hypervisor-mapping1-8.png){ .imgCenter .imgBorder }
+## 상세 속성
 
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| 사용자 정의 | 관리자가 추가한 항목인지 시스템 기본 항목인지 구분합니다. |
+
+## 결과 확인
+
+대상 버전에서 시험 VM의 부팅, NIC와 디스크 인식을 확인합니다. 문제가 발생하면 기존 매핑과 이미지 드라이버를 대조합니다.
+
+## 이어서 보기
+
+[게스트 OS](mold-admin-guide-configration-guest-os.md) · [템플릿](mold-admin-guide-image-template.md)

@@ -1,0 +1,333 @@
+[
+  {
+    "key": "commands.timeout",
+    "name": "에이전트 명령별 제한 시간",
+    "description": "특정 내부 명령에 기본 wait 값을 대신할 제한 시간(초)을 지정합니다. DhcpEntryCommand=600, SavePasswordCommand=300, VmDataCommand=300처럼 명령 이름과 값을 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/components-api/src/main/java/com/cloud/agent/AgentManager.java"
+  },
+  {
+    "key": "delete.query.batch.size",
+    "name": "대량 삭제 쿼리당 최대 행 수",
+    "description": "가상머신·볼륨 통계와 사용량 기록을 삭제할 때 한 쿼리에서 삭제할 최대 행 수입니다. 남은 행은 여러 번에 나누어 삭제합니다. 기본값인 0과 음수는 한도를 적용하지 않습니다.",
+    "type": "Long",
+    "default": "0",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/configuration/ConfigurationManagerImpl.java"
+  },
+  {
+    "key": "detail.batch.query.size",
+    "name": "목록 조회 시 상세 정보 일괄 조회 크기",
+    "description": "목록의 리소스별 상세 정보를 일괄 조회할 때 한 번에 처리할 기본 항목 수입니다.",
+    "type": "Integer",
+    "default": "2000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "expunged.resource.purge.job.delay",
+    "name": "오퍼링이 예약한 영구 삭제 레코드 정리 대기 시간",
+    "description": "오퍼링의 설정으로 시작된 데이터베이스 레코드 정리 작업을 실행하기까지 기다리는 시간(초)입니다. 180초 미만으로 설정하면 180초를 적용합니다.",
+    "type": "Integer",
+    "default": "180",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/resource/ResourceCleanupService.java"
+  },
+  {
+    "key": "expunged.resources.purge.batch.size",
+    "name": "영구 삭제된 리소스 레코드 정리 배치 크기",
+    "description": "영구 삭제된 리소스의 데이터베이스 레코드를 정리하는 작업이 한 번에 처리할 최대 항목 수입니다.",
+    "type": "Integer",
+    "default": "50",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/resource/ResourceCleanupService.java"
+  },
+  {
+    "key": "expunged.resources.purge.delay",
+    "name": "영구 삭제된 리소스 레코드 첫 정리 지연 시간",
+    "description": "영구 삭제된 리소스의 데이터베이스 레코드를 정리하는 백그라운드 작업이 처음 시작되기까지 기다리는 시간(초)입니다.",
+    "type": "Integer",
+    "default": "300",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/resource/ResourceCleanupService.java"
+  },
+  {
+    "key": "expunged.resources.purge.enabled",
+    "name": "영구 삭제된 리소스 레코드 자동 정리",
+    "description": "영구 삭제된 리소스의 데이터베이스 레코드를 정리하는 백그라운드 작업을 실행할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/resource/ResourceCleanupService.java"
+  },
+  {
+    "key": "expunged.resources.purge.interval",
+    "name": "영구 삭제된 리소스 레코드 정리 간격",
+    "description": "영구 삭제된 리소스의 데이터베이스 레코드 정리 작업이 실행되는 간격(초)입니다.",
+    "type": "Integer",
+    "default": "86400",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/resource/ResourceCleanupService.java"
+  },
+  {
+    "key": "expunged.resources.purge.keep.past.days",
+    "name": "영구 삭제된 리소스의 DB 레코드 보존 기간",
+    "description": "정리 실행 시점에서 거슬러 올라가 영구 삭제 기록을 보존할 기간(일)입니다. 0이면 최근 삭제 시점에 따른 제외 기간을 두지 않습니다.",
+    "type": "Integer",
+    "default": "30",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/resource/ResourceCleanupService.java"
+  },
+  {
+    "key": "expunged.resources.purge.resources",
+    "name": "영구 삭제 레코드 정리 대상 리소스 유형",
+    "description": "정리 작업에서 처리할 리소스 유형을 쉼표로 구분해 입력합니다. 현재 지원하는 유형은 VirtualMachine이며, 비워 두면 지원하는 모든 유형을 대상으로 합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/resource/ResourceCleanupService.java"
+  },
+  {
+    "key": "expunged.resources.purge.start.time",
+    "name": "영구 삭제 레코드 정리 대상 시작 시각",
+    "description": "정리할 영구 삭제 기록의 시작 시각입니다. yyyy-MM-dd 또는 yyyy-MM-dd HH:mm:ss 형식으로 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/resource/ResourceCleanupService.java"
+  },
+  {
+    "key": "job.cancel.threshold.minutes",
+    "name": "비동기 작업 강제 취소 임계 시간",
+    "description": "오래 진행되거나 막힌 비동기 작업을 강제로 취소하기까지의 기준 시간(분)입니다.",
+    "type": "Long",
+    "default": "60",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/jobs/src/main/java/org/apache/cloudstack/framework/jobs/impl/AsyncJobManagerImpl.java"
+  },
+  {
+    "key": "job.expire.minutes",
+    "name": "비동기 작업 기록 보존 시간",
+    "description": "완료된 비동기 작업 기록을 시스템에서 정리하기 전에 보존할 시간(분)입니다.",
+    "type": "Long",
+    "default": "1440",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/jobs/src/main/java/org/apache/cloudstack/framework/jobs/impl/AsyncJobManagerImpl.java"
+  },
+  {
+    "key": "ncc.command.timeout",
+    "name": "NCC 명령 제한 시간",
+    "description": "NCC 장치로 전송한 명령이 끝나기를 기다리는 제한 시간(밀리초)입니다.",
+    "type": "Long",
+    "default": "600000",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "ready.command.wait",
+    "name": "에이전트 준비 명령 응답 대기 시간",
+    "description": "에이전트에 보낸 준비 명령(Ready)의 응답을 기다리는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/agent/AgentManager.java"
+  },
+  {
+    "key": "reconcile.commands.enabled",
+    "name": "명령 상태 대조 및 정리 활성화",
+    "description": "명령의 상태를 대조하고 불일치를 정리하는 백그라운드 작업을 활성화할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/command/ReconcileCommandService.java",
+    "change": "추가"
+  },
+  {
+    "key": "reconcile.commands.interval",
+    "name": "명령 상태 대조 작업 간격",
+    "description": "명령 상태를 대조하고 불일치를 정리하는 백그라운드 작업의 실행 간격(초)입니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/command/ReconcileCommandService.java",
+    "change": "추가"
+  },
+  {
+    "key": "reconcile.commands.max.attempts",
+    "name": "명령 상태 대조 최대 시도 횟수",
+    "description": "명령 상태를 대조하는 작업의 최대 시도 횟수입니다.",
+    "type": "Integer",
+    "default": "30",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/command/ReconcileCommandService.java",
+    "change": "추가"
+  },
+  {
+    "key": "reconcile.commands.workers",
+    "name": "명령 상태 대조 작업자 수",
+    "description": "명령의 상태를 대조하고 정리할 작업자 스레드 수입니다.",
+    "type": "Integer",
+    "default": "100",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/command/ReconcileCommandService.java",
+    "change": "추가"
+  },
+  {
+    "key": "router.aggregation.command.each.timeout",
+    "name": "가상 라우터 집계 명령의 명령당 제한 시간",
+    "description": "집계하는 가상 라우터 명령 하나당 제한 시간(초)입니다. 전체 제한 시간은 이 값에 명령 개수를 곱해 계산합니다.",
+    "type": "Integer",
+    "default": "600",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "storage.service.command.timeout",
+    "name": "스토리지 서비스 에이전트·QGA 명령 제한 시간",
+    "description": "스토리지 서비스에서 호스트 에이전트 또는 QEMU 게스트 에이전트(QGA) 명령이 완료되기를 기다리는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "300",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/storage/dataservice/StorageServiceInstance.java",
+    "parent": "sharedfs.feature.enabled"
+  },
+  {
+    "key": "sync.interval",
+    "name": "구형 클러스터 변경분 동기화 간격",
+    "description": "클러스터 변경분 동기화 간격(초)으로 등록된 설정입니다. 현재 가상머신 관리 코드에 이 값을 읽어 동기화를 예약하는 경로는 확인되지 않습니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/orchestration/src/main/java/com/cloud/vm/VirtualMachineManagerImpl.java"
+  },
+  {
+    "key": "vm.guest.network.details.command.timeout",
+    "name": "게스트 네트워크 수집의 QGA 명령 제한 시간",
+    "description": "QEMU 게스트 에이전트(QGA) 명령이 완료되기를 기다리는 제한 시간(초)입니다. 최소 1초를 적용합니다.",
+    "type": "Integer",
+    "default": "3",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/vm/guestnetwork/VmGuestNetworkCollector.java",
+    "change": "추가"
+  },
+  {
+    "key": "vmware.allow.parallel.command.execution",
+    "name": "VMware 전체 복제 사용 중에도 병렬 명령 허용",
+    "description": "vmware.create.full.clone이 true일 때도 VMware 명령을 병렬로 실행할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java"
+  },
+  {
+    "key": "wait",
+    "name": "제어 명령 기본 대기 시간",
+    "description": "에이전트에 보낸 제어 명령의 응답을 기다리는 기본 시간(초)입니다.",
+    "type": "Integer",
+    "default": "1800",
+    "allowed": "양의 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/agent/AgentManager.java"
+  }
+]

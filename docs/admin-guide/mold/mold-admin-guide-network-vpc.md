@@ -1,299 +1,153 @@
+# Mold · VPC { .gui-guide }
 
-# VPC
+웹·업무·DB 계층을 서로 다른 네트워크로 분리하고 한 관리 경계 안에서 라우팅하려면 VPC를 사용합니다.
 
-## 개요
-VPC(Virtual Private Cloud)는 ABLESTACK 내에서 독립적이고 격리된 네트워크 영역입니다. VPC는 전통적인 물리적 네트워크처럼 구성할 수 있는 가상 네트워크 구조를 제공합니다. 이를 통해 원하는 IP 주소 범위 내에서 프라이빗 주소를 가진 인스턴스를 실행할 수 있습니다. 또한, VPC 내에서 네트워크 계층(Network Tiers)을 설정하여, IP 주소 범위에 따라 비슷한 종류의 인스턴스를 그룹화할 수 있습니다.
+**화면 경로**　Mold → 네트워크 → VPC
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. VPC 목록을 확인하는 화면입니다.
-    생성된 VPC 목록을 확인하거나 VPC 추가 버튼을 클릭하여 VPC를 생성할 수 있습니다.
-    ![vpc 목록 조회](../../assets/images/admin-guide/mold/network/vpc/vpc-list.png){ .imgCenter .imgBorder }
+기존 사내망과 원격 VPN망을 포함해 중복되지 않는 주소 범위를 계획합니다. 필요한 라우팅과 보안 기능을 제공하는 VPC 오퍼링을 확인합니다.
+
+![Mold → 네트워크 → VPC 화면](../../assets/images/gui-europa/m16.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## VPC 추가
 
-1. VPC 추가 버튼 클릭 하여 VPC 추가 팝업을 호출합니다.
-    ![vpc 추가 버튼](../../assets/images/admin-guide/mold/network/vpc/vpc-add-btn.png){ .imgCenter .imgBorder }
+VPC 추가에서 Zone, 소유자, 이름과 오퍼링을 선택하고 전체 CIDR을 입력합니다. 계층별 네트워크에는 전체 CIDR 안에서 겹치지 않는 범위를 배정합니다.
+
+![VPC 추가 입력 화면](../../assets/images/gui-europa/m16f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
+
+## 목록에서 확인할 값
+
+시험한 관리자와 일반 사용자 모두 이 메뉴를 볼 수 있었습니다. 보이는 자원과 변경 권한은 소유 범위에 따라 달라집니다.
+
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 상태 | 선택한 자원의 현재 처리 단계입니다. 생성·이동·삭제 중에는 새 작업을 요청하기 전에 이벤트의 완료 여부를 확인합니다. |
+| 설명 | 등록한 목적과 관리 정보를 담은 메모입니다. 실제 적용값은 상세에서 확인합니다. |
+| CIDR | 주소 범위를 네트워크 주소와 접두 길이로 표현합니다. 상위 대역 및 중복 여부를 확인합니다. |
+| 계정 | 자원을 소유하거나 사용하는 계정입니다. 로그인 사용자 이름과 다를 수 있습니다. |
+| 도메인 | 계정이 속하는 조직 경로입니다. 이름이 같은 하위 계정을 구별합니다. |
+| Zone | 배치 또는 서비스 제공 영역입니다. 다른 영역의 자원을 찾으려면 상단 필터도 변경합니다. |
+
+## VPC 추가 · 입력 기준
+
+해당 화면에서 **VPC 추가**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 이름 | 필수 | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 설명 | 선택 | 용도와 운영 범위를 설명하는 문장입니다. 암호와 접속 키는 넣지 않습니다. |
+| Zone | 필수 | 배치할 영역을 한 곳 선택합니다. 영역을 변경하면 오퍼링, 이미지, 호스트와 네트워크 후보를 다시 확인합니다. |
+| 소유자 유형 | 기본 선택 | 계정 또는 프로젝트를 정합니다. 계정이면 도메인과 계정을, 프로젝트이면 해당 프로젝트를 지정합니다. |
+| 도메인 | 조건부 필수 | 대상 조직의 상위 경로를 선택합니다. 계정 목록은 선택한 경로와 로그인 권한으로 제한됩니다. |
+| 계정 | 조건부 필수 | 자원의 소유 계정입니다. 선택한 도메인에 속한 계정을 지정합니다. 프로젝트 소유 시에는 프로젝트 범위를 사용합니다. |
+| VPC 오퍼링 | 필수 | VPC에 사용할 제공자와 라우팅·보안 서비스의 조합입니다. 각 계층의 네트워크 오퍼링도 이에 맞아야 합니다. |
+| CIDR | 필수 | 네트워크 주소와 접두 길이입니다. 예를 들어 192.0.2.0/24처럼 입력하고 사내망·다른 계층·VPN 원격지와 겹치지 않게 합니다. |
+| 네트워크 도메인 | 선택 | 게스트의 이름 해석에 적용할 도메인 접미사입니다. 조직의 DNS 영역과 맞추고 주소나 프로토콜을 붙이지 않습니다. |
+| DNS 1 | 선택 | 우선 질의할 DNS 서버의 주소입니다. 대상 네트워크에서 통신할 수 있어야 합니다. |
+
+### DNS 2 이후 항목
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| DNS 2 | 선택 | 보조 DNS 서버 주소입니다. 장애 대비용이면 첫 서버와 다른 경로의 서버를 지정합니다. |
+| 서비스용 네트워크의 라우터에 대한 IPv4 주소 | 선택 | 라우터가 서비스 망에서 사용할 IPv4 주소입니다. 해당 네트워크의 사용 가능한 미할당 주소를 지정합니다. |
+| 공용 NIC의 MAC 주소 유지 | 선택 | 라우터의 공용 인터페이스 주소를 유지할지 지정합니다. 상위 네트워크의 접근 정책과 중복 MAC 여부를 확인합니다. |
+| 시작 | 선택 | 생성 직후 실행할지 정합니다. 꺼 두면 자원이 등록된 후 시작 작업을 따로 해야 합니다. |
+
+## 작업 메뉴와 실행 조건
+
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
+
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 편집 | 상세·행 · updateVPC | VPC 이름 또는 제공 서비스를 변경합니다. 기존 티어와 게이트웨이에서 사용하는 기능을 확인합니다. |
+| VPC 재시작 | 상세·행 · restartVPC | 해당 서비스를 중단한 뒤 다시 기동합니다. 작업 시간과 의존 서비스의 복귀를 확인합니다. |
+| VPC 마이그레이션 | 상세·행 · migrateVPC | 대상 호스트·풀의 호환성 및 가용량을 확인하고 이동 이력을 점검합니다. |
+| VPC 삭제 | 상세·행 · deleteVPC | 티어, VPN과 전용 게이트웨이를 정리할 범위를 확인합니다. 연결된 업무망의 다른 경로를 먼저 확보합니다. |
+
+## 사설 게이트웨이 관련 작업
+
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
+
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 사설 게이트웨이 추가 | 목록 · createPrivateGateway | VPC와 사내 전용망을 연결합니다. 게이트웨이, 넷마스크, VLAN과 라우팅 대역을 검토합니다. |
+| ACL 교체 | 상세·행 · replaceNetworkACLList | 연결할 규칙 목록을 선택합니다. 관리 네트워크와 기존 세션에 영향을 줄 수 있습니다. |
+| 게이트웨이 삭제 | 상세·행 · deletePrivateGateway | 전용망 연결을 제거합니다. 해당 경로를 참조하는 정적 경로와 ACL을 확인합니다. |
+
+### 작업별 전달값과 선택 조건
+
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
+
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 편집 | 이름 (선택) | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 편집 | 표시 문구 (선택) | 목록에서 사용자가 규격이나 자원의 용도를 구분할 설명입니다. |
+| 편집 | 공용 MTU (선택) | 공용 경로에서 사용할 패킷 크기입니다. 상위 포트와 경로의 지원 범위를 확인합니다. |
+| 편집 | Source NAT 주소 (선택) | 송신 주소 변환에 사용할 허용된 외부 측 주소입니다. |
+| 편집 | 공용 NIC의 MAC 주소 유지 (선택) | 라우터의 공용 인터페이스 주소를 유지할지 지정합니다. 상위 네트워크의 접근 정책과 중복 MAC 여부를 확인합니다. |
+| VPC 재시작 | 정리 (선택) | 재시작 과정에서 기존 네트워크 구성요소를 다시 만들지 결정합니다. 관련 서비스의 중단을 먼저 검토합니다. |
+| VPC 재시작 | 이중화 (선택) | 단일 라우터를 중복 구성으로 만들지 선택합니다. 추가 주소와 용량이 필요합니다. |
+| VPC 재시작 | 실시간 패치 (선택) | 지원되는 업데이트에만 적용합니다. 패치 완료와 버전을 별도로 확인합니다. |
+| 사설 게이트웨이 추가 | VPC (필수) | 대상이 속할 VPC입니다. 게이트웨이·ACL과 계층 네트워크의 소유 범위가 같아야 합니다. |
+| 사설 게이트웨이 추가 | 물리 네트워크 (선택) | 해당 트래픽이 통과하는 Zone의 물리망입니다. 서비스와 격리 방식이 일치하는 망만 선택합니다. |
+| 사설 게이트웨이 추가 | VLAN (선택) | 연결할 물리 네트워크가 허용하는 VLAN 번호 또는 범위입니다. |
+| 사설 게이트웨이 추가 | IP 주소 (필수) | 지정한 네트워크의 미사용 주소입니다. 자동 배정이 가능하면 비워 두고 연결 후 할당 결과를 확인합니다. |
+| 사설 게이트웨이 추가 | 넷마스크 (필수) | IPv4 서브넷 경계를 지정합니다. 연속된 마스크를 사용하고 게이트웨이와 시작·끝 주소를 같은 대역으로 맞춥니다. |
+| 사설 게이트웨이 추가 | 네트워크 ACL (선택) | 교체할 규칙 목록입니다. 같은 VPC에서 연결 가능한 목록을 선택합니다. |
+| ACL 교체 | 네트워크 ACL (필수) | 교체할 규칙 목록입니다. 같은 VPC에서 연결 가능한 목록을 선택합니다. |
+
+## 상세 속성
+
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 네트워크 도메인 | 게스트의 이름 해석에 적용할 도메인 접미사입니다. 조직의 DNS 영역과 맞추고 주소나 프로토콜을 붙이지 않습니다. |
+| IPv4 라우팅 | IPv4 망 사이의 패킷 전달 지원 또는 연결 상태입니다. |
+| IPv4 경로 | IPv4 목적지 대역과 다음 홉을 나타냅니다. |
+| IPv6 경로 | IPv6 목적지 접두사와 다음 홉입니다. |
+| 영구적 | 사용자가 VM을 배포하기 전에도 네트워크를 구현 상태로 유지할지 결정합니다. 필요한 네트워크 장치 자원이 달라질 수 있습니다. |
+| Redundant VPC | 게이트웨이 이중화를 사용하도록 구성한 VPC인지 표시합니다. |
+| 재시작 필요 | 구성 변경을 실제 서비스에 적용하기 위해 재기동이 필요한지 표시합니다. |
+| DNS 1 | 우선 질의할 DNS 서버의 주소입니다. 대상 네트워크에서 통신할 수 있어야 합니다. |
+| DNS 2 | 보조 DNS 서버 주소입니다. 장애 대비용이면 첫 서버와 다른 경로의 서버를 지정합니다. |
+| IPv6 DNS1 | IPv6를 통해 우선 질의할 DNS 서버 주소입니다. |
+| IPv6 DNS2 | 기본 서버가 응답하지 않을 때 사용할 보조 IPv6 DNS 서버입니다. |
 
-2. VPC 추가를 위한 항목을 입력합니다.
-    ![vpc 추가 버튼](../../assets/images/admin-guide/mold/network/vpc/vpc-add.png){ .imgCenter .imgBorder }
-    * **이름:** 이름을 입력합니다.
-    * **설명:** 설명을 입력합니다.
-    * **Zone:** Zone을 선택합니다.
-    * **소유자 유형:** 소유자 유형을 선택합니다.
-    * **도메인:** 도메인을 선택합니다.
-    * **계정:** 계정을 선택합니다.
-    * **CIDR:** CIDR를 입력합니다.
-    * **VPC 오퍼링:** VPC 오퍼링을 선택합니다.
-    * **확인** 버튼을 클릭하여 VPC를 생성합니다.
+### Public 인터페이스 MTU 등 추가 정보
 
-## 편집
+| 항목 | 해석 기준 |
+| --- | --- |
+| Public 인터페이스 MTU | 경계망 인터페이스의 패킷 크기 한도입니다. 상위 경로의 값과 비교합니다. |
+| 공용 NIC의 MAC 주소 유지 | 라우터의 공용 인터페이스 주소를 유지할지 지정합니다. 상위 네트워크의 접근 정책과 중복 MAC 여부를 확인합니다. |
 
-1. 해당 VPC의 정보를 업데이트합니다.
+## 사설 게이트웨이 · 상세 속성
 
-    ![vpc 편집 버튼](../../assets/images/admin-guide/mold/network/vpc/vpc-update-btn1.png){ .imgCenter .imgBorder }
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-    * **편집** 버튼을 클릭하여 VPC 편집 화면을 호출합니다.
+| 항목 | 해석 기준 |
+| --- | --- |
+| IP 주소 | 지정한 네트워크의 미사용 주소입니다. 자동 배정이 가능하면 비워 두고 연결 후 할당 결과를 확인합니다. |
+| 게이트웨이 | 다른 네트워크로 패킷을 전달할 다음 경로의 IP 주소입니다. |
+| 넷마스크 | 같은 서브넷에 속하는 IPv4 주소의 범위를 결정합니다. |
+| VLAN/VNI | 물리 또는 오버레이 네트워크의 격리 식별자입니다. |
+| 지원되는 Source NAT | 내부 발신 주소를 경계 주소로 바꾸는 기능의 지원 여부입니다. |
+| ACL 이름 | 현재 연결된 접근 제어 목록입니다. 규칙 순서와 대상 계층을 확인합니다. |
+| 연결된 네트워크 | 연결된 VM이나 장치가 사용하는 네트워크입니다. |
+| 연결된 네트워크 ID | 연결된 네트워크의 고유 식별자입니다. |
 
-    ![vpc 편집 팝업](../../assets/images/admin-guide/mold/network/vpc/vpc-update-btn2.png){ .imgCenter .imgBorder }
+## 결과 확인
 
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 VPC를 편집 합니다.
+각 계층과 연결된 ACL을 확인합니다. 허용한 업무 포트와 차단해야 하는 접근을 각각 시험해 계층 간 경계를 검증합니다.
 
-## VPC 재시작
+## 동영상으로 따라 하기
 
-1. VPC를 재시작합니다.
+- [VPC 계층·ACL·라우팅 구성](../../video-guide/network.md?v=nw-03)
 
-    ![vpc 재시작 버튼](../../assets/images/admin-guide/mold/network/vpc/vpc-restart-btn1.png){ .imgCenter .imgBorder }
+## 이어서 보기
 
-    * **VPC 재시작** 버튼을 클릭하여 VPC 재시작 화면을 호출합니다.
-
-    ![vpc 재시작 팝업](../../assets/images/admin-guide/mold/network/vpc/vpc-restart-btn2.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 VPC을 재시작합니다.
-
-## VPC 삭제
-
-1. VPC를 삭제합니다.
-
-    ![vpc 삭제 버튼](../../assets/images/admin-guide/mold/network/vpc/vpc-delete-btn1.png){ .imgCenter .imgBorder }
-
-    * **VPC 삭제** 버튼을 클릭하여 VPC 삭제 화면을 호출합니다.
-
-    ![vpc 삭제 팝업](../../assets/images/admin-guide/mold/network/vpc/vpc-delete-btn2.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 VPC을 삭제합니다.
-
-## 상세 탭
-
-1. VPC에 대한 상세정보를 조회하는 화면입니다. 해당 VPC의 이름, 아이디, 설명, CIDR, 네트워크 도메인, Redundant VPC, 재시작 필요, Zone, 계정, 도메인, Public 인터페이스 MTU 등의 정보를 확인할 수 있습니다.
-
-    ![vpc 상세 탭](../../assets/images/admin-guide/mold/network/vpc/vpc-detail-tab.png){ .imgCenter .imgBorder }
-
-## 네트워크 탭
-
-1. VPC에 대한 서브 네트워크를 조회 및 관리하는 화면입니다. 해당 네트워크의 서브넷 이름, 상태, CIDR, ACL 등의 정보를 확인할 수 있습니다.
-
-    ![네트워크 탭](../../assets/images/admin-guide/mold/network/vpc/vpc-network-tab.png){ .imgCenter .imgBorder }
-
-### 새 서브넷 추가
-
-1. VPC의 새 서브넷 추가 버튼을 클릭하여 새 서브넷 추가 화면으로 이동합니다.
-
-    ![VPC 새 서브넷 추가 버튼](../../assets/images/admin-guide/mold/network/vpc/vpc-network-add-btn.png){ .imgCenter .imgBorder }
-
-2. VPC의 새 서브넷 추가 버튼을 클릭하여 새 서브넷 추가 화면으로 이동합니다.
-
-    ![VPC 새 서브넷 추가 화면](../../assets/images/admin-guide/mold/network/vpc/vpc-network-add.png){ .imgCenter .imgBorder }
-
-    * **이름:** 이름을 입력합니다.
-    * **네트워크 오퍼링:** 네트워크 오퍼링을 선택합니다.
-    * **게이트웨이:** 게이트웨이를 입력합니다.
-    * **넷마스크:** 넷마스크를 입력합니다.
-    * **ACL:** ACL을 입력합니다.
-    * **확인** 버튼을 클릭하여 새 서브넷을 추가합니다.
-
-### 새 서브넷 가상머신 추가
-
-1. 가상머신 추가 버튼을 클릭하여 가상머신 생성 화면으로 이동
-
-    ![VPC 새 서브넷 가상머신 추가 버튼](../../assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add-btn.png){ .imgCenter .imgBorder }
-
-2. 가상머신 생성에 필요한 값을 입력합니다.
-
-    ![VPC 새 서브넷 가상머신 추가1](../../assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add1.png){ .imgCenter .imgBorder }
-
-    * **이름:** 이름을 입력합니다.
-    * **소유자 유형:** 소유자 유형을 선택합니다.
-    * **도메인:** 도메인을 선택합니다.
-    * **계정:** 계정을 선택합니다.
-    * **Zone:** Zone을 선택합니다.
-    * **Pod:** Pod를 선택합니다.
-    * **클러스터:** 클러스터를 선택합니다.
-    * **호스트:** 호스트를 선택합니다.
-
-    ![VPC 새 서브넷 가상머신 추가2](../../assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add2.png){ .imgCenter .imgBorder }
-
-    * **템플릿:** 템플릿을 선택합니다.
-
-    ![VPC 새 서브넷 가상머신 추가3](../../assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add3.png){ .imgCenter .imgBorder }
-
-    * **컴퓨트 오퍼링:** 컴퓨트 오퍼링을 선택합니다.
-
-    ![VPC 새 서브넷 가상머신 추가4](../../assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add4.png){ .imgCenter .imgBorder }
-
-    * **데이터 디스크:** 데이터 디스크를 선택합니다.
-    * **네트워크:** 네트워크를 선택합니다.
-
-    ![VPC 새 서브넷 가상머신 추가5](../../assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add5.png){ .imgCenter .imgBorder }
-
-    * **SSH 키 쌍:** SSH 키 쌍을 선택합니다. (필요시)
-    * **부팅 유형:** 부팅 유형을 선택합니다.
-    * **부팅 모드:** 부팅 모드를 선택합니다.
-    * **TPM 활성화:** TPM 활성화를 선택합니다.
-
-    ![VPC 새 서브넷 가상머신 추가6](../../assets/images/admin-guide/mold/network/vpc/vpc-subnet-vm-add6.png){ .imgCenter .imgBorder }
-
-    * **이름:** 이름을 입력합니다
-    * **VM 시작** 버튼을 클릭하여 새 서브넷에 가상머신을 추가합니다.
-
-### 내부 LB 추가
-
-1. VPC의 새 서브넷에 내부 LB 추가 버튼을 클릭하여 내부 LB 추가 화면을 호출합니다.
-
-    ![VPC 내부 LB 추가 버튼](../../assets/images/admin-guide/mold/network/vpc/vpc-subnet-lb-add-btn.png){ .imgCenter .imgBorder }
-
-2. 내부 LB 추가에 필요한 값을 입력합니다.
-
-    ![VPC 내부 LB 추가 화면](../../assets/images/admin-guide/mold/network/vpc/vpc-subnet-lb-add.png){ .imgCenter .imgBorder }
-
-    * **이름:** 이름을 입력합니다.
-    * **설명:** 설명을 입력합니다.
-    * **Source IP 주소:** Source IP 주소를 입력합니다.
-    * **Source 포트:** Source 포트를 입력합니다.
-    * **가상머신 포트:** 가상머신 포트를 입력합니다.
-    * **알고리즘:** 알고리즘을 선택합니다.
-    * **확인** 버튼을 클릭하여 내부 LB 추가합니다.
-
-## Public IP 주소 탭
-
-1. VPC에 대한 서브 네트워크를 조회 및 관리하는 화면입니다. 해당 Public IP 주소의 서브넷 이름, 상태, CIDR, ACL 등의 정보를 확인할 수 있습니다.
-
-    ![Public IP 주소 탭](../../assets/images/admin-guide/mold/network/vpc/vpc-public-ip-tab.png){ .imgCenter .imgBorder }
-
-### 새 IP 주소 가져오기
-
-1. 새 IP 주소 가져오기 버튼을 클릭하여 새 IP 주소 가져오기 화면으로 이동
-
-    ![새 IP 주소 가져오기 버튼](../../assets/images/admin-guide/mold/network/vpc/vpc-public-ip-add-btn.png){ .imgCenter .imgBorder }
-
-2. 새 IP 주소 가져오기에 필요한 값을 입력합니다.
-
-    ![새 IP 주소 가져오기](../../assets/images/admin-guide/mold/network/vpc/vpc-public-ip-add.png){ .imgCenter .imgBorder }
-
-    * **IP 주소:** IP 주소를 선택합니다.
-    * **확인** 버튼을 클릭하여 새 IP 주소 가져오기로 Public IP를 추가합니다.
-
-## 사설 게이트웨이 탭
-
-1. VPC에 네트워크 사설 게이트웨이를 조회 및 관리하는 화면입니다. 해당 Network 사설 게이트웨이 목록의 IP, 상태, 게이트웨이, 넷마스크, VLAN/VNI 등의 정보를 확인할 수 있습니다.
-
-    ![사설 게이트웨이 탭](../../assets/images/admin-guide/mold/network/vpc/vpc-private-gateway-tab.png){ .imgCenter .imgBorder }
-
-### 사설 게이트웨이 추가
-
-1. 사설 게이트웨이 추가 버튼을 클릭하여 사설 게이트웨이 추가하기 화면으로 이동
-
-    ![사설 게이트웨이 추가 버튼](../../assets/images/admin-guide/mold/network/vpc/vpc-private-gateway-add-btn.png){ .imgCenter .imgBorder }
-
-2. 사설 게이트웨이 추가에 필요한 값을 입력합니다.
-
-    ![사설 게이트웨이 추가](../../assets/images/admin-guide/mold/network/vpc/vpc-private-gateway-add.png){ .imgCenter .imgBorder }
-
-    * **물리 네트워크:** 물리 네트워크를 선택합니다.
-    * **VLAN/VNI:** VLAN/VNI를 입력합니다.
-    * **연결된 네트워크:** 연결된 네트워크를 선택합니다.
-    * **Public IP 주소:** Public IP 주소를 입력합니다.
-    * **게이트웨이:** 게이트웨이를 입력합니다.
-    * **넷마스크:** 넷마스크를 입력합니다.
-    * **ACL:** ACL을 선택합니다.
-    * **확인** 버튼을 클릭하여 새 게이트웨이를 추가합니다.
-
-## 사설 게이트웨이 탭
-
-1. VPC에 네트워크 사설 게이트웨이를 조회 및 관리하는 화면입니다. 해당 사설 게이트웨이 목록의 IP, 상태, 게이트웨이, 넷마스크, VLAN/VNI 등의 정보를 확인할 수 있습니다.
-
-    ![사설 게이트웨이 탭](../../assets/images/admin-guide/mold/network/vpc/vpc-private-gateway-tab.png){ .imgCenter .imgBorder }
-
-### 사설 게이트웨이 추가
-
-1. 사설 게이트웨이 추가 버튼을 클릭하여 사설 게이트웨이 추가하기 화면으로 이동
-
-    ![사설 게이트웨이 추가 버튼](../../assets/images/admin-guide/mold/network/vpc/vpc-private-gateway-add-btn.png){ .imgCenter .imgBorder }
-
-2. 사설 게이트웨이 추가에 필요한 값을 입력합니다.
-
-    ![사설 게이트웨이 추가](../../assets/images/admin-guide/mold/network/vpc/vpc-private-gateway-add.png){ .imgCenter .imgBorder }
-
-    * **물리 네트워크:** 물리 네트워크를 선택합니다.
-    * **VLAN/VNI:** VLAN/VNI를 입력합니다.
-    * **연결된 네트워크:** 연결된 네트워크를 선택합니다.
-    * **Public IP 주소:** Public IP 주소를 입력합니다.
-    * **게이트웨이:** 게이트웨이를 입력합니다.
-    * **넷마스크:** 넷마스크를 입력합니다.
-    * **ACL:** ACL을 선택합니다.
-    * **확인** 버튼을 클릭하여 새 게이트웨이를 추가합니다.
-
-## VPN 게이트웨이 탭
-
-1. VPC에 VPN 게이트웨이를 조회 및 관리하는 화면입니다. 해당 VPN 게이트웨이 정보를 확인할 수 있습니다.
-
-    ![vpn 게이트웨이 탭](../../assets/images/admin-guide/mold/network/vpc/vpc-vpn-gateway-tab.png){ .imgCenter .imgBorder }
-
-### VPN 게이트웨이 추가
-
-1. VPN 게이트웨이 추가 버튼을 클릭합니다.
-
-    ![vpn 게이트웨이 추가 버튼](../../assets/images/admin-guide/mold/network/vpc/vpc-vpn-gateway-add-btn.png){ .imgCenter .imgBorder }
-
-    * **사이트 간 VPN 게이트웨이 생성** 버튼을 클릭하여 VPN 게이트웨이를 추가합니다.
-
-2. VPN 게이트웨이가 자동으로 생성됩니다.
-
-    ![vpn 게이트웨이 등록 화면](../../assets/images/admin-guide/mold/network/vpc/vpc-vpn-gateway-add.png){ .imgCenter .imgBorder }
-
-## VPN 접속 탭
-
-1. VPC에 VPN 접속을 조회 및 관리하는 화면입니다. 해당 VPN 접속의 IP, 상태, 게이트웨이, IPsec 사전 공유 키 등의 정보를 확인할 수 있습니다.
-
-    ![vpn 접속 탭](../../assets/images/admin-guide/mold/network/vpc/vpc-vpn-connection-tab.png){ .imgCenter .imgBorder }
-
-### 사이트 간 VPN 연결 생성
-
-1. 사이트 간 VPN 연결 생성 버튼을 클릭합니다.
-
-    ![사이트 간 VPN 연결 생성 버튼](../../assets/images/admin-guide/mold/network/vpc/vpc-vpn-connection-add-btn.png){ .imgCenter .imgBorder }
-
-    * **사이트 간 VPN 게이트웨이 생성** 버튼을 클릭하여 VPN 게이트웨이를 추가합니다.
-
-2. 사이트 간 VPN 연결에 필요한 값을 입력합니다.
-
-    ![사이트 간 VPN 연결 생성 화면](../../assets/images/admin-guide/mold/network/vpc/vpc-vpn-connection-add.png){ .imgCenter .imgBorder }
-
-    * **VPN 고객 게이트웨이:** VPN 고객 게이트웨이를 선택합니다.
-    * **확인** 버튼을 클릭하여 VPN 게이트웨이를 추가합니다.
-
-## 가상 라우터 탭
-
-1. VPC에 대한 가상 라우터를 조회하는 화면입니다. 해당 VPC의 가상 라우터 이름, 상태, IP, 버전, 실행중인 호스트 등의 정보를 확인할 수 있습니다.
-
-    ![vpc 가상 라우터 탭](../../assets/images/admin-guide/mold/network/vpc/vpc-vr-tab.png){ .imgCenter .imgBorder }
-
-## VNF 기기 탭
-
-1. VPC에 대한 VNF 기기를 조회하는 화면입니다. 해당 VPC의 연결된 VNF 기기의 이름, 상태, IP 주소, 템플릿, OS Display 명, 실행중인 호스트 등의 정보를 확인할 수 있습니다.
-
-    ![vpc VNF 기기 탭](../../assets/images/admin-guide/mold/network/vpc/vpc-vnf-tab.png){ .imgCenter .imgBorder }
-
-## 이벤트 탭
-
-1. VPC에  관련된 이벤트 정보를 확인할 수 있는 화면입니다. VPC에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![vpc 이벤트 탭](../../assets/images/admin-guide/mold/network/vpc/vpc-events-tab.png){ .imgCenter .imgBorder }
-
-## 코멘트 탭
-
-1. VPC 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 VPC에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.
-
-    ![vpc 코멘트 탭](../../assets/images/admin-guide/mold/network/vpc/vpc-comments-tab.png){ .imgCenter .imgBorder }
-
-## 용어사전
-
-* VNI
-    * VNI는 **VXLAN (Virtual Extensible LAN)** 에서 사용하는 개념으로, 물리적인 네트워크를 넘어서 여러 데이터센터나 네트워크 구간을 가상화하는 기술에서 사용됩니다. VXLAN은 대규모 데이터 센터나 클라우드 환경에서 여러 가상 네트워크를 확장하고 관리하는 데 사용됩니다.
-
-* Public IP
-    * 외부 접근 허용 목적으로 vm이나 로드 밸런서, 방화벽 등 외부에서 접근해야 하는 리소스에 대해 Public ip를 할당합니다.  클라우드 내의 VM이 외부 인터넷과 통신할 수 있게 하기 위해 사용됩니다.
-
-* ACL
-	* 네트워크 ACL(Access Control List)은 네트워크에서 트래픽의 접근을 제어하는 보안 기능입니다.
+[네트워크 ACL](europa-network-acl.md) · [VPC 오퍼링](mold-admin-guide-offerings-vpc-offerings.md)

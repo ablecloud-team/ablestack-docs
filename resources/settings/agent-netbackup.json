@@ -1,0 +1,638 @@
+[
+  {
+    "key": "KVM_HOST_ID",
+    "name": "정책에 등록된 KVM 호스트 UUID",
+    "description": "등록된 KVM 호스트 UUID입니다. 백업 대상 조회 직전 로컬 클라이언트와 일치하는 Mold 호스트가 정확히 한 대여야 하며 그 UUID로 메모리 값을 갱신합니다.",
+    "type": "String",
+    "default": "등록 시 결정",
+    "allowed": "등록 호스트 UUID",
+    "path": "/etc/ablestack/netbackup/netbackup-host-{정책명}.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "정책의 다음 백업 훅이 파일을 읽을 때 반영합니다. 이미 시작한 훅은 기존 값을 유지합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L748-L765",
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L1163-L1177"
+    ]
+  },
+  {
+    "key": "KVM_HOSTNAME",
+    "name": "정책에 등록된 KVM 호스트 이름",
+    "description": "로컬 클라이언트의 호스트 이름입니다. 조회 결과가 한 대면 등록된 이름으로 교체합니다. 이 값만 바꿔 다른 호스트의 백업을 지정할 수 없습니다.",
+    "type": "String",
+    "default": "등록 시 결정",
+    "allowed": "등록 호스트 이름",
+    "path": "/etc/ablestack/netbackup/netbackup-host-{정책명}.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "정책의 다음 백업 훅이 파일을 읽을 때 반영합니다. 이미 시작한 훅은 기존 값을 유지합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L748-L765",
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L1163-L1169"
+    ]
+  },
+  {
+    "key": "MOLD_URL",
+    "name": "Mold API 주소",
+    "description": "백업 생성·목록·상태 조회 API의 기본 주소입니다. 작업별 API 주소가 별도로 지정되어 있으면 해당 주소를 우선합니다.",
+    "type": "String",
+    "default": "구성 시 지정",
+    "allowed": "Mold API URL",
+    "path": "/etc/ablestack/netbackup/netbackup-host-{정책명}.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "정책의 다음 백업 훅이 파일을 읽을 때 반영합니다. 이미 시작한 훅은 기존 값을 유지합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L748-L765",
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L773-L782"
+    ]
+  },
+  {
+    "key": "ADMIN_APIKEY",
+    "name": "Mold 연동용 인증 키",
+    "description": "Mold에 백업 대상과 작업 상태를 요청할 때 사용하는 API 키입니다. 값이 비어 있으면 요청을 진행하지 않습니다.",
+    "type": "String",
+    "default": "보안상 비공개",
+    "allowed": "유효한 연동 계정 키",
+    "path": "/etc/ablestack/netbackup/netbackup-host-{정책명}.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "정책의 다음 백업 훅이 파일을 읽을 때 반영합니다. 이미 시작한 훅은 기존 값을 유지합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L748-L765",
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L778-L782"
+    ]
+  },
+  {
+    "key": "MOLD_SECRET_FILE",
+    "name": "암호화한 Mold 비밀값 파일 위치",
+    "description": "요청 서명에 필요한 비밀값을 복호화할 때 읽는 암호화 파일입니다. 기존 서명용 비밀값이 있으면 파일을 다시 읽지 않습니다.",
+    "type": "String",
+    "default": "도구에서 생성",
+    "allowed": "보호된 암호화 파일 경로",
+    "path": "/etc/ablestack/netbackup/netbackup-host-{정책명}.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "정책의 다음 백업 훅이 파일을 읽을 때 반영합니다. 이미 시작한 훅은 기존 값을 유지합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L748-L765",
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L628-L645"
+    ]
+  },
+  {
+    "key": "SECRET_KEY_FILE",
+    "name": "암호화 키 파일 위치",
+    "description": "정책별 암호화 파일을 복호화할 때 사용할 키 파일입니다. 연동 구성 도구에서 암호화 파일과 함께 관리합니다.",
+    "type": "String",
+    "default": "보호된 경로",
+    "allowed": "보호된 키 파일 경로",
+    "path": "/etc/ablestack/netbackup/netbackup-host-{정책명}.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "정책의 다음 백업 훅이 파일을 읽을 때 반영합니다. 이미 시작한 훅은 기존 값을 유지합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L748-L765",
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L638-L645"
+    ]
+  },
+  {
+    "key": "NETBACKUP_POLICY_NAME",
+    "name": "백업 정책 이름",
+    "description": "이름이 지정되면 호출한 정책 이름과 대조합니다. 서로 다르면 작업을 중단합니다. 빈 값일 때는 이 일치 검사를 생략합니다.",
+    "type": "String",
+    "default": "정책별 지정",
+    "allowed": "실제 정책 이름 또는 빈 값",
+    "path": "/etc/ablestack/netbackup/netbackup-host-{정책명}.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "정책의 다음 백업 훅이 파일을 읽을 때 반영합니다. 이미 시작한 훅은 기존 값을 유지합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L748-L765",
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L762-L766"
+    ]
+  },
+  {
+    "key": "NETBACKUP_PARENT_PAYLOAD_PATH",
+    "name": "백업 대상의 상위 스테이징 경로",
+    "description": "상위 백업 작업의 전송 경로입니다. 공통 스테이징에서 계산한 경로와 일치해야 합니다. 경로를 바꿀 때는 백업 정책의 대상도 함께 조정합니다.",
+    "type": "String",
+    "default": "정책별 생성",
+    "allowed": "정책별 스테이징 경로",
+    "path": "/etc/ablestack/netbackup/netbackup-host-{정책명}.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "정책의 다음 백업 훅이 파일을 읽을 때 반영합니다. 이미 시작한 훅은 기존 값을 유지합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L748-L765",
+      "scripts/vm/hypervisor/kvm/netbackup-host-common.sh#L1283-L1288"
+    ]
+  },
+  {
+    "key": "MOLD_URL",
+    "name": "복원 · 복원 요청을 처리할 Mold API 주소",
+    "description": "복원 요청 주소의 기본값입니다. 실행 환경의 MOLD_RESTORE_API_URL이 우선하며, 그 값이 없을 때 MOLD_URL을 사용합니다.",
+    "type": "String",
+    "default": "구성 시 지정",
+    "allowed": "Mold API URL",
+    "path": "/etc/ablestack/netbackup/restore.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 복원 알림이 시작되어 MOLD_CONFIG_FILE이 가리키는 파일을 읽을 때 반영합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L23-L38",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L88-L114",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L116-L119"
+    ]
+  },
+  {
+    "key": "ADMIN_APIKEY",
+    "name": "복원 · 복원 연동 인증 키",
+    "description": "Mold 복원 요청을 인증할 API 키입니다. 실행 환경의 값이 비어 있을 때만 파일에서 채우며 최종 값은 필수입니다.",
+    "type": "String",
+    "default": "보안상 비공개",
+    "allowed": "유효한 연동 계정 키",
+    "path": "/etc/ablestack/netbackup/restore.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 복원 알림이 시작되어 MOLD_CONFIG_FILE이 가리키는 파일을 읽을 때 반영합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L23-L38",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L88-L114",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L105-L120"
+    ]
+  },
+  {
+    "key": "MOLD_SECRET_FILE",
+    "name": "복원 · 복원 연동의 암호화된 비밀값 경로",
+    "description": "서명에 사용할 암호화 파일입니다. 환경에 값이 있으면 우선합니다. 미지정 시 구성 루트 아래 secrets/secret.enc를 찾습니다.",
+    "type": "String",
+    "default": "도구에서 생성",
+    "allowed": "읽을 수 있는 파일 경로",
+    "path": "/etc/ablestack/netbackup/restore.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 복원 알림이 시작되어 MOLD_CONFIG_FILE이 가리키는 파일을 읽을 때 반영합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L23-L38",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L88-L114",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L125-L134"
+    ]
+  },
+  {
+    "key": "SECRET_KEY_FILE",
+    "name": "복원 · 암호화 키 파일 위치",
+    "description": "복호화에 사용할 키 파일입니다. 실행 환경에 지정된 값이 우선하며 경로가 없거나 파일을 찾을 수 없으면 복원을 진행하지 않습니다.",
+    "type": "String",
+    "default": "보호된 경로",
+    "allowed": "보호된 키 파일 경로",
+    "path": "/etc/ablestack/netbackup/restore.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 복원 알림이 시작되어 MOLD_CONFIG_FILE이 가리키는 파일을 읽을 때 반영합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L23-L38",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L88-L114",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L125-L134"
+    ]
+  },
+  {
+    "key": "SECRET_HELPER",
+    "name": "복원 · 비밀값 처리 도구",
+    "description": "복호화 도구가 실행될 때 사용합니다. 실행 환경에 값이 없으면 스크립트가 기본 경로를 먼저 채우므로 일반 실행에서는 파일의 동일 키가 이 경로를 바꾸지 않습니다.",
+    "type": "String",
+    "default": "/usr/share/cloudstack-common/scripts/vm/hypervisor/kvm/netbackup-host-secret-helper.sh",
+    "allowed": "실행 파일 경로",
+    "path": "/etc/ablestack/netbackup/restore.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": false,
+    "apply": "알림 프로세스가 시작할 때 실행 환경 또는 내장 기본 경로로 결정됩니다.",
+    "mode": "ignored",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L23-L38",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L88-L114",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L131-L134"
+    ]
+  },
+  {
+    "key": "LOG_FILE",
+    "name": "복원 · 복원 실행 기록 경로",
+    "description": "실행 환경의 로그 경로가 기본 경로일 때만 파일 값을 채택합니다. 별도 경로로 이미 실행 중인 알림 작업은 원래 로그에 기록합니다.",
+    "type": "String",
+    "default": "/var/log/netbackup-mold-restore.log",
+    "allowed": "쓰기 가능한 파일 경로",
+    "path": "/etc/ablestack/netbackup/restore.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 복원 알림이 시작되어 MOLD_CONFIG_FILE이 가리키는 파일을 읽을 때 반영합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L23-L38",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L88-L114",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L105-L112"
+    ]
+  },
+  {
+    "key": "NETBACKUP_STAGING_ROOT",
+    "name": "복원 · 복원 파일 임시 경로",
+    "description": "설치 도구가 restore.conf에 기록하지만 복원 알림의 허용 키 목록에 없습니다. 감시기가 복원 파일을 찾는 경로는 /etc/ablestack/netbackup/restore-watcher.conf의 같은 키입니다.",
+    "type": "String",
+    "default": "/tmp/mold/netbackup",
+    "allowed": "이 파일에서는 무시",
+    "path": "/etc/ablestack/netbackup/restore.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": false,
+    "apply": "이 파일을 바꾸거나 서비스를 재시작해도 이 키는 반영되지 않습니다.",
+    "mode": "ignored",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-notify#L88-L114",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L713-L722"
+    ]
+  },
+  {
+    "key": "NETBACKUP_URL",
+    "name": "복원 감시 · 작업을 조회할 NetBackup 서버 주소",
+    "description": "NetBackup 작업 조회의 기본 URL입니다. 주소 끝의 슬래시를 제거한 후 작업 경로를 붙입니다. HTTPS일 때 인증서 설정도 적용합니다.",
+    "type": "String",
+    "default": "구성 시 지정",
+    "allowed": "NetBackup 서버 URL",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L125-L134"
+    ]
+  },
+  {
+    "key": "NETBACKUP_APIKEY",
+    "name": "복원 감시 · NetBackup 조회 인증 키",
+    "description": "작업 API를 호출할 때 필요한 인증 키입니다. 대상 서버와 키가 같은 환경에 속하는지 확인합니다.",
+    "type": "String",
+    "default": "보안상 비공개",
+    "allowed": "유효한 API 키",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L125-L134"
+    ]
+  },
+  {
+    "key": "NETBACKUP_SSL_VERIFY",
+    "name": "복원 감시 · 서버 인증서 검증 여부",
+    "description": "HTTPS 요청에만 적용합니다. 인증서 검증을 사용할 때는 신뢰할 CA를 준비합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L144-L156"
+    ]
+  },
+  {
+    "key": "NETBACKUP_CA_FILE",
+    "name": "복원 감시 · 검증에 사용할 CA 파일",
+    "description": "HTTPS를 사용하고 인증서 검증이 켜진 경우에만 사용합니다. 경로가 비어 있으면 시스템 신뢰 저장소를 사용합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "CA 파일 경로 또는 빈 값",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L144-L156"
+    ]
+  },
+  {
+    "key": "NETBACKUP_STAGING_ROOT",
+    "name": "복원 감시 · 감시할 임시 저장소",
+    "description": "복원된 메타데이터와 대상 경로를 판별할 기준 디렉터리입니다. restore.conf의 같은 키로는 이 값을 바꿀 수 없습니다.",
+    "type": "String",
+    "default": "/tmp/mold/netbackup",
+    "allowed": "절대 경로",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L713-L722"
+    ]
+  },
+  {
+    "key": "MOLD_HOST_NAME",
+    "name": "복원 감시 · Mold에 등록된 대상 호스트 이름",
+    "description": "복원 요청과 결과 보고에 사용할 호스트 이름입니다. 미지정 시 로컬 호스트의 짧은 이름을 사용합니다.",
+    "type": "String",
+    "default": "호스트별 지정",
+    "allowed": "Mold에 등록한 호스트 이름",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L819-L822"
+    ]
+  },
+  {
+    "key": "RESTORE_NOTIFY_SCRIPT",
+    "name": "복원 감시 · 복원 완료를 통지할 스크립트",
+    "description": "감시기가 복원 결과를 전달하거나 메타데이터 확인을 요청할 때 실행할 알림 프로그램입니다.",
+    "type": "String",
+    "default": "/usr/local/sbin/netbackup-host-restore-notify",
+    "allowed": "실행 가능한 파일 경로",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L803-L810"
+    ]
+  },
+  {
+    "key": "MOLD_CONFIG_FILE",
+    "name": "복원 감시 · 복원 시 읽을 연동 설정 파일",
+    "description": "지정한 경로를 알림 프로세스에 전달합니다. 비워 두면 복원 알림이 자체 환경과 기본 경로에서 파일을 선택합니다.",
+    "type": "String",
+    "default": "/etc/ablestack/netbackup/restore.conf",
+    "allowed": "restore.conf 경로",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L803-L808"
+    ]
+  },
+  {
+    "key": "LOG_FILE",
+    "name": "복원 감시 · 복원 감시 로그",
+    "description": "감시기 자체의 실행 이력을 기록합니다. 복원 알림의 기록 위치는 restore.conf의 LOG_FILE에서 정합니다.",
+    "type": "String",
+    "default": "/var/log/netbackup-mold-restore-watcher.log",
+    "allowed": "쓰기 가능한 로그 파일 경로",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L48-L54"
+    ]
+  },
+  {
+    "key": "STATE_FILE",
+    "name": "복원 감시 · 처리한 작업 상태 파일",
+    "description": "처리 이력과 최초 실행 기준을 읽고 저장할 파일입니다. 새 경로로 바꾸면 기존 처리 기록을 찾지 못하므로 전환 전에 보존 방법을 정합니다.",
+    "type": "String",
+    "default": "/var/lib/ablestack/netbackup/restore-watcher-state.json",
+    "allowed": "상태 파일 경로",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L79-L108"
+    ]
+  },
+  {
+    "key": "LOCK_FILE",
+    "name": "복원 감시 · 중복 실행 방지 잠금 파일",
+    "description": "두 감시 작업이 동시에 진행되는 것을 막는 잠금 파일입니다. 갱신 작업과 감시 프로세스가 같은 경로를 사용하도록 지정합니다. 기존 작업이 끝나기 전에 경로를 변경하지 마세요.",
+    "type": "String",
+    "default": "/var/lib/ablestack/netbackup/restore-watcher.lock",
+    "allowed": "절대 경로",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L1028-L1038",
+      "scripts/vm/hypervisor/kvm/netbackup_runtime.py#L61-L72"
+    ]
+  },
+  {
+    "key": "NETBACKUP_CLIENT_NAME",
+    "name": "복원 감시 · 조회 대상 클라이언트 이름",
+    "description": "복원 목적지가 로컬 클라이언트인지 확인할 때 별칭을 추가합니다. bp.conf의 클라이언트 이름과 로컬 호스트 이름도 함께 사용합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "쉼표로 구분한 클라이언트 이름",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L320-L328"
+    ]
+  },
+  {
+    "key": "NETBACKUP_BP_CONF_PATH",
+    "name": "복원 감시 · NetBackup 클라이언트 구성 경로",
+    "description": "로컬 클라이언트 이름을 추가로 읽을 NetBackup 구성 파일입니다. 파일이 없으면 다른 식별 정보로 비교합니다.",
+    "type": "String",
+    "default": "/usr/openv/netbackup/bp.conf",
+    "allowed": "bp.conf 경로",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L302-L328"
+    ]
+  },
+  {
+    "key": "PROCESS_SINGLE_RESTORE_PATH_ONLY",
+    "name": "복원 감시 · 단일 복원 경로로 처리 대상을 제한하는 옵션",
+    "description": "true이면 외부 복원 식별자가 정확히 하나인 경우만 이 검사를 통과합니다. false이면 개수 제한을 생략하지만 다른 복원 검증은 유지합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L791-L797"
+    ]
+  },
+  {
+    "key": "RECENT_JOB_WINDOW_SECONDS",
+    "name": "복원 감시 · 최근 작업을 조회할 시간 범위(초)",
+    "description": "현재 시각을 기준으로 최근 작업을 조회할 범위입니다. 0 이하이면 시각에 따른 제외와 시각 필수 검사를 모두 생략합니다.",
+    "type": "Integer",
+    "default": "86400",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L275-L285"
+    ]
+  },
+  {
+    "key": "REQUIRE_JOB_TIMESTAMP",
+    "name": "복원 감시 · 처리할 작업에 타임스탬프를 요구하는 옵션",
+    "description": "최근 작업 범위가 양수이고 작업 시각을 얻지 못했을 때 적용합니다. true이면 해당 작업을 제외합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L275-L285"
+    ]
+  },
+  {
+    "key": "SKIP_EXISTING_JOBS_ON_START",
+    "name": "복원 감시 · 감시 시작 전의 기존 작업을 건너뛰는 옵션",
+    "description": "기존 작업을 최초 기준으로 기록할지 정합니다. 상태 파일에 initialJobBaselineCompleted가 있으면 이 단계는 이미 완료된 상태입니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 실행에서 읽지만 최초 기준이 없는 상태에서만 적용합니다. 이미 처리된 작업은 재처리하지 않습니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L870-L884"
+    ]
+  },
+  {
+    "key": "NETBACKUP_JOBS_PATH",
+    "name": "복원 감시 · 작업 API 상대 경로",
+    "description": "작업 목록, 상세 정보와 파일 목록 API를 조회할 때 서버 기본 주소에 붙이는 경로입니다.",
+    "type": "String",
+    "default": "/admin/jobs",
+    "allowed": "API 상대 경로",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L849-L858"
+    ]
+  },
+  {
+    "key": "NETBACKUP_JOB_FILE_LISTS_ENABLED",
+    "name": "복원 감시 · 작업별 파일 목록 조회 여부",
+    "description": "true이면 작업별 파일 목록을 조회합니다. false이면 해당 조회 경로를 건너뜁니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L739-L747"
+    ]
+  },
+  {
+    "key": "NETBACKUP_JOBS_FILTER",
+    "name": "복원 감시 · 복원 작업 필터",
+    "description": "작업 목록 요청의 filter 조건입니다. 빈 값이면 요청에 필터를 추가하지 않습니다.",
+    "type": "String",
+    "default": "jobType eq 'RESTORE'",
+    "allowed": "API 필터식 또는 빈 값",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L849-L858"
+    ]
+  },
+  {
+    "key": "NETBACKUP_JOBS_LIMIT",
+    "name": "복원 감시 · 작업 조회 건수 제한",
+    "description": "작업 목록 요청의 page[limit]에 전달합니다. 빈 값이면 서버의 조회 제한을 따릅니다.",
+    "type": "Integer",
+    "default": "100",
+    "allowed": "양의 정수 또는 빈 값",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L849-L858"
+    ]
+  },
+  {
+    "key": "PROCESSED_JOB_TTL_SECONDS",
+    "name": "복원 감시 · 처리 기록 보관 기간(초)",
+    "description": "처리 기록과 복원 검증 이력을 정리하는 시간 기준입니다. 영구 보존 표시가 있는 처리 기록은 제외합니다.",
+    "type": "Integer",
+    "default": "604800",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/netbackup/restore-watcher.conf",
+    "source": "scripts/vm/hypervisor/kvm/netbackup_host_setup.py",
+    "dynamic": true,
+    "apply": "다음 감시 실행이 시작될 때 파일을 다시 읽습니다. 기본 타이머는 매분 한 번 실행합니다.",
+    "mode": "next",
+    "readers": [
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L56-L69",
+      "scripts/vm/hypervisor/kvm/netbackup-host-restore-watcher.py#L110-L122"
+    ]
+  }
+]

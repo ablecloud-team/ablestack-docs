@@ -1,116 +1,75 @@
+# Mold · 보안 그룹 { .gui-guide }
 
-# 보안그룹
+같은 네트워크에서 부서별 VM의 허용 통신을 다르게 정할 때 Link 보안 그룹을 사용합니다. 보안 그룹을 지원하는 Zone과 네트워크에서 작업합니다.
 
-## 개요
-보안 그룹은 인스턴스로의 트래픽을 격리할 수 있는 방법을 제공합니다. 보안 그룹은 인스턴스 그룹으로, 수신 및 송신 규칙(인그레스 및 이그레스 규칙)에 따라 트래픽을 필터링합니다. 이 규칙들은 가상머신과 통신하려는 IP 주소에 따라 네트워크 트래픽을 필터링합니다.
+**화면 경로**　Mold → 네트워크 → 보안그룹
 
-## 목록 조회
+!!! note "표시 조건"
+    보안 그룹을 지원하는 Zone과 역할에서 사용할 수 있습니다. 일반 L2 네트워크는 별도 경계 장비나 게스트 방화벽 정책도 확인합니다.
 
-1. 보안 그룹 목록을 확인하는 화면입니다.
-    생성된 보안 그룹 목록을 확인하거나 보안그룹 추가 버튼을 클릭하여 보안그룹를 생성할 수 있습니다.
-    ![보안 그룹 목록 조회](../../assets/images/admin-guide/mold/network/security/security-group-list.png){ .imgCenter .imgBorder }
+## 대상과 작업 범위 확인
 
-## 보안 그룹 추가
+가상머신의 NIC와 대상 네트워크를 확인합니다. 메뉴가 보이지 않으면 Zone의 지원 여부와 로그인한 역할을 먼저 확인합니다.
 
-1. 보안그룹 추가 버튼 클릭 하여 보안그룹 추가 팝업을 호출합니다.
+![Mold → 네트워크 → 보안그룹 화면](../../assets/images/gui-europa/m40.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    ![보안그룹 추가 버튼](../../assets/images/admin-guide/mold/network/security/security-group-add-btn.png){ .imgCenter .imgBorder }
+## 화면에서 확인하는 순서
 
-    * **보안 그룹 추가** 버튼을 클릭하여 보안그룹 추가 화면을 호출합니다.
+보안 그룹에 업무용 이름과 목적을 지정합니다. 수신과 송신 규칙을 나눠 프로토콜, 포트와 허용할 대역 또는 그룹을 설정합니다. VM 연결 화면에서 원하는 그룹만 선택합니다.
 
-2. 보안그룹 추가를 위한 항목을 입력합니다.
-    ![보안그룹 추가](../../assets/images/admin-guide/mold/network/security/security-group-add.png){ .imgCenter .imgBorder }
-    * **이름:** 이름을 입력합니다.
-    * **설명:** 설명을 입력합니다.
-    * **확인** 버튼을 클릭하여 보안그룹을 생성합니다.
+## 작업 메뉴와 실행 조건
 
-## 편집
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-1. 해당 보안 그룹의 정보를 업데이트합니다.
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 보안그룹 추가 | 목록 · createSecurityGroup | 대상 범위와 기존 항목의 중복 여부를 확인한 후 새 항목을 등록합니다. |
+| 편집 | 상세·행 · updateSecurityGroup | 현재 설정을 불러옵니다. 변경할 값과 적용 범위를 확인한 뒤 저장합니다. |
+| 보안그룹 삭제 | 상세·행 · deleteSecurityGroup | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
 
-    ![보안 그룹 편집 버튼](../../assets/images/admin-guide/mold/network/security/security-group-update-btn1.png){ .imgCenter .imgBorder }
+### 작업별 전달값과 선택 조건
 
-    * **편집** 버튼을 클릭하여 보안 그룹 편집 화면을 호출합니다.
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
 
-    ![보안 그룹 편집 팝업](../../assets/images/admin-guide/mold/network/security/security-group-update-btn2.png){ .imgCenter .imgBorder }
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 편집 | 이름 (선택) | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
 
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 보안 그룹을 편집 합니다.
+## 상세 속성
 
-## 보안그룹 삭제
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-1. 보안 그룹을 삭제합니다.
+| 항목 | 해석 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 설명 | 등록한 목적과 관리 정보를 담은 메모입니다. 실제 적용값은 상세에서 확인합니다. |
+| 계정 | 자원을 소유하거나 사용하는 계정입니다. 로그인 사용자 이름과 다를 수 있습니다. |
+| 도메인 | 계정이 속하는 조직 경로입니다. 이름이 같은 하위 계정을 구별합니다. |
+| 프로젝트 | 팀이 공동으로 관리하는 소유 범위입니다. 기본 계정 보기와 결과가 달라질 수 있습니다. |
 
-    ![보안 그룹 삭제 버튼](../../assets/images/admin-guide/mold/network/security/security-group-delete-btn1.png){ .imgCenter .imgBorder }
+### 보안 그룹 규칙 추가
 
-    * **보안그룹 삭제** 버튼을 클릭하여 보안그룹 삭제 화면을 호출합니다.
+보안 그룹을 지원하는 영역에서만 표시됩니다. 일반 L2 네트워크와 동일한 작업으로 처리하지 않습니다.
 
-    ![보안 그룹 삭제 팝업](../../assets/images/admin-guide/mold/network/security/security-group-delete-btn2.png){ .imgCenter .imgBorder }
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 그룹 이름·설명 | 생성 시 이름 필수 | 부서와 역할을 구분할 수 있게 이름을 정합니다. |
+| 수신·송신 | 필수 선택 | VM으로 들어오는 통신과 VM에서 나가는 통신을 구별합니다. |
+| 프로토콜 | 필수 | TCP·UDP와 ICMP처럼 서비스와 일치하는 방식을 선택합니다. 모든 프로토콜 허용은 승인된 범위에서만 사용합니다. |
+| 시작·끝 포트 | TCP·UDP에서 필요 | 규칙이 적용될 포트를 지정합니다. 단일 포트는 동일한 값을 사용하고 범위는 시작이 끝보다 크지 않게 합니다. |
+| 유형·코드 | ICMP에서 필요 | 해당 메시지의 유형과 코드를 지정합니다. TCP·UDP 포트와 함께 사용하지 않습니다. |
+| CIDR 또는 계정·그룹 | 조건부 필수 | 허용할 상대 대역 또는 동일한 보안 정책을 사용하는 그룹을 선택합니다. 과도한 허용 범위를 피합니다. |
+| 규칙 제거 | 동작 | 관리 접속 유지 여부를 확인한 뒤 해당 규칙만 제거하고 허용·차단 대상을 다시 시험합니다. |
 
-    * **확인** 버튼을 클릭하여 보안그룹을 삭제합니다.
+## 결과 확인
 
-## 상세 탭
+허용된 출발지와 허용하지 않은 출발지에서 각각 시험합니다. 기존 관리 접속을 보존한 다음 더 이상 필요하지 않은 규칙을 정리합니다.
 
-1. 보안그룹에 대한 상세정보를 조회하는 화면입니다. 해당 보안그룹의 이름, ID, 설명, 계정, 도메인 등의 정보를 확인할 수 있습니다.
+## 동영상으로 따라 하기
 
-    ![보안그룹 상세 탭](../../assets/images/admin-guide/mold/network/security/security-group-detail-tab.png){ .imgCenter .imgBorder }
+- [보안 그룹과 VM 트래픽 검증](../../video-guide/network.md?v=nw-04)
 
-## 수신 규칙 탭
+## 이어서 보기
 
-1. 보안 그룹에 대한 수신 규칙을 조회 및 관리하는 화면입니다. 해당 보안 그룹의 프로토콜, 시작 포트, 종료 포트, CIDR 등의 정보를 확인할 수 있습니다.
-
-    ![수신 규칙 탭](../../assets/images/admin-guide/mold/network/security/security-group-ingress-tab.png){ .imgCenter .imgBorder }
-
-### 수신 규칙 추가
-
-1. 수신 규칙 추가를 위한 정보를 입력 추가합니다.
-
-    ![수신 규칙 정보 추가](../../assets/images/admin-guide/mold/network/security/security-group-ingress-add.png){ .imgCenter .imgBorder }
-
-    * **프로토콜:** 프로토콜을 선택합니다.
-    * **시작 포트:** 시작 포트을 입력합니다.
-    * **종료 포트:** 종료 포트를 입력합니다.
-    * **CIDR:** CIDR를 입력합니다.
-    * **추가** 버튼을 클릭하여 수신 규칙을 추가합니다.
-
-### 수신 규칙 삭제
-
-1. 수신 규칙을 삭제하는 기능입니다.
-
-    ![수신 규칙 정보 삭제1](../../assets/images/admin-guide/mold/network/security/security-group-ingress-delete-btn1.png){ .imgCenter .imgBorder }
-
-    * **삭제** 버튼을 클릭하여 삭제 컨펌 모달을 호출합니다.
-
-    ![수신 규칙 정보 삭제2](../../assets/images/admin-guide/mold/network/security/security-group-ingress-delete-btn2.png){ .imgCenter .imgBorder }
-
-    * **예** 버튼을 클릭하여 수신 규칙을 삭제합니다.
-
-## 전송 규칙 탭
-
-1. 보안 그룹에 대한 전송 규칙을 조회 및 관리하는 화면입니다. 해당 보안 그룹의 프로토콜, 시작 포트, 종료 포트, ICMP 유형, ICMP 코드, CIDR 등의 정보를 확인할 수 있습니다.
-
-    ![전송 규칙 탭](../../assets/images/admin-guide/mold/network/security/security-group-engress-tab.png){ .imgCenter .imgBorder }
-
-### 전송 규칙 추가
-
-1. 전송 규칙 추가를 위한 정보를 입력 추가합니다.
-
-    ![전송 규칙 정보 추가](../../assets/images/admin-guide/mold/network/security/security-group-engress-add.png){ .imgCenter .imgBorder }
-
-    * **프로토콜:** 프로토콜을 선택합니다.
-    * **시작 포트:** 시작 포트을 입력합니다.
-    * **종료 포트:** 종료 포트를 입력합니다.
-    * **CIDR:** CIDR를 입력합니다.
-    * **추가** 버튼을 클릭하여 전송 규칙을 추가합니다.
-
-### 전송 규칙 삭제
-
-1. 전송 규칙을 삭제하는 기능입니다.
-
-    ![전송 규칙 정보 삭제1](../../assets/images/admin-guide/mold/network/security/security-group-engress-delete-btn1.png){ .imgCenter .imgBorder }
-
-    * **삭제** 버튼을 클릭하여 삭제 컨펌 모달을 호출합니다.
-
-    ![전송 규칙 정보 삭제2](../../assets/images/admin-guide/mold/network/security/security-group-engress-delete-btn2.png){ .imgCenter .imgBorder }
-
-    * **예** 버튼을 클릭하여 전송 규칙을 삭제합니다.
+[VNF 기기](mold-admin-guide-network-vnf.md) · [가상머신용 네트워크](mold-admin-guide-network-guest-networks.md)

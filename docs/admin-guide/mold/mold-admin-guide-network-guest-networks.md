@@ -1,465 +1,200 @@
+# Mold · 가상머신용 네트워크 { .gui-guide }
 
-# 가상머신용 네트워크
+업무 VM을 사내 VLAN에 연결할지, 별도의 격리 네트워크에 배치할지에 따라 네트워크 오퍼링을 선택합니다.
 
-## 개요
-네트워크는 가상머신 간의 통신 및 외부 네트워크와의 연결을 관리하는 중요한 기능을 담당하며, 네트워크의 유형, IP 할당, 보안 설정 등을 통해 유연한 네트워크 환경을 제공합니다. 게스트용 네트워크 타입은 Isolated, L2, Shared 를 제공하고 있습니다.
+**화면 경로**　Mold → 네트워크 → 가상머신용 네트워크
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. 가상머신용 네트워크 목록을 확인하는 화면입니다.
-    생성된 네트워크 목록을 확인하거나 네트워크 생성 버튼을 클릭하여 네크워크를 생성할 수 있습니다.
-    ![가상머신용 네트워크 목록 조회](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-list.png){ .imgCenter .imgBorder }
+연결할 Zone과 소유 계정, 주소 할당 주체, 기존 VLAN 사용 현황을 확인합니다. L2에서는 게스트 주소를 사내 DHCP 또는 게스트에서 관리할 수 있습니다.
 
-## 가상머신용 네트워크 추가
-게스트용 네트워크 생성 용도에 따라 Isolated, L2, Shared를 선택하여 생성합니다. 네트워크 추가 버튼 클릭하여 새 네트워크 생성 화면을 호출합니다.
+![Mold → 네트워크 → 가상머신용 네트워크 화면](../../assets/images/gui-europa/m15.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-1. 네트워크 추가 버튼 클릭
-    ![가상머신용 네트워크 추가 버튼](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-btn.png){ .imgCenter .imgBorder }
-    * **네트워크 추가** 버튼을 클릭하여 네트워크 추가 화면을 호출합니다.
+## 네트워크 추가
 
-### Isolated 생성
-Isolated Network는 네트워크가 다른 네트워크와 격리되어 독립적으로 운영되는 방식입니다. 이 네트워크 타입에서는 가상머신이 서로 다른 네트워크에서 독립적으로 동작합니다.
+네트워크 추가에서 이름과 설명을 입력하고 오퍼링을 고릅니다. 선택한 유형에 필요한 대역과 게이트웨이 또는 VLAN을 설정합니다. 자동 할당과 직접 지정의 차이를 확인합니다.
 
-1. Isolated 네트워크 생성 정보 입력
-    ![Isolated 네트워크 생성1](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-isolated1.png){ .imgCenter .imgBorder }
-    * **이름:** 이름을 입력합니다.
-    * **설명:** 설명을을 입력합니다.
-    * **소유자 유형:** 소유자 유형을 선택합니다.
-        * 계정, 프로젝트중 선택
-    * **도메인:** 도메인을 선택합니다.
-    * **계정:** 계정을 선택합니다.
-    * **네트워크 오퍼링:** 네트워크 오퍼링을 선택합니다.
+![네트워크 추가 입력 화면](../../assets/images/gui-europa/m15f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    ![Isolated 네트워크 생성2](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-isolated2.png){ .imgCenter .imgBorder }
+## L2와 격리 네트워크 비교
 
-    * **확인** 버튼을 클릭하여 Isolated 네트워크를 생성합니다.
+| 구분 | L2 | 격리 네트워크 |
+| --- | --- | --- |
+| 주소 확인 | 사내 DHCP 또는 게스트 구성과 대조 | 선택한 오퍼링의 주소 할당 서비스와 대조 |
+| 통신 경로 | 브리지와 물리 스위치의 연결부터 확인 | 가상 라우터와 ACL 등 제공하는 서비스를 함께 확인 |
+| 관리 범위 | VLAN 지정 여부와 외부 경계 정책 확인 | 소유 계정과 게이트웨이, 적용 정책 확인 |
 
-### L2 생성
-L2 Network는 물리적인 네트워크에서 Layer 2 (데이터 링크 계층) 기반으로 동작하는 네트워크입니다. 이 L2 네트워크를 통해 여러 가상 머신(VM)이 동일한 물리적 네트워크를 공유하게 됩니다. L2 네트워크는 가상화된 환경 내에서 VM들이 서로 연결될 수 있도록 하며, 실제 물리적인 네트워크의 스위칭 기능을 기반으로 합니다.
+실습에서는 자동 VLAN 할당이 가능한 L2 네트워크를 사용했습니다. 검색한 결과와 VM에서 선택할 네트워크의 이름이 일치하는지 확인합니다.
 
-1. L2 네트워크 생성 정보 입력
-    ![L2 네트워크 생성1](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-l2.png){ .imgCenter .imgBorder }
+![실습용 네트워크 이름과 게스트 유형 대조](../../assets/images/gui-europa/m15match.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    * **이름:** 이름을 입력합니다.
-    * **설명:** 설명을 입력합니다.
-    * **Zone:** Zone을 선택합니다.
-    * **소유자 유형:** 소유자 유형을 선택합니다.
-        * 계정, 프로젝트중 선택
-    * **도메인:** 도메인을 선택합니다.
-    * **계정:** 계정을 선택합니다.
-    * **네트워크 오퍼링:** 네트워크 오퍼링을 선택합니다.
-    * **VLAN/VNI:** VLAN/VNI를 입력합니다.
-    * **확인** 버튼을 클릭하여 L2 네트워크를 생성합니다.
+상세 화면의 **상세**, **VNF 기기**, **네트워크 권한**, **이벤트**, **코멘트** 탭에서 대상별 정보를 구분합니다.
 
-### shared 생성
-Shared Network는 여러 사용자와 VM이 동일한 VLAN을 공유하는 네트워크 유형입니다. 이를 통해 여러 사용자가 동일한 네트워크 자원을 효율적으로 공유하며, 관리자는 네트워크 설정을 더 유연하게 관리할 수 있습니다.
+![가상머신용 네트워크 상세 탭](../../assets/images/gui-europa/m15d.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-1. Shared 네트워크 생성 정보 입력
-    ![Shared 네트워크 생성1](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-Shared1.png){ .imgCenter .imgBorder }
+## 목록에서 확인할 값
 
-    * **이름:** 이름을 입력합니다.
-    * **설명:** 설명을 입력합니다.
-    * **Zone:** Zone을 선택합니다.
-    * **물리 네트워크:** 물리 네트워크을 선택합니다.
-    * **VLAN/VNI:** VLAN/VNI를 선택합니다.
-    * **네크워크 오퍼링:** 네크워크 오퍼링을 선택합니다.
+시험한 관리자와 일반 사용자 모두 이 메뉴를 볼 수 있었습니다. 보이는 자원과 변경 권한은 소유 범위에 따라 달라집니다.
 
-    ![Shared 네트워크 생성1](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-Shared2.png){ .imgCenter .imgBorder }
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 상태 | 선택한 자원의 현재 처리 단계입니다. 생성·이동·삭제 중에는 새 작업을 요청하기 전에 이벤트의 완료 여부를 확인합니다. |
+| 유형 | 새 항목의 기능을 정하는 분류입니다. 제공자가 지원하는 조합에서 선택합니다. |
+| VPC | 네트워크 또는 게이트웨이를 포함하는 가상 라우팅 경계입니다. |
+| IPv4 CIDR | IPv4 네트워크 주소와 접두 길이입니다. 예를 들어 192.0.2.0/24는 하나의 /24 대역입니다. |
+| IPv6 CIDR | IPv6 네트워크 접두사와 길이입니다. 연결할 네트워크의 주소 체계와 대조합니다. |
+| 브로드 캐스트 | 해당 네트워크의 브로드캐스트 도메인 또는 격리 방식을 식별하는 표시입니다. |
+| 도메인 | 계정이 속하는 조직 경로입니다. 이름이 같은 하위 계정을 구별합니다. |
+| 계정 | 자원을 소유하거나 사용하는 계정입니다. 로그인 사용자 이름과 다를 수 있습니다. |
+| Zone | 배치 또는 서비스 제공 영역입니다. 다른 영역의 자원을 찾으려면 상단 필터도 변경합니다. |
+
+## 네트워크 추가 · 입력 기준
+
+해당 화면에서 **네트워크 추가**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 이름 | 필수 | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 설명 | 선택 | 용도와 운영 범위를 설명하는 문장입니다. 암호와 접속 키는 넣지 않습니다. |
+| Zone | 필수 | 배치할 영역을 한 곳 선택합니다. 영역을 변경하면 오퍼링, 이미지, 호스트와 네트워크 후보를 다시 확인합니다. |
+| 소유자 유형 | 기본 선택 | 네트워크를 사용할 계정이나 프로젝트를 선택합니다. 다른 소유자를 선택하면 선택 가능한 오퍼링과 대상이 바뀔 수 있습니다. |
+| 도메인 | 조건부 필수 | 대상 조직의 상위 경로를 선택합니다. 계정 목록은 선택한 경로와 로그인 권한으로 제한됩니다. |
+| 계정 | 조건부 필수 | 자원의 소유 계정입니다. 선택한 도메인에 속한 계정을 지정합니다. 프로젝트 소유 시에는 프로젝트 범위를 사용합니다. |
+| 네트워크 도메인 | 선택 | 게스트의 이름 해석에 적용할 도메인 접미사입니다. 조직의 DNS 영역과 맞추고 주소나 프로토콜을 붙이지 않습니다. |
+| 네트워크 오퍼링 | 필수 | 게스트 유형, 주소 할당과 사용할 네트워크 서비스의 묶음입니다. VLAN·게이트웨이 등 후속 항목의 표시 조건이 바뀝니다. 촬영 시 선택값은 기본 격리 네트워크오퍼링(with SourceNat)입니다. |
+| 외부 아이디 | 선택 | 제공자의 자원 또는 정책을 가리키는 ID입니다. 대상 서비스와 Zone의 실제 값을 사용합니다. |
+| 게이트웨이 | 조건부 필수 | 다른 망으로 나가는 라우터의 주소입니다. 해당 서브넷에 속하고 장비 또는 다른 VM과 충돌하지 않아야 합니다. |
+
+### 넷마스크 이후 항목
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 넷마스크 | 조건부 필수 | IPv4 서브넷 경계를 지정합니다. 연속된 마스크를 사용하고 게이트웨이와 시작·끝 주소를 같은 대역으로 맞춥니다. |
+| DNS 1 | 선택 | 우선 질의할 DNS 서버의 주소입니다. 대상 네트워크에서 통신할 수 있어야 합니다. |
+| DNS 2 | 선택 | 보조 DNS 서버 주소입니다. 장애 대비용이면 첫 서버와 다른 경로의 서버를 지정합니다. |
+| 서비스용 네트워크의 라우터에 대한 IPv4 주소 | 선택 | 라우터가 서비스 망에서 사용할 IPv4 주소입니다. 해당 네트워크의 사용 가능한 미할당 주소를 지정합니다. |
+| 공용 NIC의 MAC 주소 유지 | 선택 | 라우터의 공용 인터페이스 주소를 유지할지 지정합니다. 상위 네트워크의 접근 정책과 중복 MAC 여부를 확인합니다. 촬영 시 켜짐 상태였습니다. |
+
+## 작업 메뉴와 실행 조건
+
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
+
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 네트워크 업데이트 | 상세·행 · updateNetwork | 게스트망의 속성이나 오퍼링을 변경합니다. 새 오퍼링이 기존 NAT, DHCP와 방화벽 규칙을 지원하는지 확인합니다. |
+| 물리망 마이그레이션 | 상세·행 · migrateNetwork | 대상 호스트·풀의 호환성 및 가용량을 확인하고 이동 이력을 점검합니다. |
+| 네트워크 재시작 | 상세·행 · restartNetwork | 해당 서비스를 중단한 뒤 다시 기동합니다. 작업 시간과 의존 서비스의 복귀를 확인합니다. |
+| ACL 교체 | 상세·행 · replaceNetworkACLList | 연결할 규칙 목록을 선택합니다. 관리 네트워크와 기존 세션에 영향을 줄 수 있습니다. |
+| 작업 실행 | 상세·행 · runCustomAction | 등록된 확장 동작을 선택합니다. 제공자가 요구하는 매개변수와 대상 권한을 검토합니다. |
+| DNS 영역 연결 | 상세·행 · associateDnsZoneToNetwork | 양쪽 대상의 권한과 호환성을 확인합니다. 연결 뒤 실제 사용 가능 여부를 점검합니다. |
+| DNS 영역 연결 해제 | 상세·행 · disassociateDnsZoneFromNetwork | 현재 연결이나 예약을 풉니다. 다른 사용자와 서비스의 참조를 확인합니다. |
+| 네트워크 삭제 | 상세·행 · deleteNetwork | 연결된 NIC, 공용 IP, 가상 라우터와 규칙을 점검하고 사용하지 않는 망만 제거합니다. |
+
+## 내부 LB 관련 작업
+
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-    * 구성에 따라 **IPv4** 를 설정합니다.
-    * **IPv4 게이트웨이:** IPv4 게이트웨이를 입력합니다.
-    * **IPv4 넷마스크:** IPv4 넷마스크를 입력합니다.
-    * **IPv4 시작 IP:** IPv4 시작 IP를 입력합니다.
-    * **IPv4 종료 IP:** IPv4 종료 IP를 입력합니다.
-    * **DNS 1:** DNS 1을 입력합니다.
-    * **확인** 버튼을 클릭하여 Shared 네트워크를 생성합니다.
-
-### 공유 파일 시스템 전용 네트워크 생성
-공유 파일 시스템 환경에서 L2 네트워크를 생성할 때는 "with ConfigDrive" 로 되어 있는 L2 네트워크 오퍼링을 선택해야하며, 이를 통해 VM에 IP/게이트웨이/DNS 등의 네트워크 설정이 주입됩니다.
-
-1. 공유 파일 시스템 전용 네트워크 생성 정보 입력
-    ![공유 파일 시스템 전용 네트워크 생성](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-add-shared-filesystem.png){ .imgCenter .imgBorder }
-
-    * **L2** 를 선택합니다.
-    * **이름:** 이름을 입력합니다.
-    * **설명:** 설명을 입력합니다.
-    * **Zone:** Zone을 선택합니다.
-    * **네트워크 오퍼링:** **기본 L2 VLAN 네트워크오퍼링(with CoinfigDrive)** 를 선택합니다.
-    * **VLAN/VNI:** VLAN을 입력합니다. (VLAN이 없을 시 **untagged** 를 입력합니다.)
-    * **확인** 버튼을 클릭하여 공유 파일 시스템 전용 네트워크를 생성합니다.
-
-## 네트워크 업데이트 (Isolated)
-
-1. 해당 네트워크의 정보를 업데이트합니다.
-
-    ![isolated 네트워크 업데이트 버튼](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-update-btn1.png){ .imgCenter .imgBorder }
-
-    * **네트워크 업데이트** 버튼을 클릭하여 네트워크 업데이트 화면을 호출합니다.
-
-    ![isolated 네트워크 업데이트 팝업](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-update-btn2.png){ .imgCenter .imgBorder }
-
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 네트워크 업데이트 합니다.
-
-## 네트워크 재시작 (Isolated)
-
-1. Isolated 네트워크의 가상라우터를 재시작합니다.
-
-    ![isolated 가상라우터 재시작 버튼](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-vr-restart-btn1.png){ .imgCenter .imgBorder }
-
-    * **네트워크 재시작** 버튼을 클릭하여 네트워크 재시작 화면을 호출합니다.
-
-    ![isolated 가상라우터 재시작 팝업](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-vr-restart-btn2.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 네트워크 가상 라우터를 재시작합니다.
-
-## 네트워크 삭제 (Isolated)
-
-1. Isolated 네트워크를 삭제합니다.
-
-    ![isolated 네트워크 삭제 버튼](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-delete-btn1.png){ .imgCenter .imgBorder }
-
-    * **네트워크 삭제** 버튼을 클릭하여 네트워크 삭제 화면을 호출합니다.
-
-    ![isolated 네트워크 삭제 팝업](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-delete-btn2.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 네트워크를 삭제합니다.
-
-## 상세 탭 (Isolated)
-
-1. Isolated 네트워크에 대한 상세정보를 조회하는 화면입니다. 해당 네트워크의 이름, 아이디, 유형, 트래픽 유형, CIDR, 넷마스크, 게이트웨이, 영구적, 재시작 필요, Redundant 라우터, 네트워크 도메인, 기본 송신 정책, Zone, 계정, 도메인, DNS1, Public 인터페이스 MTU, Private 인터페이스 MTU 등의 정보를 확인할 수 있습니다.
-
-    ![isolated 상세 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-detail-tab.png){ .imgCenter .imgBorder }
-
-## 송신 규칙 탭 (Isolated)
-
-1. Isolated 네트워크에 대한 송신 규칙을 조회 및 관리하는 화면입니다. Source CIDR, 목적지 CIDR, 프로토콜, 시작 포트, 종료 포트 등의 정보를 확인할 수 있습니다.
-
-    ![isolated 송신 규칙 추가](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-egress-tab.png){ .imgCenter .imgBorder }
-
-### 송신 규칙 추가
-
-1. 송신 규칙을 추가하는 기능입니다.
-
-    ![isolated 송신 규칙 삭제](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-egress-add.png){ .imgCenter .imgBorder }
-
-    * **Source CIDR:** Source CIDR를 입력합니다.
-    * **목적지 CIDR:** 목적지 CIDR를 입력합니다.
-    * **프로토콜:** 프로토콜을 입력합니다.
-    * **시작 포트:** 시작 포트를 입력합니다.
-    * **종료 포트:** 종료 포트를 입력합니다.
-    * **+ 추가** 버튼을 클릭하여 송신 규칙을 추가합니다.
-
-### 송신 규칙 삭제
-
-1. 송신 규칙을 삭제하는 기능입니다.
-
-    ![isolated 송신 규칙 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-egress-delete.png){ .imgCenter .imgBorder }
-
-    * **삭제** 버튼을 클릭하여 송신 규칙을 삭제합니다.
-
-## Public IP 주소 탭 (Isolated)
-
-1. Isolated 네트워크에 대한 Public IP 주소를 조회 및 관리하는 화면입니다. IP 주소, 상태, VM, 네트워크 등의 정보를 확인할 수 있습니다.
-
-    ![isolated public ip 규칙 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-public-ip-tab.png){ .imgCenter .imgBorder }
-
-### 새 IP 주소 가져오기
-
-1. Isolated 네트워크에 Public IP 주소를 추가할 수 있습니다. IP 주소를 클릭하여 Public IP 주소 상세에서 가상머신에 IP 주소를 Static Nat으로 가상머신에 제공할 수 있습니다.
-
-    ![isolated 새 public ip 가져오기](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-public-ip-add.png){ .imgCenter .imgBorder }
-
-    * **IP 주소:** IP 주소를 입력합니다.
-    * **확인** 버튼을 클릭하여 IP 주소를 추가합니다.
-
-### Public IP 주소 일괄 해제
-
-1. Isolated 네트워크에 Public IP 주소를 해제할 수 있습니다.
-
-    ![isolated public ip 해제](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-public-ip-delete.png){ .imgCenter .imgBorder }
-
-* **IP 주소 해제** 버튼을 클릭하여 IP 주소를 해제합니다.
-
-## 가상 라우터 탭 (Isolated)
-
-1. Isolated 네트워크에 대한 가상 라우터를 조회하는 화면입니다. 해당 네트워크의 가상 라우터 이름, 상태, IP, 버전, 실행중인 호스트 등의 정보를 확인할 수 있습니다.
-
-    ![isolated 가상 라우터 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-vr-tab.png){ .imgCenter .imgBorder }
-
-## VNF 기기 탭 (Isolated)
-
-1. Isolated 네트워크에 대한 VNF 기기를 조회하는 화면입니다. 해당 네트워크의 연결된 VNF 기기의 이름, 상태, IP 주소, 템플릿, OS Display 명, 실행중인 호스트 등의 정보를 확인할 수 있습니다.
-
-    ![isolated VNF 기기 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-vnf-tab.png){ .imgCenter .imgBorder }
-
-## 네트워크 권한 탭 (Isolated)
-
-1. Isolated 네트워크에 대한 네트워크 권한을 조회 및 관리하는 화면입니다. 해당 네트워크의 도메인, 계정, 프로젝트 등의 정보를 확인할 수 있습니다.
-
-    ![isolated 네트워크 권한 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-permissions-tab.png){ .imgCenter .imgBorder }
-
-### 네트워크 권한 추가
-
-1. Isolated 네트워크의 네트워크 권한을 추가합니다.
-
-    ![isolated 네트워크 권한 추가](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-permissions-add.png){ .imgCenter .imgBorder }
-
-    * **계정:** 계정을 선택합니다.
-    * **프로젝트:** 프로젝트를 선택합니다.
-    * **확인** 버튼을 클릭하여 네트워크 권한을 추가합니다.
-
-### 네트워크 권한 삭제
-
-1. Isolated 네트워크의 네트워크 권한을 삭제합니다.
-
-    ![isolated 네트워크 권한 삭제](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-permissions-delete.png){ .imgCenter .imgBorder }
-
-    * **네트워크 권한 삭제** 버튼을 클릭하여 네트워크 권한을 삭제ㄹ합니다.
-
-### 네트워크 권한 재설정
-
-1. Isolated 네트워크의 네트워크 권한을 재설정합니다.
-
-    ![isolated 네트워크 권한 재설정](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-permissions-reset.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 네트워크 권한을 재설정합니다.
-
-## 이벤트 탭 (Isolated)
-
-1. Isolated 네트워크에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 네트워크에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![isolated 이벤트 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-events-tab.png){ .imgCenter .imgBorder }
-
-
-## 코멘트 탭 (Isolated)
-
-1. Isolated 네트워크에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 네트워크에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.
-
-    ![isolated 코멘트 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-isolated-comments-tab.png){ .imgCenter .imgBorder }
-
-## 네트워크 업데이트 (L2)
-
-1. 해당 네트워크의 정보를 업데이트합니다.
-
-    ![l2 네트워크 업데이트 버튼](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-update-btn1.png){ .imgCenter .imgBorder }
-
-    * **네트워크 업데이트** 버튼을 클릭하여 네트워크 업데이트 화면을 호출합니다.
-
-    ![l2 네트워크 업데이트 팝업](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-update-btn2.png){ .imgCenter .imgBorder }
-
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 네트워크 업데이트 합니다.
-
-## 네트워크 삭제 (L2)
-
-1. l2 네트워크를 삭제합니다.
-
-    ![l2 네트워크 삭제 버튼](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-delete-btn1.png){ .imgCenter .imgBorder }
-
-    * **네트워크 삭제** 버튼을 클릭하여 네트워크 삭제 화면을 호출합니다.
-
-    ![l2 네트워크 삭제 팝업](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-delete-btn2.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 네트워크를 삭제합니다.
-
-
-## 상세 탭 (L2)
-
-1. L2 네트워크에 대한 상세정보를 조회하는 화면입니다. 해당 네트워크의 이름, 아이디, 유형, 트래픽 유형, 영구적, 재시작 필요, Redundant 라우터, Zone, 계정, 도메인, DNS1 등의 정보를 확인할 수 있습니다.
-
-    ![l2 상세 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-detail-tab.png){ .imgCenter .imgBorder }
-
-## VNF 기기 탭 (L2)
-
-1. L2 네트워크에 대한 VNF 기기를 조회하는 화면입니다. 해당 네트워크의 연결된 VNF 기기의 이름, 상태, IP 주소, 템플릿, OS Display 명, 실행중인 호스트 등의 정보를 확인할 수 있습니다.
-
-    ![l2 VNF 기기 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-vnf-tab.png){ .imgCenter .imgBorder }
-
-## 네트워크 권한 탭 (L2)
-
-1. L2 네트워크에 대한 네트워크 권한을 조회 및 관리하는 화면입니다. 해당 네트워크의 도메인, 계정, 프로젝트 등의 정보를 확인할 수 있습니다.
-
-    ![l2 네트워크 권한 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-permissions-tab.png){ .imgCenter .imgBorder }
-
-### 네트워크 권한 추가
-
-1. L2 네트워크의 네트워크 권한을 추가합니다.
-
-    ![l2 네트워크 권한 추가](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-permissions-add.png){ .imgCenter .imgBorder }
-
-    * **계정** 을 선택합니다.
-    * **프로젝트** 를 선택합니다.
-    * **확인** 버튼을 클릭하여 네트워크 권한을 추가합니다.
-
-### 네트워크 권한 삭제
-
-1. L2 네트워크의 네트워크 권한을 삭제합니다.
-
-    ![l2 네트워크 권한 삭제](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-permissions-delete.png){ .imgCenter .imgBorder }
-
-    * **네트워크 권한 삭제** 버튼을 클릭하여 네트워크 권한을 삭제합니다.
-
-### 네트워크 권한 재설정
-
-1. L2 네트워크의 네트워크 권한을 재설정합니다.
-
-    ![l2 네트워크 권한 재설정](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-permissions-reset.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 네트워크 권한을 재설정합니다.
-
-## 이벤트 탭 (L2)
-
-1. L2 네트워크에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 네트워크에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![l2 이벤트 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-events-tab.png){ .imgCenter .imgBorder }
-
-
-## 코멘트 탭 (L2)
-
-1. L2 네트워크에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 네트워크에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.
-
-    ![l2 코멘트 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-l2-comments-tab.png){ .imgCenter .imgBorder }
-
-## 네트워크 업데이트 (Shared)
-
-1. 해당 네트워크의 정보를 업데이트합니다.
-
-    ![shared 네트워크 업데이트 버튼](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-update-btn1.png){ .imgCenter .imgBorder }
-
-    * **네트워크 업데이트** 버튼을 클릭하여 네트워크 업데이트 화면을 호출합니다.
-
-    ![shared 네트워크 업데이트 팝업](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-update-btn2.png){ .imgCenter .imgBorder }
-
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 네트워크 업데이트 합니다.
-
-## 네트워크 재시작 (Shared)
-
-1. Isolated 네트워크의 가상라우터를 재시작합니다.
-
-    ![shared 가상라우터 재시작 버튼](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-vr-restart-btn1.png){ .imgCenter .imgBorder }
-
-    * **네트워크 재시작** 버튼을 클릭하여 네트워크 재시작 화면을 호출합니다.
-
-    ![shared 가상라우터 재시작 팝업](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-vr-restart-btn2.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 네트워크 가상 라우터를 재시작합니다.
-
-## 네트워크 삭제 (Shared)
-
-1. Isolated 네트워크를 삭제합니다.
-
-    ![shared 네트워크 삭제 버튼](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-delete-btn1.png){ .imgCenter .imgBorder }
-
-    * **네트워크 삭제** 버튼을 클릭하여 네트워크 삭제 화면을 호출합니다.
-
-    ![shared 네트워크 삭제 팝업](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-delete-btn2.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 네트워크를 삭제합니다.
-
-## 상세 탭 (Shared)
-
-1. Shared 네트워크에 대한 상세정보를 조회하는 화면입니다. 해당 네트워크의 이름, 아이디, 유형, 트래픽 유형, CIDR, 넷마스크, 게이트웨이, 영구적, 재시작 필요, Redundant 라우터, Zone, 도메인, DNS1, Public 인터페이스 MTU 등의 정보를 확인할 수 있습니다.
-
-    ![shared 상세 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-detail-tab.png){ .imgCenter .imgBorder }
-
-## IP Addresses 탭 (Shared)
-
-1. Shared 네트워크에 대한 IP Addresses를 조회 및 관리하는 화면입니다. IP 주소, 상태, VM, 네트워크 등의 정보를 확인할 수 있습니다.
-
-    ![shared public ip 규칙 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-ip-addresses-tab.png){ .imgCenter .imgBorder }
-
-### Public IP 주소 일괄 해제
-
-1. Shared 네트워크에 Public IP 주소를 해제할 수 있습니다.
-
-    ![shared public ip 해제](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-public-ip-delete-btn1.png){ .imgCenter .imgBorder }
-
-    * **Public IP 주소 일괄 해제** 버튼을 클릭하여 Public IP 주소 일괄 해제 화면을 호출합니다.
-
-    ![shared public ip 해제 팝업](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-public-ip-delete-btn2.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 네트워크 가상 라우터를 재시작합니다.
-
-## 가상 라우터 탭 (Shared)
-
-1. Shared 네트워크에 대한 가상 라우터를 조회하는 화면입니다. 해당 네트워크의 가상 라우터 이름, 상태, IP, 버전, 실행중인 호스트 등의 정보를 확인할 수 있습니다.
-
-    ![shared 가상 라우터 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-vr-tab.png){ .imgCenter .imgBorder }
-
-## VNF 기기 탭 (Shared)
-
-1. Shared 네트워크에 대한 VNF 기기를 조회하는 화면입니다. 해당 네트워크의 연결된 VNF 기기의 이름, 상태, IP 주소, 템플릿, OS Display 명, 실행중인 호스트 등의 정보를 확인할 수 있습니다.
-
-    ![shared VNF 기기 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-vnf-tab.png){ .imgCenter .imgBorder }
-
-## 게스트 IP 주소 범위 탭(Shared)
-
-1. Shared 네트워크에 대한 게스트 IP 주소 범위를 조회 및 관리하는 화면입니다. 해당 네트워크의 게스트 IP 주소 범위의 IPv4 사작 IP, IPv4 종료 IP, IPv6 사작 IP, IPv4 종료 IP, 게이트웨이, 넷마스크 등의 정보를 확인할 수 있습니다.
-
-    ![shared 게스트 IP 주소 범위 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-guestip-range-tab.png){ .imgCenter .imgBorder }
-
-### IP 주소 범위 추가
-
-1. Shared 네트워크의 게스트 IP 주소 범위를 추가합니다.
-
-    ![shared 게스트 IP 주소 범위 추가](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-guestip-range-add.png){ .imgCenter .imgBorder }
-
-    * **게이트웨이:** 게이트웨이를 입력합니다.
-    * **넷마스크:** 넷마스크를 입력합니다.
-    * **IPv4 시작 IP:** IPv4 시작 IP를 입력합니다.
-    * **IPv4 종료 IP:** IPv4 종료 IP를 입력합니다.
-    * **확인** 버튼을 클릭하여 게스트 IP 주소 범위를 추가합니다.
-
-### IP 주소 범위 편집
-
-1. Shared 네트워크의 게스트 IP 주소 범위를 편집합니다.
-
-    ![shared 게스트 IP 주소 범위 편집 버튼](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-guestip-range-update-btn1.png){ .imgCenter .imgBorder }
-
-    * **편집** 버튼을 클릭하여 IP 범위 업데이트 화면을 호출합니다.
-
-    ![shared 게스트 IP 주소 범위 편집 버튼](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-guestip-range-update-btn2.png){ .imgCenter .imgBorder }
-
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 IP 범위를 업데이트합니다.
-
-### IP 주소 범위 삭제
-
-1. Shared 네트워크의 게스트 IP 주소 범위를 삭제합니다.
-
-    ![shared 게스트 IP 주소 범위 삭제 버튼](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-guestip-range-delete-btn1.png){ .imgCenter .imgBorder }
-
-    * **IP 주소 범위 삭제** 버튼을 클릭하여 IP 범위 삭제 모달을 호출합니다.
-
-    ![shared 게스트 IP 주소 범위 삭제 버튼](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-guestip-range-delete-btn2.png){ .imgCenter .imgBorder }
-
-    * **예** 버튼을 클릭하여 IP 범위를 삭제합니다.
-
-## 이벤트 탭 (Shared)
-
-1. Shared 네트워크에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 네트워크에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![shared 이벤트 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-events-tab.png){ .imgCenter .imgBorder }
-
-
-## 코멘트 탭 (Shared)
-
-1. Shared 네트워크에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 네트워크에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.
-
-    ![shared 코멘트 탭](../../assets/images/admin-guide/mold/network/guest-networks/guest-networks-shared-comments-tab.png){ .imgCenter .imgBorder }
-
-## 용어사전
-
-* VNI
-    * VNI는 VXLAN (Virtual Extensible LAN) 에서 사용하는 개념으로, 물리적인 네트워크를 넘어서 여러 데이터센터나 네트워크 구간을 가상화하는 기술에서 사용됩니다. VXLAN은 대규모 데이터 센터나 클라우드 환경에서 여러 가상 네트워크를 확장하고 관리하는 데 사용됩니다.
-
-* Public IP
-    * 외부 접근 허용 목적으로 vm이나 로드 밸런서, 방화벽 등 외부에서 접근해야 하는 리소스에 대해 Public ip를 할당합니다.  클라우드 내의 VM이 외부 인터넷과 통신할 수 있게 하기 위해 사용됩니다.
-
-* Source CIDR (출발지 CIDR)
-    * 가상네트워크가 수신 받을 출발지 네트워크의 IP 범위를 정의합니다.
-
-* 목적지 CIDR
-    * 가상네트워크가 송신할 목적지 네트워크의 IP 범위를 정의합니다.
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 내부 LB 추가 | 목록 · createLoadBalancer | 수신 주소·포트와 분산 알고리즘을 정합니다. 같은 주소의 포트 전달 규칙과 충돌하지 않아야 합니다. |
+| 가상머신 할당 | 상세·행 · assignToLoadBalancerRule | 대상 VM과 NIC를 분산 대상에 포함합니다. 각 서버에서 실제 서비스 포트가 열려 있어야 합니다. |
+| 내부 LB 삭제 | 상세·행 · deleteLoadBalancer | 이 규칙으로 들어오는 서비스 요청이 중단됩니다. 대체 경로로 전환한 뒤 규칙을 지웁니다. |
+
+### 작업별 전달값과 선택 조건
+
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
+
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 네트워크 재시작 | 정리 (선택) | 재시작 과정에서 기존 네트워크 구성요소를 다시 만들지 결정합니다. 관련 서비스의 중단을 먼저 검토합니다. |
+| 네트워크 재시작 | 이중화 (선택) | 단일 라우터를 중복 구성으로 만들지 선택합니다. 추가 주소와 용량이 필요합니다. |
+| 네트워크 재시작 | 실시간 패치 (선택) | 지원되는 업데이트에만 적용합니다. 패치 완료와 버전을 별도로 확인합니다. |
+| ACL 교체 | 네트워크 ACL (필수) | 교체할 규칙 목록입니다. 같은 VPC에서 연결 가능한 목록을 선택합니다. |
+| ACL 교체 | 네트워크 (선택) | VM이나 서비스가 연결될 망입니다. 같은 Zone과 소유 범위에서 선택하고 필요한 게이트웨이와 주소 할당 방식을 확인합니다. |
+| DNS 영역 연결 해제 | 네트워크 (필수) | VM이나 서비스가 연결될 망입니다. 같은 Zone과 소유 범위에서 선택하고 필요한 게이트웨이와 주소 할당 방식을 확인합니다. |
+
+## 상세 속성
+
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 설명 | 등록한 목적과 관리 정보를 담은 메모입니다. 실제 적용값은 상세에서 확인합니다. |
+| 트래픽 유형 | 게스트·관리·공용·스토리지 등 네트워크의 용도입니다. |
+| VLAN/VNI | 물리 또는 오버레이 네트워크의 격리 식별자입니다. |
+| CIDR | 주소 범위를 네트워크 주소와 접두 길이로 표현합니다. 상위 대역 및 중복 여부를 확인합니다. |
+| 넷마스크 | 같은 서브넷에 속하는 IPv4 주소의 범위를 결정합니다. |
+| 게이트웨이 | 다른 네트워크로 패킷을 전달할 다음 경로의 IP 주소입니다. |
+| AS 번호 | 동적 라우팅에서 자율 시스템을 식별하는 번호입니다. 피어의 상대 번호와 구분합니다. |
+| ACL 이름 | 현재 연결된 접근 제어 목록입니다. 규칙 순서와 대상 계층을 확인합니다. |
+| 영구적 | 사용자가 VM을 배포하기 전에도 네트워크를 구현 상태로 유지할지 결정합니다. 필요한 네트워크 장치 자원이 달라질 수 있습니다. |
+| 재시작 필요 | 구성 변경을 실제 서비스에 적용하기 위해 재기동이 필요한지 표시합니다. |
+| 예약된 IP 범위 | 시스템 또는 특정 소유자에게 확보된 주소 구간입니다. |
+
+### Redundant 라우터 등 추가 정보
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| Redundant 라우터 | 가상 라우터를 이중화하는 구성입니다. 대기 역할이 실제로 준비됐는지 확인합니다. |
+| 네트워크 도메인 | 게스트의 이름 해석에 적용할 도메인 접미사입니다. 조직의 DNS 영역과 맞추고 주소나 프로토콜을 붙이지 않습니다. |
+| 기본 송신 정책 | 별도 송신 규칙이 없는 패킷을 허용할지 차단할지 결정합니다. |
+| 연결된 네트워크 | 연결된 VM이나 장치가 사용하는 네트워크입니다. |
+| 연결된 네트워크 ID | 연결된 네트워크의 고유 식별자입니다. |
+| IPv4 라우팅 | IPv4 망 사이의 패킷 전달 지원 또는 연결 상태입니다. |
+| IPv6 방화벽 | IPv6 트래픽에 대한 필터링 지원입니다. IPv4 규칙과 별도로 확인합니다. |
+| IPv6 라우팅 | IPv6 네트워크 간 전달을 지원하는지 나타냅니다. |
+| IPv6 경로 | IPv6 목적지 접두사와 다음 홉입니다. |
+| DNS 1 | 우선 질의할 DNS 서버의 주소입니다. 대상 네트워크에서 통신할 수 있어야 합니다. |
+| DNS 2 | 보조 DNS 서버 주소입니다. 장애 대비용이면 첫 서버와 다른 경로의 서버를 지정합니다. |
+| IPv6 DNS1 | IPv6를 통해 우선 질의할 DNS 서버 주소입니다. |
+
+### IPv6 DNS2 등 추가 정보
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| IPv6 DNS2 | 기본 서버가 응답하지 않을 때 사용할 보조 IPv6 DNS 서버입니다. |
+| Public 인터페이스 MTU | 경계망 인터페이스의 패킷 크기 한도입니다. 상위 경로의 값과 비교합니다. |
+| Private 인터페이스 MTU | 내부 망에서 허용하는 패킷 크기입니다. 터널 구성에 필요한 여유를 확인합니다. |
+| DNS 영역 | 이름과 레코드를 관리하는 도메인 범위입니다. |
+| DNS 하위 도메인 | 상위 영역 아래에 이 자원을 위해 둔 세부 이름 범위입니다. |
+| IP 사용량 내보내기 제외 | 이 네트워크의 주소 사용량을 외부 집계에서 제외합니다. 과금·보고 대상에서 빠지는지 확인합니다. |
+| 공용 NIC의 MAC 주소 유지 | 라우터의 공용 인터페이스 주소를 유지할지 지정합니다. 상위 네트워크의 접근 정책과 중복 MAC 여부를 확인합니다. |
+
+## 내부 LB · 상세 속성
+
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| Source IP 주소 | 요청이 시작된 쪽의 주소입니다. 대상 장비의 주소와 구분합니다. |
+| 부하 분산 규칙 | 수신 포트와 서비스 대상을 연결하는 규칙입니다. |
+| 알고리즘 | 해당 기능이 작업 대상을 선택하거나 처리하는 방식입니다. |
+
+### 가상머신용 네트워크 하위 설정
+
+같은 네트워크 추가 창에서 서비스 제공 방식에 따라 하위 입력이 바뀝니다.
+
+![가상머신용 네트워크 하위 설정](../../assets/images/gui-europa/detail/detail-tab-15-1.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 소유자와 접근 대상 | 조건부 | 현재 계정 전용인지 특정 도메인 또는 프로젝트에서 공유할지 정합니다. |
+| 인터넷 프로토콜·CIDR | 유형별 필수 | 네트워크 오퍼링과 주소 체계를 일치시킵니다. 정적 대역은 기존 대역과 중복되면 안 됩니다. |
+| 시작·종료 IP | 조건부 필수 | 할당 범위의 첫 주소와 마지막 주소입니다. 같은 서브넷의 사용 가능한 주소를 순서대로 지정합니다. |
+| VLAN/VNI·물리 네트워크 | 조건부 필수 | 오퍼링이 직접 할당을 요구할 때 지정합니다. 상위 물리망에서 허용한 식별자를 사용합니다. |
+| 라우터·공용 NIC·DNS | 제공 시 선택 | 가상 라우터 서비스에만 적용됩니다. DNS는 실제로 연결 가능한 주소를 지정합니다. |
+| 물리망 마이그레이션 | 작업 | 대상 망에서 현재 오퍼링의 서비스가 모두 제공되는지 확인합니다. 진행 중에는 기존 연결이 끊길 수 있습니다. |
+
+## 결과 확인
+
+VM의 NIC에서 기본 네트워크를 대조합니다. 게스트에서 같은 망과 업무 대상 간 통신을 확인한 뒤 VNF 또는 보안 정책에 따라 허용 범위를 점검합니다.
+
+## 동영상으로 따라 하기
+
+- [게스트 네트워크와 VM NIC 연결](../../video-guide/network.md?v=nw-01)
+
+## 이어서 보기
+
+[보안 그룹](mold-admin-guide-network-security-group.md) · [VNF 기기](mold-admin-guide-network-vnf.md) · [네트워크 오퍼링](mold-admin-guide-offerings-network-offerings.md)

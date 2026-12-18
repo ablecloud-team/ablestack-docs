@@ -1,0 +1,850 @@
+[
+  {
+    "key": "backup.chain.size",
+    "name": "KBOSS 백업 체인 최대 길이",
+    "description": "KBOSS 백업 체인에 포함할 최대 백업 수입니다. 1이면 모든 백업을 전체 백업으로 생성합니다. 1 미만이면 다른 절차로 종료될 때까지 체인 길이를 제한하지 않습니다. 체인이 길수록 앞선 백업에 대한 의존 범위가 커집니다.",
+    "type": "Integer",
+    "default": "8",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "plugins/backup/kboss/src/main/java/org/apache/cloudstack/backup/KbossBackupProvider.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.compression.coroutines",
+    "name": "KBOSS 백업 압축 코루틴 수",
+    "description": "KBOSS 백업 압축에 사용할 병렬 코루틴 수입니다. qemu-img의 -m 인수에 적용합니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/InternalBackupProvider.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.compression.max.concurrent.operations",
+    "name": "존별 백업 동시 압축 한도",
+    "description": "존 하나에서 동시에 처리할 최대 백업 압축 수입니다. 1 미만이면 존별 한도를 적용하지 않습니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupCompressionServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.compression.max.concurrent.operations.per.host",
+    "name": "호스트별 백업 동시 압축 한도",
+    "description": "호스트 한 대에서 동시에 처리할 최대 백업 압축 수입니다. 0 미만이면 호스트별 한도를 적용하지 않습니다.",
+    "type": "Integer",
+    "default": "5",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupCompressionServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.compression.max.job.retries",
+    "name": "백업 압축 작업 최대 재시도 횟수",
+    "description": "백업 압축 시작과 마무리 작업에 각각 적용할 최대 재시도 횟수입니다.",
+    "type": "Integer",
+    "default": "2",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupCompressionServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.compression.minimum.free.storage",
+    "name": "KBOSS 압축 시작 시 필요한 여유 스토리지 비율",
+    "description": "KBOSS 백업 압축을 시작하는 데 필요한 최소 여유 공간을 압축 전 백업 크기의 배수로 지정합니다. 기본 배수는 1입니다.",
+    "type": "Double",
+    "default": "1",
+    "allowed": "실수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/InternalBackupProvider.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.compression.rate.limit",
+    "name": "KBOSS 백업 압축 속도 한도",
+    "description": "KBOSS 백업 압축 작업의 속도 한도(MB/s)입니다. 1 미만이면 한도를 적용하지 않습니다.",
+    "type": "Integer",
+    "default": "0",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/InternalBackupProvider.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.compression.retry.interval",
+    "name": "백업 압축 작업 최소 재시도 간격",
+    "description": "백업 압축 시작과 마무리 작업을 재시도하기 전에 기다릴 최소 시간(분)입니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupCompressionServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.compression.task.enabled",
+    "name": "백업 압축 작업 활성화",
+    "description": "백업 압축 작업을 실행할지 설정합니다. 관리 서버를 재시작하려면 먼저 이 설정을 비활성화하고 진행 중인 압축 작업이 끝날 때까지 기다립니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupCompressionServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.compression.timeout",
+    "name": "KBOSS 백업 압축 제한 시간",
+    "description": "KBOSS의 비동기 압축 작업이 실제로 시작된 시점부터 적용하는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "28800",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/InternalBackupProvider.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.data.operation.timeout",
+    "name": "백업 데이터 작업 제한 시간",
+    "description": "KVM 호스트에서 수행하는 백업·복원 데이터 처리, 외부 스테이징 전송 및 백업 데이터 정리의 각 작업에 적용하는 최대 실행 시간(초)입니다. 스테이징 슬롯 대기와 비동기 작업의 시작·제어 명령 응답 대기 제한 시간은 별도로 적용합니다.",
+    "type": "Integer",
+    "default": "43200",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.enable.attach.detach.of.volumes",
+    "name": "백업 오퍼링이 있는 가상머신의 볼륨 연결·분리",
+    "description": "백업 오퍼링이 지정된 가상머신에 볼륨을 연결하거나 분리할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java"
+  },
+  {
+    "key": "backup.framework.active.job.sync.interval",
+    "name": "활성 백업·복원 작업 상태 동기화 간격",
+    "description": "진행 중인 백업·복원 작업의 상태를 백업 및 복구 프레임워크와 대조하는 간격(초)입니다.",
+    "type": "Long",
+    "default": "10",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.framework.enabled",
+    "name": "백업 및 복구 프레임워크 활성화",
+    "description": "백업 및 복구 프레임워크를 사용할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java"
+  },
+  {
+    "key": "backup.framework.provider.plugin",
+    "name": "백업 및 복구 공급자 플러그인",
+    "description": "백업 및 복구에 사용할 공급자 플러그인 이름을 쉼표로 구분해 입력합니다. 예를 들어 ablestack-nas, ablestack-commvault, ablestack-netbackup, ablestack-veeam, networker를 사용할 수 있습니다.",
+    "type": "String",
+    "default": "ablestack-nas",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "변경",
+    "previous": "기본값 dummy"
+  },
+  {
+    "key": "backup.framework.sync.interval",
+    "name": "백업 및 복구 동기화 간격",
+    "description": "백업 및 복구 프레임워크의 백그라운드 동기화 작업 실행 간격(초)입니다.",
+    "type": "Long",
+    "default": "300",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled"
+  },
+  {
+    "key": "backup.nas.repository.capacity.buffer.percent",
+    "name": "NAS 백업 저장소 추가 여유 공간 비율",
+    "description": "ABLESTACK NAS의 새 백업에 필요한 공간에 더해 확보할 여유 공간 비율입니다. 0~100%를 입력하며 최소 10 GiB를 확보합니다. 복원 시 기본 스토리지 용량 검사는 이 설정과 별도로 적용합니다.",
+    "type": "Integer",
+    "default": "20",
+    "allowed": "0~100 (%)",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.qos.bandwidth.limit.mbps",
+    "name": "백업 대역폭 제한",
+    "description": "실행 중인 가상머신의 KVM 블록 작업과 ABLESTACK 외부 백업 공급자의 QCOW2 볼륨 스테이징 복사에 적용할 대역폭 한도(Mbps)입니다. 스테이징 복사는 가상머신의 실행 여부와 무관하게 적용되며, 0이면 제한하지 않습니다.",
+    "type": "Integer",
+    "default": "0",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.restore.primary.storage.capacity.buffer.percent",
+    "name": "백업 복원 시 기본 스토리지 추가 여유 공간 비율",
+    "description": "ABLESTACK NAS, Commvault, NetBackup, Veeam 복원에 필요한 공간에 더해 기본 스토리지에서 확보할 여유 공간 비율입니다. 0~100%를 입력하며 최소 10 GiB를 확보합니다. 이미 시작된 복원에는 시작 당시의 값이 계속 적용됩니다.",
+    "type": "Integer",
+    "default": "20",
+    "allowed": "0~100 (%)",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.retry",
+    "name": "보조 스토리지 스냅샷 백업 재시도 횟수",
+    "description": "스냅샷을 보조 스토리지로 백업할 때 재시도할 수 있는 횟수입니다.",
+    "type": "Integer",
+    "default": "3",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/storage/snapshot/SnapshotManager.java"
+  },
+  {
+    "key": "backup.retry.interval",
+    "name": "보조 스토리지 스냅샷 백업 재시도 간격",
+    "description": "스냅샷을 보조 스토리지로 백업할 때 재시도하기 전에 기다리는 시간(초)입니다.",
+    "type": "Integer",
+    "default": "300",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/storage/snapshot/SnapshotManager.java"
+  },
+  {
+    "key": "backup.snapshot.wait",
+    "name": "스냅샷 백업 명령 제한 시간",
+    "description": "스냅샷 백업 명령(BackupSnapshotCommand)의 처리가 끝나기를 기다리는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "21600",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "backup.thirdparty.staging.activation.capacity.check",
+    "name": "외부 백업 스테이징 활성화 시 용량 검사 방식",
+    "description": "LARGEST_VOLUME은 대상 호스트마다 가장 큰 가상머신 볼륨과 추가 여유 공간을 검사합니다. PER_JOB은 활성화 시 파일 시스템과 쓰기 권한을 검사하고, 작업을 실행할 때 필요한 용량을 검사합니다. 두 방식 모두 실행 전 용량 예약과 실행 한도를 적용합니다.",
+    "type": "String",
+    "default": "LARGEST_VOLUME",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.thirdparty.staging.capacity.buffer.percent",
+    "name": "외부 백업 스테이징 추가 여유 공간 비율",
+    "description": "스테이징에 필요한 용량에 더해 확보할 여유 공간 비율입니다. LARGEST_VOLUME은 활성화 시 가장 큰 볼륨을 기준으로 계산합니다. PER_JOB은 작업을 시작할 때 검사합니다. 실행할 때는 스테이징할 전체 데이터를 기준으로 같은 비율을 적용합니다.",
+    "type": "Integer",
+    "default": "20",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.thirdparty.staging.concurrent.jobs.per.cluster",
+    "name": "클러스터별 스테이징 동시 작업 한도",
+    "description": "클러스터 하나에서 볼륨 스테이징을 사용하는 백업과 복원을 합해 동시에 실행할 수 있는 최대 작업 수입니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.thirdparty.staging.concurrent.jobs.per.host",
+    "name": "호스트별 스테이징 동시 작업 한도",
+    "description": "호스트 한 대에서 볼륨 스테이징을 사용하는 백업과 복원을 합해 동시에 실행할 수 있는 최대 작업 수입니다. 한도에 도달하면 용량을 예약하기 전에 기다립니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.thirdparty.staging.concurrent.jobs.total",
+    "name": "외부 백업 공급자 스테이징 동시 작업 합계",
+    "description": "공용 스테이징을 사용하는 모든 호스트와 ABLESTACK 외부 백업 공급자 3곳 전체에서 동시에 실행할 수 있는 백업·복원 작업의 최대 합계입니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.thirdparty.staging.enable",
+    "name": "외부 백업 공급자 공용 스테이징",
+    "description": "ABLESTACK Commvault, NetBackup, Veeam에 공용 스테이징을 사용할지 설정합니다. 활성화하기 전에 해당 공급자를 사용하는 존의 대상 KVM 호스트에서 파일 시스템, 쓰기 가능 여부와 선택한 용량 조건을 확인합니다. 검증이 성공해야 값을 저장합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.thirdparty.staging.local.mode",
+    "name": "로컬 스테이징 경로 방식",
+    "description": "MOUNT는 구성한 별도 마운트를 사용합니다. DIRECTORY는 기존 로컬 파일 시스템에서 root.path를 사용하며 mount.path, mount.options, nfs.source를 사용하지 않습니다. 실행할 때 용량 검사와 예약은 계속 적용합니다.",
+    "type": "String",
+    "default": "MOUNT",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.thirdparty.staging.mount.options",
+    "name": "외부 백업 공급자 스테이징 마운트 옵션",
+    "description": "ABLESTACK 외부 백업용 스테이징 스토리지를 마운트할 때 사용할 옵션을 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.thirdparty.staging.mount.path",
+    "name": "외부 백업 공급자 스테이징 마운트 경로",
+    "description": "ABLESTACK 외부 백업용 스테이징 스토리지를 마운트할 KVM 호스트의 절대 경로입니다. 스테이징 루트는 이 경로 또는 그 하위 디렉터리여야 합니다. LOCAL DIRECTORY 모드에서는 사용하지 않습니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "경로",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.thirdparty.staging.mount.timeout",
+    "name": "외부 백업 공급자 스테이징 마운트 제한 시간",
+    "description": "ABLESTACK 외부 백업용 스테이징 스토리지의 마운트가 끝나기를 기다리는 최대 시간(초)입니다.",
+    "type": "Integer",
+    "default": "300",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.thirdparty.staging.nfs.source",
+    "name": "외부 백업 공급자 스테이징 NFS 원본",
+    "description": "ABLESTACK 외부 백업 스테이징에 사용하는 NFS 원본입니다. server:/export 형식으로 지정하며 고가용성 NFS는 서비스 VIP를 사용합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.thirdparty.staging.queue.timeout",
+    "name": "외부 백업 스테이징 대기열 제한 시간",
+    "description": "새 백업이나 복원 작업이 스테이징 대기열에서 기다릴 최대 시간(초)이며 기본값은 4시간입니다. 시간이 지나면 대기 중인 작업을 취소합니다. 이미 확보한 예약은 경과 시간에 따라 만료되지 않으며, 데이터 작업 제한 시간은 별도로 적용합니다.",
+    "type": "Integer",
+    "default": "14400",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.thirdparty.staging.root.path",
+    "name": "외부 백업 스테이징 루트 경로",
+    "description": "ABLESTACK 외부 백업·복원에 필요한 작업 디렉터리를 만드는 KVM 호스트의 절대 경로입니다. LARGEST_VOLUME은 활성화 시 가장 큰 개별 가상머신 볼륨과 추가 여유 공간을 검사합니다. PER_JOB은 작업을 시작할 때 필요한 용량을 검사합니다. 작업 시 스테이징 대상 파일을 모두 계산에 포함합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "경로",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.thirdparty.staging.storage.type",
+    "name": "외부 백업 스테이징 스토리지 유형",
+    "description": "ABLESTACK Commvault, NetBackup, Veeam의 백업과 복원에 사용할 스테이징 스토리지 유형입니다. GFS2, NFS, LOCAL 중에서 선택합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "parent": "backup.framework.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "backup.validation.boot.default.timeout",
+    "name": "백업 검증 가상머신 부팅 기본 제한 시간",
+    "description": "백업을 검증하는 가상머신의 부팅을 기다리는 기본 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "240",
+    "allowed": "정수",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupValidationServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.validation.end.chain.on.fail",
+    "name": "백업 검증 실패 시 체인 종료",
+    "description": "백업 검증이 실패하면 해당 백업 체인을 종료할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupValidationServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.validation.interval",
+    "name": "같은 백업의 검증 간격",
+    "description": "같은 백업을 다시 검증하기 전 기다리는 시간(시간 단위)입니다.",
+    "type": "Integer",
+    "default": "24",
+    "allowed": "정수",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupValidationServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.validation.max.concurrent.operations",
+    "name": "존별 동시 백업 검증 한도",
+    "description": "존 하나에서 동시에 실행할 수 있는 최대 백업 검증 작업 수입니다. 1 미만이면 존별 한도를 적용하지 않습니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupValidationServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.validation.max.concurrent.operations.per.host",
+    "name": "호스트별 동시 백업 검증 한도",
+    "description": "호스트 한 대에서 동시에 실행할 수 있는 최대 백업 검증 작업 수입니다. 0 미만이면 호스트별 한도를 적용하지 않습니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupValidationServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.validation.max.job.retries",
+    "name": "백업 검증 작업 최대 재시도 횟수",
+    "description": "백업 검증의 시작과 마무리 작업에 각각 적용할 최대 재시도 횟수입니다.",
+    "type": "Integer",
+    "default": "2",
+    "allowed": "정수",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupValidationServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.validation.retry.interval",
+    "name": "백업 검증 작업 최소 재시도 간격",
+    "description": "백업 검증의 시작과 마무리 작업을 재시도하기 전에 기다릴 최소 시간(분)입니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "정수",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupValidationServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.validation.screenshot.default.wait",
+    "name": "백업 검증 화면 캡처 전 기본 대기 시간",
+    "description": "백업 검증 가상머신의 화면을 캡처하기 전에 기다리는 기본 시간(초)입니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "정수",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupValidationServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.validation.script.default.timeout",
+    "name": "백업 검증 스크립트 기본 제한 시간",
+    "description": "백업 검증 스크립트의 실행이 끝나기를 기다리는 기본 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "정수",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupValidationServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.validation.task.enabled",
+    "name": "백업 검증 작업 활성화",
+    "description": "백업 검증 작업을 실행할지 설정합니다. 관리 서버를 재시작하려면 먼저 이 설정을 비활성화하고 진행 중인 검증이 끝날 때까지 기다립니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/backup/BackupValidationServiceJobController.java",
+    "change": "추가"
+  },
+  {
+    "key": "backup.validation.timeout",
+    "name": "백업 검증 제한 시간",
+    "description": "비동기 백업 검증 작업이 시작된 뒤 결과를 기다리는 시간(초)입니다.",
+    "type": "Integer",
+    "default": "3600",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/InternalBackupProvider.java",
+    "change": "추가"
+  },
+  {
+    "key": "enforce.resource.limit.on.backup.validation.vm",
+    "name": "백업 검증 가상머신에 리소스 한도 적용",
+    "description": "true로 설정하면 백업 검증용 가상머신을 계정과 도메인의 리소스 한도에 포함합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/vm/UserVmManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "expose.kvm.backup.export.service.apis",
+    "name": "KVM 백업 내보내기 테스트 API 공개",
+    "description": "KVM 백업 내보내기 서비스를 테스트하는 API를 등록할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/KVMBackupExportService.java",
+    "change": "추가"
+  },
+  {
+    "key": "kvm.backup.chain.size",
+    "name": "KVM 증분 백업 체인 최대 길이",
+    "description": "KVM 백업 공급자가 전체 백업으로 전환하기 전까지 허용할 증분 백업 체인의 최대 길이입니다.",
+    "type": "Integer",
+    "default": "8",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "kvm.incremental.backup",
+    "name": "KVM 증분 백업",
+    "description": "지원하는 KVM 백업 공급자가 증분 백업을 실행할 수 있도록 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "lin.backup.snapshots",
+    "name": "LINSTOR 기본 스토리지 스냅샷 백업",
+    "description": "LINSTOR 기본 스토리지의 스냅샷을 보조 스토리지에 백업할지 설정합니다. 백업으로 이동하면 기본 스토리지의 스냅샷을 정리합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/storage/volume/linstor/src/main/java/org/apache/cloudstack/storage/datastore/util/LinstorConfigurationManager.java"
+  },
+  {
+    "key": "max.account.backup.storage",
+    "name": "계정 기본 백업 스토리지 용량 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 백업 스토리지 용량의 기본 한도(GiB)입니다.",
+    "type": "Long",
+    "default": "400",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java"
+  },
+  {
+    "key": "max.account.backups",
+    "name": "계정 기본 백업 수 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 백업 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java"
+  },
+  {
+    "key": "max.domain.backup.storage",
+    "name": "도메인 기본 백업 스토리지 용량 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 백업 스토리지 용량의 기본 한도(GiB)입니다.",
+    "type": "Long",
+    "default": "800",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java"
+  },
+  {
+    "key": "max.domain.backups",
+    "name": "도메인 기본 백업 수 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 백업 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "40",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java"
+  },
+  {
+    "key": "max.project.backup.storage",
+    "name": "프로젝트 기본 백업 스토리지 용량 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 백업 스토리지 용량의 기본 한도(GiB)입니다.",
+    "type": "Long",
+    "default": "400",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java"
+  },
+  {
+    "key": "max.project.backups",
+    "name": "프로젝트 기본 백업 수 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 백업 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java"
+  },
+  {
+    "key": "snapshot.backup.to.secondary",
+    "name": "기본 스토리지 스냅샷을 보조 스토리지에 백업",
+    "description": "기본 스토리지에서 생성한 스냅샷을 항상 보조 스토리지에 백업할지 설정합니다. 기본 스토리지에만 남기는 방식은 KVM과 Ceph를 함께 사용할 때 적용합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/api/src/main/java/org/apache/cloudstack/engine/subsystem/api/storage/SnapshotInfo.java",
+    "note": "SnapshotManagerImpl이 실제로 등록하는 SnapshotInfo의 기본값입니다. 별도 인터페이스 SnapshotManager에 남은 false 선언과 구분합니다."
+  },
+  {
+    "key": "zone.backupStorage.capacity.notificationthreshold",
+    "name": "존 백업 스토리지 사용률 알림 임계값",
+    "description": "백업 스토리지 사용량을 0과 1 사이의 비율로 지정합니다. 이 값을 넘으면 백업 스토리지 여유 공간 부족 경고를 보냅니다.",
+    "type": "Float",
+    "default": "0.75",
+    "allowed": "실수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/backup/BackupManager.java"
+  }
+]

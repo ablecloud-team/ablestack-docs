@@ -1,0 +1,478 @@
+[
+  {
+    "key": "console.proxy.vm.userdata",
+    "name": "콘솔 프록시 가상머신 사용자 데이터",
+    "description": "콘솔 프록시 가상머신에 전달할 사용자 데이터의 UUID입니다. systemvm.userdata.enabled가 true일 때 적용합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "note": "기본 관리자만 변경할 수 있습니다.",
+    "change": "추가"
+  },
+  {
+    "key": "console.session.cleanup.interval",
+    "name": "콘솔 세션 기록 정리 간격",
+    "description": "삭제된 콘솔 세션 기록을 주기적으로 정리하는 간격(시간 단위)입니다.",
+    "type": "Integer",
+    "default": "180",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/consoleproxy/ConsoleAccessManager.java"
+  },
+  {
+    "key": "console.session.cleanup.retention.hours",
+    "name": "삭제된 콘솔 세션 기록 보존 시간",
+    "description": "삭제 상태로 표시된 콘솔 세션 기록을 영구 삭제하기 전에 보존할 시간(시간 단위)입니다.",
+    "type": "Integer",
+    "default": "240",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/consoleproxy/ConsoleAccessManager.java"
+  },
+  {
+    "key": "consoleproxy.capacity.standby",
+    "name": "콘솔 프록시 예비 세션 용량",
+    "description": "콘솔 프록시가 요청 즉시 처리할 수 있도록 유지할 최소 예비 콘솔 세션 수입니다.",
+    "type": "String",
+    "default": "10",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "변경",
+    "previous": "범위 Global"
+  },
+  {
+    "key": "consoleproxy.capacityscan.interval",
+    "name": "콘솔 프록시 용량 검사 간격",
+    "description": "최소 대기 용량을 유지하는 데 콘솔 프록시가 더 필요한지 확인하는 간격(밀리초)입니다.",
+    "type": "String",
+    "default": "30000",
+    "allowed": "양의 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java"
+  },
+  {
+    "key": "consoleproxy.cmd.port",
+    "name": "구형 콘솔 프록시 명령 포트",
+    "description": "이전 버전에서 콘솔 프록시와 관리 서버 간 명령 통신에 사용하던 포트입니다. 현재 Europa의 데이터베이스 마이그레이션에서 정리되는 설정입니다.",
+    "type": "Integer",
+    "default": "8001",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "consoleproxy.disable.rpfilter",
+    "name": "콘솔 프록시 역방향 경로 필터 비활성화",
+    "description": "콘솔 프록시 가상머신의 공용 네트워크 인터페이스에서 역방향 경로 필터(rp_filter)를 비활성화할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "변경",
+    "previous": "범위 Global · 재시작 필요"
+  },
+  {
+    "key": "consoleproxy.http.port",
+    "name": "콘솔 프록시 HTTP 포트",
+    "description": "콘솔 프록시 가상머신 뷰어에서 사용할 HTTP 포트입니다.",
+    "type": "Integer",
+    "default": "10088",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "consoleproxy.https.port",
+    "name": "콘솔 프록시 HTTPS 포트",
+    "description": "TLS가 활성화된 경우 콘솔 프록시 가상머신 뷰어에서 사용할 HTTPS 포트입니다.",
+    "type": "Integer",
+    "default": "10443",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "consoleproxy.launch.max",
+    "name": "존별 콘솔 프록시 최대 수",
+    "description": "존 하나에서 실행할 수 있는 콘솔 프록시 가상머신의 최대 수입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "변경",
+    "previous": "범위 Global"
+  },
+  {
+    "key": "consoleproxy.management.state",
+    "name": "콘솔 프록시 서비스 관리 상태",
+    "description": "콘솔 프록시 서비스의 현재 관리 상태입니다.",
+    "type": "String",
+    "default": "Auto",
+    "allowed": "Auto / Manual / Suspending / ResetSuspending",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "note": "서비스의 자동·수동 관리와 중지 전환에 쓰이는 상태입니다. 전환 중인 값을 임의로 덮어쓰지 마세요."
+  },
+  {
+    "key": "consoleproxy.management.state.last",
+    "name": "콘솔 프록시 서비스 이전 관리 상태",
+    "description": "콘솔 프록시 서비스의 직전 관리 상태입니다. 이전 관리 상태로 복귀할 때 참조합니다.",
+    "type": "String",
+    "default": "Auto",
+    "allowed": "Auto / Manual / Suspending / ResetSuspending",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "note": "서비스의 자동·수동 관리와 중지 전환에 쓰이는 상태입니다. 전환 중인 값을 임의로 덮어쓰지 마세요."
+  },
+  {
+    "key": "consoleproxy.restart",
+    "name": "콘솔 프록시 자동 재시작",
+    "description": "콘솔 프록시를 다시 시작할지 설정합니다. 기본값은 활성화입니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "변경",
+    "previous": "범위 Global · 재시작 필요"
+  },
+  {
+    "key": "consoleproxy.service.offering",
+    "name": "콘솔 프록시 컴퓨트 오퍼링",
+    "description": "콘솔 프록시 가상머신에 적용할 컴퓨트 오퍼링의 UUID입니다. 비워 두면 시스템 오퍼링을 사용합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "변경",
+    "previous": "범위 Global · 재시작 필요"
+  },
+  {
+    "key": "consoleproxy.session.max",
+    "name": "콘솔 프록시당 최대 세션 수",
+    "description": "콘솔 프록시 한 대가 처리할 수 있도록 구성한 최대 콘솔 뷰어 세션 수입니다.",
+    "type": "Integer",
+    "default": "50",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "변경",
+    "previous": "범위 Global · 재시작 필요"
+  },
+  {
+    "key": "consoleproxy.session.timeout",
+    "name": "콘솔 프록시 유휴 세션 제한 시간",
+    "description": "콘솔 프록시에 연결된 뷰어가 활동하지 않을 때 세션을 만료시키기까지 기다리는 시간(밀리초)입니다.",
+    "type": "Integer",
+    "default": "300000",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "변경",
+    "previous": "범위 Global · 재시작 필요"
+  },
+  {
+    "key": "consoleproxy.sslEnabled",
+    "name": "콘솔 프록시 TLS 활성화",
+    "description": "콘솔 프록시 연결에 TLS를 사용할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "변경",
+    "previous": "기본값 false · 범위 Global"
+  },
+  {
+    "key": "consoleproxy.url.domain",
+    "name": "콘솔 프록시 URL 도메인",
+    "description": "콘솔 프록시 URL을 구성할 때 사용할 도메인 이름 또는 사설 IP 주소입니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "변경",
+    "previous": "범위 Global"
+  },
+  {
+    "key": "consoleproxy.ws.port",
+    "name": "콘솔 프록시 WebSocket 포트",
+    "description": "콘솔 프록시 가상머신 noVNC 서버에서 사용할 WebSocket(WS) 포트입니다.",
+    "type": "Integer",
+    "default": "18080",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "consoleproxy.wss.port",
+    "name": "콘솔 프록시 WSS 포트",
+    "description": "TLS가 활성화된 경우 콘솔 프록시 가상머신 noVNC 서버에서 사용할 보안 WebSocket(WSS) 포트입니다.",
+    "type": "Integer",
+    "default": "18443",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "internallbvm.service.offering",
+    "name": "내부 부하 분산 가상머신 컴퓨트 오퍼링",
+    "description": "내부 부하 분산 가상머신에 적용할 컴퓨트 오퍼링의 UUID입니다. 비워 두면 내부 부하 분산용 기본 시스템 오퍼링을 사용합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.ssvm.count",
+    "name": "데이터 마이그레이션 처리용 추가 SSVM 수",
+    "description": "데이터 개체의 동시 마이그레이션 처리를 위해 추가할 보조 스토리지 가상머신(SSVM)의 최대 수입니다.",
+    "type": "Integer",
+    "default": "5",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "services/secondary-storage/controller/src/main/java/org/apache/cloudstack/secondarystorage/SecondaryStorageManagerImpl.java"
+  },
+  {
+    "key": "novnc.console.default",
+    "name": "가상머신 기본 콘솔로 noVNC 사용",
+    "description": "true로 설정하면 지원하는 가상머신에서 noVNC를 기본 콘솔로 사용합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "변경",
+    "previous": "범위 Global · 동적 적용 가능"
+  },
+  {
+    "key": "novnc.console.show.dot",
+    "name": "noVNC에서 점 모양 포인터 표시",
+    "description": "true로 설정하면 원격 서버가 포인터를 보내지 않거나 투명한 포인터를 보낼 때 noVNC에서 점 모양 포인터를 표시합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "novnc.console.sourceip.check.enabled",
+    "name": "noVNC 콘솔 출발지 IP 검사",
+    "description": "true이면 noVNC 콘솔에 접속하는 IP 주소가 관리 서버에 콘솔 URL을 요청한 출발지 IP 주소와 일치해야 합니다. 설정을 변경하면 콘솔 프록시 가상머신(CPVM)을 관리 서버에 다시 연결해야 합니다. CPVM, 관리 서버 또는 CPVM 내 Cloud 서비스를 재시작하면 다시 연결됩니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/consoleproxy/ConsoleProxyManager.java"
+  },
+  {
+    "key": "system.vm.auto.reserve.capacity",
+    "name": "시스템 가상머신 예비 용량 자동 확보",
+    "description": "시스템 가상머신의 예비 실행 용량을 자동으로 확보할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "system.vm.default.hypervisor",
+    "name": "시스템 가상머신 기본 하이퍼바이저",
+    "description": "시스템 가상머신을 만들 때 우선 사용할 하이퍼바이저 유형입니다. Any를 선택하면 특정 하이퍼바이저로 제한하지 않습니다.",
+    "type": "String",
+    "default": "Any",
+    "allowed": "XenServer, KVM, VMware, Hyperv, VirtualBox, Parralels, BareMetal, Ovm, LXC, Any",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/resource/ResourceManager.java",
+    "change": "변경",
+    "previous": "기본값 미지정 · 재시작 필요"
+  },
+  {
+    "key": "system.vm.management.ip.reservation.mode.strictness",
+    "name": "시스템 가상머신의 예약 관리 IP만 사용",
+    "description": "활성화하면 시스템 가상머신의 관리 IP를 예약된 주소에서만 할당합니다. 비활성화하면 예약 주소를 우선 사용하고 없으면 일반 주소도 사용합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/schema/src/main/java/com/cloud/dc/dao/DataCenterIpAddressDaoImpl.java"
+  },
+  {
+    "key": "system.vm.preferred.architecture",
+    "name": "시스템 가상머신 선호 CPU 아키텍처",
+    "description": "가상 라우터를 포함한 시스템 가상머신을 배포할 때 우선 사용할 CPU 아키텍처입니다.",
+    "type": "String",
+    "default": "x86_64",
+    "allowed": "i686 / x86_64 / aarch64 / s390x · 미지정 시 x86_64",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/resource/ResourceManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "system.vm.public.ip.reservation.mode.strictness",
+    "name": "시스템 가상머신의 예약 공용 IP만 사용",
+    "description": "활성화하면 시스템 가상머신의 공용 IP를 예약된 주소에서만 할당합니다. 비활성화하면 예약 주소를 우선 사용하고 없으면 일반 주소도 사용합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/IpAddressManagerImpl.java"
+  },
+  {
+    "key": "system.vm.use.local.storage",
+    "name": "시스템 가상머신에 로컬 스토리지 사용",
+    "description": "시스템 가상머신을 위한 스토리지 풀로 로컬 스토리지와 공유 스토리지 중 무엇을 사용할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/ConfigurationManagerImpl.java"
+  },
+  {
+    "key": "systemvm.release.control.ip.on.stop",
+    "name": "시스템 가상머신 중지 시 제어 IP 해제",
+    "description": "가상 라우터와 시스템 가상머신을 중지할 때 제어 네트워크 IP 주소를 해제해 IPv4 주소를 회수할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "systemvm.root.disk.size",
+    "name": "시스템 가상머신 루트 디스크 용량",
+    "description": "시스템 가상머신 및 가상 라우터의 루트 볼륨 용량(GB)을 지정합니다. 양수이면 배포 시 기본 용량 대신 이 값을 사용합니다.",
+    "type": "Long",
+    "default": "-1",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/orchestration/src/main/java/com/cloud/vm/VirtualMachineManagerImpl.java"
+  },
+  {
+    "key": "systemvm.userdata.enabled",
+    "name": "시스템 가상머신의 cloud-init 사용자 데이터",
+    "description": "콘솔 프록시, 보조 스토리지 가상머신 및 가상 라우터에 cloud-init 사용자 데이터를 전달할지 설정합니다. 각각 console.proxy.vm.userdata, secstorage.vm.userdata, virtual.router.userdata를 참조합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "engine/api/src/main/java/com/cloud/vm/VirtualMachineManager.java",
+    "note": "기본 관리자만 변경할 수 있습니다.",
+    "change": "추가"
+  }
+]

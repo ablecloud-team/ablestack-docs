@@ -1,138 +1,93 @@
+# Mold · 역할 { .gui-guide }
 
-# 역할
+운영 담당자에게 특정 업무만 위임하려면 계정의 역할에서 호출 가능한 기능을 제한합니다.
 
-## 개요
-역할은 사용자의 권한을 관리하는 기능으로, 관리자가 역할별로 접근 권한을 설정할 수 있습니다. 이를 통해 각 사용자가 수행할 수 있는 작업을 세부적으로 제어할 수 있습니다. 예를 들어 관리자는 모든 리소스를 관리할 수 있는 권한을, 일반 사용자는 제한된 작업만 할 수 있도록 설정할 수 있습니다. 이를 통해 ABLESTACK 클라우드 리소스를 안전하고 효율적으로 관리할 수 있으며 각 역할에 맞는 적절한 권한을 부여하여 보안을 강화할 수 있습니다.
+**화면 경로**　Mold → 역할
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. 역할 목록을 확인하는 화면입니다.
-    생성된 역할 목록을 확인하거나 역할 추가 버튼을 클릭하여 역할를 추가할 수 있습니다.
+조회 전용, VM 운영, 인프라 관리처럼 담당 업무를 구분하고 필요한 화면과 작업을 목록으로 정합니다. 기존 관리자의 권한을 바로 바꾸기보다 시험 역할로 확인합니다.
 
-    ![roles 목록 조회](../../assets/images/admin-guide/mold/roles/roles-list.png){ .imgCenter .imgBorder }
+![Mold → 역할 화면](../../assets/images/gui-europa/m36.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## 역할 추가
 
-1. 역할 추가 버튼 클릭 하여 역할 추가 팝업을 호출합니다.
+역할 추가에서 이름과 기반 유형을 지정하고 상세의 규칙 탭에서 허용·거부 조건과 순서를 검토합니다. 역할을 가져올 때도 적용 전 기존 규칙과 비교합니다.
 
-    ![roles 추가 버튼](../../assets/images/admin-guide/mold/roles/roles-add-btn.png){ .imgCenter .imgBorder }
+![역할 추가 입력 화면](../../assets/images/gui-europa/m36f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-2. 역할 추가를 위한 항목을 입력합니다.
+상세 화면의 **상세**, **규칙**, **이벤트** 탭에서 대상별 정보를 구분합니다.
 
-    ![roles 추가 화면](../../assets/images/admin-guide/mold/roles/roles-add.png){ .imgCenter .imgBorder }
+![역할 상세 탭](../../assets/images/gui-europa/m36d.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    * **이름:** 이름을 입력합니다.
-    * **설명:** 설명을 입력합니다.
-    * **기반:** 기반을 선택합니다.
-    * **유형:** 유형을 선택합니다.
-    * **확인** 버튼을 클릭하여 역할을 추가합니다.
+## 목록에서 확인할 값
 
-## 역할 가져오기
+시험한 관리자 화면에 표시됐으며 일반 사용자 메뉴에는 없었습니다. 접근하려면 해당 역할과 서비스 제공 조건을 확인합니다.
 
-1. 역할 가져오기 버튼 클릭 하여 역할 가져오기 팝업을 호출합니다.
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 유형 | 새 항목의 기능을 정하는 분류입니다. 제공자가 지원하는 조합에서 선택합니다. |
+| 설명 | 등록한 목적과 관리 정보를 담은 메모입니다. 실제 적용값은 상세에서 확인합니다. |
+| 상태 | 선택한 자원의 현재 처리 단계입니다. 생성·이동·삭제 중에는 새 작업을 요청하기 전에 이벤트의 완료 여부를 확인합니다. |
 
-    ![역할 가져오기 버튼](../../assets/images/admin-guide/mold/roles/roles-import-btn.png){ .imgCenter .imgBorder }
+## 역할 추가 · 입력 기준
 
-2. 역할 가져오기를 위한 항목을 입력합니다.
+해당 화면에서 **역할 추가**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
 
-    ![역할 가져오기 화면](../../assets/images/admin-guide/mold/roles/roles-import.png){ .imgCenter .imgBorder }
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 이름 | 필수 | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 설명 | 선택 | 용도와 운영 범위를 설명하는 문장입니다. 암호와 접속 키는 넣지 않습니다. |
+| 기반 | 선택 | 초기 규칙을 가져올 기존 역할입니다. 복사할 경우 불필요한 허용 권한을 제거합니다. |
+| 유형 | 필수 | 관리자, 도메인 관리자, 일반 사용자 등 새 역할의 기반입니다. 이후 설정할 규칙의 상한과 관리 범위를 정합니다. |
+| 공개 | 선택 | 소유 범위 밖에서도 선택 가능하도록 할지 정합니다. 외부 인터넷에 공개하는 설정과 다릅니다. 촬영 시 켜짐 상태였습니다. |
 
-    * **규칙 파일:** 규칙 파일(CSV)을 업로드합니다.
-    * **이름:** 이름을 입력합니다.
-    * **설명:** 설명을 입력합니다.
-    * **유형:** 유형을 선택합니다.
-    * **확인** 버튼을 클릭하여 역할을 추가합니다.
+## 역할 가져오기 · 입력 기준
 
+해당 화면에서 **역할 가져오기**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
 
-## 역할 비활성화
+![역할 가져오기 · 입력 기준](../../assets/images/gui-europa/detail/detail-m36fu.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-1. 해당 역할을 비활성화합니다.
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 규칙 파일 | 필수 | 역할에 가져올 권한 규칙입니다. 현재 버전의 내보내기 형식과 대상 역할을 확인합니다. |
+| 이름 | 필수 | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 설명 | 선택 | 용도와 운영 범위를 설명하는 문장입니다. 암호와 접속 키는 넣지 않습니다. |
+| 유형 | 필수 | 관리자, 도메인 관리자, 일반 사용자 등 새 역할의 기반입니다. 이후 설정할 규칙의 상한과 관리 범위를 정합니다. |
+| 공개 | 선택 | 소유 범위 밖에서도 선택 가능하도록 할지 정합니다. 외부 인터넷에 공개하는 설정과 다릅니다. |
+| 강제 가져오기 | 선택 | 기존 항목과 충돌할 때의 처리 방식을 바꿉니다. 기존 규칙 사본과 변경 대상을 먼저 확인합니다. |
 
-    ![역할 비활성화 버튼](../../assets/images/admin-guide/mold/roles/roles-disable-btn.png){ .imgCenter .imgBorder }
+## 작업 메뉴와 실행 조건
 
-    * **역할 비활성화** 버튼을 클릭하여 역할 비활성화 화면을 호출합니다.
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-    ![역할 비활성화 화면](../../assets/images/admin-guide/mold/roles/roles-disable.png){ .imgCenter .imgBorder }
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 역할 활성화 | 상세·행 · enableRole | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| 역할 비활성화 | 상세·행 · disableRole | 새 요청이나 사용을 제한합니다. 이미 사용 중인 자원의 상태도 확인합니다. |
+| 역할 편집 | 상세·행 · updateRole | 현재 설정을 불러옵니다. 변경할 값과 적용 범위를 확인한 뒤 저장합니다. |
+| 역할 삭제 | 상세·행 · deleteRole | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
 
-    * **확인** 버튼을 클릭하여 역할 비활성화합니다.
+## 상세 속성
 
-## 역할 활성화
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-1. 해당 역할를 활성화합니다.
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 기본 | 다른 값을 지정하지 않았을 때 선택되는 기준 항목입니다. |
+| 공개 | 소유 범위 밖에서도 사용할 수 있도록 공개된 상태입니다. 인터넷 공개 여부와 구별합니다. |
 
-    ![역할 활성화 버튼](../../assets/images/admin-guide/mold/roles/roles-enable-btn.png){ .imgCenter .imgBorder }
+## 결과 확인
 
-    * **역할 활성화** 버튼을 클릭하여 역할 활성화 화면을 호출합니다.
+시험 계정으로 다시 로그인해 필요한 조회와 작업이 가능하고 허용하지 않은 변경은 제한되는지 확인합니다. 화면 메뉴와 API 권한을 함께 점검합니다.
 
-    ![역할 활성화 화면](../../assets/images/admin-guide/mold/roles/roles-enable.png){ .imgCenter .imgBorder }
+## 동영상으로 따라 하기
 
-    * **확인** 버튼을 클릭하여 역할을 활성화합니다.
+- [역할 생성과 권한 규칙 적용](../../video-guide/access.md?v=id-04)
+- [도메인 관리자와 제한 사용자 권한 검증](../../video-guide/access.md?v=id-05)
 
-## 역할 편집
+## 이어서 보기
 
-1. 해당 역할 정보를 편집합니다.
-
-    ![역할 편집 버튼](../../assets/images/admin-guide/mold/roles/roles-update-btn.png){ .imgCenter .imgBorder }
-
-    * **역할 편집** 버튼을 클릭하여 편집 화면을 호출합니다.
-
-    ![역할 편집 화면](../../assets/images/admin-guide/mold/roles/roles-update.png){ .imgCenter .imgBorder }
-
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 역할을 업데이트합니다.
-
-## 역할 삭제
-
-1. 해당 역할를 삭제합니다.
-
-    ![역할 삭제 버튼](../../assets/images/admin-guide/mold/roles/roles-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **역할 삭제** 버튼을 클릭하여 역할 삭제 화면을 호출합니다.
-
-    ![역할 삭제 화면](../../assets/images/admin-guide/mold/roles/roles-remove.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 역할을 삭제합니다.
-
-## 상세 탭
-
-1. 역할에 대한 상세정보를 조회하는 화면입니다. 해당 역할의 이름, 아이디, 유형, 설명, 공개 등의 정보를 확인할 수 있습니다.
-
-    ![roles 상세 탭](../../assets/images/admin-guide/mold/roles/roles-detail-tab.png){ .imgCenter .imgBorder }
-
-## 규칙 탭
-
-1. 해당 역할 규칙을 조회하거나 편집할 수 있습니다.
-
-    ![roles 규칙 탭](../../assets/images/admin-guide/mold/roles/roles-rules-tab.png){ .imgCenter .imgBorder }
-
-### Export 규칙
-
-1. 해당 역할 규칙 csv 파일로 내보내기 합니다.
-
-    ![Export 규칙 버튼](../../assets/images/admin-guide/mold/roles/roles-export-rules-btn.png){ .imgCenter .imgBorder }
-
-    * **Export 규칙** 버튼을 클릭하여 규칙을 csv 형식으로 내보내기 합니다.
-
-### 새 규칙 저장
-
-1. 해당 역할에 규칙을 추가할 수 있습니다.
-
-    ![새 규칙 저장 버튼](../../assets/images/admin-guide/mold/roles/rules-add-btn.png){ .imgCenter .imgBorder }
-
-    * **규칙:** 규칙을 선택합니다.
-    * **설명:**설명을 입력합니다.
-    * **새 규칙 저장** 버튼을 클릭하여 규칙 저장합니다.
-
-### 규칙 삭제
-
-1. 해당 역할에 규칙을 삭제할 수 있습니다.
-
-    ![규칙 삭제 버튼](../../assets/images/admin-guide/mold/roles/roles-delete-btn.png){ .imgCenter .imgBorder }
-
-    * **규칙 삭제** 버튼을 클릭하여 규칙을 삭제합니다.
-
-## 이벤트 탭
-
-1. 역할에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 역할에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![roles 이벤트 탭](../../assets/images/admin-guide/mold/roles/roles-events-tab.png){ .imgCenter .imgBorder }
+[계정](mold-admin-guide-accounts.md) · [도메인](mold-admin-guide-domains.md)

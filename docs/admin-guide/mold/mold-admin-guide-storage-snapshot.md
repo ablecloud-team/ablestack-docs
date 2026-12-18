@@ -1,123 +1,86 @@
+# Mold · 스냅샷 { .gui-guide }
 
-# 스냅샷
+개별 데이터 디스크만 이전 상태로 되돌리거나 복구 시험에 사용할 때 볼륨 스냅샷을 생성합니다.
 
-## 개요
-스냅샷은 인스턴스 디스크의 특정 시점 캡처입니다. 메모리 및 CPU 상태는 캡처되지 않습니다.
-Oracle VM 하이퍼바이저를 사용하는 경우 OVM이 지원하지 않으므로 스냅샷을 찍을 수 없습니다.
-루트 및 데이터 디스크를 포함한 볼륨에 대해 촬영할 수 있습니다. 관리자는 사용자당 저장된 스냅샷수에 제한을 둡니다.
+**화면 경로**　Mold → 스토리지 → 스냅샷
 
-사용자는 특정 파일을 복구하기 위해 스냅샷에서 새 볼륨을 만들 수 있으며, 복원된 디스크에서 부팅하기 위해 스냅샷에서 템플릿을 만들 수 있습니다.
-사용자는 수동으로 또는 자동 반복 스냅샷 정책을 설정하여 스냅샷을 만들 수 있습니다.
-스냅샷에서 디스크 볼륨을 만들 수도 있으며, 이는 다른 디스크 볼륨과 마찬가지로 인스턴스에 연결될 수 있습니다. 루트 디스크 및 데이터 디스크의 스냅샷이 모두 지원됩니다.
-그러나 현재 복구된 루트 디스크에서 인스턴스를 부팅하는 것을 지원하지 않습니다.
+## 대상과 작업 범위 확인
 
-완료된 스냅샷은 기본 저장소에서 보조 저장소로 복사되고, 새 스냅샷에 의해 삭제되거나 제거될 때까지 해당 저장소에 저장됩니다.
-또한 수동 스냅샷을 찍을 때나 스냅샷 정책을 만들 때 원하는 영역을 선택하여 추가 영역을 선택하고, 스냅샷 백업이 허용되면 스냅샷은 먼저 네이티브 영역의 보조 스토리지에 복사된 다음 거기에서 추가 영역으로 복사됩니다.
+대상 볼륨의 ID와 연결 VM을 확인합니다. 여러 볼륨에 걸쳐 기록하는 업무는 쓰기 일관성을 먼저 확보합니다.
 
-## 스냅샷 목록 조회
-1. 모든 스냅샷의 목록을 확인하는 화면입니다. 생성된 스냅샷 목록을 확인하거나 정보를 확인할 수 있습니다..
-    ![스냅샷 목록 조회](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-dashboard.png){ .imgCenter .imgBorder }
+![Mold → 스토리지 → 스냅샷 화면](../../assets/images/gui-europa/m11.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    !!! info
-        프로젝트 버튼을 활성화할 때 해당 프로젝트에 대한 정보를 스냅샷 목록에서 확인할 수 있습니다.
+## 화면에서 확인하는 순서
 
-## 스냅샷 생성
-1. 스냅샷 생성은 해당 가상머신의 상세 페이지에서 **VM 볼륨 스냅샷 생성** 버튼을 클릭합니다.
-    ![스냅샷 생성 버튼](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-create-01.png){ .imgCenter .imgBorder }
-2. VM 볼륨 스냅샷 생성 버튼을 클릭한 화면입니다.
-    ![스냅샷 생성](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-create-02.png){ .imgCenter .imgBorder }
-3. 생성된 볼륨 스냅샷은 스토리지의 스냅샷 목록에서 확인하실 수 있습니다.
+볼륨의 작업에서 스냅샷 생성을 선택하고 복구 시각을 구분할 이름을 입력합니다. 목록에서 원본 볼륨과 작업 상태를 확인합니다.
 
-## 스냅샷 삭제
-1. 스냅샷 상세 오른쪽 상단의 스냅샷 삭제 버튼을 클릭합니다.
-    ![스냅샷 삭제 버튼](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-delete-01.png){ .imgCenter .imgBorder }
-2. 스냅샷 삭제 버튼을 클릭한 화면입니다.
-    ![스냅샷 삭제](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-delete-02.png){ .imgCenter .imgBorder }
+## 특정 VM의 디스크 선택
 
-## 템플릿 생성
-1. 스냅샷 상세 오른쪽 상단의 템플릿 생성 버튼을 클릭합니다.
-    ![템플릿 생성 버튼](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-template-create-01.png){ .imgCenter .imgBorder }
-2. 템플릿 생성 버튼을 클릭한 화면입니다.
-    ![템플릿 생성](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-template-create-02.png){ .imgCenter .imgBorder }
-    - **이름:** 이름을 입력합니다.
-    - **설명:** 설명을 입력합니다.
-    - **Zone:** Zone을 선택합니다.
-    - **도메인 아이디:** 도메인 아이디를 선택합니다.
-    - **OS 유형:** OS 유형을 선택합니다.
-    - **동적으로 확장 가능:** 동적으로 확장 가능을 체크합니다.
-    - **HVM:** HVM을 체크합니다.
-    - **추천:** 추천을 체크합니다.
-    - **공개:** 공개를 체크합니다.
+VM 상세에서 **작업 → VM 볼륨 스냅샷 생성**을 선택합니다. 연결 디스크가 여러 개라면 먼저 볼륨 이름과 유형을 확인합니다. 비동기 백업 사용 여부는 조직의 복구 요구에 맞춰 정합니다.
 
-## 볼륨 생성
-1. 스냅샷 상세 오른쪽 상단의 볼륨 생성 버튼을 클릭합니다.
-    ![볼륨 생성 버튼](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-volume-create-01.png){ .imgCenter .imgBorder }
-2. 볼륨 생성 버튼을 클릭한 화면입니다.
-    ![볼륨 생성](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-volume-create-02.png){ .imgCenter .imgBorder }
-    - **소유자 유형:** 소유자 유형을 선택합니다.
-    - **도메인:** 도메인을 선택합니다.
-    - **계정:** 계정을 선택합니다.
-    - **이름:** 이름을 입력합니다.
-    - **Zone:** Zone을 선택합니다.
-    - **디스크 오퍼링:** 디스크 오퍼링을 선택합니다.
-    - **크기:** 크기를 선택합니다.
+![스냅샷 원본 볼륨과 이름 지정](../../assets/images/gui-europa/vm-disksnap.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 스냅샷 복원
-1. 스냅샷 상세 오른쪽 상단의 스냅샷 복원 버튼을 클릭합니다.
-    ![스냅샷 복원 버튼](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-backup-01.png){ .imgCenter .imgBorder }
-2. 스냅샷 복원 버튼을 클릭한 화면입니다.
-    ![스냅샷 복원](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-backup-02.png){ .imgCenter .imgBorder }
+## 목록에서 확인할 값
 
-    !!! info
-        스냅샷 복원 할 경우, 가상머신의 상태가 **정지 중** 이어야 실행됩니다.
+시험한 관리자와 일반 사용자 모두 이 메뉴를 볼 수 있었습니다. 보이는 자원과 변경 권한은 소유 범위에 따라 달라집니다.
 
-## 스냅샷 다운로드
-1. 스냅샷 상세 오른쪽 상단의 스냅샷 다운로드 버튼을 클릭합니다.
-    ![스냅샷 다운로드 버튼](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-download-01.png){ .imgCenter .imgBorder }
-2. 스냅샷 다운로드 버튼을 클릭한 화면입니다.
-    ![스냅샷 다운로드](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-download-02.png){ .imgCenter .imgBorder }
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 상태 | 선택한 자원의 현재 처리 단계입니다. 생성·이동·삭제 중에는 새 작업을 요청하기 전에 이벤트의 완료 여부를 확인합니다. |
+| 볼륨 이름 | 스냅샷 또는 정책의 원본 디스크입니다. 루트 디스크인지 데이터 디스크인지 대조합니다. |
+| 간격 유형 | 작업을 반복하는 기준입니다. 실행 시각과 시간대를 함께 읽습니다. |
+| 물리적 크기 | 백엔드가 실제로 소비하는 용량입니다. 희소 할당이나 증분 저장에 따라 논리 크기보다 작을 수 있습니다. |
+| 가상 크기 | 게스트에 제공하는 논리 용량입니다. 실제 저장소 사용량과 다를 수 있습니다. |
+| 생성일 | 자원을 등록하거나 만든 시각입니다. 마지막 수정·실행 시각과 구분합니다. |
+| 계정 | 자원을 소유하거나 사용하는 계정입니다. 로그인 사용자 이름과 다를 수 있습니다. |
+| 도메인 | 계정이 속하는 조직 경로입니다. 이름이 같은 하위 계정을 구별합니다. |
+| Zone | 배치 또는 서비스 제공 영역입니다. 다른 영역의 자원을 찾으려면 상단 필터도 변경합니다. |
 
-## 스냅샷 상세 탭
-1. 스냅샷 목록 조회에서 확인하고 싶은 스냅샷 목록을 조회합니다. 스냅샷에 대한 상세 정보를 확인하는 화면입니다. 해당 스냅샷에 대한 크기, UUID, 이름 등 상세 정보를 확인할 수 있습니다.
-    ![스냅샷 상세 탭](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-detail-info.png){ .imgCenter .imgBorder }
+## 작업 메뉴와 실행 조건
 
-## 스냅샷 Zone 탭
-1. 스냅샷 목록 조회에서 확인하고 싶은 스냅샷 목록을 조회합니다. 스냅샷에 대한 Zone 정보를 확인하는 화면입니다. 해당 Zone에 대한 상태와 준비를 확인할 수 있습니다.
-    ![스냅샷 Zone 탭](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-zone-info.png){ .imgCenter .imgBorder }
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-### 스냅샷 복사
-2. 여러 개의 Zone이 존재 할 경우, 스냅샷을 다른 Zone에 복사할 수 있는 기능을 제공합니다.
-    ![스냅샷 Zone 탭 복사 버튼](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-zone-info-copy-01.png){ .imgCenter .imgBorder }
-3. 스냅샷 복사 버튼을 클릭한 화면입니다.
-    ![스냅샷 Zone 탭 복사](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-zone-info-copy-02.png){ .imgCenter .imgBorder }
-    - **Zone:** Zone을 선택합니다.
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 삭제 잔여 복구 | 목록 · deleteSnapshot | 선택한 디스크 복구 시점을 제거합니다. 필요한 시점과 보존 정책을 먼저 대조합니다. |
+| 템플릿 생성 | 상세·행 · createTemplate | 원본 볼륨 또는 스냅샷으로 배포용 이미지를 만듭니다. 계정의 키와 업무 데이터가 남지 않도록 준비합니다. |
+| 볼륨 생성 | 상세·행 · createVolume | 빈 데이터 디스크 또는 스냅샷 기반 복구본을 만듭니다. 연결할 VM의 Zone과 디스크 오퍼링을 확인합니다. |
+| 스냅샷 복원 | 상세·행 · revertSnapshot | 선택한 시점의 데이터를 사용합니다. 덮어쓸 대상과 원본 보존 여부를 확인합니다. |
+| 스냅샷 보관 | 상세·행 · archiveSnapshot | 일반 정리 주기와 별개로 유지할 복구 지점과 남은 공간을 확인합니다. |
+| 스냅샷 다운로드 | 상세·행 · extractSnapshot | 승인된 저장 위치에 파일을 내보냅니다. 민감한 항목의 포함 여부를 확인합니다. |
+| 스냅샷 삭제 | 상세·행 · deleteSnapshot | 선택한 디스크 복구 시점을 제거합니다. 필요한 시점과 보존 정책을 먼저 대조합니다. |
 
-### 스냅샷 삭제
-4. 스냅샷이 포함된 Zone에서 해당 스냅샷 삭제 기능 을 제공합니다.
-    ![스냅샷 Zone 탭 삭제 버튼](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-zone-info-delete-01.png){ .imgCenter .imgBorder }
-5. 스냅샷 삭제 버튼을 클릭한 화면입니다.
-    ![스냅샷 Zone 탭 삭제](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-zone-info-delete-02.png){ .imgCenter .imgBorder }
+### VM에서 볼륨 스냅샷 생성
 
-### 스냅샷 일괄 삭제
-6. 여러 개의 Zone이 존재 할 경우, Zone을 다중 선택하여 다른 Zone에서도 삭제 할 수 있는 기능을 제공합니다.
-    ![스냅샷 Zone 탭 일괄 삭제 버튼](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-zone-info-all-delete-01.png){ .imgCenter .imgBorder }
-7. 스냅샷 일괄 삭제 버튼을 클릭한 화면입니다.
-    ![스냅샷 Zone 탭 일괄 삭제](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-zone-info-all-delete-02.png){ .imgCenter .imgBorder }
+연결된 디스크 중 복구할 대상을 선택합니다.
 
-## 스냅샷 이벤트 탭
-1. 스냅샷 목록 조회에서 확인하고 싶은 스냅샷 목록을 조회합니다. 스냅샷에 대한 이벤트 정보를 확인하는 화면입니다. 해당 이벤트의 유형 및 생성일 등 확인할 수 있습니다.
-    ![스냅샷 이벤트 탭](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-event-info.png){ .imgCenter .imgBorder }
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 볼륨 | 필수 | 복구 지점이나 정책을 적용할 원본 디스크입니다. 소유 VM과 루트·데이터 유형을 확인하고 한 개를 선택합니다. |
+| 이름 | 선택 | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 비동기 백업 | 선택 | 스냅샷 생성과 백업 전송의 완료 시점을 분리합니다. 최종 저장 상태도 확인합니다. |
 
-## 스냅샷 코멘트 탭
-1. 스냅샷 목록 조회에서 확인하고 싶은 스냅샷 목록을 조회합니다. 스냅샷에 대한 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 스냅샷에 대한 코멘트 정보를 조회 및 관리할 수 있습니다.
-    ![스냅샷 코멘트 탭](../../assets/images/admin-guide/mold/storage/snapshot/snapshot-coment-info.png){ .imgCenter .imgBorder }
+## 상세 속성
 
-## 용어사전
-* HVM
-    * 하드웨어 가상화를 지원하는지의 여부
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-* 비밀번호 관리 사용
-    * 가상머신 생성 시 root 사용자에 대한 비밀번호를 생성할 것인지의 여부
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 볼륨 유형 | 게스트의 부팅용, 데이터용 또는 공유 용도를 구분합니다. |
+| 스냅샷 유형 | 복구 범위와 보관 방식의 구분입니다. |
+| 체인 크기 | 복구본을 재구성하는 데 필요한 연결된 데이터의 크기입니다. |
+| 상위 | 이 스냅샷이 파생된 부모 스냅샷입니다. 이전 복구 시점과의 관계를 나타냅니다. |
 
-* 동적으로 확장 가능
-    * 템플릿에 의해 생성된 가상머신에 대해 동적 스케일링을 지원할 것인지의 여부
+## 결과 확인
+
+복구 시험에서는 스냅샷으로 별도 볼륨을 만들고 격리된 VM에 연결합니다. 원본을 교체하기 전에 파일과 애플리케이션 데이터를 검증합니다.
+
+## 동영상으로 따라 하기
+
+- [볼륨·VM 스냅샷과 복원](../../video-guide/storage.md?v=st-02)
+
+## 이어서 보기
+
+[스냅샷 정책](europa-snapshot-policy.md) · [백업](mold-admin-guide-storage-backup.md)
