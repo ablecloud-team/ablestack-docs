@@ -98,9 +98,7 @@ def main():
     mike = config.get("mike", {})
     build = config.get("build", {})
     release = config.get("release", {})
-    deploy = config.get("deploy", {})
     image = config.get("image", {})
-    verify = config.get("verify", {})
 
     version_input = env_override("INPUT_MIKE_VERSION")
     use_release = (
@@ -120,9 +118,6 @@ def main():
         aliases = release.get("aliases", aliases)
         default = release.get("default", default)
 
-    dry_run_input = env_override("INPUT_DRY_RUN")
-    dry_run_default = release.get("dry_run") if use_release else deploy.get("dry_run")
-    dry_run = parse_bool(dry_run_input, parse_bool(dry_run_default, False))
     image_enabled = parse_bool(image.get("enabled"), False)
     image_name = str(image.get("name", "ablestack-docs-nginx")).strip()
     image_tag_aliases = image.get("tag_aliases", [])
@@ -136,8 +131,6 @@ def main():
         raise ValueError("image.tag_aliases must be a list")
     if not default:
         raise ValueError("mike.default is required")
-    if deploy.get("auth") != "password":
-        raise ValueError("Only password deployment auth is currently supported")
     if image_enabled and not image_name:
         raise ValueError("image.name is required when image.enabled is true")
 
@@ -156,11 +149,6 @@ def main():
         "branch": mike.get("branch", "gh-pages"),
         "strict": str(parse_bool(build.get("strict"), True)).lower(),
         "pdf": str(parse_bool(build.get("pdf"), True)).lower(),
-        "deploy_host": deploy["host"],
-        "deploy_port": str(deploy.get("port", 22)),
-        "deploy_user": deploy.get("user", "root"),
-        "deploy_path": deploy["path"].rstrip("/"),
-        "dry_run": str(dry_run).lower(),
         "release": str(use_release).lower(),
         "release_version": version,
         "release_id": release_id,
@@ -172,9 +160,8 @@ def main():
         "image_name": image_name,
         "image_tags_json": json.dumps(unique_values(image_tags), ensure_ascii=False),
         "image_archive": str(image_archive).lower(),
-        "verify_base_url": str(verify.get("base_url") or "").rstrip("/"),
     }
-    # One immutable build configuration is handed to the deployment/release jobs.
+    # One immutable build configuration is handed to the release job.
     # Credentials and the private deployment host/key are never included here.
     outputs["config_json"] = json.dumps(outputs, ensure_ascii=False)
     emit_outputs(outputs)

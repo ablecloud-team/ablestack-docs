@@ -95,103 +95,40 @@ MKDOCS_EXPORTER_PDF=true mike deploy --update-aliases "4.10 Europa" latest
 mike set-default latest
 ```
 
-자동 배포에서는 버전명과 alias를 workflow에 직접 하드코딩하지 않고 설정 파일 또는 GitHub Actions 수동 실행 입력값으로 처리합니다. 기본값은 `.github/docs-deploy.yml`에서 관리하고, 수동 실행 시 입력값이 있으면 해당 값을 우선 적용합니다.
+빌드할 버전과 별칭은 `.github/docs-deploy.yml`에서 정합니다. GitHub Actions를 수동으로 실행할 때 입력한 값은 해당 빌드에만 우선 적용됩니다.
 
-## GitHub Actions 자동 배포
+## 운영 사이트 배포
 
-자동 배포는 `.github/workflows/deploy-docs.yml`에서 수행합니다. 문서·PDF·nginx 이미지 빌드는 GitHub-hosted runner에서, 운영 SSH 동기화만 제한된 내부 runner에서 실행합니다. 운영 검증에 성공한 뒤 GitHub-hosted runner가 Release를 게시합니다. 공개 SSH stream은 사용하지 않으며 계속 차단합니다.
+GitHub Actions는 문서를 빌드하고, 운영자는 내부 관리 PC에서 검증한 정적 파일을 Doc VM에 전달합니다. 운영 SSH 접속은 승인된 관리망 주소의 TCP 22로만 허용합니다. Doc VM에 GitHub runner를 설치하거나 외부 접속을 열 필요가 없습니다.
 
-실행 모드는 다음과 같습니다.
+### 배포할 빌드 선택
 
-- PR: 단위·보안 회귀시험과 strict HTML 빌드만 수행하며 내부 runner와 운영 Secret을 사용하지 않음
-- `codex/**`, `dhslove/**` 브랜치 push: 전체 빌드·이미지 검증, 운영 반영 없음
-- `master` 브랜치 push: 날짜/시간 기반 release id 생성, `gh-pages` 반영, 운영 서버 동기화, GitHub Release 생성
-- `workflow_dispatch`: 입력값을 override하며 upstream `master`에서 실행한 경우에만 운영 반영 가능
+PR에서는 단위 테스트와 엄격한 HTML 빌드를 실행합니다. 기능 브랜치에서는 PDF와 Nginx 이미지도 확인합니다. 업스트림 `master`의 빌드는 Mike 버전과 기본 별칭을 `gh-pages`에 기록하고, 운영용 `docs-deploy-payload`를 7일간 보관합니다. 이 시점까지 운영 Nginx에서 제공하는 문서는 그대로 유지됩니다.
 
-1. `master` 브랜치 변경 또는 수동 실행으로 workflow 시작
-2. Python, MkDocs, Material, `mike`, PDF export 의존성 설치
-3. `.github/docs-deploy.yml`과 수동 입력값을 병합해 배포 설정 해석
-4. `MKDOCS_EXPORTER_PDF=true`로 PDF 포함 빌드
-5. `mike deploy`로 `gh-pages` 브랜치에 버전 산출물 반영
-6. `mike set-default`로 기본 alias 설정
-7. `gh-pages` 산출물을 운영 nginx 서버의 문서 루트로 동기화
-8. SSH 파일 검증과, 설정된 경우 HTTP 응답 및 PDF 링크 검증
+1. 업스트림의 Actions 화면에서 현재 `master` 커밋과 일치하는 실행을 찾습니다.
+2. `build` 작업이 성공했고 `docs-deploy-payload`가 남아 있는지 확인합니다. 실행 URL의 `/actions/runs/` 뒤 숫자가 실행 ID입니다.
+3. 내부 Linux 관리 PC에서 검토를 마친 배포 스크립트와 Python 3.12, GitHub CLI, OpenSSH, sshpass, rsync를 준비합니다. `gh` 계정에는 업스트림 실행 기록과 산출물, `docs-production` 환경 변수의 조회 권한이 필요합니다. 임시 디렉터리에 ZIP, 압축 파일과 전체 사이트를 함께 보관할 공간을 확보합니다.
 
-`codex/**` 브랜치에서는 운영 반영을 수행하지 않습니다. 이 모드에서는 `mike` 산출물을 로컬 브랜치로 생성해 Docker 이미지까지 검증하고, 운영 서버 SSH/rsync 단계는 건너뜁니다. 기능 브랜치에서 workflow 자체를 먼저 안전하게 확인하기 위한 모드입니다.
+### 사전 검증과 전환
 
-PR이 병합되어 `master` 브랜치에 push되면 자동 release mode가 적용됩니다. 이때 `mike.version`은 `.github/docs-deploy.yml`의 `mike.version` 값(`4.10 Europa`)을 그대로 사용합니다. 따라서 상단 버전 선택기와 운영 서버 버전 디렉터리는 날짜/시간이 붙지 않은 `4.10 Europa` 기준으로 유지되고, 같은 version이 이미 있으면 새 빌드 결과로 덮어씁니다.
+운영자는 `docs-production`에 등록한 `DOCS_DEPLOY_HOST`, `DOCS_DEPLOY_HOST_KEY`, `DOCS_DEPLOY_VM_UUID`가 콘솔에서 확인한 주소, Ed25519 호스트 공개 키, VM UUID와 일치하는지 확인합니다. 스크립트는 세 값을 함께 검증하므로 등록값만 바꿔 접속 대상을 변경할 수 없습니다. VM을 교체하면 콘솔에서 새 식별 정보를 대조하고 `TARGET_PIN` 변경을 별도로 검토합니다.
 
-날짜/시간이 필요한 릴리즈 식별자는 `mike.version`과 분리해 `release.id`로 생성합니다. 예를 들어 2026년 12월 15일 14시 30분 15초에 병합된 경우 다음 release id가 생성됩니다.
+저장소 루트에서 다음 명령을 실행합니다. SSH 비밀번호는 프롬프트에서만 입력합니다. 운영 비밀번호를 GitHub Actions에 전달하거나 파일에 기록하지 않습니다.
 
-```text
-4.10-Europa-20261215-143015
+```bash
+read -rp 'Actions 실행 ID: ' RUN_ID
+python3.12 -I scripts/deploy_docs_internal.py "$RUN_ID"
 ```
 
-자동 release mode에서는 `4.10 Europa` version을 `latest` alias로 배포하고 `latest`를 기본 alias로 설정합니다. 기존 날짜형 release version 디렉터리는 배포 payload에서 제거하므로 운영 서버에 `4.0-Diplo-YYYYMMDD-HHmmss` 디렉터리가 계속 누적되지 않습니다. 또한 `release.dry_run: false` 설정을 사용하므로 `DOCS_DEPLOY_PASSWORD` Secret이 준비되어 있으면 운영 nginx 서버까지 자동 동기화합니다.
+스크립트는 ZIP의 SHA-256을 GitHub 기록과 대조하고, Mike 별칭과 커밋, PDF, 검색 색인, 이전 버전 목록을 검사합니다. SSH 호스트 키와 VM UUID를 확인한 뒤 VM 내부에서 현재 Nginx 응답을 검사합니다. `Dry run passed`가 표시되면 대상 버전과 전송량을 검토하고 같은 실행 ID로 전환합니다. 이미 받은 원본 ZIP을 재사용하려면 두 명령에 모두 `--artifact 경로/파일.zip`을 추가합니다.
 
-release version, release id, 빌드 일시, commit 정보는 workflow에서 `DOCS_RELEASE_VERSION`, `DOCS_RELEASE_ID`, `DOCS_RELEASE_BUILT_AT`, `DOCS_RELEASE_COMMIT` 환경변수로 MkDocs에 전달됩니다. `mkdocs.yml`은 이 값을 `extra.release`로 주입합니다. 시작 페이지(`docs/index.md`)에는 날짜형 release id 대신 version, 빌드 일시, commit만 표시하고, release id는 이미지/artifact 식별에 사용합니다.
-
-운영 비밀번호는 `docs-production` GitHub environment의 Secret으로만 관리합니다. 이 environment의 배포 브랜치는 `master`로 제한합니다. 비밀번호, API key, SSH 개인 키는 저장소 파일이나 runner의 평문 자격 파일에 기록하지 않습니다.
-
-필요한 Secrets 예시는 다음과 같습니다.
-
-- `DOCS_DEPLOY_PASSWORD`: 운영 서버 SSH 접속 비밀번호
-
-같은 environment에 다음 Variables를 설정합니다.
-
-- `DOCS_DEPLOY_HOST`: 새로 검증한 내부 관리 IPv4 주소
-- `DOCS_DEPLOY_HOST_KEY`: 콘솔에서 독립 확인한 `ssh-ed25519 <공개키>`
-- `DOCS_DEPLOY_VM_UUID`: 새 VM의 UUID
-
-내부 runner는 `docs-production-deploy` 조직 runner 그룹과 `docs-deploy` label을 사용합니다. 그룹은 이 저장소 하나와 `ablecloud-team/ablestack-docs/.github/workflows/deploy-docs.yml@refs/heads/master`만 허용하도록 반드시 제한합니다. 비관리 서비스 계정으로 실행하고 sudo·Docker 권한을 부여하지 않습니다. PR이나 임의 브랜치에 runner를 개방하지 않습니다.
-
-배포는 관리망의 TCP 22만 사용하며 공개 IP·proxy·다른 SSH port를 거부합니다. 호스트 키는 고정 검증하고 SSH 키·agent 인증은 사용하지 않습니다. 빌드 산출물의 SHA-256, VM UUID, 배포 경로를 확인한 뒤 기존 사이트를 별도 백업하고 동기화합니다. 실패하면 그 백업으로 되돌립니다. 백업은 `/var/backups/ablestack-docs-deploy/<run>-<attempt>`에 보존되며 증거용 IR 스냅샷·덤프는 건드리지 않습니다. 운영자는 정상 배포를 확인한 뒤 이 배포 백업의 보존 기간과 디스크 사용량을 관리해야 합니다.
-
-`dry_run: true` 기본값과 수동 `dry_run=false` override는 유지합니다. `master` 자동 release는 `release.dry_run: false`를 사용합니다. 서비스 검증은 `https://docs.ablecloud.io`, `/latest/`, PDF와 배포한 commit 표시를 기준으로 수행합니다. 기존 공인 IP의 `10022` 경로와 오래된 저장소 수준 Secret은 더 이상 사용하지 않습니다.
-
-주요 설정 항목은 다음과 같습니다.
-
-```yaml
-mike:
-  version: "4.10 Europa"
-  aliases:
-    - latest
-  default: latest
-  branch: gh-pages
-
-build:
-  strict: true
-  pdf: true
-
-release:
-  enabled_on_master: true
-  timezone: Asia/Seoul
-  version_prefix: 4.10-Europa
-  timestamp_format: "%Y%m%d-%H%M%S"
-  prune_version_pattern: "^4\\.0-Diplo-[0-9]{8}-[0-9]{6}$"
-  github_release: true
-  aliases:
-    - latest
-  default: latest
-  dry_run: false
-
-deploy:
-  host: ""  # docs-production environment Variable에서 지정
-  port: 22
-  user: root
-  path: /usr/share/nginx/html
-  dry_run: true
-
-image:
-  enabled: true
-  name: ablestack-docs-nginx
-  tag_aliases:
-    - latest
-  archive: true
-
-verify:
-  base_url: https://docs.ablecloud.io
+```bash
+python3.12 -I scripts/deploy_docs_internal.py "$RUN_ID" --apply
 ```
+
+전환할 때는 기존 사이트를 서비스하면서 같은 파일시스템의 비공개 디렉터리에 새 사이트를 만듭니다. 전체 파일 비교와 커밋 재확인을 통과하면 두 디렉터리를 한 번에 교환합니다. VM 안에서 루트, 버전 목록, 최신 문서, PDF, 검색 색인의 HTTP 응답을 빌드 파일과 대조합니다. `Published`와 버전, 커밋, 백업 경로가 출력되면 전환이 완료된 것입니다. `Already deployed and verified`는 같은 파일이 이미 서비스 중임을 뜻합니다.
+
+전환 후 검사에 실패하면 이전 디렉터리를 다시 교환하고 응답을 확인합니다. SSH 연결이 중간에 끊기면 먼저 사전 검증 명령으로 현재 버전을 확인합니다. 이전 사이트는 `/var/backups/ablestack-docs-deploy/<실행 ID>-<시도 번호>-<임의 값>/site`에 보존합니다. 운영자는 배포 결과와 여유 공간을 확인한 뒤 보존 정책에 따라 백업을 관리합니다.
 
 ## Air-gapped 이미지
 
@@ -213,7 +150,7 @@ workflow는 이미지를 만든 뒤 컨테이너를 직접 실행해서 다음 �
 ablestack-docs-nginx-4.10-Europa-20261215-143015.tar.gz
 ```
 
-`master` 브랜치 자동 release mode에서는 운영 서버 배포와 HTTP 검증이 성공한 뒤 같은 release id로 GitHub Release도 생성합니다. Release에는 nginx 이미지 tar.gz가 asset으로 첨부되므로, GitHub Actions artifact 보존 기간과 별개로 Releases 화면에서 air-gapped 전달용 이미지를 받을 수 있습니다. 같은 release id로 workflow를 재실행하는 경우에는 release notes를 갱신하고 asset을 덮어씁니다.
+업스트림 `master`에 변경 사항을 병합하면 이미지 파일을 첨부한 GitHub Release 초안이 생성됩니다. 운영자는 내부 배포 결과와 초안의 커밋을 대조한 뒤 공개합니다. 이미 공개한 릴리즈는 자동으로 덮어쓰지 않습니다.
 
 GitHub Actions 화면에서 artifact를 다운로드하면 zip 파일로 내려받아질 수 있습니다. 이 경우 먼저 압축을 풀어 내부의 tar.gz 파일을 꺼냅니다.
 
