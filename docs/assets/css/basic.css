@@ -584,3 +584,10 @@ article ul ul ul {
     .cfg-entry { break-inside: avoid; }
     .md-typeset .cfg-entry dl { gap: .18em .65em; }
 }
+
+@media screen {
+    [data-md-color-scheme="slate"] .md-typeset:has(.api-guide, .gui-guide) .highlight {
+        --md-code-hl-constant-color: #c4afff;
+        --md-code-hl-number-color: #ffa69e;
+    }
+}

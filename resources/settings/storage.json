@@ -640,7 +640,7 @@
   {
     "key": "storage.pool.client.max.connections",
     "name": "관리형 스토리지 풀 API 최대 연결 수",
-    "description": "관리형 스토리지 풀 API 클라이언트가 사용할 최대 동시 연결 수입니다. 현재 PowerFlex에서 지원합니다.",
+    "description": "PowerFlex 호환 모듈을 사용하는 경우에만 적용됩니다. 관리형 스토리지 풀 API 클라이언트가 사용할 최대 동시 연결 수입니다.",
     "type": "Integer",
     "default": "100",
     "allowed": "양의 정수",
@@ -653,7 +653,7 @@
   {
     "key": "storage.pool.client.timeout",
     "name": "관리형 스토리지 풀 API 연결 제한 시간",
-    "description": "관리형 스토리지 풀 API 연결을 설정하기까지 기다리는 제한 시간(초)입니다. 현재 PowerFlex에서 지원합니다.",
+    "description": "PowerFlex 호환 모듈을 사용하는 경우에만 적용됩니다. 관리형 스토리지 풀 API 연결을 설정하기까지 기다리는 제한 시간(초)입니다.",
     "type": "Integer",
     "default": "60",
     "allowed": "양의 정수",
@@ -666,7 +666,7 @@
   {
     "key": "storage.pool.connected.clients.limit",
     "name": "관리형 스토리지 풀 최대 연결 클라이언트 수",
-    "description": "관리형 스토리지 풀에 동시에 연결할 수 있는 최대 클라이언트 수입니다. 기본값인 -1과 그 밖의 0 이하 값은 제한하지 않습니다. 현재 PowerFlex에서 지원합니다.",
+    "description": "PowerFlex 호환 모듈을 사용하는 경우에만 적용됩니다. 관리형 스토리지 풀에 동시에 연결할 수 있는 최대 클라이언트 수입니다. 기본값인 -1과 그 밖의 0 이하 값은 제한하지 않습니다.",
     "type": "Integer",
     "default": "-1",
     "allowed": "정수",
@@ -679,7 +679,7 @@
   {
     "key": "storage.pool.disk.wait",
     "name": "관리형 스토리지 풀 디스크 인식 제한 시간",
-    "description": "관리형 스토리지 풀의 디스크가 호스트에서 인식되기까지 기다리는 제한 시간(초)입니다. 현재 PowerFlex에서 지원합니다.",
+    "description": "PowerFlex 호환 모듈을 사용하는 경우에만 적용됩니다. 관리형 스토리지 풀의 디스크가 호스트에서 인식되기까지 기다리는 제한 시간(초)입니다.",
     "type": "Integer",
     "default": "60",
     "allowed": "양의 정수",

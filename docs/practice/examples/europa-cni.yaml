@@ -1,0 +1,48 @@
+#cloud-config
+# ABLESTACK Europa Koral 1.37.1 / Calico from the CSI ISO.
+merge_how:
+  - name: list
+    settings: [append]
+  - name: dict
+    settings: [no_replace, recurse_list]
+write_files:
+  - path: /opt/koral-lab/install-cni
+    owner: root:root
+    permissions: '0700'
+    content: |
+      #!/bin/bash
+      set -euo pipefail
+      grep -q '^kind: InitConfiguration' /etc/kubernetes/kubeadm-config.yaml || exit 0
+      export KUBECONFIG=/etc/kubernetes/admin.conf
+      cd /opt/koral-lab
+      python3 - <<'PY'
+      from pathlib import Path
+      import yaml
+
+      source = Path('/tmp/k8sconfigscripts/network.yaml')
+      docs = [d for d in yaml.safe_load_all(source.read_text()) if d]
+      config, = [d for d in docs if d['kind'] == 'ConfigMap'
+                 and d['metadata']['name'] == 'calico-config']
+      config['data']['veth_mtu'] = '1440'
+      config['metadata'].setdefault('annotations', {})['lab.ablecloud.io/profile'] = 'europa-102'
+      daemon, = [d for d in docs if d['kind'] == 'DaemonSet'
+                 and d['metadata']['name'] == 'calico-node']
+      node, = [c for c in daemon['spec']['template']['spec']['containers']
+               if c['name'] == 'calico-node']
+      env = node['env']
+      env[:] = [v for v in env if v['name'] != 'CALICO_IPV4POOL_CIDR']
+      env.append({'name': 'CALICO_IPV4POOL_CIDR', 'value': '172.26.0.0/16'})
+      Path('network.yaml').write_text(yaml.safe_dump_all(docs, sort_keys=False))
+      PY
+      until /opt/bin/kubectl --request-timeout=5s get --raw=/readyz >/dev/null 2>&1; do
+        test "$SECONDS" -lt 420 || exit 1
+        sleep 3
+      done
+      /opt/bin/kubectl apply -f /opt/koral-lab/network.yaml
+  - path: /etc/systemd/system/deploy-kube-system.service.d/10-lab-cni.conf
+    owner: root:root
+    permissions: '0644'
+    content: |
+      [Service]
+      ExecStartPost=/opt/koral-lab/install-cni
+      TimeoutStartSec=540

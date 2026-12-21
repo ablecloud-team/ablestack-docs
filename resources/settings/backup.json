@@ -823,7 +823,7 @@
   {
     "key": "snapshot.backup.to.secondary",
     "name": "기본 스토리지 스냅샷을 보조 스토리지에 백업",
-    "description": "기본 스토리지에서 생성한 스냅샷을 항상 보조 스토리지에 백업할지 설정합니다. 기본 스토리지에만 남기는 방식은 KVM과 Ceph를 함께 사용할 때 적용합니다.",
+    "description": "KVM과 Glue RBD를 함께 사용하는 환경에서는 스냅샷을 기본 스토리지에만 보관할 수 있습니다. 이 설정으로 스냅샷을 만들 때마다 보조 스토리지에도 백업할지 정합니다.",
     "type": "Boolean",
     "default": "true",
     "allowed": "true / false",

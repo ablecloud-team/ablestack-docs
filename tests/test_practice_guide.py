@@ -15,8 +15,7 @@ class PracticeGuideTests(unittest.TestCase):
         config = yaml.load((ROOT / "mkdocs.yml").read_text("utf8"), Loader=yaml.BaseLoader)
         nav = {k: v for section in config["nav"] for k, v in section.items()}
         self.assertNotIn("레퍼런스 가이드", nav)
-        intro, *topics, rac = nav["활용 가이드"]
-        self.assertEqual(list(rac.values()), ["practice/rac26.md"])
+        intro, *topics = nav["활용 가이드"]
         self.assertEqual(list(intro.values()), ["practice/index.md"])
         self.assertEqual(len(topics), 12)
         index = (DOCS / "practice/index.md").read_text("utf8")
@@ -45,12 +44,13 @@ class PracticeGuideTests(unittest.TestCase):
                         if not ref.startswith("https://"):
                             target = (DOCS / path).parent / ref.split("#")[0]
                             self.assertTrue(target.is_file(), ref)
-        self.assertEqual(len(seen), 42)
+        self.assertEqual(len(seen), 44)
+        self.assertIn(f"{len(seen)}개 실습", index)
 
-    def test_rac_supplement(self):
+    def test_rac_continuity(self):
         practice = DOCS / "practice"
-        self.assertIn("](rac26.md)", (practice / "index.md").read_text("utf8"))
-        text = (practice / "rac26.md").read_text("utf8")
+        self.assertIn("](08-7.md)", (practice / "index.md").read_text("utf8"))
+        text = (practice / "08-7.md").read_text("utf8")
         numbers = re.findall(r"^### (\d+)\. ", text, re.M)
         self.assertGreaterEqual(len(numbers), 21)
         self.assertEqual(list(map(int, numbers)), list(range(1, len(numbers) + 1)))

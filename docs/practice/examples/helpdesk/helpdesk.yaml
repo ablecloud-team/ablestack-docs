@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helpdesk
+  namespace: lab-ai
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: helpdesk
+  template:
+    metadata:
+      labels:
+        app: helpdesk
+    spec:
+      nodeSelector:
+        lab.ablecloud.io/inference: "true"
+      runtimeClassName: nvidia
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: prepare
+          image: python:3.11-slim
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              python -u /app/fetch.py
+              pip install --disable-pip-version-check --no-cache-dir --target /work/lib \
+                'onnxruntime-gpu[cuda,cudnn]==1.22.0' 'numpy==2.2.6' 'tokenizers==0.21.4'
+          volumeMounts:
+            - {name: code, mountPath: /app, readOnly: true}
+            - {name: work, mountPath: /work}
+      containers:
+        - name: api
+          image: python:3.11-slim
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          env:
+            - {name: PYTHONPATH, value: /work/lib}
+            - {name: HOME, value: /tmp}
+            - {name: NVIDIA_DRIVER_CAPABILITIES, value: "compute,utility"}
+          command: ["python", "-u", "/app/server.py"]
+          ports:
+            - {name: http, containerPort: 8080}
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: "1", memory: 2Gi}
+            limits: {cpu: "4", memory: 6Gi, nvidia.com/gpu: 1}
+          volumeMounts:
+            - {name: code, mountPath: /app, readOnly: true}
+            - {name: work, mountPath: /work, readOnly: true}
+      volumes:
+        - name: code
+          configMap: {name: helpdesk-code}
+        - name: work
+          emptyDir: {sizeLimit: 12Gi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helpdesk
+  namespace: lab-ai
+spec:
+  type: ClusterIP
+  selector:
+    app: helpdesk
+  ports:
+    - {name: http, port: 8080, targetPort: http}

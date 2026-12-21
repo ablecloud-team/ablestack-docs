@@ -83,6 +83,7 @@ hooks:
   - scripts/settings_reference.py
   - scripts/video_guide.py
   - scripts/api_guide.py
+  - scripts/europa_scope.py
 
 # Plugin
 plugins:
@@ -578,6 +579,7 @@ nav:
       - 개발팀과 업무 부서의 자원 분리하기: practice/04-1.md
       - 표준 오퍼링과 한도로 셀프서비스 허용하기: practice/04-2.md
       - 태그로 담당자와 회수 대상을 찾기: practice/04-3.md
+      - 부서 간 프로젝트 협업과 권한 회수하기: practice/04-4.md
     - 05. 업무 시스템 구축:
       - Linux 기반 사내 포털 구성하기: practice/05-1.md
       - Windows 기반 업무 시스템 구성하기: practice/05-2.md
@@ -591,7 +593,7 @@ nav:
       - 느린 VM의 원인을 프로세스부터 호스트까지 좁히기: practice/07-1.md
       - 스토리지 지연이 발생한 구간 찾기: practice/07-2.md
       - VM을 이동하고 호스트 한 대 점검하기: practice/07-3.md
-      - 관리 IP 대역을 바꾸기 전 복구 경로 마련하기: practice/07-4.md
+      - 관리 IP 대역과 VLAN을 변경하고 복구하기: practice/07-4.md
     - 08. 백업과 업무 연속성:
       - NAS 백업에서 선택한 시점의 데이터 복원하기: practice/08-1.md
       - 외부 백업 정책 연결하고 복구 지점 확인하기: practice/08-2.md
@@ -599,6 +601,7 @@ nav:
       - 센터 간 DR 시험 전환과 원복하기: practice/08-4.md
       - Pacemaker와 vBMC로 DB 이중화하기: practice/08-5.md
       - PostgreSQL 스트리밍 복제와 계획 전환 실습: practice/08-6.md
+      - Oracle RAC 26ai 노드 장애와 서비스 복구 검증하기: practice/08-7.md
     - 09. 기존 업무 이관:
       - VMware VM을 증분 방식으로 이관하기: practice/09-1.md
       - Nutanix VM을 증분 방식으로 이관하기: practice/09-2.md
@@ -615,7 +618,6 @@ nav:
       - Genie에서 조회 작업을 검증하고 예약하기: practice/12-1.md
       - Mold API와 CMK로 자원 현황표 만들기: practice/12-2.md
       - Terraform과 Ansible로 시험 환경 재현하기: practice/12-3.md
-    - 특화 실습 · Oracle RAC 26ai: practice/rac26.md
   - API 가이드:
     - 처음 시작하기: api-guide/index.md
     - Mold API: api-guide/mold.md

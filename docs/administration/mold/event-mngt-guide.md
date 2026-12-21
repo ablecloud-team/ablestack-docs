@@ -105,8 +105,8 @@ Mold 관리자는 다음 일회성 구성을 수행하여 이벤트 알림 프�
     샘플 : 두 필드의 값으로 guest 가 있는 샘플
 
     ```
-    username=nh2XrM7jWHMG4VQK18iiBQ==
-    password=nh2XrM7jWHMG4VQK18iiBQ==
+    username=<BROKER_SECRET>
+    password=<BROKER_SECRET>
     ```
 
 4. 관리 서버를 다시 시작하십시오.

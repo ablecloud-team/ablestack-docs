@@ -1,29 +1,66 @@
-﻿<%@ Page Language="C#" %>
+﻿<%@ Page Language="C#" ResponseEncoding="utf-8" %>
 <%@ Import Namespace="System.Net" %>
 <script runat="server">
 protected string content;
+protected string problem;
+
 protected void Page_Load(object sender, EventArgs e) {
     Response.Cache.SetCacheability(HttpCacheability.NoCache);
     const string endpoint = "http://win-app/api.aspx";
     using (var client = new WebClient()) {
         client.Encoding = System.Text.Encoding.UTF8;
         if (Request.HttpMethod == "POST") {
-            var form = new System.Collections.Specialized.NameValueCollection();
-            form["msg"] = Request.Form["msg"];
-            client.UploadValues(endpoint, "POST", form);
-            Response.Redirect("portal.aspx");
-            return;
+            string text = (Request.Form["msg"] ?? "").Trim();
+            if (text.Length < 1 || text.Length > 80) {
+                Response.StatusCode = 400;
+                Response.TrySkipIisCustomErrors = true;
+                problem = "공백만 입력할 수 없습니다. 업무명은 1~80자로 작성하세요.";
+            } else {
+                var form = new System.Collections.Specialized.NameValueCollection();
+                form["msg"] = text;
+                client.UploadValues(endpoint, "POST", form);
+                Response.Redirect("portal.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
+                return;
+            }
         }
         content = client.DownloadString(endpoint);
     }
 }
 </script>
-<!doctype html><html lang="ko">
-<meta charset="utf-8"><title>업무 접수</title>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업무 접수</title>
+<style>
+body { background:#edf3fa; color:#163251; font:18px/1.6 system-ui,sans-serif; margin:0 }
+main { max-width:700px; margin:6vh auto; padding:clamp(20px,5vw,48px); background:white; border-radius:18px }
+small { color:#185f9e; font-weight:700; letter-spacing:.1em }
+h1 { margin:.4em 0 .9em; font-size:1.8em }
+h2 { margin:1.5em 0 .5em; font-size:1.2em }
+form { display:flex; align-items:end; flex-wrap:wrap; gap:12px }
+label { flex:1 1 15em }
+input,button { padding:10px 14px; font:inherit; border-radius:8px; box-sizing:border-box }
+input { display:block; width:100%; margin-top:.35em; border:1px solid #8099b5; color:inherit }
+button { background:#1458a1; color:white; border:1px solid #1458a1; cursor:pointer }
+pre { background:#f3f7fc; font:inherit; white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; border-radius:8px }
+[role=alert] { color:#a12b18 }
+</style>
+</head>
+<body>
+<main>
+<small>ABLESTACK　/　EUROPA</small>
 <h1>시험 업무 접수</h1>
+<p>로그인 계정　<%= Server.HtmlEncode(User.Identity.Name) %></p>
 <form method="post">
-  <label>업무명 <input name="msg" maxlength="80" required></label>
+  <label>업무명<input name="msg" maxlength="80" required></label>
   <button type="submit">등록</button>
 </form>
+<div role="alert"><%= Server.HtmlEncode(problem) %></div>
+<h2>최근 접수 내역</h2>
 <pre><%= Server.HtmlEncode(content) %></pre>
+</main>
+</body>
 </html>

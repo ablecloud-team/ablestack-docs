@@ -1,15 +1,16 @@
-<%@ Page Language="C#" %>
+﻿<%@ Page Language="C#" ResponseEncoding="utf-8" %>
 <%@ Import Namespace="System.Data.SqlClient" %>
 <script runat="server">
 protected void Page_Load(object sender, EventArgs e) {
     Response.ContentType = "text/plain";
     Response.Cache.SetCacheability(HttpCacheability.NoCache);
-    using (var db = new SqlConnection("Server=win-db;Database=LabPortal;Integrated Security=true;Encrypt=true;TrustServerCertificate=false")) {
+    using (var db = new SqlConnection("Server=win-db.office.test,1433;Database=LabPortal;Integrated Security=true;Encrypt=true;TrustServerCertificate=false")) {
         db.Open();
         if (Request.HttpMethod == "POST") {
             string msg = (Request.Form["msg"] ?? "").Trim();
             if (msg.Length == 0 || msg.Length > 80) {
                 Response.StatusCode = 400;
+                Response.TrySkipIisCustomErrors = true;
                 return;
             }
             using (var cmd = db.CreateCommand()) {

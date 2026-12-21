@@ -1,11 +1,14 @@
+---
+release_version: "3.0 Cerato"
+---
 
-# 릴리즈 노트
+# ABLESTACK 3.0 Cerato 릴리즈 노트 { .release-note }
 
-이 문서에는 ABLESTACK 전체 제품의 Cerato (v3.0) 릴리즈에 대한 새로운 기능, 업그레이드 정보, 기타 특징 정보에 대한 정보가 포함되어 있습니다. 제품의 설치, 관리, 사용에 대한 정보는 해당 문서를 참고해야 합니다.
+3.0 Cerato에서 추가되거나 변경된 기능과 당시의 호환 범위를 정리했습니다. 현재 배포 환경의 지원 기능과 변경 사항은 [4.10 Europa 릴리즈 노트](release-europa.md)에서 확인합니다.
 
 ## Cerato의 새 기능 및 변경 기능
 
-ABLESTACK Cerato (v3.0)은 ABLESTACK의 LTS 릴리즈로 다수의 새로운 기능과 기능 개선이 포함되어 있습니다. 핵심적인 새기능은 다음과 같습니다.
+Cerato는 장기 지원(LTS) 버전입니다. 주요 변경 사항을 제품별로 확인합니다.
 
 ### Mold
 
@@ -123,9 +126,9 @@ ABLESTACK Mold는 Glue SDS 외에 다양한 외장 스토리지를 연결할 수
 - Cell, KVM
     - 표준 iSCSI
     - 표준 NFS/POSIX호환 스토리지
-    - GluesterFS
+    - GlusterFS
     - SolidFire
-    - Ceph RBD
+    - Glue RBD
     - Datera
     - Cloudbyte
     - Nexenta
