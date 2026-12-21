@@ -1,59 +1,50 @@
+# Glue · 버킷 { .gui-guide }
 
-# 버킷
-## 개요
-RGW에서 객체 데이터를 저장하는 기본 단위입니다.
-Amazon S3와 호환되며, 사용자 계정 아래에 생성되어 객체(Object)를 계층 없이 저장합니다.
+부서별 오브젝트 보관소를 만들 때는 버킷의 소유자와 보존 정책을 정합니다.
 
-각 버킷은 고유한 이름을 가지며, 글로벌하게 유일해야 합니다.
-버킷 내부에는 메타데이터와 데이터 객체가 포함되어 있으며, RESTful API를 통해 접근합니다.
+**화면 경로**　Glue → 오브젝트 → 버킷
 
-버킷의 데이터를 RADOS에 분산 저장하여 고가용성과 확장성을 보장합니다.
-버킷은 정책(Policy), 라이프사이클(Lifecycle), 버전 관리(Versioning) 등의 기능을 지원합니다.
+!!! note "오브젝트 게이트웨이 필요"
+    접속한 클러스터에 오브젝트 게이트웨이가 없으면 설정 안내가 나타납니다. 관리 → 서비스에서 게이트웨이를 준비한 다음 해당 메뉴를 다시 엽니다.
 
-멀티 사이트(Multi-site) 환경에서는 각 사이트 간 버킷 복제를 통해 데이터 동기화를 수행합니다.
+## 클러스터와 대상 확인
 
-버킷은 사용량 통계, 객체 수, 용량 등의 메트릭을 통해 모니터링이 가능합니다.
-Quota 설정을 통해 저장 용량이나 객체 수에 대한 제한을 둘 수 있습니다.
-보안 관점에서는 사용자 권한, IAM 정책, 버킷 정책 등을 통해 세부 제어가 가능합니다.
+연결된 게이트웨이와 사용자를 확인하고 버킷의 이름, 저장 클래스와 버전 관리 요구 사항을 정합니다. Mold에서 생성한 버킷은 해당 소유 계정도 대조합니다.
 
-## 버킷 조회(Bucket)
-1. 현재 클러스터에 생성된 모든 버킷 목록을 확인할 수 있는 기능입니다. 버킷 이름, 소유자, 생성일자, 객체 수 등 주요 정보를 테이블 형식으로 제공합니다. 필요한 경우 검색을 통하여 확인할 수 있습니다.
-    ![버킷 조회](../../assets/images/admin-guide/glue/object-storage/bucket/glue-object-storage-bucket.png){ .imgCenter .imgBorder }
+![Glue → 오브젝트 → 버킷 화면](../../assets/images/gui-europa/g15.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 세부 설명(Details)
-1. 버전 관리, 암호화, MFA 삭제 등 버킷에 대한 정책 정보를 확인할 수 있습니다.
-    ![세부 설명](../../assets/images/admin-guide/glue/object-storage/bucket/glue-object-storage-bucket-detail.png){ .imgCenter .imgBorder }
-    - 이름 옆 화살표를 클릭합니다.
+## 구성과 상태 점검
 
-## Policies
-1. 버킷 또는 사용자에 대한 접근 권한을 정의하는 JSON 기반의 정책 문서입니다. 특정 사용자, 동작, 리소스를 기준으로 세분화된 권한 제어가 가능하며, RGW에서 이를 통해 요청을 허용하거나 거부합니다.
-    ![Policies](../../assets/images/admin-guide/glue/object-storage/bucket/glue-object-storage-bucket-policies.png){ .imgCenter .imgBorder }
+버킷 화면에서 이름과 소유자, 사용 가능한 정책을 지정합니다. 삭제 방지와 보존 설정은 조직에서 요구하는 기간을 확인한 뒤 적용합니다.
 
-## 생성(Create)
-1. 데이터를 저장하기 위한 논리적 저장 단위를 만드는 작업입니다. 이름, 리전 등 필수 정보를 입력하여 사용자 목적에 맞게 설정할 수 있습니다.
-    ![생성1](../../assets/images/admin-guide/glue/object-storage/bucket/glue-object-storage-bucket-create-1.png){ .imgCenter .imgBorder }
-2. 생성 버튼을 클릭한 화면입니다.
-    ![생성2](../../assets/images/admin-guide/glue/object-storage/bucket/glue-object-storage-bucket-create-2.png){ .imgCenter .imgBorder }
-    - **이름** 을 입력합니다.
-    - **소유자** 를 선택합니다.
-    - **Object Locking** 은 선택사항 입니다.
-    - **암호화** 는 선택사항 입니다.
-    - **Policies** 는 선택사항 입니다.
-    - **생성 버킷** 을 클릭합니다.
+## 접근과 보존 확인
 
-## 편집(Edit)
-1. 생성된 버킷을 편집하는 과정입니다.
-    ![편집1](../../assets/images/admin-guide/glue/object-storage/bucket/glue-object-storage-bucket-edit-1.png){ .imgCenter .imgBorder }
-    - 편집할 버킷을 선택합니다.
-2. 편집 버튼을 클릭한 화면입니다.
-    ![편집2](../../assets/images/admin-guide/glue/object-storage/bucket/glue-object-storage-bucket-edit-2.png){ .imgCenter .imgBorder }
-    - 편집할 **메뉴** 에서 수정합니다.
-    - **편집 버킷** 을 클릭합니다.
+| 확인 항목 | 점검할 범위 |
+| --- | --- |
+| 소유자 | 오브젝트 사용자가 업무 계정과 일치하는지 확인합니다. |
+| 접근 정책 | 허용한 사용자와 경로에서만 읽기·쓰기를 시험합니다. |
+| 버전 관리 | 같은 이름으로 덮어쓴 뒤 이전 버전을 조회할 수 있는지 확인합니다. |
+| 보존과 삭제 | 보호된 버전의 만료 시각과 남아 있는 복구 대상을 확인합니다. |
 
-## 삭제(Delete)
-1. 생성된 버킷을 삭제하는 과정입니다.
-    ![삭제1](../../assets/images/admin-guide/glue/object-storage/bucket/glue-object-storage-bucket-delete-1.png){ .imgCenter .imgBorder }
-    - 삭제할 버킷을 선택합니다.
-2. 삭제 버튼을 클릭한 화면입니다.
-    ![삭제2](../../assets/images/admin-guide/glue/object-storage/bucket/glue-object-storage-bucket-delete-2.png){ .imgCenter .imgBorder }
-    - 삭제하실 버킷을 한번 더 확인하신 후, **예, 확살합니다.** 를 선택하여 **Delete 버킷** 을 클릭합니다.
+접근 키를 문서나 화면 공유에 노출하지 않습니다. 사용자 측 버킷을 찾을 때는 Mold의 [버킷](../mold/mold-admin-guide-storage-bucket.md)에서 소유 계정과 버킷 이름을 기준으로 대조합니다.
+
+## 버킷 생성·편집
+
+오브젝트 게이트웨이가 구성된 경우의 판단 기준입니다. 이 환경에서는 미구성 안내까지만 확인했으므로 실제 제공자와 역할에 맞춰 입력란을 대조합니다.
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 이름 | 필수 | 해당 서비스의 명명 기준을 만족하고 같은 범위에 존재하지 않아야 합니다. |
+| 소유자 | 필수 | 오브젝트 게이트웨이에 등록된 사용자입니다. 사용자의 버킷 수와 용량 한도를 확인합니다. |
+| 배치 대상·스토리지 클래스 | 기본 선택 | 저장할 풀과 정책을 결정합니다. 같은 이름이라도 사이트에 따라 배치가 다를 수 있습니다. |
+| 버전 관리·객체 잠금 | 조건부 | 버전을 보존할 때 사용합니다. 잠금은 보존 정책에 따라 해제와 삭제가 제한됩니다. |
+| 보존 기간·암호화 | 조건부 | 단위와 적용 시점을 확인합니다. 키를 잃으면 복구할 수 없으므로 기존 버전의 키도 보존합니다. |
+| 공개 접근·정책 | 선택 | 허용 작업과 주체를 좁게 지정합니다. 삭제 전에는 이전 버전 및 미완료 업로드도 확인합니다. |
+
+## 결과 확인
+
+허용된 계정으로 시험 오브젝트를 저장하고 읽습니다. 삭제 시에는 보존 기간과 이전 버전, 미완료 업로드까지 확인합니다.
+
+## 이어서 보기
+
+[버킷](../mold/mold-admin-guide-storage-bucket.md) · [스토리지 클래스](europa-storage-class.md)

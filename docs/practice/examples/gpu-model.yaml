@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: model
+  labels:
+    app: model
+spec:
+  runtimeClassName: nvidia
+  restartPolicy: Never
+  containers:
+  - name: model
+    image: python:3.12-slim
+    command:
+    - python
+    - -B
+    - /app/server.py
+    resources:
+      limits:
+        nvidia.com/gpu: '1'
+    volumeMounts:
+    - name: script
+      readOnly: true
+      mountPath: /app
+    ports:
+    - containerPort: 8080
+  volumes:
+  - name: script
+    configMap:
+      name: predictor
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: model
+spec:
+  selector:
+    app: model
+  ports:
+  - port: 8080
+    targetPort: 8080

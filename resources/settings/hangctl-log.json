@@ -1,0 +1,418 @@
+[
+  {
+    "key": "HANGCTL_LOG_MAX_SIZE_MB",
+    "name": "로그 파일 크기 기준",
+    "description": "이벤트 로그를 교체할 때 기준으로 사용하는 크기입니다.",
+    "type": "정수",
+    "default": "100",
+    "allowed": "양의 정수(MB)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L47",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/logging.sh#L21"
+    ]
+  },
+  {
+    "key": "HANGCTL_LOG_ROTATE_COUNT",
+    "name": "이전 로그 보관 수",
+    "description": "교체한 이벤트 로그를 몇 개 보관할지 정합니다.",
+    "type": "정수",
+    "default": "5",
+    "allowed": "정수(개)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L48",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/logging.sh#L22"
+    ]
+  },
+  {
+    "key": "HANGCTL_RUN_DIR",
+    "name": "실행 디렉터리",
+    "description": "현재 실행에서 임시 자료와 실행 상태를 관리할 기준 위치입니다.",
+    "type": "문자열",
+    "default": "/run/ablestack-vm-hangctl",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L57",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/evidence.sh#L27"
+    ]
+  },
+  {
+    "key": "HANGCTL_LOG_DIR",
+    "name": "로그 디렉터리",
+    "description": "도구가 시작할 때 확보할 로그 디렉터리입니다. 실제 이벤트 파일은 HANGCTL_EVENTS_LOG에서 별도로 지정합니다.",
+    "type": "문자열",
+    "default": "/var/log/ablestack-vm-hangctl",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "lib/hangctl/config.sh#L304-L309"
+    ]
+  },
+  {
+    "key": "HANGCTL_LOCK_FILE",
+    "name": "동시 실행 잠금 파일",
+    "description": "같은 호스트에서 중복 실행을 구분하는 잠금 위치입니다. 진행 중인 작업이 있을 때 경로를 변경하지 마세요.",
+    "type": "문자열",
+    "default": "/run/ablestack-vm-hangctl/lock",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L59",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/libvirt_wrap.sh#L26"
+    ]
+  },
+  {
+    "key": "HANGCTL_STATE_DIR",
+    "name": "관측 상태 디렉터리",
+    "description": "실행 간에 VM 상태를 이어서 비교합니다. check와 모의 실행은 각각 별도 하위 디렉터리를 사용합니다.",
+    "type": "문자열",
+    "default": "/run/ablestack-vm-hangctl/state",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L60",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/actions.sh#L98"
+    ]
+  },
+  {
+    "key": "HANGCTL_EVENTS_LOG",
+    "name": "이벤트 로그 파일",
+    "description": "점검 결과와 조치 이력을 기록할 파일입니다.",
+    "type": "문자열",
+    "default": "/var/log/ablestack-vm-hangctl/events.log",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L61",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/logging.sh#L21"
+    ]
+  },
+  {
+    "key": "HANGCTL_EVIDENCE_ENABLE",
+    "name": "진단 자료 수집",
+    "description": "복구 전후의 원인 조사에 필요한 진단 자료 수집을 허용합니다.",
+    "type": "플래그",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L64",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/diagnostics.sh#L14"
+    ]
+  },
+  {
+    "key": "HANGCTL_EVIDENCE_DIR",
+    "name": "진단 자료 보관 경로",
+    "description": "장애 시점의 VM별 진단 파일을 저장합니다. 접근 권한과 여유 공간을 확인합니다.",
+    "type": "문자열",
+    "default": "/var/log/ablestack-vm-hangctl/evidence",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L65",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/diagnostics.sh#L15"
+    ]
+  },
+  {
+    "key": "HANGCTL_EVIDENCE_DUMPXML",
+    "name": "도메인 XML 보관",
+    "description": "진단 자료에 libvirt 도메인 정의를 포함할지 결정합니다.",
+    "type": "플래그",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L66",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/evidence.sh#L248"
+    ]
+  },
+  {
+    "key": "HANGCTL_EVIDENCE_JOURNAL_SEC",
+    "name": "시스템 로그 수집 구간",
+    "description": "진단 시점부터 과거 몇 초까지의 시스템 로그를 포함할지 지정합니다.",
+    "type": "정수",
+    "default": "180",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L67",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/evidence.sh#L220"
+    ]
+  },
+  {
+    "key": "HANGCTL_EVIDENCE_TIMEOUT_SEC",
+    "name": "진단 수집 제한 시간",
+    "description": "진단 명령의 완료를 기다리는 한도입니다.",
+    "type": "정수",
+    "default": "3",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L68",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/evidence.sh#L218"
+    ]
+  },
+  {
+    "key": "HANGCTL_DUMP_ENABLE",
+    "name": "메모리 덤프 수집",
+    "description": "메모리 덤프 수집을 허용합니다. 업무 정보가 포함될 수 있으므로 접근 제한과 보관 정책을 먼저 정합니다.",
+    "type": "플래그",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L72",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/actions.sh#L351"
+    ]
+  },
+  {
+    "key": "HANGCTL_DUMP_DIR",
+    "name": "덤프 보관 위치",
+    "description": "메모리 덤프 파일을 생성할 디렉터리입니다.",
+    "type": "문자열",
+    "default": "/var/lib/libvirt/dump",
+    "allowed": "파일 시스템 경로",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L73",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/evidence.sh#L88"
+    ]
+  },
+  {
+    "key": "HANGCTL_DUMP_TIMEOUT_SEC",
+    "name": "덤프 생성 제한 시간",
+    "description": "덤프 생성을 기다리는 최대 시간입니다.",
+    "type": "정수",
+    "default": "60",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L74",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/evidence.sh#L295"
+    ]
+  },
+  {
+    "key": "HANGCTL_DUMP_MIN_FREE_GB",
+    "name": "덤프 최소 여유 공간",
+    "description": "덤프를 시작하기 전에 저장소의 여유 공간을 확인하는 기준입니다.",
+    "type": "정수",
+    "default": "10",
+    "allowed": "정수(GB)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L75",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/evidence.sh#L288"
+    ]
+  },
+  {
+    "key": "HANGCTL_DUMP_MAX_PER_SCAN",
+    "name": "점검당 덤프 수",
+    "description": "한 번의 점검에서 생성하는 덤프 개수를 제한합니다.",
+    "type": "정수",
+    "default": "1",
+    "allowed": "정수(개)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L76",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/evidence.sh#L27"
+    ]
+  },
+  {
+    "key": "HANGCTL_DUMP_SHA256",
+    "name": "덤프 해시 기록",
+    "description": "생성된 덤프의 SHA-256 해시를 계산해 기록할지 결정합니다.",
+    "type": "플래그",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L77",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/evidence.sh#L327"
+    ]
+  },
+  {
+    "key": "HANGCTL_DUMP_STABLE_COUNT",
+    "name": "덤프 안정성 확인 횟수",
+    "description": "배포 파일에만 남아 있어 현재 덤프 완료 판정 횟수를 바꾸지 않습니다.",
+    "type": "정수",
+    "default": "3",
+    "allowed": "정수",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "ignored",
+    "apply": "이 리비전의 실행 경로에서 별도의 사용 지점을 찾지 못했습니다. 파일 값을 바꿔도 동작 변경을 기대하지 마세요.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L78",
+      "bin/ablestack_vm_hangctl.sh#L273"
+    ]
+  },
+  {
+    "key": "HANGCTL_DUMP_STABLE_INTERVAL_SEC",
+    "name": "덤프 안정성 확인 간격",
+    "description": "배포 파일에만 남아 있어 현재 덤프 완료 검사 주기를 바꾸지 않습니다.",
+    "type": "정수",
+    "default": "1",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": false,
+    "mode": "ignored",
+    "apply": "이 리비전의 실행 경로에서 별도의 사용 지점을 찾지 못했습니다. 파일 값을 바꿔도 동작 변경을 기대하지 마세요.",
+    "source": "etc/ablestack-vm-hangctl.conf",
+    "readers": [
+      "etc/ablestack-vm-hangctl.conf#L79",
+      "bin/ablestack_vm_hangctl.sh#L273"
+    ]
+  },
+  {
+    "key": "HANGCTL_DUMP_MODE",
+    "name": "덤프 모드",
+    "description": "live는 실행 상태에서 덤프를 수집합니다. 허용되지 않은 모드는 수집 단계에서 거부됩니다.",
+    "type": "문자열",
+    "default": "live",
+    "allowed": "live / disabled / off / none",
+    "path": "/etc/ablestack/ablestack-vm-hangctl.conf",
+    "tool": "hangctl",
+    "context": "호스트 공통 설정",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 scan 또는 관련 명령이 시작될 때 읽습니다. 실행 중인 관측에는 소급되지 않습니다.",
+    "source": "lib/hangctl/config.sh",
+    "readers": [
+      "lib/hangctl/config.sh#L61",
+      "bin/ablestack_vm_hangctl.sh#L273",
+      "lib/hangctl/actions.sh#L357"
+    ]
+  }
+]

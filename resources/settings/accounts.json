@@ -1,0 +1,346 @@
+[
+  {
+    "key": "account.allow.expose.host.hostname",
+    "name": "가상머신에 하이퍼바이저 호스트 이름 노출 허용",
+    "description": "true이면 가상머신에 해당 가상머신을 실행하는 하이퍼바이저의 호스트 이름을 제공할 수 있습니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "engine/api/src/main/java/com/cloud/vm/VirtualMachineManager.java"
+  },
+  {
+    "key": "account.cleanup.interval",
+    "name": "계정 정리 간격",
+    "description": "삭제된 계정을 정리하는 작업의 실행 간격(초)입니다.",
+    "type": "Integer",
+    "default": "86400",
+    "allowed": "양의 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java",
+    "note": "삭제 처리된 계정을 대상으로 합니다. 사용 빈도가 낮은 계정을 자동 삭제하는 기능이 아닙니다."
+  },
+  {
+    "key": "allow.domain.admins.to.create.tagged.offerings",
+    "name": "도메인 관리자의 태그 지정 오퍼링 생성 허용",
+    "description": "도메인 관리자가 호스트 또는 스토리지 태그가 지정된 오퍼링을 생성할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/configuration/ConfigurationManagerImpl.java"
+  },
+  {
+    "key": "allow.user.create.projects",
+    "name": "일반 사용자의 프로젝트 생성 허용",
+    "description": "일반 사용자가 프로젝트를 생성할 수 있는지 설정합니다. 기본값은 허용입니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "allow.user.expunge.recover.vm",
+    "name": "사용자의 자기 가상머신 영구 삭제·복구 허용",
+    "description": "사용자가 자신의 가상머신을 영구 삭제하거나 복구할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/vm/UserVmManager.java"
+  },
+  {
+    "key": "allow.user.expunge.recover.volume",
+    "name": "사용자의 자기 볼륨 영구 삭제·복구 허용",
+    "description": "사용자가 자신의 볼륨을 영구 삭제하거나 복구할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/storage/VolumeApiServiceImpl.java"
+  },
+  {
+    "key": "allow.user.force.stop.vm",
+    "name": "사용자의 가상머신 강제 중지 허용",
+    "description": "일반 사용자가 가상머신을 강제로 중지할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/vm/UserVmManager.java"
+  },
+  {
+    "key": "allow.user.list.available.ips.on.shared.network",
+    "name": "사용자의 공유 네트워크 가용 IP 조회 허용",
+    "description": "일반 사용자가 공유 네트워크의 사용 가능한 IP 주소 목록을 조회할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/network/IpAddressManager.java"
+  },
+  {
+    "key": "allow.user.view.all.domain.accounts",
+    "name": "사용자의 같은 도메인 전체 계정 조회 허용",
+    "description": "사용자가 자신이 속한 도메인의 전체 사용자 계정을 조회할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/query/QueryService.java"
+  },
+  {
+    "key": "allow.user.view.all.zones",
+    "name": "리소스 관리자의 다른 존 조회 허용",
+    "description": "리소스 관리자가 자신에게 전용으로 할당되지 않은 존도 가상머신과 관련된 화면에서 조회할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/query/QueryService.java",
+    "change": "추가"
+  },
+  {
+    "key": "allow.user.view.destroyed.vm",
+    "name": "사용자의 삭제 중 또는 삭제된 가상머신 조회 허용",
+    "description": "사용자가 삭제되었거나 영구 삭제 중인 자신의 가상머신을 조회할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/query/QueryService.java"
+  },
+  {
+    "key": "allow.users.to.make.networks.redundant",
+    "name": "사용자의 네트워크 이중화 허용",
+    "description": "일반 사용자가 네트워크를 이중화하도록 설정할 수 있는지 지정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/NetworkServiceImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "enable.account.settings.for.domain",
+    "name": "도메인별 계정 설정 사용",
+    "description": "도메인에서 계정 설정의 기본값을 지정할지 설정합니다. 계정에 값이 있으면 그 값이 우선합니다. 상위 도메인 설정 상속도 활성화되어 있으면 계정에 값이 없을 때 소속 도메인부터 루트 도메인까지 값을 찾습니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/configuration/ConfigurationManagerImpl.java"
+  },
+  {
+    "key": "enable.domain.settings.for.child.domain",
+    "name": "하위 도메인 설정 상속",
+    "description": "true이면 하위 도메인에 설정된 값이 없을 때 가장 가까운 상위 도메인부터 루트 도메인까지 값을 찾습니다. 상위 도메인에도 값이 없으면 글로벌 설정 값을 사용합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/configuration/ConfigurationManagerImpl.java"
+  },
+  {
+    "key": "event.accountinfo",
+    "name": "이벤트에 계정 정보 기록",
+    "description": "이벤트 로그에 계정 정보를 포함할지 결정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/api/ApiServer.java"
+  },
+  {
+    "key": "project.email.sender",
+    "name": "프로젝트 초대 이메일 발신 주소",
+    "description": "프로젝트 초대 이메일의 From 헤더에 표시할 발신 주소입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "project.invite.required",
+    "name": "프로젝트 참여 시 초대 수락 요구",
+    "description": "프로젝트에 계정을 추가하기 전에 초대를 수락해야 하는지 설정합니다. 기본값은 수락 절차를 요구하지 않습니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "project.invite.timeout",
+    "name": "프로젝트 초대 유효 기간",
+    "description": "프로젝트 참여 초대가 만료되기까지의 시간(초)입니다. 기본값은 하루(86,400초)입니다.",
+    "type": "Long",
+    "default": "86400",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "project.smtp.enabledSecurityProtocols",
+    "name": "프로젝트 초대 이메일 SMTP 보안 프로토콜",
+    "description": "프로젝트 초대 이메일의 SMTP 연결에서 사용할 보안 프로토콜 이름을 공백으로 구분해 입력합니다. 실제로 사용할 수 있는 프로토콜은 JVM 및 SMTP 서버 구성에 따릅니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "공백 구분 · SSLv2Hello,SSLv3,TLSv1,TLSv1.1,TLSv1.2",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/projects/ProjectManager.java"
+  },
+  {
+    "key": "project.smtp.host",
+    "name": "프로젝트 초대 이메일 SMTP 호스트",
+    "description": "프로젝트 초대 이메일을 전송할 때 연결할 SMTP 서버의 호스트 이름입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "project.smtp.port",
+    "name": "프로젝트 초대 이메일 SMTP 포트",
+    "description": "프로젝트 초대 이메일을 전송할 때 연결할 SMTP 서버의 포트 번호입니다.",
+    "type": "Integer",
+    "default": "465",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "project.smtp.useAuth",
+    "name": "프로젝트 초대 이메일에 SMTP 인증 사용",
+    "description": "true로 설정하면 프로젝트 초대 이메일을 전송할 때 SMTP 인증을 사용합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "ManagementServer"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/projects/ProjectManager.java"
+  },
+  {
+    "key": "project.smtp.username",
+    "name": "프로젝트 초대 이메일 SMTP 사용자 이름",
+    "description": "프로젝트 초대 이메일을 전송할 때 사용할 SMTP 인증 사용자 이름이며 project.smtp.useAuth가 true일 때 적용하는 값입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "user.allow.multiple.accounts",
+    "name": "같은 도메인 여러 계정에 동일 사용자 이름 허용",
+    "description": "SAML 인증에서 같은 도메인의 서로 다른 계정에 같은 사용자 이름을 추가할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/AccountManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "user.vm.denied.details",
+    "name": "일반 사용자에게 숨길 가상머신 설정",
+    "description": "일반 사용자에게 표시하지 않을 가상머신 설정 키를 쉼표로 구분해 지정합니다. 기본 목록에는 rootdisksize, cpuOvercommitRatio, memoryOvercommitRatio, Message.ReservedCapacityFreed.Flag가 있습니다.",
+    "type": "String",
+    "default": "rootdisksize, cpuOvercommitRatio, memoryOvercommitRatio, Message.ReservedCapacityFreed.Flag",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/query/QueryService.java"
+  },
+  {
+    "key": "user.vm.readonly.details",
+    "name": "일반 사용자가 변경할 수 없는 가상머신 설정",
+    "description": "일반 사용자에게 읽기 전용으로 제공할 가상머신 설정 및 상세 키를 쉼표로 구분해 지정합니다.",
+    "type": "String",
+    "default": "dataDiskController, rootDiskController, backupValidationCommandTimeout, backupValidationScreenshotWait, backupValidationBootTimeout",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/query/QueryService.java",
+    "change": "변경",
+    "previous": "기본값 dataDiskController, rootDiskController"
+  }
+]

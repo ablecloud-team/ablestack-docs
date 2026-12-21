@@ -35,8 +35,8 @@ pcs stonith create fence-node1 fence_mold \
 api_protocol="http" \
 m_ip="10.10.1.10" \
 m_port="8080" \
-api_key="ew68uZifMjNXd6PbRUGtvVA98TnohwDc6R73-kq_tvI" \
-secret_key="xrWdgQNJMoAzhtnJYl7-fGApjLxhz4GHqnuMrSbVn2E" \
+api_key="${MOLD_API_KEY}" \
+secret_key="${MOLD_SECRET_KEY}" \
 vm_id="0d859221-87a6-428b-9516-f9727e22ec20" \
 delay="15" \
 m_total_timeout="600" \
@@ -50,8 +50,8 @@ pcs stonith create fence-node2 fence_mold \
 api_protocol="http" \
 m_ip="10.10.1.10" \
 m_port="8080" \
-api_key="ew68uZifMjNXd6PbRUGtvVA98TnohwDc6R73-kq_tvI" \
-secret_key="xrWdgQNJMoAzhtnJYl7-fGApjLxhz4GHqnuMrSbVn2E" \
+api_key="${MOLD_API_KEY}" \
+secret_key="${MOLD_SECRET_KEY}" \
 vm_id="fb42b9ff-43c2-49b2-9641-1ca2c67e43f9" \
 m_total_timeout="30" \
 m_interval="6" \
@@ -63,7 +63,7 @@ pcmk_reboot_action="off"
   설정 요소 변경에 따른 업데이트 명령어는 다음과 같습니다.
   예) # pcs stonith update my-stonith attribute1=value1 attribute2=value2
   ```
-  pcs stonith update fence-node1 api_key="3568uZifMjNXd6PSDFEsfdtvVA98TnohwDc6R73-kq_tvI" m_port="8443"
+  pcs stonith update fence-node1 api_key="${MOLD_API_KEY}" m_port="8443"
   ```
 
 

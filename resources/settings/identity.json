@@ -1,0 +1,628 @@
+[
+  {
+    "key": "enable.login.with.disabled.saml",
+    "name": "SAML SSO 비활성 사용자 비밀번호 로그인 허용",
+    "description": "SAML SSO가 비활성화된 사용자가 사용자 이름과 비밀번호로 로그인할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "enable.user.2fa",
+    "name": "사용자 2단계 인증 활성화",
+    "description": "사용자 2단계 인증을 활성화할지 설정합니다. 도메인별로도 설정할 수 있습니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/AccountManagerImpl.java"
+  },
+  {
+    "key": "ldap.basedn",
+    "name": "LDAP 검색 기준 DN",
+    "description": "LDAP 사용자와 그룹 검색의 기준이 되는 고유 이름(DN)입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.bind.password",
+    "name": "LDAP 바인드 비밀번호",
+    "description": "LDAP 서버에 바인드할 때 사용할 비밀번호입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.bind.principal",
+    "name": "LDAP 바인드 계정 식별자",
+    "description": "LDAP 서버에 바인드할 때 사용할 계정의 식별자입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.email.attribute",
+    "name": "LDAP 이메일 속성",
+    "description": "LDAP 조회에서 이메일을 식별하는 속성입니다.",
+    "type": "String",
+    "default": "mail",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.firstname.attribute",
+    "name": "LDAP 이름 속성",
+    "description": "LDAP 조회에서 이름을 식별하는 속성입니다.",
+    "type": "String",
+    "default": "givenname",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.group.object",
+    "name": "LDAP 그룹 객체 클래스",
+    "description": "LDAP 그룹 검색에 사용할 객체 클래스입니다.",
+    "type": "String",
+    "default": "groupOfUniqueNames",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.group.user.uniquemember",
+    "name": "LDAP 그룹 구성원 식별 속성",
+    "description": "LDAP 그룹에 포함된 고유 구성원을 식별하는 속성입니다.",
+    "type": "String",
+    "default": "uniquemember",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.lastname.attribute",
+    "name": "LDAP 성 속성",
+    "description": "LDAP 조회에서 성을 식별하는 속성입니다.",
+    "type": "String",
+    "default": "sn",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.nested.groups.enable",
+    "name": "LDAP 중첩 그룹 조회",
+    "description": "true이면 LDAP 그룹을 조회할 때 중첩된 그룹도 조회합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.provider",
+    "name": "LDAP 공급자 유형",
+    "description": "LDAP 사용자 관리에 사용할 공급자 유형입니다. 예를 들어 openldap 또는 microsoftad를 지정합니다.",
+    "type": "String",
+    "default": "openldap",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.read.timeout",
+    "name": "LDAP 응답 읽기 제한 시간",
+    "description": "LDAP 서버의 응답을 읽을 때 적용할 제한 시간(밀리초)입니다.",
+    "type": "Long",
+    "default": "1000",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.request.page.size",
+    "name": "LDAP 사용자 조회 페이지 크기",
+    "description": "LDAP 서버에서 사용자 정보를 조회할 때 한 요청으로 가져올 페이지 크기입니다.",
+    "type": "Integer",
+    "default": "1000",
+    "allowed": "정수",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.search.group.principle",
+    "name": "LDAP 사용자 검색 대상 그룹",
+    "description": "조회할 사용자가 구성원이어야 하는 LDAP 그룹의 식별자입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.truststore",
+    "name": "LDAP TLS 신뢰 저장소 경로",
+    "description": "LDAP에 TLS로 연결할 때 사용할 신뢰 저장소 파일 경로입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.truststore.password",
+    "name": "LDAP 신뢰 저장소 비밀번호",
+    "description": "LDAP의 TLS 신뢰 저장소를 여는 데 사용할 비밀번호입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.user.memberof.attribute",
+    "name": "LDAP 사용자 소속 그룹 역참조 속성",
+    "description": "LDAP 사용자 항목에서 소속 그룹을 찾는 데 사용할 역참조 속성입니다.",
+    "type": "String",
+    "default": "memberof",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.user.object",
+    "name": "LDAP 사용자 객체 클래스",
+    "description": "LDAP 사용자 항목을 식별하는 객체 클래스입니다.",
+    "type": "String",
+    "default": "inetOrgPerson",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "ldap.username.attribute",
+    "name": "LDAP 사용자 이름 속성",
+    "description": "LDAP 사용자 이름으로 사용할 속성입니다.",
+    "type": "String",
+    "default": "uid",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/ldap/src/main/java/org/apache/cloudstack/ldap/LdapConfiguration.java"
+  },
+  {
+    "key": "mandate.user.2fa",
+    "name": "사용자 2단계 인증 의무화",
+    "description": "사용자 2단계 인증을 의무화할지 설정합니다. enable.user.2fa가 true일 때만 적용되며 도메인별로도 설정할 수 있습니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/AccountManagerImpl.java"
+  },
+  {
+    "key": "oauth2.enabled",
+    "name": "OAuth2 인증 플러그인 활성화",
+    "description": "OAuth2 인증 플러그인을 사용할지 설정합니다. 도메인별로도 설정할 수 있습니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/oauth2/src/main/java/org/apache/cloudstack/oauth2/OAuth2AuthManager.java",
+    "change": "변경",
+    "previous": "범위 Global · 재시작 필요"
+  },
+  {
+    "key": "oauth2.plugins",
+    "name": "구형 OAuth2 플러그인 목록",
+    "description": "OAuth2 플러그인 목록으로 등록된 설정입니다. 현재 인증기 등록 코드는 user.oauth2.providers.order로 우선순위를 지정합니다.",
+    "type": "String",
+    "default": "google,github",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/oauth2/src/main/java/org/apache/cloudstack/oauth2/OAuth2AuthManager.java"
+  },
+  {
+    "key": "saml2.append.idpdomain",
+    "name": "구형 SAML 사용자·계정 이름에 IdP 도메인 추가",
+    "description": "SAML SSO 계정·사용자 생성 화면에서 이름에 IdP 도메인을 붙이도록 등록된 설정입니다. 현재 계정·사용자 생성 화면에서 이 설정값을 읽는 경로는 확인되지 않습니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "saml2.check.signature",
+    "name": "SAML2 로그인 응답 서명 검사",
+    "description": "서명이 없는 SAML SSO 응답을 거절할지 설정합니다. 기본값은 활성화이며 사용을 권장합니다. 비활성화는 이전 구성과의 호환을 위해 제공됩니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java",
+    "change": "변경",
+    "previous": "기본값 true"
+  },
+  {
+    "key": "saml2.default.idpid",
+    "name": "SAML2 기본 IdP 엔터티 ID",
+    "description": "SAML2 ID 공급자(IdP)가 여러 개일 때 기본으로 사용할 공급자의 엔터티 ID입니다.",
+    "type": "String",
+    "default": "https://openidp.feide.no",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "saml2.enabled",
+    "name": "SAML SSO 플러그인 활성화",
+    "description": "SAML 단일 로그인(SSO) 플러그인을 사용할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "saml2.failed.login.redirect.url",
+    "name": "SAML2 로그인 실패 시 이동 URL",
+    "description": "SAML2 로그인이 실패했을 때 실패 메시지를 표시하도록 이동할 URL입니다.",
+    "type": "String",
+    "default": "SAML2AuthManager는 http://localhost:19300/client/#/user/login?ssoLogin=false, 로그인 명령은 빈 문자열",
+    "allowed": "URL",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java",
+    "note": "로그인 실패 후 실제로 이동할 주소를 서비스 도메인과 대조합니다. 두 등록 경로의 기본값이 다르므로 설치한 서버에서 확인하세요."
+  },
+  {
+    "key": "saml2.force.authn",
+    "name": "SAML2 로그인 시 재인증 요구",
+    "description": "SAML2 인증 요청의 ForceAuthn 속성으로 IdP에 새 인증을 요청할지 설정합니다. 기본값은 비활성화입니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "saml2.idp.admin.password",
+    "name": "SAML2 IdP 관리자 비밀번호",
+    "description": "SAML2 ID 공급자(IdP)에 관리 작업을 요청할 때 사용할 관리자 비밀번호입니다.",
+    "type": "String",
+    "default": "보안상 비공개",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/config/src/main/java/org/apache/cloudstack/saml/SAML2Config.java",
+    "change": "추가"
+  },
+  {
+    "key": "saml2.idp.metadata.url",
+    "name": "SAML2 IdP 메타데이터 URL",
+    "description": "SAML2 ID 공급자(IdP)의 XML 메타데이터를 가져올 URL입니다.",
+    "type": "String",
+    "default": "https://openidp.feide.no/simplesaml/saml2/idp/metadata.php",
+    "allowed": "URL",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "saml2.idp.portal.url",
+    "name": "SAML2 IdP 포털 연결 URL",
+    "description": "SAML2 ID 공급자(IdP) 포털과 연동할 때 사용할 URL입니다.",
+    "type": "String",
+    "default": "http://localhost:19000",
+    "allowed": "URL",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/config/src/main/java/org/apache/cloudstack/saml/SAML2Config.java",
+    "change": "추가"
+  },
+  {
+    "key": "saml2.redirect.url",
+    "name": "SAML2 인증 후 UI 이동 URL",
+    "description": "SAML2 인증 후 브라우저를 이동시킬 Mold 화면의 URL입니다.",
+    "type": "String",
+    "default": "http://localhost:19300/client",
+    "allowed": "URL",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java",
+    "change": "변경",
+    "previous": "기본값 http://localhost:8080/client"
+  },
+  {
+    "key": "saml2.require.password",
+    "name": "SAML2 로그인 시 비밀번호 인증 요청",
+    "description": "true이면 SAML2 로그인 요청에 비밀번호 인증 방식을 정확히 요구하는 인증 컨텍스트를 포함합니다. false이면 인증 방식은 ID 공급자(IdP)의 정책에 따릅니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "saml2.sigalg",
+    "name": "SAML 요청 서명 알고리즘",
+    "description": "SAML 요청을 서명할 때 사용할 알고리즘입니다. 기본값은 SHA1이며 SHA1, SHA256, SHA384, SHA512를 선택할 수 있습니다.",
+    "type": "String",
+    "default": "SHA1",
+    "allowed": "SHA1,SHA256,SHA384,SHA512",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "saml2.sp.contact.email",
+    "name": "SAML2 서비스 공급자 담당자 이메일",
+    "description": "SAML2 서비스 공급자(SP)의 메타데이터에 등록할 담당자 이메일 주소입니다.",
+    "type": "String",
+    "default": "dev@cloudstack.apache.org",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "saml2.sp.contact.person",
+    "name": "SAML2 서비스 공급자 담당자 이름",
+    "description": "SAML2 서비스 공급자(SP)의 메타데이터에 등록할 담당자 이름입니다.",
+    "type": "String",
+    "default": "CloudStack Developers",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "saml2.sp.id",
+    "name": "SAML2 서비스 공급자 식별자",
+    "description": "SAML2 서비스 공급자(SP)의 엔터티 ID입니다.",
+    "type": "String",
+    "default": "org.apache.cloudstack",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "saml2.sp.org.name",
+    "name": "SAML2 서비스 공급자 조직 이름",
+    "description": "SAML2 서비스 공급자(SP)의 메타데이터에 등록할 조직 이름입니다.",
+    "type": "String",
+    "default": "Apache CloudStack",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "saml2.sp.org.url",
+    "name": "SAML2 서비스 공급자 조직 URL",
+    "description": "SAML2 서비스 공급자(SP)의 메타데이터에 등록할 조직 URL입니다.",
+    "type": "String",
+    "default": "http://cloudstack.apache.org",
+    "allowed": "URL",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "saml2.sp.slo.url",
+    "name": "SAML2 서비스 공급자 단일 로그아웃 URL",
+    "description": "SAML2 서비스 공급자(SP)의 단일 로그아웃(SLO) 엔드포인트 URL입니다.",
+    "type": "String",
+    "default": "http://localhost:19300/client/",
+    "allowed": "URL",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java",
+    "change": "변경",
+    "previous": "기본값 http://localhost:8080/client/"
+  },
+  {
+    "key": "saml2.sp.sso.url",
+    "name": "SAML2 서비스 공급자 단일 로그인 URL",
+    "description": "SAML2 서비스 공급자(SP)의 단일 로그인(SSO) 엔드포인트 URL입니다.",
+    "type": "String",
+    "default": "http://localhost:19300/client/api?command=samlSso",
+    "allowed": "URL",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java",
+    "change": "변경",
+    "previous": "기본값 http://localhost:8080/client/api?command=samlSso"
+  },
+  {
+    "key": "saml2.timeout",
+    "name": "SAML2 IdP 메타데이터 갱신 간격",
+    "description": "SAML2 ID 공급자(IdP)의 메타데이터를 갱신하는 간격(초)입니다. 최소 300초를 적용합니다.",
+    "type": "Integer",
+    "default": "1800",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "saml2.user.attribute",
+    "name": "SAML2 응답의 사용자 이름 속성",
+    "description": "SAML 응답에서 Mold 사용자 이름으로 읽을 속성의 이름입니다.",
+    "type": "String",
+    "default": "uid",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "saml2.user.sessionkey.path",
+    "name": "SAML 로그인 세션 키 쿠키 경로",
+    "description": "SAML 로그인 시 sessionkey 쿠키에 설정할 Path 속성입니다. 비워 두면 saml2.redirect.url의 경로를 사용합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "경로",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/saml2/src/main/java/org/apache/cloudstack/saml/SAML2AuthManager.java"
+  },
+  {
+    "key": "user.2fa.default.provider",
+    "name": "사용자 2단계 인증 기본 공급자",
+    "description": "사용자 2단계 인증에서 기본으로 사용할 공급자입니다. 예를 들어 totp 또는 staticpin을 지정합니다.",
+    "type": "String",
+    "default": "totp",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/AccountManagerImpl.java"
+  },
+  {
+    "key": "user.2fa.issuer",
+    "name": "사용자 2단계 인증 발급자 이름",
+    "description": "사용자 2단계 인증을 설정할 때 사용할 발급자 표시 이름입니다.",
+    "type": "String",
+    "default": "CloudStack",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/AccountManagerImpl.java"
+  }
+]

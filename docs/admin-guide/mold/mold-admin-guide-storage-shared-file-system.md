@@ -1,168 +1,133 @@
+# Mold · 공유 파일 시스템 { .gui-guide }
 
-# 공유 파일 시스템
+여러 업무 VM이 같은 디렉터리에서 파일을 읽고 쓸 때 Silo 공유 파일 시스템을 준비합니다.
 
-## 개요
+**화면 경로**　Mold → 스토리지 → 공유 파일 시스템
 
-NFS를 통해 마운트할 수 있는 관리 공유 파일 시스템을 설정할 수 있습니다.
-사용자는 서비스 제공, 디스크 제공, 파일 시스템 형식 및 네트워크를 선택할 수 있습니다.
+## 대상과 작업 범위 확인
 
+대상 VM이 접근할 수 있는 네트워크와 지원되는 스토리지, 필요한 용량을 확인합니다. 공유 범위를 운영 계정과 시험 계정으로 구분합니다.
 
-공유 파일 시스템은 지정된 서비스 제공이 있는 인스턴스에 배포됩니다.
-제공된 디스크 제공을 사용하여 데이터 볼륨이 생성되고 인스턴스에 연결됩니다.
-사용자는 사용할 파일 시스템(XFS, EXT4)을 지정할 수 있습니다.
+![Mold → 스토리지 → 공유 파일 시스템 화면](../../assets/images/gui-europa/m14.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-파일 시스템은 데이터 볼륨에 생성되고 NFS를 통해 내보내집니다.
-게스트 네트워크의 모든 인스턴스는 공유 파일 시스템을 마운트하고 읽고 쓸 수 있습니다.
+## 공유 파일시스템 생성
 
-## 공유 파일 시스템 목록 조회
-1. 공유 파일 시스템 목록을 확인하는 화면입니다. 생성된 공유 파일 시스템 목록을 확인하거나 공유 파일 시스템 생성 버튼을 클릭하여 공유 파일 시스템을 생성하실 수 있습니다.
-    ![공유 파일 시스템 목록 조회](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-dashboard.png){ .imgCenter .imgBorder }
+공유 파일시스템 생성에서 이름과 Zone, 네트워크, 사용할 규격을 지정합니다. 생성 중에는 서비스 준비 상태를 확인하고 같은 요청을 중복 실행하지 않습니다.
 
-    !!! info
-        매트릭 버튼을 활성화할 때 해당 디스크에 대한 상세 정보를 공유 파일 시스템 목록에서 확인할 수 있습니다.
+![공유 파일시스템 생성 입력 화면](../../assets/images/gui-europa/m14f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
+## 준비 상태가 오래 지속될 때
 
-        프로젝트 버튼을 활성화할 때 해당 프로젝트에 대한 정보를 공유 파일 시스템 목록에서 확인할 수 있습니다.
+서비스를 제공할 VM과 스토리지, 대상 네트워크를 차례로 확인합니다. 공유 파일 시스템을 다시 만드는 대신 기존 작업의 상태와 이벤트를 먼저 조회합니다. 제거 과정에 문제가 생기면 **제거 작업 내역**에서 완료된 범위와 남은 자원을 대조합니다.
 
-## 공유 파일 시스템 생성
-1. 스토리지의 공유 파일 시스템에 상단의 공유 파일 시스템 생성 버튼을 클릭합니다.
-    ![공유 파일 시스템 생성 버튼](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-create-01.png){ .imgCenter .imgBorder }
-2. 공유 파일 시스템 생성 버튼을 클릭한 화면입니다.
-    ![공유 파일 시스템 생성](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-create-02.png){ .imgCenter .imgBorder }
-    - **소유자 유형:** 소유자 유형을 선택합니다.
-    - **도메인:** 도메인을 선택합니다.
-    - **계정:** 계정을 선택합니다.
-    - **이름:** 이름을 입력합니다.
-    - **설명:** 설명을 입력합니다.
-    - **Zone:** Zone을 선택합니다.
-    - **파일 시스템:** 파일 시스템을 선택합니다.
-    - **네트워크:** 네트워크를 선택합니다.
-    - **디스크 오퍼링:** 디스크 오퍼링을 선택합니다.
-    - **크기:** 크기를 입력합니다.
-    - **가상머신용 컴퓨트 오퍼링:** 가상머신용 컴퓨트 오퍼링을 선택합니다.
+## 목록에서 확인할 값
 
-    !!! info
-        네트워크, 디스크 오퍼링, 가상머신용 컴퓨트 오퍼링 경우, 미리 사전에 생성되어 있어야 합니다.
+시험한 관리자와 일반 사용자 모두 이 메뉴를 볼 수 있었습니다. 보이는 자원과 변경 권한은 소유 범위에 따라 달라집니다.
 
-        <span style="font-size:20px">👉 &nbsp;&nbsp;🔗[네트워크 생성 가이드](../mold-admin-guide-network-guest-networks/#_5)</span>
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 상태 | 선택한 자원의 현재 처리 단계입니다. 생성·이동·삭제 중에는 새 작업을 요청하기 전에 이벤트의 완료 여부를 확인합니다. |
+| 스토리지 용량 | 공유 서비스에 제공되는 저장 공간입니다. 연결된 VM의 루트 디스크 용량과 별도입니다. |
+| 스토리지 | 자원이 실제 배치된 풀 또는 저장 위치입니다. 상세 링크에서 저장소 연결을 확인합니다. |
+| 계정 | 자원을 소유하거나 사용하는 계정입니다. 로그인 사용자 이름과 다를 수 있습니다. |
+| Zone | 배치 또는 서비스 제공 영역입니다. 다른 영역의 자원을 찾으려면 상단 필터도 변경합니다. |
 
-        <span style="font-size:20px">👉 &nbsp;&nbsp;🔗[디스크 오퍼링 생성 가이드](../mold-admin-guide-offerings-disk-offerings/#_4)</span>
+## 공유 파일시스템 생성 · 입력 기준
 
-        <span style="font-size:20px">👉 &nbsp;&nbsp;🔗[가상머신용 컴퓨트 오퍼링 생성 가이드](../mold-admin-guide-offerings-compute-offerings/#_5)</span>
+해당 화면에서 **공유 파일시스템 생성**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
 
-## 공유 파일 시스템 업데이트
-1. 공유 파일 시스템 상세 오른쪽 상단의 공유 파일 시스템 업데이트 버튼을 클릭합니다.
-    ![공유 파일 시스템 업데이트 버튼](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-update-01.png){ .imgCenter .imgBorder }
-2. 공유 파일 시스템 업데이트 버튼을 클릭한 화면입니다.
-    ![공유 파일 시스템 업데이트](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-update-02.png){ .imgCenter .imgBorder }
-    - **이름:** 이름을 입력합니다.
-    - **설명:** 설명을 입력합니다.
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 공유 파일 시스템 이름 | 필수 | 공유 서비스를 식별할 이름입니다. 사용 중인 이름과 구분하고 클라이언트가 사용할 실제 내보내기 경로는 생성 후 확인합니다. |
+| 설명 | 선택 | 용도와 운영 범위를 설명하는 문장입니다. 암호와 접속 키는 넣지 않습니다. |
+| Zone | 필수 | 배치할 영역을 한 곳 선택합니다. 영역을 변경하면 오퍼링, 이미지, 호스트와 네트워크 후보를 다시 확인합니다. |
+| 네트워크 | 필수 | 공유 서비스 VM에 연결할 네트워크입니다. 클라이언트가 공유 경로에 접근할 수 있어야 합니다. |
+| 파일 시스템 | 선택 | 서비스가 사용할 파일 시스템 형식입니다. 저장 장치와 확장 요구에 맞는 지원 형식을 선택합니다. 촬영 시 선택값은 XFS입니다. |
+| 가상머신용 컴퓨트 오퍼링 | 필수 | 공유 서비스를 제공하는 VM의 CPU와 메모리 규격입니다. 백킹 볼륨의 용량은 별도로 정합니다. |
+| 네트워크 설정 방식 | 기본 선택 | 서비스의 주소를 받을 방식을 정합니다. DHCP는 임대 가능한 대역이 필요하고 고정 주소는 중복되지 않는 주소와 라우팅 정보가 필요합니다. |
+| 백킹 볼륨 선택 | 선택 | 기존 데이터를 담은 디스크를 사용할 때 켭니다. 연결 가능 상태와 기존 데이터 보존 조건을 확인하고 새 디스크 생성과 구분합니다. 촬영 시 꺼짐 상태였습니다. |
+| 디스크 오퍼링 | 조건부 필수 | 대상 Zone에서 사용 가능한 규격입니다. 고정 크기를 선택하면 지정된 용량을 사용하고 사용자 지정형이면 용량을 직접 입력합니다. |
+| 기본 스토리지 | 조건부 필수 | 실제 데이터가 배치될 풀입니다. Zone, 오퍼링 태그, 할당 정책, 용량과 성능 조건에 맞는 후보가 있어야 합니다. |
 
-## 공유 파일 시스템 파기
-1. 공유 파일 시스템 상세 오른쪽 상단의 공유 파일 시스템 파기 버튼을 클릭합니다.
-    ![공유 파일 시스템 파기](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-destroy-01.png){ .imgCenter .imgBorder }
-2. 공유 파일 시스템 파기 버튼을 클릭한 화면입니다.
-    ![공유 파일 시스템 파기](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-destroy-02.png){ .imgCenter .imgBorder }
+### 데이터 디스크 크기(GiB) 이후 항목
 
-    !!! danger
-        공유 파일 시스템에서 작업한 모든 데이터가 삭제됩니다. 삭제 전에 반드시 다시 확인해 주세요!
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 데이터 디스크 크기(GiB) | 조건부 필수 | 공유 데이터에 제공할 논리 용량입니다. 오퍼링이 허용하는 정수 GiB로 지정하며 서비스 VM의 부팅 디스크 크기와 구분합니다. |
+| 최소 IOPS | 조건부 필수 | 초당 입출력 횟수의 하한입니다. 사용자 지정 성능에서 두 값 모두 비우거나 최소와 최대를 함께 양의 정수로 입력합니다. |
+| 최대 IOPS | 조건부 필수 | 입출력 상한입니다. 직접 설정하면 최소 IOPS 이상이어야 하며 대상 저장소의 성능 조건을 확인합니다. |
+| 필요 시 데이터 디스크 확장 허용 | 선택 | 기존 디스크보다 큰 서비스 용량이 필요할 때 확장을 허용합니다. 축소로 되돌릴 수 있는지 먼저 확인합니다. 촬영 시 켜짐 상태였습니다. |
+| 초기 서비스 | 필수 | 공유 파일 시스템이 준비되면서 제공할 파일 서비스입니다. 선택한 서비스에 맞는 접근 대상과 인증을 확인합니다. |
 
-### VM에 네트워크 추가
-2. VM에 네트워크 추가 버튼을 클릭한 화면입니다.
-    ![VM에 네트워크 추가](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-network-info-vm-network-add.png){ .imgCenter .imgBorder }
-    - **네트워크:** 네트워크를 선택합니다.
-    - **IP 주소:** IP 주소를 입력합니다.
+## 작업 메뉴와 실행 조건
 
-    !!! info
-        해당 네트워크를 기본값으로 설정하면 최우선으로 사용됩니다.
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-### IP 주소 변경
-3. 해당 네트워크의 **+** 버튼을 클릭하여 IP 주소 변경 버튼을 클릭합니다.
-    ![IP 주소 변경 버튼](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-network-info-ip-change-01.png){ .imgCenter .imgBorder }
-4. IP 주소 변경 버튼을 클릭한 화면입니다.
-    ![IP 주소 변경](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-network-info-ip-change-02.png){ .imgCenter .imgBorder }
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 준비 작업 상태 | 상세·행 · getSharedFileSystemPreparation | 서비스 VM과 저장소 준비 과정의 진행 단계 및 실패 대상을 확인합니다. |
+| 초기 준비 취소 | 상세·행 · resumeSharedFileSystemCreation | 진행 단계와 만들어진 자원을 확인합니다. 취소 뒤 남은 대상이 있는지 점검합니다. |
+| 공유 파일 시스템 업데이트 | 상세·행 · updateSharedFileSystem | 공유 영역의 표시 정보와 허용된 설정을 갱신합니다. 사용 중인 클라이언트와 공유 경로를 확인합니다. |
+| 공유 파일 시스템 시작 | 상세·행 · startSharedFileSystem | 공유 서비스를 기동합니다. 정상 상태로 바뀌면 클라이언트에서 다시 마운트해 확인합니다. |
+| 공유 파일 시스템 중지 | 상세·행 · stopSharedFileSystem | 클라이언트가 쓰기를 마쳤는지 확인한 뒤 접근을 중단합니다. |
+| 공유 파일 시스템 재시작 | 상세·행 · restartSharedFileSystem | 해당 서비스를 중단한 뒤 다시 기동합니다. 작업 시간과 의존 서비스의 복귀를 확인합니다. |
+| 실행 중 컴퓨트 확장 | 상세·행 · getSharedFileSystemComputeStatus | 현재 값과 목표 용량을 비교합니다. 상한과 남은 자원을 먼저 확인합니다. |
+| 서비스 오퍼링 변경 | 상세·행 · changeSharedFileSystemServiceOffering | 대상 규격과 현재 용량을 비교하고 재기동 필요 여부를 확인합니다. |
+| 공유 파일 시스템 파기 | 상세·행 · destroySharedFileSystem | 일부 자원이 삭제될 수 있습니다. 복구 가능 여부와 연결 대상을 확인합니다. |
 
-### 보조 IP 편집
-5. 해당 네트워크의 **+** 버튼을 클릭하여 보조 IP 편집 버튼을 클릭합니다.
-    ![보조 IP 편집 버튼](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-network-info-ip-seconde-update-01.png){ .imgCenter .imgBorder }
-6. 보조 IP 편집 버튼을 클릭한 화면입니다.
-    ![보조 IP 편집](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-network-info-ip-seconde-update-02.png){ .imgCenter .imgBorder }
+### 공유 파일 시스템 복구 등 후속 작업
 
-## 공유 파일 시스템 시작
-!!! check
-    공유 파일 시스템이 **정지된 상태** 일 경우, 활성화됩니다.
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 공유 파일 시스템 복구 | 상세·행 · recoverSharedFileSystem | 복구 가능한 대상과 남은 보존 기간을 확인하고 복구한 자원의 상태를 점검합니다. |
+| 공유 파일 시스템 삭제 | 상세·행 · expungeSharedFileSystem | 삭제된 공유 영역을 영구 정리합니다. 복구본을 확인한 뒤에만 실행합니다. |
+| 제거 작업 내역 | 목록 · listSharedFileSystemDeletionOperations | 제거 요청별 완료 단계와 남은 자원을 확인합니다. |
 
-1. 공유 파일 시스템 상세 오른쪽 상단의 공유 파일 시스템 시작 버튼을 클릭합니다.
-    ![공유 파일 시스템 시작 버튼](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-start-01.png){ .imgCenter .imgBorder }
-2. 공유 파일 시스템 시작 버튼을 클릭한 화면입니다.
-    ![공유 파일 시스템 시작](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-start-02.png){ .imgCenter .imgBorder }
+### 작업별 전달값과 선택 조건
 
-## 공유 파일 시스템 중지
-!!! check
-    공유 파일 시스템이 **실행중** 일 경우, 활성화됩니다.
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
 
-1. 공유 파일 시스템 상세 오른쪽 상단의 공유 파일 시스템 중지 버튼을 클릭합니다.
-    ![공유 파일 시스템 중지 버튼](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-stop-01.png){ .imgCenter .imgBorder }
-2. 공유 파일 시스템 중지 버튼을 클릭한 화면입니다.
-    ![공유 파일 시스템 중지](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-stop-02.png){ .imgCenter .imgBorder }
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 공유 파일 시스템 중지 | 강제 (선택) | 정상 경로에서 차단되는 변경을 요청합니다. 검사 생략 또는 전원 차단의 영향이 다르므로 동작별 경고를 먼저 확인합니다. |
+| 공유 파일 시스템 재시작 | 정리 (선택) | 재시작 과정에서 기존 네트워크 구성요소를 다시 만들지 결정합니다. 관련 서비스의 중단을 먼저 검토합니다. |
 
-## 공유 파일 시스템 재시작
-1. 공유 파일 시스템 상세 오른쪽 상단의 공유 파일 시스템 재시작 버튼을 클릭합니다.
-    ![공유 파일 시스템 재시작 버튼](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-restart-01.png){ .imgCenter .imgBorder }
-2. 공유 파일 시스템 재시작 버튼을 클릭한 화면입니다.
-    ![공유 파일 시스템 재시작](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-restart-02.png){ .imgCenter .imgBorder }
+## 상세 속성
 
-## 디스크 오퍼링 변경
-1. 공유 파일 시스템 상세 오른쪽 상단의 디스크 오퍼링 변경 버튼을 클릭합니다.
-    ![디스크 오퍼링 변경 버튼](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-disk-offering-change-01.png){ .imgCenter .imgBorder }
-2. 디스크 오퍼링 변경 버튼을 클릭한 화면입니다.
-    ![디스크 오퍼링 변경](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-disk-offering-change-02.png){ .imgCenter .imgBorder }
-    - **디스크 오퍼링:** 디스크 오퍼링을 선택합니다.
-    - **크기:** 를 입력합니다.
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-    !!! info
-        고정 디스크 오퍼링을 선택할 시, 해당 크기는 오퍼링에서 고정으로 할당된 값으로 만들어 집니다.
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 설명 | 등록한 목적과 관리 정보를 담은 메모입니다. 실제 적용값은 상세에서 확인합니다. |
+| 파일 시스템 | 서비스가 사용할 파일 시스템 형식입니다. 저장 장치와 확장 요구에 맞는 지원 형식을 선택합니다. |
+| 디스크 오퍼링 | 대상 Zone에서 사용 가능한 규격입니다. 고정 크기를 선택하면 지정된 용량을 사용하고 사용자 지정형이면 용량을 직접 입력합니다. |
+| IP 주소 | 지정한 네트워크의 미사용 주소입니다. 자동 배정이 가능하면 비워 두고 연결 후 할당 결과를 확인합니다. |
+| 제공자 | 서비스를 실제로 처리하는 모듈 또는 외부 시스템입니다. 선택한 제공자별로 허용 동작이 다릅니다. |
+| 프로토콜 | 서비스나 장비와 통신할 방식을 지정합니다. 해당 방식의 주소와 포트를 대조합니다. |
+| 프로비저닝 유형 | 기존 방식으로 볼륨을 생성할 때 공간을 할당하는 정책입니다. 저장소에서 지원하는 유형을 선택합니다. |
+| 이용 | 사용 중인 용량이나 비율입니다. 동일한 대상의 한도와 비교합니다. |
+| 디스크 읽기 (KiB) | 디스크에서 읽은 데이터의 누적량입니다. |
+| 디스크 쓰기 (KiB) | 디스크에 쓴 누적 데이터 양입니다. 두 표본 간 차이로 구간 소비량을 봅니다. |
+| 디스크 읽기(IO) | 디스크에서 처리한 읽기 작업 수입니다. |
 
-        <span style="font-size:20px">👉 &nbsp;&nbsp;🔗[디스크 오퍼링 생성 가이드](../mold-admin-guide-offerings-disk-offerings/#_4)</span>
+### 디스크 쓰기(IO) 등 추가 정보
 
-## 서비스 오퍼링 변경
-!!! check
-    공유 파일 시스템이 **정지된 상태** 일 경우, 활성화됩니다.
+| 항목 | 해석 기준 |
+| --- | --- |
+| 디스크 쓰기(IO) | 디스크에 보낸 쓰기 작업 수입니다. |
+| 도메인 | 계정이 속하는 조직 경로입니다. 이름이 같은 하위 계정을 구별합니다. |
+| 생성일 | 자원을 등록하거나 만든 시각입니다. 마지막 수정·실행 시각과 구분합니다. |
 
-1. 공유 파일 시스템 상세 오른쪽 상단의 서비스 오퍼링 변경 버튼을 클릭합니다.
-    ![서비스 오퍼링 변경 버튼](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-service-offering-change-01.png){ .imgCenter .imgBorder }
-2. 서비스 오퍼링 변경 버튼을 클릭한 화면입니다.
-    ![서비스 오퍼링 변경](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-service-offering-change-02.png){ .imgCenter .imgBorder }
-    - **컴퓨트 오퍼링:** 디스크 오퍼링을 선택합니다.
+## 결과 확인
 
-!!! info
-    서비스 오퍼링을 변경할 경우, 미리 사전에 생성되어 있어야 합니다.
+파일 시스템이 준비되면 두 클라이언트에서 파일 생성과 읽기를 확인합니다. 읽기 전용 대상의 쓰기가 차단되는지도 검증합니다. 제거할 때는 연결을 해제한 후 제거 작업 내역을 확인합니다.
 
-    <span style="font-size:20px">👉 &nbsp;&nbsp;🔗[컴퓨트 오퍼링 생성 가이드](../mold-admin-guide-offerings-compute-offerings/#_4)</span>
+## 동영상으로 따라 하기
 
-## 공유 파일 시스템 상세 탭
-1. 공유 파일 시스템에 대한 상세 정보를 확인하는 화면입니다. 해당 공유 파일 시스템에 대한 크기, UUID, 이름 등 상세 정보를 확인할 수 있습니다.
-    ![공유 파일 시스템 상세 탭](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-detail-info.png){ .imgCenter .imgBorder }
+- [공유 파일 시스템 생성과 접속 검증](../../video-guide/storage.md?v=st-05)
 
-## 공유 파일 시스템 액세스 탭
-1. 공유 파일 시스템에 대한 액세스 정보를 확인하는 화면입니다. 해당 공유 파일 시스템에 대한 마운트 정보를 확인할 수 있습니다.
-    ![공유 파일 시스템 액세스 탭](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-access-info.png){ .imgCenter .imgBorder }
+## 이어서 보기
 
-
-## 공유 파일 시스템 네트워크 탭
-1. 공유 파일 시스템에 대한 네트워크 정보를 확인하는 화면입니다. 해당 공유 파일 시스템에 대한 네트워크 정보를 확인할 수 있습니다.
-    ![공유 파일 시스템 네트워크 탭](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-network-info.png){ .imgCenter .imgBorder }
-
-## 공유 파일 시스템 매트릭 탭
-1. 공유 파일 시스템에 대한 매트릭 정보를 확인하는 화면입니다. 해당 공유 파일 시스템에 대한 CPU, Memory, Network 등 할당량 및 사용량을 확인할 수 있습니다.
-    ![공유 파일 시스템 매트릭 탭1](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-metric-info-01.png){ .imgCenter .imgBorder }
-    ![공유 파일 시스템 매트릭 탭2](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-metric-info-02.png){ .imgCenter .imgBorder }
-
-    !!! info
-        사용자가 원하는 시간과 단위 등을 커스터마이징 할 수 있습니다.
-
-## 공유 파일 시스템 이벤트 탭
-1. 공유 파일 시스템에 대한 이벤트 정보를 확인하는 화면입니다. 해당 공유 파일 시스템에 대한 유형 및 생성일 등 확인할 수 있습니다.
-    ![공유 파일 시스템 이벤트 탭](../../assets/images/admin-guide/mold/storage/shared-file-system/shared-file-system-event-info.png){ .imgCenter .imgBorder }
-
-## 용어사전
+[파일 시스템](../glue/glue-admin-guide-file-systems.md) · [파일 NFS](../glue/glue-admin-guide-nfs.md)

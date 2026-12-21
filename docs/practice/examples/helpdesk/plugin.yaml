@@ -1,0 +1,43 @@
+apiVersion: node.k8s.io/v1
+kind: RuntimeClass
+metadata:
+  name: nvidia
+handler: nvidia
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: lab-nvidia-device-plugin
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      app: lab-nvidia-device-plugin
+  template:
+    metadata:
+      labels:
+        app: lab-nvidia-device-plugin
+    spec:
+      nodeSelector:
+        lab.ablecloud.io/inference: "true"
+      runtimeClassName: nvidia
+      automountServiceAccountToken: false
+      containers:
+        - name: plugin
+          image: nvcr.io/nvidia/k8s-device-plugin:v0.20.2
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: MIG_STRATEGY, value: "single"}
+            - {name: NVIDIA_VISIBLE_DEVICES, value: "all"}
+            - {name: NVIDIA_DRIVER_CAPABILITIES, value: "utility,compute"}
+            - {name: FAIL_ON_INIT_ERROR, value: "true"}
+          securityContext:
+            # Dedicated, isolated MIG worker only. Never apply this to the application.
+            privileged: true
+          volumeMounts:
+            - {name: device-plugins, mountPath: /var/lib/kubelet/device-plugins}
+      volumes:
+        - name: device-plugins
+          hostPath:
+            path: /var/lib/kubelet/device-plugins
+            type: Directory

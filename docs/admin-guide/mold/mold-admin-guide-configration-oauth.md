@@ -1,54 +1,87 @@
+# Mold · OAuth 구성 { .gui-guide }
 
-# OAuth 구성
+사내 인증 제공자를 사용하는 조직은 OAuth 구성에서 로그인 요청과 반환 경로를 연결합니다.
 
-## 개요
-Mold의 OAuth 메뉴에서는 OAuth 제공자를 설정하여 외부 인증 시스템(Google, GitHub 등)을 사용하여 Mold에 로그인할 수 있도록 구성할 수 있습니다.
+**화면 경로**　Mold → 구성 → OAuth 구성
 
-![OAuth 개요](../../assets/images/admin-guide/mold/configration/oauth/mold-admin-guide-configration-oauth-1-10.png){ .imgCenter .imgBorder }
+## 대상과 작업 범위 확인
 
-!!! note
-    * OAuth2 활성화 필수: OAuth2 플러그인을 활성화해야 OAuth 구성이 적용됩니다. (글로벌 설정에서 oauth2.enabled 옵션 활성화)
-    * 제공자 플러그인 설정: 글로벌 설정에서 사용할 플러그인을 google, github 등으로 설정해야 합니다.
+인증 제공자에 등록할 Mold의 실제 HTTPS 주소와 리디렉션 URI를 준비합니다. 기존 로컬 관리자 세션을 유지합니다.
 
-## 목록 조회
-등록된 OAuth 제공자가 목록에 표시됩니다. 목록에는 제공자, 활성화 상태, 설명, 클라이언트 ID, 비밀 키, Redirect URI 정보가 포함됩니다.
-
-![OAuth 조회](../../assets/images/admin-guide/mold/configration/oauth/mold-admin-guide-configration-oauth-1-1.png){ .imgCenter .imgBorder }
+![Mold → 구성 → OAuth 구성 화면](../../assets/images/gui-europa/m62.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## OAuth 등록
-OAuth 등록 버튼을 클릭하여 새로운 OAuth 서버를 등록할 수 있습니다.
 
-![OAuth 등록](../../assets/images/admin-guide/mold/configration/oauth/mold-admin-guide-configration-oauth-1-2.png){ .imgCenter .imgBorder }
+OAuth 등록에서 제공자와 설명을 확인하고 클라이언트 ID, 등록한 반환 URI와 필요한 범위를 지정합니다. 비밀 키는 승인된 보관소에서 입력합니다.
 
-1. OAuth 등록 화면에서 다음 항목을 입력합니다.
-    * **제공자**: Mold에서 지원하는 OAuth 제공자를 정확히 선택해야 합니다.
-    * **설명**: 해당 OAuth 설정에 대한 간단한 설명을 입력합니다.
-    * **제공자 클라이언트 ID**: 해당 OAuth 제공자(예: Google Developer Console 또는 GitHub Developer Settings)에서 미리 발급받은 클라이언트 ID를 입력합니다.
-    * **비밀 키**: OAuth 제공자 콘솔에서 발급받은 클라이언트 시크릿 키를 입력해야 합니다.
-    * **Redirect URI**: OAuth 인증이 완료된 후 Mold로 돌아올 때 사용할 URI로, OAuth 제공자 콘솔에 사전에 등록해야 합니다.
+![OAuth 등록 입력 화면](../../assets/images/gui-europa/m62f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-2. 모든 항목을 입력한 후 확인 버튼을 클릭하여 설정을 완료합니다.
+## 목록에서 확인할 값
 
-## OAuth 상세 탭
-추가된 OAuth 서버의 상세 정보를 확인하고 관리할 수 있습니다.
+시험한 관리자 화면에 표시됐으며 일반 사용자 메뉴에는 없었습니다. 접근하려면 해당 역할과 서비스 제공 조건을 확인합니다.
 
-![OAuth 상세 탭](../../assets/images/admin-guide/mold/configration/oauth/mold-admin-guide-configration-oauth-1-3.png){ .imgCenter .imgBorder }
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 제공자 | 서비스를 실제로 처리하는 모듈 또는 외부 시스템입니다. 선택한 제공자별로 허용 동작이 다릅니다. |
+| 활성화 | 현재 기능을 사용할 수 있도록 켰는지 나타냅니다. 대상 서버의 적용 시점을 확인합니다. |
+| 설명 | 등록한 목적과 관리 정보를 담은 메모입니다. 실제 적용값은 상세에서 확인합니다. |
+| 제공자 클라이언트 ID | 외부 인증 서비스가 Mold에 부여한 애플리케이션 식별자입니다. |
+| 리디렉션 URI | 외부 인증을 마친 사용자가 돌아오는 정확한 주소입니다. |
+| 도메인 | 계정이 속하는 조직 경로입니다. 이름이 같은 하위 계정을 구별합니다. |
 
-## OAuth 편집
-OAuth 상세 화면 오른쪽 상단의 편집 버튼을 클릭하여 해당 OAuth 정보를 편집할 수 있습니다.
+## OAuth 등록 · 입력 기준
 
-![OAuth 편집](../../assets/images/admin-guide/mold/configration/oauth/mold-admin-guide-configration-oauth-1-4.png){ .imgCenter .imgBorder }
-![OAuth 편집](../../assets/images/admin-guide/mold/configration/oauth/mold-admin-guide-configration-oauth-1-5.png){ .imgCenter .imgBorder }
+해당 화면에서 **OAuth 등록**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
 
-## OAuth 제공자 비활성화
-OAuth 상세 화면 오른쪽 상단의 제공자 비활성화 버튼을 클릭하여 특정 OAuth 제공자에 대한 보안 문제 발생 시 또는 필요하지 않을 때 일시적 사용을 중단하기 위해 해당 OAuth의 제공자를 비활성화할 수 있습니다.
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 제공자 | 필수 | 작업을 수행하는 연동 모듈입니다. 선택한 제공자가 요구하는 추가 인증과 연결 항목을 입력합니다. |
+| 설명 | 필수 | 용도와 운영 범위를 설명하는 문장입니다. 암호와 접속 키는 넣지 않습니다. |
+| 제공자 클라이언트 ID | 필수 | 외부 인증 서비스에 등록한 Mold 애플리케이션의 식별자입니다. 발급된 문자열을 그대로 사용합니다. |
+| 리디렉션 URI | 필수 | 인증 후 돌아올 주소입니다. 등록된 스킴, 호스트, 포트, 경로와 끝의 슬래시까지 일치해야 합니다. |
+| 비밀 키 | 필수 | 요청을 인증하는 비공개 값입니다. 다른 계정의 키와 섞거나 설명에 적지 않습니다. |
+| 범위 | 선택 | OAuth에서 가져올 정보와 요청 권한의 범위입니다. 인증 제공자에 등록한 허용 범위 안에서 선택합니다. |
 
-![OAuth 제공자 비활성화](../../assets/images/admin-guide/mold/configration/oauth/mold-admin-guide-configration-oauth-1-6.png){ .imgCenter .imgBorder }
-![OAuth 제공자 비활성화](../../assets/images/admin-guide/mold/configration/oauth/mold-admin-guide-configration-oauth-1-7.png){ .imgCenter .imgBorder }
+## 작업 메뉴와 실행 조건
 
-## OAuth 삭제 
-OAuth 상세 화면 오른쪽 상단의 삭제 버튼을 클릭하여 추가된 OAuth 서버를 삭제할 수 있습니다.
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-![OAuth 삭제](../../assets/images/admin-guide/mold/configration/oauth/mold-admin-guide-configration-oauth-1-8.png){ .imgCenter .imgBorder }
-![OAuth 삭제](../../assets/images/admin-guide/mold/configration/oauth/mold-admin-guide-configration-oauth-1-9.png){ .imgCenter .imgBorder }
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 편집 | 상세·행 · updateOauthProvider | 현재 설정을 불러옵니다. 변경할 값과 적용 범위를 확인한 뒤 저장합니다. |
+| 제공자 활성화 | 상세·행 · updateOauthProvider | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| 제공자 비활성화 | 상세·행 · updateOauthProvider | 새 요청이나 사용을 제한합니다. 이미 사용 중인 자원의 상태도 확인합니다. |
+| OAuth 제공자 삭제 | 상세·행 · deleteOauthProvider | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
 
+### 작업별 전달값과 선택 조건
+
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
+
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 편집 | 설명 (선택) | 용도와 운영 범위를 설명하는 문장입니다. 암호와 접속 키는 넣지 않습니다. |
+| 편집 | 제공자 클라이언트 ID (선택) | 외부 인증 서비스에 등록한 Mold 애플리케이션의 식별자입니다. 발급된 문자열을 그대로 사용합니다. |
+| 편집 | 리디렉션 URI (선택) | 인증 후 돌아올 주소입니다. 등록된 스킴, 호스트, 포트, 경로와 끝의 슬래시까지 일치해야 합니다. |
+| 편집 | 비밀 키 (선택) | 요청을 인증하는 비공개 값입니다. 다른 계정의 키와 섞거나 설명에 적지 않습니다. |
+| 편집 | 인증 요청 URL (선택) | 인증 제공자가 안내한 사용자 승인 화면의 주소입니다. |
+| 편집 | 토큰 URL (선택) | 인증 제공자가 액세스 토큰을 발급하는 주소입니다. |
+| 편집 | 도메인 아이디 (선택) | 자원을 소유할 도메인입니다. 하위 계정이 같은 이름을 쓰면 전체 도메인 경로와 ID를 대조합니다. |
+
+## 상세 속성
+
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| 제공자 활성 설정 | 연동 모듈이 실제로 사용할 활성 구성입니다. |
+| 클라이언트 비밀 키 설정 여부 | 인증용 비밀값을 등록했는지만 보여 줍니다. 실제 값은 노출하지 않습니다. |
+| 인증 URL | 사용자가 외부 인증 절차를 시작하는 주소입니다. |
+| 토큰 URL | 인증 제공자가 액세스 토큰을 발급하는 주소입니다. |
+
+## 결과 확인
+
+별도 세션에서 로그인과 로그아웃을 확인합니다. 접속이 반복되면 대소문자, 포트, 경로 끝의 슬래시까지 비교합니다.
+
+## 이어서 보기
+
+[계정](mold-admin-guide-accounts.md) · [역할](mold-admin-guide-roles.md)

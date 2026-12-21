@@ -1,0 +1,679 @@
+[
+  {
+    "key": "affinity.processors.exclude",
+    "name": "등록에서 제외할 선호도 처리기",
+    "description": "선호도 그룹 처리기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "affinity.processors.order",
+    "name": "선호도 처리기 우선순위",
+    "description": "선호도 그룹 처리기의 확장 구현을 적용할 우선순위입니다.",
+    "type": "String",
+    "default": "HostAntiAffinityProcessor,ExplicitDedicationProcessor,HostAffinityProcessor,NonStrictHostAntiAffinityProcessor,NonStrictHostAffinityProcessor",
+    "allowed": "구현 이름을 적용 순서대로 쉼표로 구분",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "api.checkers.acl.exclude",
+    "name": "등록에서 제외할 API ACL 검사기",
+    "description": "API 액세스 제어(ACL) 검사기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "api.checkers.exclude",
+    "name": "등록에서 제외할 API 검사기",
+    "description": "API 요청 검사기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "api.commands.exclude",
+    "name": "등록에서 제외할 API 명령",
+    "description": "API 명령 등록 시 제외할 확장 구현 이름을 쉼표로 구분합니다. 변경 전 해당 명령을 사용하는 자동화 도구를 확인합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "cluster.storage.operations.exclude",
+    "name": "스토리지 작업에서 클러스터 제외",
+    "description": "스토리지 명령을 수행할 호스트를 선택할 때 이 클러스터를 후보에서 제외할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/capacity/CapacityManager.java"
+  },
+  {
+    "key": "console.proxy.allocator.exclude",
+    "name": "등록에서 제외할 콘솔 프록시 할당기",
+    "description": "콘솔 프록시 할당기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "data.motion.strategies.exclude",
+    "name": "등록에서 제외할 데이터 이동 전략",
+    "description": "데이터 이동 전략의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "deployment.planners.exclude",
+    "name": "등록에서 제외할 배포 계획 방식",
+    "description": "배포 계획 방식의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "SkipHeuresticsPlanner",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "deployment.planners.order",
+    "name": "배포 계획 방식 우선순위",
+    "description": "배포 계획 방식의 확장 구현을 적용할 우선순위입니다.",
+    "type": "String",
+    "default": "FirstFitPlanner,UserDispersingPlanner,UserConcentratedPodPlanner,ImplicitDedicationPlanner,BareMetalPlanner",
+    "allowed": "구현 이름을 적용 순서대로 쉼표로 구분",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "dhcp.providers.exclude",
+    "name": "등록에서 제외할 DHCP 공급자",
+    "description": "DHCP 공급자의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "event.buses.exclude",
+    "name": "등록에서 제외할 이벤트 버스",
+    "description": "이벤트 버스의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "firewall.service.provider.exclude",
+    "name": "등록에서 제외할 방화벽 서비스 공급자",
+    "description": "방화벽 서비스 공급자의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "gslb.service.provider.exclude",
+    "name": "등록에서 제외할 GSLB 서비스 공급자",
+    "description": "글로벌 서버 부하 분산(GSLB) 서비스 공급자의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "ha.fence.builders.exclude",
+    "name": "등록에서 제외할 HA 펜싱 구현",
+    "description": "고가용성(HA) 펜싱의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "RecreatableFencer",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "ha.investigators.exclude",
+    "name": "등록에서 제외할 HA 상태 조사기",
+    "description": "고가용성(HA) 상태 조사기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "ha.investigators.order",
+    "name": "HA 상태 조사기 우선순위",
+    "description": "고가용성(HA) 상태 조사기의 확장 구현을 적용할 우선순위입니다.",
+    "type": "String",
+    "default": "SimpleInvestigator,XenServerInvestigator,KVMInvestigator,HypervInvestigator,VMwareInvestigator,PingInvestigator,ManagementIPSysVMInvestigator,Ovm3Investigator",
+    "allowed": "구현 이름을 적용 순서대로 쉼표로 구분",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "ha.planners.exclude",
+    "name": "등록에서 제외할 HA 계획기",
+    "description": "고가용성(HA) 배치 계획기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "host.allocators.exclude",
+    "name": "등록에서 제외할 호스트 할당기",
+    "description": "호스트 할당기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "RandomAllocator,TestingAllocator,FirstFitAllocator,RecreateHostAllocator",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "host.allocators.order",
+    "name": "호스트 할당기 우선순위",
+    "description": "호스트 할당기의 확장 구현을 적용할 우선순위입니다.",
+    "type": "String",
+    "default": "FirstFitRouting",
+    "allowed": "구현 이름을 적용 순서대로 쉼표로 구분",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "hypervisor.gurus.exclude",
+    "name": "등록에서 제외할 하이퍼바이저 처리기",
+    "description": "하이퍼바이저 처리기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "ip.deployers.exclude",
+    "name": "등록에서 제외할 IP 배포기",
+    "description": "IP 배포기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "load.balancing.service.provider.exclude",
+    "name": "등록에서 제외할 부하 분산 서비스 공급자",
+    "description": "부하 분산 서비스 공급자의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "network.acl.service.provider.exclude",
+    "name": "등록에서 제외할 네트워크 ACL 공급자",
+    "description": "네트워크 액세스 제어 목록(ACL) 공급자의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "network.elements.registry.exclude",
+    "name": "등록에서 제외할 네트워크 구성 요소",
+    "description": "네트워크 구성 요소의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "ElasticLoadBalancerElement",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "network.gurus.exclude",
+    "name": "등록에서 제외할 네트워크 처리기",
+    "description": "네트워크 처리기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "oauth2.plugins.exclude",
+    "name": "등록에서 제외할 OAuth2 플러그인",
+    "description": "OAuth2 인증기 확장 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "쉼표로 구분한 구현 이름",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/user-authenticators/oauth2/src/main/java/org/apache/cloudstack/oauth2/OAuth2AuthManager.java"
+  },
+  {
+    "key": "pluggableApi.authenticators.exclude",
+    "name": "등록에서 제외할 플러그형 API 인증기",
+    "description": "플러그형 API 인증기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "pluggableApi.authenticators.order",
+    "name": "플러그형 API 인증기 우선순위",
+    "description": "플러그형 API 인증기의 확장 구현을 적용할 우선순위입니다.",
+    "type": "String",
+    "default": "SAML2Auth,OAUTH2Auth",
+    "allowed": "구현 이름을 적용 순서대로 쉼표로 구분",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "pod.allocators.exclude",
+    "name": "등록에서 제외할 팟 할당기",
+    "description": "팟 할당기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "port.forwarding.service.provider.exclude",
+    "name": "등록에서 제외할 포트 포워딩 공급자",
+    "description": "포트 포워딩 서비스 공급자의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "query.selectors.exclude",
+    "name": "등록에서 제외할 조회 선택기",
+    "description": "조회 선택기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "remote.access.vpn.service.provider.exclude",
+    "name": "등록에서 제외할 원격 접속 VPN 공급자",
+    "description": "원격 접속 VPN 서비스 공급자의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "resource.discoverers.exclude",
+    "name": "등록에서 제외할 리소스 검색기",
+    "description": "리소스 검색기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "dummyHostDiscoverer",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "router.health.checks.to.exclude",
+    "name": "가상 라우터 정기 검사에서 제외할 항목",
+    "description": "가상 라우터에서 예약 검사를 실행할 때 제외할 스크립트 이름을 쉼표로 구분해 입력합니다. 기본 시스템 가상머신 템플릿의 /root/health_checks/에 있는 스크립트 이름을 사용합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java",
+    "parent": "router.health.checks.enabled"
+  },
+  {
+    "key": "secondary.storage.vm.allocators.exclude",
+    "name": "등록에서 제외할 보조 스토리지 가상머신 할당기",
+    "description": "보조 스토리지 가상머신 할당기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "security.checkers.exclude",
+    "name": "등록에서 제외할 보안 검사기",
+    "description": "보안 검사기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "security.checkers.order",
+    "name": "보안 검사기 우선순위",
+    "description": "보안 검사기의 확장 구현을 적용할 우선순위입니다.",
+    "type": "String",
+    "default": "AffinityGroupAccessChecker,DomainChecker",
+    "allowed": "구현 이름을 적용 순서대로 쉼표로 구분",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "site2site.vpn.service.provider.exclude",
+    "name": "등록에서 제외할 사이트 간 VPN 공급자",
+    "description": "사이트 간 VPN 서비스 공급자의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "snapshot.strategies.exclude",
+    "name": "등록에서 제외할 스냅샷 전략",
+    "description": "스냅샷 전략의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "static.nat.service.provider.exclude",
+    "name": "등록에서 제외할 정적 NAT 공급자",
+    "description": "정적 NAT 서비스 공급자의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "storage.pool.allocators.exclude",
+    "name": "등록에서 제외할 스토리지 풀 할당기",
+    "description": "스토리지 풀 할당기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "GCStorage",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "storage.pool.allocators.order",
+    "name": "스토리지 풀 할당기 우선순위",
+    "description": "스토리지 풀 할당기의 확장 구현을 적용할 우선순위입니다.",
+    "type": "String",
+    "default": "LocalStorage,ClusterScopeStoragePoolAllocator,ZoneWideStoragePoolAllocator",
+    "allowed": "구현 이름을 적용 순서대로 쉼표로 구분",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "template.adapter.exclude",
+    "name": "등록에서 제외할 템플릿 어댑터",
+    "description": "템플릿 어댑터의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "user.2fa.providers.exclude",
+    "name": "등록에서 제외할 2단계 인증 공급자",
+    "description": "사용자 2단계 인증 공급자의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "user.2fa.providers.order",
+    "name": "2단계 인증 공급자 우선순위",
+    "description": "사용자 2단계 인증 공급자의 확장 구현을 적용할 우선순위입니다.",
+    "type": "String",
+    "default": "totp,staticpin",
+    "allowed": "구현 이름을 적용 순서대로 쉼표로 구분",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "user.authenticators.exclude",
+    "name": "등록에서 제외할 사용자 인증기",
+    "description": "사용자 인증기의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "user.authenticators.order",
+    "name": "사용자 인증기 우선순위",
+    "description": "사용자 인증기의 확장 구현을 적용할 우선순위입니다.",
+    "type": "String",
+    "default": "SHA256SALT,PBKDF2,MD5,LDAP,SAML2,PLAINTEXT,OAUTH2",
+    "allowed": "구현 이름을 적용 순서대로 쉼표로 구분",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "user.password.encoders.exclude",
+    "name": "등록에서 제외할 비밀번호 인코더",
+    "description": "사용자 비밀번호 인코더의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "user.password.encoders.order",
+    "name": "비밀번호 인코더 우선순위",
+    "description": "사용자 비밀번호 인코더의 확장 구현을 적용할 우선순위입니다.",
+    "type": "String",
+    "default": "SHA256SALT,PBKDF2,MD5,LDAP,SAML2,PLAINTEXT",
+    "allowed": "구현 이름을 적용 순서대로 쉼표로 구분",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "vmSnapshot.strategies.exclude",
+    "name": "등록에서 제외할 가상머신 스냅샷 전략",
+    "description": "가상머신 스냅샷 전략의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  },
+  {
+    "key": "vpc.providers.exclude",
+    "name": "등록에서 제외할 VPC 공급자",
+    "description": "VPC 공급자의 확장 구현 중 등록하지 않을 항목을 지정합니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "core/src/main/resources/META-INF/cloudstack/core/spring-core-registry-core-context.xml"
+  }
+]

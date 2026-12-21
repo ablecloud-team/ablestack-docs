@@ -1,180 +1,62 @@
+# ABLESTACK HCI 재기동 절차 { .gui-guide }
 
-# ABLESTACK HCI 시스템 재기동
- ABLESTACK HCI의 전체시스템을 안정적으로 재기동하기 위해서는 규정된 절차에 따라 시행되어야 합니다.
- 재기동 절차 및 방법은 다음과 같습니다.
+HCI에서는 업무 VM과 분산 스토리지가 같은 물리 호스트를 사용합니다. 한 호스트의 정비와 전체 센터의 전원 차단은 서로 다른 절차로 진행합니다.
 
-### 재기동 절차 대상
-ABLESTACK 재기동에 필요한 설정 대상은 다음과 같습니다.
+**화면 경로**　Wall → Mold → Cube · Glue
 
-* Mold
-* Cube
+!!! warning "서비스 중단 작업"
+    아래 순서는 승인된 정비 계획에서 확인할 항목입니다. 화면은 정상 가동 상태를 기준으로 하며, 실제 전원 차단은 현장별 복구 계획과 제품 담당자의 절차에 따라 진행합니다.
 
-재기동 방법은 다음과 같습니다.
+## 시작 전 확인
 
-## 종료 절차
+작업 승인과 복구 책임자, 장비별 콘솔 경로, 백업 및 복구 시험 결과를 확인합니다. 스토리지 복구가 진행 중이거나 모니터 과반수와 데이터 복제 수준이 보장되지 않으면 작업을 중지합니다.
 
-#### Mold
-  1. HA를 비활성화합니다.
-  ![restart-disable-ha-1](../assets/images/restart-disable-ha-1.png)
-  ![restart-disable-ha-2](../assets/images/restart-disable-ha-2.png)
+![Wall → Mold → Cube · Glue 화면](../assets/images/gui-europa/c08.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-  2. 모든 가상머신을 종료합니다.
-     1. 모든 사용자 가상머신을 종료합니다.
+## 점검 순서
 
-  3. Zone을 비활성화합니다.
-  ![restart-disable-zone](../assets/images/restart-disable-zone.png)
+작업 범위에 맞는 아래 절차를 선택합니다. 시작 전에 호스트와 SCVM 수, CCVM의 위치 및 정상 상태를 기록합니다.
 
-  4. 시스템 VM을 종료합니다.
-  ![restart-shutdown-vm-1](../assets/images/restart-shutdown-vm-1.png)
-  ![restart-shutdown-vm-2](../assets/images/restart-shutdown-vm-2.png)
-  ![restart-shutdown-vm-3](../assets/images/restart-shutdown-vm-3.png)
+## 한 노드만 정비하는 경우
 
-  5. 기본스토리지를 유지보수 모드로 설정합니다.
-     1. 기본 스토리지를 유지보수 모드로 설정합니다.
-     ![restart-maintenace-storage](../assets/images/restart-maintenace-storage.png)
+1. HA와 복제 상태를 확인하고 남은 호스트의 여유 용량과 이동할 수 없는 VM을 찾습니다. CCVM과 클러스터 역할을 어디에서 유지할지 결정합니다.
+2. 대상의 업무 VM을 이동하거나 승인된 방법으로 종료합니다. Mold에서 유지보수 전환이 완료되고 대상에 사용 중인 VM이 없는지 확인합니다.
+3. 해당 노드의 SCVM과 분산 스토리지 정비 조건을 확인합니다. 저장소의 보호 수준이 유지되는 상태에서 승인된 노드만 정비합니다.
+4. 복귀 후 Cube의 서비스에서 Mold 에이전트가 실행 중인지 확인하고 호스트 연결을 대조합니다. 스토리지의 복구와 참여를 확인한 뒤 유지보수를 해제합니다.
 
-  6. 호스트를 유지보수 모드로 설정합니다.
-  ![restart-set-host-maintenance-mode-1](../assets/images/restart-set-host-maintenance-mode-1.png)
-  ![restart-set-host-maintenance-mode-2](../assets/images/restart-set-host-maintenance-mode-2.png)
+![점검 대상 호스트의 Mold 에이전트 확인](../assets/images/gui-europa/cube-agent.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    !!! info
-        유지보수 모드 설정한 호스트가 변경 완료 되었을 때 다음 호스트 유지보수 모드 설정을 진행해야 합니다.
+## 전체 센터를 종료하는 경우
 
-#### Cube
+1. HA와 자동 재시작이 계획한 종료를 방해하지 않도록 현행 정책을 기록하고 승인된 범위에서 일시 중지합니다. 업무의 의존 순서에 따라 사용자 VM을 정상 종료합니다.
+2. Mold에서 새 배치를 차단하고 Zone 상태를 확인합니다. 시스템 VM을 종료하고 기본 스토리지의 유지보수 전환을 확인한 뒤 호스트별로 유지보수 상태를 확인합니다.
+3. Cube에서 전체 시스템 종료 대상을 확인합니다. CCVM 정지, 전체 스토리지센터 클러스터 유지보수, SCVM 정지, 호스트 전원 차단 순서로 단계별 완료 상태를 확인합니다. 한 단계라도 실패하면 다음 단계로 넘어가지 않습니다.
 
-  7. "전체 시스템 자동종료" 기능으로 전체 시스템을 종료합니다.
-  전체 시스템을 종료합니다. 이 기능에는 아래의 절차가 자동으로 실행됩니다.
-     1. 클라우드센터 가상머신 정지
-     2. 모든 스토리지센터 클러스터 유지보수 모드 설정
-     3. 모든 스토리지센터 가상머신 정지
-     4. 모든 호스트 종료
+![종료 전에 확인할 스토리지센터 VM 상태](../assets/images/gui-europa/cube-scvm.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    !!! warning
-        해당기능을 실행하기 전 반드시 각 호스트에 Mount된 볼륨을 작업 수행자가 직접 해제해야 합니다.
+## 전원 복구
 
-    ```shell
-    # 각 호스트에서 아래 명령어를 실행하여 'nfs' 타입으로 마운트된 볼륨을 검색합니다.
-    $ {경로} = findmnt | awk '{print $2}' | sort -u | grep 'nfs'
+호스트를 기동하고 각 SCVM이 시작됐는지 확인합니다. 모니터의 합의와 데이터 접근 상태를 확인하고 스토리지 유지보수를 해제합니다. CCVM을 기동해 Mold에 접속한 뒤 호스트와 기본 스토리지의 유지보수를 해제합니다. Zone을 활성화하고 시스템 VM, 의존 서비스와 업무 VM 순으로 시작합니다. HA와 일시 중지한 정책을 원래 상태로 되돌립니다.
 
-    # 위 명령어 실행 결과에 따라 볼륨 해제를 합니다.
-    $ umount {경로}
-    ```
+## 작업 전 기록할 기준과 중지 조건
 
-  ![restart-auto-shutdown-1](../assets/images/restart-auto-shutdown-1.png)
-  ![restart-auto-shutdown-2](../assets/images/restart-auto-shutdown-2.png)
+상태를 조회하는 작업과 변경하는 작업을 구분합니다. 실제 정비에서는 현장별 서비스 의존성과 승인된 순서가 우선입니다.
 
-## 재시작 절차
-  1. 종료된 호스트의 전원을 다시 킵니다.
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 대상·범위 | 필수 확인 | Zone·클러스터·호스트를 대조합니다. 한 노드의 작업인지 전체 센터의 작업인지 먼저 구분합니다. |
+| 기준 시각·관측 구간 | 필수 확인 | 시간대와 수집 지연을 확인하고 같은 시각의 지표와 이벤트를 비교합니다. |
+| 업무 VM과 진행 중 작업 | 조회 | 정지·이동·백업·복구 중인 작업이 남으면 추가 중단 작업을 보류합니다. |
+| HA·알림·예약 | 조건부 변경 | 기존 활성 상태를 기록합니다. 정비에 필요한 범위에서만 조정하고 정상 복귀 후 원래 정책을 확인합니다. |
+| 유지보수 대상·이동 | 변경 시 필수 | 대상 호스트와 실행 중 VM을 확인합니다. 다른 노드의 용량이나 저장소 경로가 부족하면 진행하지 않습니다. |
+| 종료·재시작·예약 시간 | 동작 확인 | 현재 접속을 잃을 수 있습니다. 독립 콘솔과 복구 담당자가 준비된 경우에만 실행합니다. |
+| 온라인 노드와 스토리지 | 복귀 확인 | 클러스터 합의, 데이터 경로와 펜싱 상태를 대조합니다. 저장소가 불안정하면 VM 기동을 보류합니다. |
+| 복구 이력 | 완료 확인 | 관리자 로그인, 시스템 VM과 업무별 서비스 응답, 변경한 설정과 알림을 대조합니다. |
 
-#### Cube
+## 결과 확인
 
-  2. 스토리지센터 가상머신을 확인합니다.
-     1. 모든 스토리지센터의 가상머신 시작 상태를 확인합니다.
-    !!! info
-        만약 가상머신 상태가 정지 상태이면 시작 버튼을 클릭하여 가상머신 시작합니다.
-  3. 스토리지센터 클러스터 유지보수 모드를 해제합니다.
-  ![restart-unset-storage-center-cluster-maintenance-mode](../assets/images/restart-unset-storage-center-cluster-maintenance-mode.png)
+재기동 후 모든 노드와 모니터, OSD의 상태를 기준값과 비교합니다. 복구가 끝난 뒤 업무 서비스의 읽기와 쓰기를 확인합니다.
 
-  4. 클라우드센터 가상머신을 시작합니다.
-     1. 클라우드센터 가상머신을 시작한 후 클라우드센터에 연결하여 Mold 서비스가 정상적으로 시작되었는지 확인합니다.
-     ![restart-start-cloud-center-vm](../assets/images/restart-start-cloud-center-vm.png)
+## 이어서 보기
 
-#### Mold
-
-  5. 호스트 유지보수 모드를 해제합니다.
-  ![restart-unset-host-maintenance-mode](../assets/images/restart-unset-host-maintenance-mode.png)
-
-  6. 기본 스토리지 유지보수 모드를 해제합니다.
-  ![restart-unset-maintenace-storage](../assets/images/restart-unset-maintenace-storage.png)
-
-  7. Zone을 활성화합니다.
-  ![restart-enable-zone](../assets/images/restart-enable-zone.png)
-
-  8. 시스템 VM을 시작합니다.
-
-    !!! info
-        시스템 VM은 별도로 시작하지 않아도 Zone 활성화 후 자동으로 시작됩니다.
-  ![restart-start-system-vm](../assets/images/restart-start-system-vm.png)
-
-  9. 가상머신을 시작합니다.
-     2. 사용자 가상머신 시작합니다.
-
-  10.	HA 기능을 활성화합니다.
-  ![restart-start-vm](../assets/images/restart-start-vm.png)
-
-  11. 사용자 가상머신 및 서비스 상태를 확인합니다.
-
-
-## HCI 구성에서 1개 호스트 재기동 절차
-
-### Cube
-호스트를 재기동하기 위해 먼저 Cube 웹 UI를 통하여 스토리지 클러스터 상태가 정상 작동 중임을 확인해야 합니다.
-
-1. Cube 웹 UI에 접속합니다.
-
-    !!! info
-        각 호스트별 Cube 웹 UI 접속 URL은 다음과 같습니다.
-        https://[호스트IP]:9090
-
-    ![host-failure-restart](../assets/images/host-failure-restart-cube-1-1.png)
-
-2. 스토리지 클러스터 상태가 "Health Ok" 인지 확인합니다.
-    * 표시: Health Ok
-        * 클러스터가 정상적으로 작동 중임을 의미합니다.
-    * Warning, Error 등의 상태일 경우 즉각적인 점검 필요합니다.
-
-### Mold
-
-1. HA 상태 확인
-    * Mold에 접속하여 메뉴 '인프라스트럭처' > '호스트'로 이동합니다.
-      ![host-failure-restart](../assets/images/host-failure-restart-1-1.png)
-    * 장애가 발생한 호스트를 클릭하여 상세정보 탭에서 HA 상태 및 호스트 상태를 확인합니다.
-      ![host-failure-restart](../assets/images/host-failure-restart-1-2.png)
-2. 장애 발생 호스트의 VM 재배치 여부 확인하기
-    * 좌측 '가상머신 보기' 버튼을 클릭하여 VM이 정상적으로 다른 호스트로 이동 완료되었는지 확인합니다.
-      ![host-failure-restart](../assets/images/host-failure-restart-2-1.png)
-3. 유지보수 모드 전환
-    * 장애 해결 이후, 호스트 상태가 "다운(Down)" 또는 "경고(Alert)"인 경우 아래 단계를 따라 진행합니다.
-    * 호스트가 현재 "다운(Down)" 상태라면, 즉시 유지보수 모드로 전환이 불가능하므로, 먼저 다음 단계(4번)로 진행하여 장애 호스트를 복구합니다.
-    * 만약 호스트 상태가 부분적으로 정상화되었다면, 유지보수 모드로 전환합니다.
-      ![host-failure-restart](../assets/images/host-failure-restart-3-1.png)
-      ![host-failure-restart](../assets/images/host-failure-restart-3-2.png)
-        * 호스트 > 장애 호스트 선택 > "유지보수 모드 활성화" 버튼을 클릭합니다.
-4. 장애 호스트 문제 해결 및 복구
-    * 실제 장애가 발생했던 물리 호스트에서 복구 작업을 수행합니다.
-5. 호스트 정상화 후 Mold 연결 확인
-    * 복구된 호스트가 정상 상태가 되면, Mold에서 자동으로 호스트 상태가 업데이트될 수 있습니다.
-    * 자동으로 복구되지 않을 경우, 다음 방법으로 강제로 재연결을 시도합니다.
-        1. 장애 발생했던 호스트에 SSH로 접속한 뒤, Mold 에이전트의 상태를 확인합니다.
-           ```title="bash"
-              systemctl status mold-agent
-           ```
-        2. Mold 에이전트를 재기동합니다.
-           ```title="bash"
-              systemctl restart mold-agent
-           ```
-6. 유지보수 모드에서 해제 및 호스트 활성화
-    * 호스트가 정상적으로 연결되었고 상태가 "UP"이라면, 유지보수 모드로 설정했던 경우 다음 절차를 통해 해제합니다
-      ![host-failure-restart](../assets/images/host-failure-restart-6-1.png)
-    * "유지보수 모드 취소" 버튼을 클릭하여 호스트 유지보수 모드를 해제합니다.
-
-
-## Cube 서비스 재기동 절차
-네트워크 단절, 설정 변경 또는 예기치 않은 오류로 인해 Cube 서비스가 비정상적으로 작동할 경우, 아래 절차에 따라 서비스를 재기동할 수 있습니다.
-
-1. Cube 작동 상태 확인
-    * SSH를 통해 해당 호스트(서버)에 접속한 뒤, Cube 서비스가 정상적으로 작동 중인지 확인합니다.
-   ```title="bash"
-      systemctl status cockpit.soket
-   ```
-    * active (running) 상태인 경우: 서비스는 정상 작동 중입니다.
-    * inactive, failed, dead 등으로 표시되는 경우: 서비스가 중지되었거나 오류가 발생한 것입니다.
-
-2. Cube 서비스를 재기동
-    * Cube 서비스에 이상이 발견되었거나, 설정 변경 후 적용이 필요한 경우에는 아래 명령어로 서비스를 재기동합니다.
-   ```title="bash"
-      systemctl restart cockpit.soket
-   ```
-    * 재기동 시 약 2~5초간 일시적인 중단이 있을 수 있습니다.
-    * restart는 내부적으로 stop → start 순으로 실행됩니다.
-    * active (running) 상태로 복귀했는지 확인합니다.
+[ABLESTACK HCI](../admin-guide/cube/cube-admin-guide-ablestack-hci.md) · [ABLESTACK 시스템점검](system-check.md)

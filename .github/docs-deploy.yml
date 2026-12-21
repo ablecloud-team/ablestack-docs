@@ -1,5 +1,5 @@
 mike:
-  version: "4.0 Diplo"
+  version: "4.10 Europa"
   aliases:
     - latest
   default: latest
@@ -12,7 +12,7 @@ build:
 release:
   enabled_on_master: true
   timezone: Asia/Seoul
-  version_prefix: 4.0-Diplo
+  version_prefix: 4.10-Europa
   timestamp_format: "%Y%m%d-%H%M%S"
   prune_version_pattern: "^4\\.0-Diplo-[0-9]{8}-[0-9]{6}$"
   github_release: true

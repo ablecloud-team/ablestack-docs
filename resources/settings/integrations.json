@@ -1,0 +1,679 @@
+[
+  {
+    "key": "extension.path.state.check.interval",
+    "name": "확장 경로 상태 검사 간격",
+    "description": "확장 기능 경로의 상태를 확인하는 간격(초)입니다.",
+    "type": "Integer",
+    "default": "300",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "framework/extensions/src/main/java/org/apache/cloudstack/framework/extensions/manager/ExtensionsManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "external.baremetal.resource.classname",
+    "name": "외부 베어메탈 리소스 처리 클래스",
+    "description": "외부 베어메탈 리소스를 처리하는 구현 클래스 이름입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "external.baremetal.system.url",
+    "name": "외부 베어메탈 시스템 연결 URL",
+    "description": "CloudStack이 연결할 외부 베어메탈 시스템의 URL입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "URL",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "external.firewall.default.capacity",
+    "name": "외부 방화벽 장치 기본 네트워크 한도",
+    "description": "외부 방화벽 장치 한 대에 할당할 수 있는 기본 네트워크 수입니다.",
+    "type": "String",
+    "default": "50",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "external.lb.default.capacity",
+    "name": "외부 부하 분산 장치 기본 네트워크 한도",
+    "description": "외부 부하 분산 장치 한 대에 할당할 수 있는 기본 네트워크 수입니다.",
+    "type": "String",
+    "default": "50",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "external.network.stats.interval",
+    "name": "외부 네트워크 통계 수집 간격",
+    "description": "외부 네트워크 장치의 사용량 통계를 수집하는 간격(초)입니다.",
+    "type": "Integer",
+    "default": "300",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "kakao.ppurio.account",
+    "name": "뿌리오 인증 계정",
+    "description": "API 토큰 발급에 사용할 뿌리오 계정 식별자입니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.apiKey",
+    "name": "뿌리오 인증 키",
+    "description": "토큰 발급에 사용할 뿌리오 연동 키입니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.baseUrl",
+    "name": "뿌리오 발송 API 기본 주소",
+    "description": "메시지 요청에 사용할 뿌리오 API 기본 URL입니다.",
+    "type": "String",
+    "default": "https://message.ppurio.com",
+    "allowed": "URL",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.changeWord.var1",
+    "name": "뿌리오 제목 치환값",
+    "description": "템플릿의 첫 번째 변수에 사용할 경보 제목입니다. ${subject}와 ${alertType}을 사용할 수 있습니다.",
+    "type": "String",
+    "default": "${subject}",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.changeWord.var2",
+    "name": "뿌리오 유형 치환값",
+    "description": "템플릿의 두 번째 변수에 사용할 경보 유형입니다. ${subject}와 ${alertType}을 사용할 수 있습니다.",
+    "type": "String",
+    "default": "${alertType}",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.connectTimeoutMs",
+    "name": "뿌리오 API 연결 제한 시간",
+    "description": "뿌리오 서버 연결을 기다리는 시간(밀리초)입니다.",
+    "type": "Integer",
+    "default": "5000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.duplicateFlag",
+    "name": "뿌리오 중복 발송 정책",
+    "description": "발송 요청의 duplicateFlag에 전달할 구분값입니다.",
+    "type": "String",
+    "default": "Y",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.enabled",
+    "name": "뿌리오 알림톡 발송",
+    "description": "Mold 경보를 뿌리오의 카카오 알림톡으로 전달합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java"
+  },
+  {
+    "key": "kakao.ppurio.pinnedCertificatePath",
+    "name": "뿌리오 중간 인증서 경로",
+    "description": "뿌리오 연결을 검증하는 중간 인증서 PEM 파일의 경로입니다.",
+    "type": "String",
+    "default": "/var/cloudstack/management/ppurio-sectigo-rsa-domain-validation-secure-server-ca.pem",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.pinnedCertificatePem",
+    "name": "뿌리오 중간 인증서 내용",
+    "description": "인증서 파일을 만들 때 사용할 PEM입니다. 비워 두면 기본 인증서를 사용합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.readTimeoutMs",
+    "name": "뿌리오 API 응답 제한 시간",
+    "description": "뿌리오 서버 응답을 기다리는 시간(밀리초)입니다.",
+    "type": "Integer",
+    "default": "10000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.recipients",
+    "name": "뿌리오 수신 번호",
+    "description": "알림을 받을 전화번호를 쉼표로 구분합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.resend.contentTemplate",
+    "name": "뿌리오 대체 메시지 내용",
+    "description": "대체 발송 본문에서 ${alertType}과 ${subject}를 경보 정보로 치환합니다.",
+    "type": "String",
+    "default": "MOLD 경보: ${subject}",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.resend.enabled",
+    "name": "뿌리오 대체 발송",
+    "description": "카카오 알림톡 전송에 실패했을 때 대체 메시지를 요청합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.resend.from",
+    "name": "뿌리오 대체 발신 번호",
+    "description": "대체 발송에 사용할 등록된 발신 번호입니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.resend.messageType",
+    "name": "뿌리오 대체 메시지 유형",
+    "description": "대체 발송에 사용할 메시지 유형을 지정합니다.",
+    "type": "String",
+    "default": "SMS",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.resend.subjectTemplate",
+    "name": "뿌리오 대체 메시지 제목",
+    "description": "대체 발송 제목에서 ${alertType}과 ${subject}를 경보 정보로 치환합니다.",
+    "type": "String",
+    "default": "MOLD 경보",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.senderProfile",
+    "name": "뿌리오 발신 프로필",
+    "description": "승인된 카카오 발신 프로필을 지정합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.targetName",
+    "name": "뿌리오 수신자 표시 이름",
+    "description": "발송 요청에 넣을 기본 수신자 이름입니다.",
+    "type": "String",
+    "default": "Ablestack Alert",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "kakao.ppurio.templateCode",
+    "name": "뿌리오 알림톡 템플릿 코드",
+    "description": "경보 발송에 사용할 등록된 템플릿 코드입니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/ppurio-alerts/src/main/java/org/apache/cloudstack/alert/ppurio/PpurioAlertConfigKeys.java",
+    "parent": "kakao.ppurio.enabled"
+  },
+  {
+    "key": "prometheus.exporter.allowed.ips",
+    "name": "Prometheus 내보내기 허용 IP 주소",
+    "description": "프로메테우스 메트릭 URL에 접근할 수 있는 서버 IP 주소를 공백 없이 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "127.0.0.1",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/prometheus/src/main/java/org/apache/cloudstack/metrics/PrometheusExporterServer.java",
+    "parent": "prometheus.exporter.enable"
+  },
+  {
+    "key": "prometheus.exporter.enable",
+    "name": "Prometheus 내보내기 플러그인 활성화",
+    "description": "Prometheus 내보내기 플러그인을 사용할지 설정합니다. 변경하면 관리 서버를 재시작해야 합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/prometheus/src/main/java/org/apache/cloudstack/metrics/PrometheusExporterServer.java"
+  },
+  {
+    "key": "prometheus.exporter.offering.output.limit",
+    "name": "Prometheus 가상머신 크기별 메트릭 항목 한도",
+    "description": "cloudstack_vms_total_by_size 메트릭의 최대 출력 항목 수입니다. -1이면 한도를 적용하지 않습니다.",
+    "type": "Integer",
+    "default": "-1",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/prometheus/src/main/java/org/apache/cloudstack/metrics/PrometheusExporterServer.java"
+  },
+  {
+    "key": "prometheus.exporter.port",
+    "name": "Prometheus 내보내기 수신 포트",
+    "description": "Prometheus 내보내기 서버의 수신 포트 번호입니다.",
+    "type": "Integer",
+    "default": "9595",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/prometheus/src/main/java/org/apache/cloudstack/metrics/PrometheusExporterServer.java",
+    "parent": "prometheus.exporter.enable"
+  },
+  {
+    "key": "wall.admin.password",
+    "name": "Wall 사용자 생성용 서비스 계정 비밀번호",
+    "description": "모니터링 Wall에 사용자를 만들 때 사용하는 서비스 계정의 비밀번호입니다.",
+    "type": "Integer (선언)",
+    "default": "보안상 비공개",
+    "allowed": "입력 형식 확인 필요",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/wall-alerts/src/main/java/org/apache/cloudstack/wallAlerts/config/WallConfigKeys.java",
+    "note": "설정 선언은 Integer이지만 연동에는 비밀번호가 필요합니다. 이 빌드의 입력 유형을 관리 화면에서 먼저 확인하세요.",
+    "parent": "wall.alerts.enable",
+    "change": "추가"
+  },
+  {
+    "key": "wall.admin.user",
+    "name": "Wall 사용자 생성용 서비스 계정",
+    "description": "모니터링 Wall에 사용자를 만들 때 사용하는 서비스 계정의 사용자 이름입니다.",
+    "type": "String",
+    "default": "ablestack",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/wall-alerts/src/main/java/org/apache/cloudstack/wallAlerts/config/WallConfigKeys.java",
+    "parent": "wall.alerts.enable",
+    "change": "추가"
+  },
+  {
+    "key": "wall.alerts.background.poll.interval.seconds",
+    "name": "Wall 경고 백그라운드 평가 간격",
+    "description": "Wall 경고를 백그라운드에서 평가하는 간격(초)입니다. 0 이하이면 주기적으로 평가하지 않습니다.",
+    "type": "Integer",
+    "default": "0",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/wall-alerts/src/main/java/org/apache/cloudstack/wallAlerts/config/WallConfigKeys.java",
+    "parent": "wall.alerts.enable"
+  },
+  {
+    "key": "wall.alerts.enable",
+    "name": "Wall 경고 연동 활성화",
+    "description": "모니터링 Wall의 경고와 연동할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/wall-alerts/src/main/java/org/apache/cloudstack/wallAlerts/config/WallConfigKeys.java"
+  },
+  {
+    "key": "wall.alerts.throttle.seconds",
+    "name": "동일 Wall 경고 재전송 최소 간격",
+    "description": "같은 규칙 UID의 Wall 경고를 다시 보낼 수 있을 때까지의 최소 간격(초)입니다.",
+    "type": "Integer",
+    "default": "14400",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/wall-alerts/src/main/java/org/apache/cloudstack/wallAlerts/config/WallConfigKeys.java",
+    "parent": "wall.alerts.enable"
+  },
+  {
+    "key": "wall.api.token",
+    "name": "Wall 서비스 계정 API 토큰",
+    "description": "모니터링 Wall API에 연결할 때 사용하는 서비스 계정 토큰입니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/wall-alerts/src/main/java/org/apache/cloudstack/wallAlerts/config/WallConfigKeys.java",
+    "parent": "wall.alerts.enable"
+  },
+  {
+    "key": "wall.base.url",
+    "name": "Wall 기본 연결 URL",
+    "description": "모니터링 Wall에 연결할 때 사용할 기본 URL입니다.",
+    "type": "String",
+    "default": "https://ccvm:18081",
+    "allowed": "URL",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/wall-alerts/src/main/java/org/apache/cloudstack/wallAlerts/config/WallConfigKeys.java",
+    "parent": "wall.alerts.enable",
+    "change": "변경",
+    "previous": "기본값 https://ccvm:8081"
+  },
+  {
+    "key": "wall.connect.timeout.ms",
+    "name": "Wall HTTP 연결 제한 시간",
+    "description": "Wall HTTP 연결을 설정하기까지 기다리는 제한 시간(밀리초)입니다.",
+    "type": "Integer",
+    "default": "3000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/wall-alerts/src/main/java/org/apache/cloudstack/wallAlerts/config/WallConfigKeys.java",
+    "parent": "wall.alerts.enable"
+  },
+  {
+    "key": "wall.read.timeout.ms",
+    "name": "Wall HTTP 응답 읽기 제한 시간",
+    "description": "Wall HTTP 응답을 읽는 제한 시간(밀리초)입니다.",
+    "type": "Integer",
+    "default": "10000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/wall-alerts/src/main/java/org/apache/cloudstack/wallAlerts/config/WallConfigKeys.java",
+    "parent": "wall.alerts.enable"
+  },
+  {
+    "key": "wall.tls.verify",
+    "name": "Wall HTTPS 인증서 및 호스트 이름 검증",
+    "description": "Wall 전용 HTTPS 연결에서 인증서 체인과 호스트 이름을 검증할지 설정합니다. 기본값은 false이며, true이면 서버의 신원을 검증합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/wall-alerts/src/main/java/org/apache/cloudstack/wallAlerts/config/WallConfigKeys.java",
+    "parent": "wall.alerts.enable",
+    "change": "추가"
+  },
+  {
+    "key": "webhook.deliveries.cleanup.initial.delay",
+    "name": "웹훅 전송 기록 첫 정리 지연 시간",
+    "description": "웹훅 전송 기록 정리 작업이 처음 시작되기까지의 시간(초)입니다.",
+    "type": "Integer",
+    "default": "180",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/event-bus/webhook/src/main/java/org/apache/cloudstack/mom/webhook/WebhookService.java"
+  },
+  {
+    "key": "webhook.deliveries.cleanup.interval",
+    "name": "웹훅 전송 기록 정리 간격",
+    "description": "웹훅 전송 기록을 정리하는 작업의 실행 간격(초)입니다.",
+    "type": "Integer",
+    "default": "3600",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/event-bus/webhook/src/main/java/org/apache/cloudstack/mom/webhook/WebhookService.java"
+  },
+  {
+    "key": "webhook.deliveries.limit",
+    "name": "웹훅당 최대 전송 기록 수",
+    "description": "웹훅 하나에 대해 데이터베이스에 보존할 최대 전송 기록 수입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/event-bus/webhook/src/main/java/org/apache/cloudstack/mom/webhook/WebhookService.java"
+  },
+  {
+    "key": "webhook.delivery.allow.http",
+    "name": "웹훅 대상에 평문 HTTP 허용",
+    "description": "웹훅 전송 대상으로 암호화되지 않은 HTTP URL을 허용할지 설정합니다. false이면 HTTPS URL만 허용합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/event-bus/webhook/src/main/java/org/apache/cloudstack/mom/webhook/WebhookService.java",
+    "change": "추가"
+  },
+  {
+    "key": "webhook.delivery.allow.redirects",
+    "name": "웹훅 전송 시 HTTP 리디렉션 따르기",
+    "description": "웹훅 전송에서 HTTP 리디렉션을 따라갈지 설정합니다. 활성화하면 각 이동 대상에도 구성된 차단 목록과 관리 서버 주소 제한을 적용합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/event-bus/webhook/src/main/java/org/apache/cloudstack/mom/webhook/WebhookService.java",
+    "change": "추가"
+  },
+  {
+    "key": "webhook.delivery.blocklist",
+    "name": "웹훅 전송 차단 대상 CIDR",
+    "description": "웹훅 전송을 금지할 IPv4·IPv6 CIDR을 쉼표로 구분해 입력합니다. 대상 이름을 확인해서 얻은 IP 주소에 각각 차단 목록을 적용합니다.",
+    "type": "String",
+    "default": "0.0.0.0/8,10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.18.0.0/15,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,240.0.0.0/4,::1/128,::/128,::ffff:0:0/96,64:ff9b::/96,64:ff9b:1::/48,100::/64,2001::/32,2001:db8::/32,2002::/16,fc00::/7,fe80::/10,ff00::/8",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/event-bus/webhook/src/main/java/org/apache/cloudstack/mom/webhook/WebhookService.java",
+    "change": "추가"
+  },
+  {
+    "key": "webhook.delivery.thread.pool.size",
+    "name": "웹훅 전송 작업자 수",
+    "description": "웹훅 전송 작업에 사용할 스레드 풀의 크기입니다.",
+    "type": "Integer",
+    "default": "5",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/event-bus/webhook/src/main/java/org/apache/cloudstack/mom/webhook/WebhookService.java"
+  },
+  {
+    "key": "webhook.delivery.timeout",
+    "name": "웹훅 전송 제한 시간",
+    "description": "웹훅 요청 전송이 끝나기를 기다리는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/event-bus/webhook/src/main/java/org/apache/cloudstack/mom/webhook/WebhookService.java"
+  },
+  {
+    "key": "webhook.delivery.tries",
+    "name": "웹훅 전송 시도 횟수",
+    "description": "웹훅 요청을 전송할 때 시도할 횟수입니다.",
+    "type": "Integer",
+    "default": "3",
+    "allowed": "정수",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "plugins/event-bus/webhook/src/main/java/org/apache/cloudstack/mom/webhook/WebhookService.java"
+  }
+]

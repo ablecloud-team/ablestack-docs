@@ -1,0 +1,10 @@
+---
+plugin: ablestack.mold.instance
+filter_by_state: Running
+hostname: hostname
+skip_missing_address: false
+keyed_groups:
+  - prefix: zone
+    key: zone
+  - prefix: state
+    key: state

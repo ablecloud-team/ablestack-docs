@@ -1,46 +1,61 @@
+# Mold · VPN 사용자 { .gui-guide }
 
-# VPN 사용자
+원격 접속 VPN을 사용하는 담당자에게 개인별 연결 권한을 부여합니다.
 
-## 개요
- VPN을 사용하여 ABLESTACK 클라우드 환경에 접근하는 사용자들을 관리하는 기능입니다. 관리자는 VPN 접속을 허용할 사용자 계정을 생성하고 계정 및 도메인을 설정할 수 있습니다.
+**화면 경로**　Mold → 네트워크 → VPN 사용자
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. VPN 사용자 목록을 확인하는 화면입니다.
-    생성된 VPN 사용자 목록을 확인하거나 VPN 사용자 추가 버튼을 클릭하여 VPN 사용자 추가할 수 있습니다.
-    ![vpn 사용자 목록 조회](../../assets/images/admin-guide/mold/network/vpn-users/vpn-user-list.png){ .imgCenter .imgBorder }
+계정과 프로젝트 범위, 원격 접속을 허용하는 네트워크를 확인합니다. 사이트 간 터널에 사용할 상대 장비는 VPN 고객 게이트웨이에서 관리합니다.
+
+![Mold → 네트워크 → VPN 사용자 화면](../../assets/images/gui-europa/m23.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## VPN 사용자 추가
 
-1. VPN 사용자 추가 버튼 클릭 하여 VPN 사용자 추가 화면을 호출합니다.
+VPN 사용자 추가에서 등록 대상 유형과 사용자 이름을 지정합니다. 초기 인증 정보는 승인된 별도 경로로 전달합니다.
 
-    ![sts vpn 사용자 추가 버튼](../../assets/images/admin-guide/mold/network/vpn-users/vpn-user-add-btn.png){ .imgCenter .imgBorder }
+![VPN 사용자 추가 입력 화면](../../assets/images/gui-europa/m23f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    * **VPN 사용자 추가** 버튼을 클릭하여 VPN 사용자 추가 화면을 호출합니다.
+## 목록에서 확인할 값
 
-2. VPN 사용자 추가를 위한 항목을 입력합니다.
-    ![vpn 사용자 추가](../../assets/images/admin-guide/mold/network/vpn-users/vpn-user-add.png){ .imgCenter .imgBorder }
+시험한 관리자와 일반 사용자 모두 이 메뉴를 볼 수 있었습니다. 보이는 자원과 변경 권한은 소유 범위에 따라 달라집니다.
 
-    * **사용자 이름:** 사용자 이름을 입력합니다.
-    * **비밀번호:** 비밀번호를 입력합니다.
-    * **도메인 아이디:** 도메인 아이디를 선택합니다.
-    * **계정:** 계정을 선택합니다.
-    * **확인** 버튼을 클릭하여 VPN 사용자를 생성합니다.
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 사용자 이름 | 로그인 또는 서비스에 인증하는 사용자의 식별명입니다. |
+| 상태 | 선택한 자원의 현재 처리 단계입니다. 생성·이동·삭제 중에는 새 작업을 요청하기 전에 이벤트의 완료 여부를 확인합니다. |
+| 소유자 | 자원에 대한 관리 책임을 가진 계정 또는 프로젝트입니다. |
 
-## VPN 사용자 삭제
+## VPN 사용자 추가 · 입력 기준
 
-1. VPN 사용자를 삭제할 수 있습니다.
+해당 화면에서 **VPN 사용자 추가**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
 
-    ![vpn 사용자 삭제 버튼](../../assets/images/admin-guide/mold/network/vpn-users/vpn-user-remove-btn.png){ .imgCenter .imgBorder }
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 등록 대상 유형 | 기본 선택 | 사용할 계정 또는 프로젝트를 먼저 정합니다. 선택에 따라 소유자 입력란이 바뀝니다. |
+| 사용자 이름 | 필수 | 로그인에 사용할 식별자입니다. 별도 인증 서버를 사용하는 경우 해당 서버의 등록명과 일치해야 합니다. |
+| 비밀번호 | 필수 | VPN 사용자에게 발급하는 인증값입니다. 서버와 VPN 장비의 정책을 따르고 별도 경로로 전달합니다. |
 
-    * **VPN 사용자 삭제** 버튼을 클릭하여 VPN 사용자 삭제 화면을 호출합니다.
+## 작업 메뉴와 실행 조건
 
-    ![vpn 사용자 삭제 화면](../../assets/images/admin-guide/mold/network/vpn-users/vpn-user-remove.png){ .imgCenter .imgBorder }
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-    * **확인** 버튼을 클릭하여 VPN 사용자를 삭제합니다.
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| VPN 사용자 삭제 | 상세·행 · removeVpnUser | 해당 사용자의 원격 접속 권한을 회수합니다. 남은 세션의 종료 여부도 확인합니다. |
 
-## 상세 탭
+## 상세 속성
 
-1. VPN 사용자에 대한 상세정보를 조회하는 화면입니다. 해당 VPN 사용자의 이름, 상태, 계정, 도메인 등의 정보를 확인할 수 있습니다.
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-    ![vpn 사용자 상세 탭](../../assets/images/admin-guide/mold/network/vpn-users/vpn-user-detail-tab.png){ .imgCenter .imgBorder }
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+
+## 결과 확인
+
+발급한 계정으로 허용된 업무망에만 접속되는지 확인합니다. 담당자가 변경되면 사용 중인 세션을 확인한 후 이전 사용자의 접근을 회수합니다.
+
+## 이어서 보기
+
+[사이트간 사설네트워크(VPN)](mold-admin-guide-network-sitetosite-vpn.md) · [계정](mold-admin-guide-accounts.md)

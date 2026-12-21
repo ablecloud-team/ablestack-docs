@@ -199,7 +199,6 @@ ISO와 가상머신 생성용 네트워크가 준비되었다면 이제 ISO를 �
         ![windows11-guide-vm2](../../assets/images/windows11-guide-vm2.png){ :class="imgCenter" }
 
         !!! info
-            - 현재 선택한 가상머신의 오퍼링은 Works 에서 생성되는 데스크탑 가상머신의 오퍼링과 연관이 없습니다.
             - Windows 관련하여 최소한의 CPU 와 Memory 만 할당 후에 생성해도 상관없습니다.
 
     5. **네트워크** : 가상머신을 생성할 네트워크를 선택 합니다.

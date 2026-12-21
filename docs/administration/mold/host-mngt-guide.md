@@ -96,7 +96,7 @@ XenServer 노드, KVM 노드 또는 vSphere 노드의 암호는 데이터베이�
 java -classpath /usr/share/cloudstack-common/lib/jasypt-1.9.0.jar \
 org.jasypt.intf.cli.JasyptPBEStringEncryptionCLI \
 encrypt.sh input="newrootpassword" \
-password="databasekey" \
+password="<PASSWORD>" \
 verbose=false
 ```
 

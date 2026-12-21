@@ -1,57 +1,49 @@
+# Glue · 서비스 { .gui-guide }
 
-# 서비스
+스토리지 기능이 보이지 않을 때는 서비스가 배치됐는지와 배치된 데몬이 정상인지부터 확인합니다.
 
-## 개요
-클러스터 내에서 실행 중인 모든 서비스(데몬)의 상태를 종합적으로 확인할 수 있는 영역입니다.
+**화면 경로**　Glue → 관리 → 서비스
 
-이 메뉴를 통해 MON(Monitor), OSD(Object Storage Daemon), MGR(Manager), MDS(Metadata Server), RGW(RADOS Gateway) 등 다양한 구성 요소들의 상태, 호스트 정보, 버전, 상태 코드 등을 확인할 수 있습니다.
+## 클러스터와 대상 확인
 
-각 서비스는 해당 호스트에 연결되어 있으며, 상태가 Running, Stopped, Error 등으로 표기 됩니다.
-사용자는 서비스의 상태를 빠르게 파악하고 이상 징후 발생시 원인 분석의 출발점으로 활용할 수 있습니다.
-또한 일부 서비스에 대해서는 재시작, 재배포 등의 관리 작업을 수행할 수 있어 클러스터 운영에 핵심적인 역할을 합니다.
+필요한 서비스 종류와 실행할 호스트, 포트와 장애 시 대체 경로를 확인합니다. 운영 중인 서비스와 같은 포트나 장치를 사용하지 않도록 합니다.
 
-클러스터의 안정성과 서비스 가용성을 유지하기 위해 반드시 주기적으로 확인되어야 하는 중요한 항목입니다.
+![Glue → 관리 → 서비스 화면](../../assets/images/gui-europa/g27.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-## 서비스 조회(Services)
-1. 클러스터 내에서 실행 중인 모든 서비스의 상태와 배포 현황을 한눈에 확인할 수 있는 기능입니다. 서비스 이름, 배치, 상태 등을 확인 할 수 있습니다.
-![서비스 조회](../../assets/images/admin-guide/glue/cluster/service/glue-service-check.png){ .imgCenter .imgBorder }
+## 구성과 상태 점검
 
-## 데몬 탭(Daemons)
-1. 해당 서비스가 실행 중인 호스트, 버전, 상태 등의 정보를 실시간으로 확인할 수 있습니다. 또한, 서비스를 **Start** , **Stop** , **Restart** , **Redeploy** 등의 동작으로 제어할 수 있는 기능을 제공합니다.
-![서비스 데몬](../../assets/images/admin-guide/glue/cluster/service/glue-service-daemon.png){ .imgCenter .imgBorder }
+관리의 서비스에서 대상 서비스의 예정 수와 실행 수를 비교합니다. 상세에서 호스트별 배치와 실패한 데몬을 확인합니다.
 
-## 이벤트 탭(Service Events)
-1. 서비스의 실행 상태에서 발생하는 이벤트 로그를 통해 서비스의 동작 이력을 확인할 수 있습니다.
-![서비스 이벤트](../../assets/images/admin-guide/glue/cluster/service/glue-service-event.png){ .imgCenter .imgBorder }
+## 목록에서 확인할 값
 
-## 생성(Create)
-1. 서비스 열의 상단의 생성 버튼을 클릭합니다.
-    ![서비스 생성1](../../assets/images/admin-guide/glue/cluster/service/glue-service-generation-1.png){ .imgCenter .imgBorder }
-2. 생성 버튼을 클릭한 화면입니다.
-    ![서비스 생성2](../../assets/images/admin-guide/glue/cluster/service/glue-service-generation-2.png){ .imgCenter .imgBorder }
-    - **형태** 의 **서비스 타입** 을 선택하세요.
-    ![서비스 생성3](../../assets/images/admin-guide/glue/cluster/service/glue-service-generation-3.png){ .imgCenter .imgBorder }
-    - **서비스 아이디(이름)** 을 입력하세요.
-    - **생성 서비스** 를 클릭하세요.
+보기에서 선택한 클러스터를 기준으로 각 열을 읽습니다.
 
-    !!! info
-        각 서비스 타입마다 요구되는 정보가 상이합니다.
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 서비스 | 배치와 실행 상태를 관리할 데몬 그룹입니다. |
+| 배치 | 서비스를 실행하는 호스트 또는 라벨과 인스턴스 수의 지정 기준입니다. |
+| 실행중 | 지정한 서비스 인스턴스 중 현재 실행 중인 수입니다. |
+| 최근 새로고침 | 오케스트레이터가 상태를 마지막으로 갱신한 시각입니다. |
+| 포트 | 대상 서비스에 연결할 전송 계층 포트 번호입니다. |
 
-## 편집(Edit)
-1. 서비스 열의 상단의 편집 버튼을 클릭합니다.
-    ![서비스 편집1](../../assets/images/admin-guide/glue/cluster/service/glue-service-update-1.png){ .imgCenter .imgBorder }
-    - 편집할 서비스를 선택하세요.
-2. 편집 버튼을 클릭한 화면입니다.
-    ![서비스 편집2](../../assets/images/admin-guide/glue/cluster/service/glue-service-update-2.png){ .imgCenter .imgBorder }
-    - **배치,개수** 를 수정하세요.
-    !!! info
-        생성된 서비스의 **형태 및 아이디** 는 수정이 제한되어 있습니다. 변경이 필요하신 경우, 서비스를 삭제하신 후 새로 생성해 주시기 바랍니다.
+## 서비스 생성과 배치 편집
 
-## 제거(Delete)
-1. 서비스 열의 상단의 삭제 버튼을 클릭합니다.
-    ![서비스 삭제1](../../assets/images/admin-guide/glue/cluster/service/glue-service-delete-1.png){ .imgCenter .imgBorder }
-    - 삭제할 서비스를 선택하세요.
-2. 삭제 버튼을 클릭한 화면입니다.
-    ![서비스 삭제2](../../assets/images/admin-guide/glue/cluster/service/glue-service-delete-2.png){ .imgCenter .imgBorder }
-    - 삭제 대상 서비스를 다시 한번 확인하신 후, **예,확실합니다.** 버튼을 클릭하여 삭제를 진행해 주세요.
-    - **Delete 서비스** 를 클릭합니다.
+현재 배치와 원하는 구성을 비교하고 관리형 서비스에서 요구하는 값만 변경합니다.
+
+![서비스 생성과 배치 편집](../../assets/images/gui-europa/detail/detail-glue27.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 타입 | 필수 | 대시보드가 지원하는 데몬 종류입니다. 선택 후 서비스 전용 항목이 열립니다. |
+| 서비스 이름 | 조건부 필수 | 같은 타입을 여러 개 배치할 경우 식별할 이름입니다. 유형별 자동 이름을 사용할 수 있습니다. |
+| 배치 | 필수 선택 | 실행할 호스트를 직접 지정하거나 라벨을 사용합니다. 조건에 맞는 노드가 없는지 확인합니다. |
+| 개수 | 조건부 | 유지할 서비스 인스턴스 수입니다. 같은 포트가 충돌하지 않고 대상 노드에 배치 가능한 수여야 합니다. |
+| 시작·중지·재배포 | 동작 | 전체 서비스인지 한 데몬인지 범위를 대조합니다. 재배포 후 실행 수와 최근 갱신 시각을 확인합니다. |
+
+## 결과 확인
+
+필요한 데몬이 모두 준비되면 대응하는 파일·오브젝트·블록 화면에서 연결 상태를 다시 확인합니다. 서비스 제거는 사용 중인 클라이언트를 먼저 분리한 뒤 진행합니다.
+
+## 이어서 보기
+
+[매니저 모듈](glue-admin-guide-cluster-manager-modules.md) · [스토리지 디바이스](glue-admin-guide-cluster-osds.md)

@@ -1,11 +1,14 @@
+---
+release_version: "2.0 Bronto"
+---
 
-# 릴리즈 노트
+# ABLESTACK 2.0 Bronto 릴리즈 노트 { .release-note }
 
-이 문서에는 ABLESTACK 전체 제품의 이번 릴리즈에 대한 새로운 기능, 업그레이드 정보, 기타 특정 정보에 대한 정보가 포함되어 있습니다. 제품의 설치, 관리, 사용에 대한 정보는 해당 문서를 참고해야 합니다.
+2.0 Bronto에서 추가되거나 변경된 기능과 당시의 호환 범위를 정리했습니다. 현재 배포 환경의 지원 기능과 변경 사항은 [4.10 Europa 릴리즈 노트](release-europa.md)에서 확인합니다.
 
 ## Bronto의 새로운 기능 요약
 
-ABLESTACK Bronto (2.0)은 ABLESTACK의 LTS 릴리즈로 다수의 새로운 기능과 기능 개선이 포함되어 있습니다. 핵심적인 새기능은 다음과 같습니다.
+Bronto는 장기 지원(LTS) 버전입니다. 주요 변경 사항을 제품별로 확인합니다.
 
 - Works : ABLESTACK 사용자에게 최종 사용자 데스크톱 환경을 제공하기 위한 Desktop 서비스 기능
 - Wall : ABLESTACK의 관리자가 실시간으로 인프라를 모니터링하고, 사용자가 생성한 가상머신을 모니터링할 수 있는 기능
@@ -38,11 +41,7 @@ Works는 다음과 같은 특징 및 기능을 포함합니다.
 - 사용자에게 전용으로 할당된 데스크톱 서비스를 제공합니다.
 - 모든 구성요소가 자동으로 배포되어, 사용자가 별도의 수동 배포작업을 진행할 필요가 없습니다.
 
-Works의 아키텍처 및 주요 기능의 사용 방법은 다음의 문서를 참고하십시오.
-
-- Works 아키텍처 : [아키텍처 문서 바로가기](../../architecture/book-of-works){:target="_blank"}
-- Works 설치 : [시작하기 문서 바로가기](../../getting-started/install-guide-works){:target="_blank"}
-- Works 관리자/사용자 가이드 : [관리자가이드 바로가기](../../administration/works/admin-login){:target="_blank"}, [사용자가이드 바로가기](/administration/works/user-login){:target="_blank"}
+이 기능의 아키텍처와 설치 방법은 버전 선택기에서 당시 릴리즈의 문서를 선택해 확인하세요.
 
 ### ABLESTACK Wall
 
@@ -60,17 +59,17 @@ Wall은 다음과 같은 특징 및 기능을 제공합니다.
 
 Wall의 아키텍처 및 주요 기능의 사용 방법은 다음의 문서를 참고하십시오.
 
-- Wall 아키텍처 : [아키텍처 문서 바로가기](../../architecture/book-of-wall){:target="_blank"}
-- Wall 설치 : [시작하기 문서 바로가기](../../getting-started/install-guide-wall){:target="_blank"}
-- Wall 관리가이드 : [관리가이드 바로가기](../../administration/wall/userinterface-guide){:target="_blank"}
+- Wall 아키텍처 : [아키텍처 문서 바로가기](../architecture/book-of-wall.md){:target="_blank"}
+- Wall 설치 : [시작하기 문서 바로가기](../getting-started/install-guide-wall.md){:target="_blank"}
+- Wall 관리 가이드 : [관리 가이드 바로가기](../administration/wall/userinterface-guide.md){:target="_blank"}
 
 ### ABLESTACK Koral
 
 ABLESTACK Koral은 Mold를 이용해 사용자가 원클릭으로 Kubernetes 클러스터를 자동으로 배포할 수 있도록 통합된 기능입니다. 이를 통해 사용자는 컨테이너 기반의 애플리케이션을 Kubernetes 클러스터를 사용해 실행할 수 있게 됩니다. 사용자는 이를 통해 복잡한 Kubernetes 클러스터 배포 과정을 생략할 수 있고, 애플리케이션 개발에 더욱 집중할 수 있게 됩니다.
 
-금번 Bronto 버전에서 이러한 Koral 기능에 대한 개선이 포함되어 있습니다. 바로 클러스터에 대한 자동 확장(AutoScale)을 지원하는 것입니다. 이 기능은 퍼블릭 클라우드 제공자(AWS, GCE 등)를 통해 제공되는 기능과 동일한 기능으로 노드에서 리소스 부족으로 인해 Pod 배포가 실패하는 경우 가상 노드를 자동으로 확장하고, 더 이상 리소스를 사용하지 않을 경우 자동으로 가상 노드를 제거하는 작업을 지원합니다.
+Bronto에서는 Koral 클러스터에 자동 확장(AutoScale) 기능이 추가됐습니다. 노드의 여유 자원이 부족해 Pod를 배치하지 못하면 워커를 늘리고, 부하가 줄면 불필요한 워커를 회수합니다.
 
-Mold 사용자는 Koral을 통해 Kuberentes 클러스터를 배포할 때 AutoScale 기능의 활성화 여부를 선택할 수 있고, 최소 노드 크기와 최대 노드 크기를 선택하여 클러스터를 해당 범위 내에서 자동으로 축소하거나 확장할 수 있게 됩니다.
+Mold에서 Kubernetes 클러스터를 배포할 때 자동 확장을 켜고 최소·최대 노드 수를 지정합니다. 클러스터는 지정한 범위 안에서 노드 수를 조정합니다.
 
 !!! info "Kubernetes AutoScale 지원 버전"
     Kubernetes AutoScale에 대한 지원은 Kubernetes의 AutoScale 기능에 의존합니다. 해당 기능은 Kubernetes 1.16.0 이상에서 지원됩니다. 따라서 Koral을 통해 Kubernetes 클러스터를 배포할 때 해당 클러스터의 Kubernetes 버전을 반드시 확인해야 합니다.
@@ -103,9 +102,9 @@ ABLESTACK Mold는 Glue SDS 외에 다양한 외장 스토리지를 연결할 수
 - Cell, KVM
     - 표준 iSCSI
     - 표준 NFS/POSIX호환 스토리지
-    - GluesterFS
+    - GlusterFS
     - SolidFire
-    - Ceph RBD
+    - Glue RBD
     - Datera
     - Cloudbyte
     - Nexenta

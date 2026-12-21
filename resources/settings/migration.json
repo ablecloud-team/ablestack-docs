@@ -1,0 +1,254 @@
+[
+  {
+    "key": "agent.max.data.migration.wait.time",
+    "name": "KVM 에이전트의 보조 스토리지 데이터 이동 제한 시간",
+    "description": "KVM 에이전트에 전송한 보조 스토리지 간 데이터 마이그레이션 명령의 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "3600",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "allow.import.volume.with.backing.file",
+    "name": "백킹 파일이 있는 볼륨 가져오기·관리 해제 허용",
+    "description": "백킹 파일이 있는 QCOW2 볼륨을 가져오거나 관리 대상에서 제외할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/storage/volume/VolumeImportUnmanageService.java",
+    "change": "추가"
+  },
+  {
+    "key": "auto.migrate.vm.on.live.scale.insufficient.capacity",
+    "name": "라이브 확장 용량 부족 시 가상머신 자동 마이그레이션",
+    "description": "현재 호스트의 컴퓨팅 용량이 부족해 라이브 확장을 수행할 수 없을 때, 가상머신을 적합한 호스트로 자동 마이그레이션할지 설정합니다. 기본값은 활성화입니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/vm/UserVmManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "concurrent.migrations.per.target.datastore",
+    "name": "대상 데이터스토어별 동시 마이그레이션 한도",
+    "description": "대상 데이터스토어 한 곳에서 동시에 처리할 최대 마이그레이션 수입니다. 기본값인 0이면 제한하지 않습니다.",
+    "type": "Long",
+    "default": "0",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/com/cloud/storage/VolumeApiService.java"
+  },
+  {
+    "key": "convert.vmware.instance.to.kvm.extra.params.allowed",
+    "name": "VMware에서 KVM 변환 시 추가 인수 허용",
+    "description": "VMware 가상머신을 KVM으로 변환할 때 KVM 변환 호스트의 virt-v2v에 추가 인수를 전달할 수 있는지 설정합니다. 기본값은 비활성화입니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/vm/UnmanagedVMsManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "convert.vmware.instance.to.kvm.extra.params.allowed.list",
+    "name": "VMware에서 KVM 변환 시 허용할 추가 인수",
+    "description": "KVM 변환 호스트의 virt-v2v에 전달할 수 있는 추가 인수를 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/vm/UnmanagedVMsManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "convert.vmware.instance.to.kvm.timeout",
+    "name": "VMware에서 KVM으로 변환하는 작업의 제한 시간",
+    "description": "KVM 호스트의 virt-v2v로 VMware 가상머신을 변환하는 작업의 제한 시간(시간 단위)입니다.",
+    "type": "Integer",
+    "default": "3",
+    "allowed": "양의 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/vm/UnmanagedVMsManager.java"
+  },
+  {
+    "key": "drs.max.migrations",
+    "name": "DRS 실행당 최대 라이브 마이그레이션 수",
+    "description": "DRS를 한 차례 실행할 때 수행할 최대 라이브 마이그레이션 수입니다.",
+    "type": "Integer",
+    "default": "50",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/cluster/ClusterDrsService.java"
+  },
+  {
+    "key": "enable.ha.storage.migration",
+    "name": "HA 중 기본 스토리지 간 마이그레이션 허용",
+    "description": "가상머신 고가용성(HA) 작업 중 기본 스토리지 풀 간에 볼륨을 마이그레이션할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/orchestration/src/main/java/org/apache/cloudstack/engine/orchestration/VolumeOrchestrator.java"
+  },
+  {
+    "key": "enable.storage.migration",
+    "name": "기본 스토리지 간 마이그레이션 허용",
+    "description": "기본 스토리지 풀 사이에서 마이그레이션을 수행할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/orchestration/src/main/java/org/apache/cloudstack/engine/orchestration/VolumeOrchestrator.java"
+  },
+  {
+    "key": "kvm.storage.offline.migration.wait",
+    "name": "KVM 오프라인 스토리지 마이그레이션 제한 시간",
+    "description": "KVM에서 오프라인 스토리지 마이그레이션 완료를 기다리는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "10800",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java"
+  },
+  {
+    "key": "kvm.storage.online.migration.wait",
+    "name": "KVM 라이브 스토리지 마이그레이션 제한 시간",
+    "description": "KVM에서 가상머신과 볼륨을 함께 옮기는 라이브 스토리지 마이그레이션의 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "86400",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java"
+  },
+  {
+    "key": "max.data.migration.wait.time",
+    "name": "데이터 마이그레이션 처리용 SSVM 추가 전 대기 시간",
+    "description": "새 보조 스토리지 가상머신(SSVM)을 시작하기 전에 데이터 마이그레이션 작업을 기다리는 최대 시간(분)입니다.",
+    "type": "Integer",
+    "default": "15",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java"
+  },
+  {
+    "key": "migrate.retry.interval",
+    "name": "가상머신 마이그레이션 재시도 간격",
+    "description": "가상머신 마이그레이션을 다시 시도하기까지 기다리는 시간(초)입니다.",
+    "type": "Integer",
+    "default": "120",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/ha/HighAvailabilityManager.java"
+  },
+  {
+    "key": "migrate.vm.across.clusters",
+    "name": "같은 클러스터에서 호스트를 찾지 못했을 때 다른 클러스터로 이동",
+    "description": "같은 클러스터에서 적합한 호스트를 찾지 못하면 가상머신을 다른 클러스터로 마이그레이션할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/configuration/ConfigurationManagerImpl.java"
+  },
+  {
+    "key": "migratewait",
+    "name": "가상머신 마이그레이션 제한 시간",
+    "description": "가상머신 마이그레이션이 끝나기를 기다리는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "3600",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "secstorage.max.migrate.sessions",
+    "name": "보조 스토리지 가상머신당 동시 복사 한도",
+    "description": "보조 스토리지 가상머신(SSVM) 한 대가 동시에 처리할 수 있는 최대 복사 작업 수입니다.",
+    "type": "Integer",
+    "default": "2",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/components-api/src/main/java/com/cloud/storage/StorageManager.java"
+  },
+  {
+    "key": "threads.on.kvm.host.to.import.vmware.vm.files",
+    "name": "VMware 가상머신 가져오기용 KVM 호스트 스레드 수",
+    "description": "VMware 가상머신 파일을 가져올 때 KVM 호스트의 ovftool 4.4.0 이상에서 사용할 스레드 수입니다. -1 또는 1은 병렬 처리를 비활성화합니다. 기본값인 0은 디스크마다 스레드 하나를 사용하며 디스크가 하나면 병렬 처리를 사용하지 않습니다. 1보다 큰 값은 스레드 수를 직접 지정하며 최대 10까지 설정할 수 있습니다.",
+    "type": "Integer",
+    "default": "0",
+    "allowed": "-1~10",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/vm/UnmanagedVMsManager.java"
+  },
+  {
+    "key": "threads.on.ms.to.import.vmware.vm.files",
+    "name": "VMware 가상머신 가져오기용 관리 서버 스레드 수",
+    "description": "VMware 가상머신 파일을 가져올 때 관리 서버에서 사용할 스레드 수입니다. -1 또는 1은 병렬 처리를 비활성화합니다. 기본값인 0은 디스크마다 스레드 하나를 사용하며 디스크가 하나면 병렬 처리를 사용하지 않습니다. 1보다 큰 값은 스레드 수를 직접 지정하며 최대 10까지 설정할 수 있습니다.",
+    "type": "Integer",
+    "default": "0",
+    "allowed": "-1~10",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/vm/UnmanagedVMsManager.java"
+  }
+]

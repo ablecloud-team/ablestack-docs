@@ -1,99 +1,78 @@
+# Mold · 2차 스토리지 { .gui-guide }
 
-# 2차 스토리지
+템플릿이나 ISO 등록이 완료되지 않을 때는 내려받는 경로와 보관 장소인 2차 스토리지부터 확인합니다.
 
-## 개요
-2차 스토리지는 가상머신의 디스크 이미지, 템플릿, 스냅샷 등을 저장하는 저장소입니다. 기본 스토리지가 가상머신의 실제 데이터와 운영 체제를 저장하는 반면, 2차 스토리지는 가상머신 생성 시 필요한 파일들을 보관합니다. 새로운 VM을 만들 때 템플릿을 Secondary Storage에서 가져오고, VM의 상태를 스냅샷으로 저장해 두어 필요할 때 복원할 수 있습니다.
+**화면 경로**　Mold → 인프라스트럭쳐 → 2차 스토리지
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. 2차 스토리지 목록을 확인하는 화면입니다.
-    생성된 2차 스토리지 목록을 확인하거나 2차 스토리지 추가 버튼을 클릭하여 2차 스토리지를 추가할 수 있습니다.
-    ![secondary storage 목록 조회](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/secondary-storage-list.png){ .imgCenter .imgBorder }
+대상 Zone, 이미지 저장소의 제공자, 서버와 경로를 확인합니다. 2차 스토리지 VM이 원본 위치와 저장소에 모두 접근할 수 있어야 합니다.
+
+![Mold → 인프라스트럭쳐 → 2차 스토리지 화면](../../assets/images/gui-europa/m45.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
 ## 2차 스토리지 추가
 
-1. 2차 스토리지 추가 버튼을 클릭하여 2차 스토리지 추가 팝업을 호출합니다.
+2차 스토리지 추가에서 이름, 제공자와 위치를 입력합니다. 여러 저장소가 있으면 선택 규칙과 스테이징 스토리지 구성을 함께 확인합니다.
 
-    ![secondary storage 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/secondary-storage-add-btn.png){ .imgCenter .imgBorder }
+![2차 스토리지 추가 입력 화면](../../assets/images/gui-europa/m45f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-2. 2차 스토리지 추가를 위한 항목을 입력합니다.
+상세 화면의 **상세**, **설정**, **브라우저**, **이벤트**, **코멘트** 탭에서 대상별 정보를 구분합니다.
 
-    !!! info
-        아래 2차 스토리지 추가 화면 이미지는 nfs 추가 방식이며, 스토리지 유형에 따라 입력값은 달라질 수 있습니다.
-    ![secondary storage 추가 화면](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/secondary-storage-add.png){ .imgCenter .imgBorder }
+![2차 스토리지 상세 탭](../../assets/images/gui-europa/m45d.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    * **이름:** 이름을 입력합니다.
-    * **제공자:** 제공자를 선택합니다.
-    * **Zone:** Zone을 선택합니다.
-    * **서버:** 서버를 입력합니다.
-    * **경로:** 경로를 입력합니다.
-    * **확인** 버튼을 클릭하여 2차 스토리지를 추가합니다.
+## 목록에서 확인할 값
 
-## 편집
+시험한 관리자 화면에 표시됐으며 일반 사용자 메뉴에는 없었습니다. 접근하려면 해당 역할과 서비스 제공 조건을 확인합니다.
 
-1. 해당 2차 스토리지 정보를 편집합니다.
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| URL | 대상 서비스나 파일에 접근할 주소입니다. 인증 토큰이 포함된 주소를 공유하지 않습니다. |
+| 전체 디스크 크기 | 저장소가 보고한 총 물리 용량입니다. |
+| 사용된 디스크 크기 | 저장소에 실제로 사용된 용량입니다. VM에 약속한 논리 용량과 다를 수 있습니다. |
+| 프로토콜 | 서비스나 장비와 통신할 방식을 지정합니다. 해당 방식의 주소와 포트를 대조합니다. |
+| 제공자 | 서비스를 실제로 처리하는 모듈 또는 외부 시스템입니다. 선택한 제공자별로 허용 동작이 다릅니다. |
+| 범위 | 설정이나 주소의 적용 단위입니다. Zone·도메인·계정 등 표시된 대상에 한정해 해석합니다. |
+| Zone | 배치 또는 서비스 제공 영역입니다. 다른 영역의 자원을 찾으려면 상단 필터도 변경합니다. |
+| 액세스 | 저장소나 자원을 사용할 수 있는 대상 또는 연결 방식입니다. |
 
-    ![secondary storage 편집 버튼](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/secondary-storage-update-btn.png){ .imgCenter .imgBorder }
+## 2차 스토리지 추가 · 입력 기준
 
-    * **편집** 버튼을 클릭하여 편집 화면을 호출합니다.
+서버와 경로가 표시되는 제공자에서 확인한 항목입니다. 선택한 제공자에 따라 인증과 경로 항목이 바뀝니다.
 
-    ![secondary storage 편집 화면](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/secondary-storage-update.png){ .imgCenter .imgBorder }
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 이름 | 선택 | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 제공자 | 선택 | 작업을 수행하는 연동 모듈입니다. 선택한 제공자가 요구하는 추가 인증과 연결 항목을 입력합니다. |
+| Zone | 선택 | 배치할 영역을 한 곳 선택합니다. 영역을 변경하면 오퍼링, 이미지, 호스트와 네트워크 후보를 다시 확인합니다. |
+| 서버 | 필수 | 호스트나 저장소의 서비스 주소입니다. 관리 노드와 서비스를 수행하는 VM에서 이름 해석과 접근이 가능해야 합니다. |
+| 경로 | 필수 | 서버가 공개한 경로 또는 승인된 실행 경로입니다. 관리 PC의 로컬 경로와 구분합니다. |
+| URL에서 가져오는 대신 다른 스토리지에서 템플릿 복사 | 선택 | 기존 저장소의 이미지를 복사해 사용합니다. 원본 저장소에 요청한 이미지가 준비되어야 합니다. 촬영 시 켜짐 상태였습니다. |
 
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 2차 스토리지를 업데이트합니다.
+## 작업 메뉴와 실행 조건
 
-## 2차 스토리지 삭제
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-1. 해당 2차 스토리지를 삭제합니다.
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 스테이징 스토리지 관리 | 목록 · listSecondaryStagingStores | 이미지 전송과 임시 작업에 필요한 공간과 대상 연결을 설정합니다. |
+| 이미지 저장소에서 데이터 마이그레이션 | 목록 · migrateSecondaryStorageData | 대상 호스트·풀의 호환성 및 가용량을 확인하고 이동 이력을 점검합니다. |
+| 편집 | 상세·행 · updateImageStore | 현재 설정을 불러옵니다. 변경할 값과 적용 범위를 확인한 뒤 저장합니다. |
+| 2차 스토리지 삭제 | 상세·행 · deleteImageStore | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
 
-    ![2차 스토리지 삭제 버튼](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/secondary-storage-remove-btn.png){ .imgCenter .imgBorder }
+## 상세 속성
 
-    * **2차 스토리지 삭제** 버튼을 클릭하여 2차 스토리지 삭제 화면을 호출합니다.
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-    ![2차 스토리지 삭제 화면](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/secondary-storage-remove.png){ .imgCenter .imgBorder }
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 읽기전용 | 값의 변경 또는 쓰기가 제한된 상태입니다. |
 
-    * **확인** 버튼을 클릭하여 2차 스토리지를 삭제합니다.
+## 결과 확인
 
-## 상세 탭
+이미지 목록에서 대상 Zone의 준비 상태를 확인합니다. 저장소 변경 전에는 템플릿과 스냅샷을 비롯한 참조 데이터의 복사 상태를 확인합니다.
 
-1. 2차 스토리지에 대한 상세정보를 조회하는 화면입니다. 해당 2차 스토리지의 이름, 아이디, URL, 프로토콜, 범위, Zone, 읽기전용 등의 정보를 확인할 수 있습니다.
+## 이어서 보기
 
-    ![secondary storage 상세 탭](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/secondary-storage-detail-tab.png){ .imgCenter .imgBorder }
-
-## 설정 탭
-
-1. 2차 스토리지에서 사용하는 설정을 조회 및 관리하는 화면입니다. 해당 2차 스토리지 설정 정보를 편집하고 초기값으로 원복할 수 있습니다.
-
-    ![설정 탭](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/secondary-storage-setting-tab.png){ .imgCenter .imgBorder }
-
-### 편집
-
-1. 2차 스토리지에서 설정 값을 변경합니다.
-
-    ![설정 편집](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/secondary-storage-setting-update-btn.png){ .imgCenter .imgBorder }
-
-    * 설정 값을 수정후 확인 버튼을 클릭하여 해당 2차스토리지의 설정값을 변경합니다.
-
-### 기본값으로 재설정
-
-1. 2차 스토리지의 설정값을 초기값으로 재설정합니다.
-
-    ![기본값으로 재설정](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/secondary-storage-setting-reset-btn.png){ .imgCenter .imgBorder }
-
-## 브라우저 탭
-
-1. 2차 스토리지에 저장된 파일 정보를 조회할 수 있습니다.
-
-    ![브라우저 탭](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/browser-tab.png){ .imgCenter .imgBorder }
-
-## 이벤트 탭
-
-1. 2차 스토리지에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. 2차 스토리지에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![secondary storage 이벤트 탭](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/secondary-storage-events-tab.png){ .imgCenter .imgBorder }
-
-## 코멘트 탭
-
-1. 2차 스토리지에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 2차 스토리지에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.
-
-    ![secondary storage 코멘트 탭](../../assets/images/admin-guide/mold/infrastructure/secondary-storage/secondary-storage-comments-tab.png){ .imgCenter .imgBorder }
+[시스템 VM](mold-admin-guide-infrastructure-system-vms.md) · [템플릿](mold-admin-guide-image-template.md)

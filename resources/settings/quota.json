@@ -1,0 +1,835 @@
+[
+  {
+    "key": "max.account.buckets",
+    "name": "계정 기본 버킷 수 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 버킷 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/storage/object/BucketApiService.java"
+  },
+  {
+    "key": "max.account.cpus",
+    "name": "계정 기본 CPU 코어 수 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 CPU 코어 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "40",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.account.memory",
+    "name": "계정 기본 메모리 용량 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 메모리 용량의 기본 한도(MiB)입니다.",
+    "type": "Long",
+    "default": "40960",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.account.networks",
+    "name": "계정 기본 네트워크 수 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 네트워크 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.account.object.storage",
+    "name": "계정 기본 오브젝트 스토리지 용량 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 오브젝트 스토리지 용량의 기본 한도(GiB)입니다.",
+    "type": "Long",
+    "default": "400",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/storage/object/BucketApiService.java"
+  },
+  {
+    "key": "max.account.primary.storage",
+    "name": "계정 기본 기본 스토리지 용량 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 기본 스토리지 용량의 기본 한도(GiB)입니다.",
+    "type": "Long",
+    "default": "200",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.account.projects",
+    "name": "계정 기본 프로젝트 수 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 프로젝트 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "10",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/com/cloud/user/ResourceLimitService.java"
+  },
+  {
+    "key": "max.account.public.ips",
+    "name": "계정 기본 공용 IP 수 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 공용 IP 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.account.secondary.storage",
+    "name": "계정 기본 보조 스토리지 용량 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 보조 스토리지 용량의 기본 한도(GiB)입니다.",
+    "type": "Long",
+    "default": "400",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/com/cloud/user/ResourceLimitService.java"
+  },
+  {
+    "key": "max.account.snapshots",
+    "name": "계정 기본 스냅샷 수 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 스냅샷 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.account.templates",
+    "name": "계정 기본 템플릿 수 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 템플릿 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.account.user.vms",
+    "name": "계정 기본 사용자 가상머신 수 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 사용자 가상머신 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.account.volumes",
+    "name": "계정 기본 볼륨 수 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 볼륨 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.account.vpcs",
+    "name": "계정 기본 VPC 수 한도",
+    "description": "계정에 별도 한도가 설정되지 않았을 때 적용하는 VPC 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.domain.buckets",
+    "name": "도메인 기본 버킷 수 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 버킷 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/storage/object/BucketApiService.java"
+  },
+  {
+    "key": "max.domain.cpus",
+    "name": "도메인 기본 CPU 코어 수 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 CPU 코어 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "80",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.domain.memory",
+    "name": "도메인 기본 메모리 용량 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 메모리 용량의 기본 한도(MiB)입니다.",
+    "type": "Long",
+    "default": "81920",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.domain.networks",
+    "name": "도메인 기본 네트워크 수 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 네트워크 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "40",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.domain.object.storage",
+    "name": "도메인 기본 오브젝트 스토리지 용량 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 오브젝트 스토리지 용량의 기본 한도(GiB)입니다.",
+    "type": "Long",
+    "default": "400",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/storage/object/BucketApiService.java"
+  },
+  {
+    "key": "max.domain.primary.storage",
+    "name": "도메인 기본 기본 스토리지 용량 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 기본 스토리지 용량의 기본 한도(GiB)입니다.",
+    "type": "Long",
+    "default": "400",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.domain.projects",
+    "name": "도메인 기본 프로젝트 수 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 프로젝트 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "50",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/com/cloud/user/ResourceLimitService.java"
+  },
+  {
+    "key": "max.domain.public.ips",
+    "name": "도메인 기본 공용 IP 수 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 공용 IP 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "40",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.domain.secondary.storage",
+    "name": "도메인 기본 보조 스토리지 용량 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 보조 스토리지 용량의 기본 한도(GiB)입니다.",
+    "type": "Long",
+    "default": "800",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.domain.snapshots",
+    "name": "도메인 기본 스냅샷 수 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 스냅샷 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "40",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.domain.templates",
+    "name": "도메인 기본 템플릿 수 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 템플릿 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "40",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.domain.user.vms",
+    "name": "도메인 기본 사용자 가상머신 수 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 사용자 가상머신 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "40",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.domain.volumes",
+    "name": "도메인 기본 볼륨 수 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 볼륨 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "40",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.domain.vpcs",
+    "name": "도메인 기본 VPC 수 한도",
+    "description": "도메인과 상위 도메인에 별도 한도가 설정되지 않았을 때 적용하는 VPC 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "40",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.project.buckets",
+    "name": "프로젝트 기본 버킷 수 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 버킷 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/storage/object/BucketApiService.java"
+  },
+  {
+    "key": "max.project.cpus",
+    "name": "프로젝트 기본 CPU 코어 수 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 CPU 코어 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "40",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.project.memory",
+    "name": "프로젝트 기본 메모리 용량 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 메모리 용량의 기본 한도(MiB)입니다.",
+    "type": "Long",
+    "default": "40960",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.project.networks",
+    "name": "프로젝트 기본 네트워크 수 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 네트워크 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.project.object.storage",
+    "name": "프로젝트 기본 오브젝트 스토리지 용량 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 오브젝트 스토리지 용량의 기본 한도(GiB)입니다.",
+    "type": "Long",
+    "default": "400",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/storage/object/BucketApiService.java"
+  },
+  {
+    "key": "max.project.primary.storage",
+    "name": "프로젝트 기본 기본 스토리지 용량 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 기본 스토리지 용량의 기본 한도(GiB)입니다.",
+    "type": "Long",
+    "default": "200",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.project.public.ips",
+    "name": "프로젝트 기본 공용 IP 수 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 공용 IP 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.project.secondary.storage",
+    "name": "프로젝트 기본 보조 스토리지 용량 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 보조 스토리지 용량의 기본 한도(GiB)입니다.",
+    "type": "Long",
+    "default": "400",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/com/cloud/user/ResourceLimitService.java"
+  },
+  {
+    "key": "max.project.snapshots",
+    "name": "프로젝트 기본 스냅샷 수 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 스냅샷 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.project.templates",
+    "name": "프로젝트 기본 템플릿 수 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 템플릿 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.project.user.vms",
+    "name": "프로젝트 기본 사용자 가상머신 수 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 사용자 가상머신 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.project.volumes",
+    "name": "프로젝트 기본 볼륨 수 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 볼륨 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "max.project.vpcs",
+    "name": "프로젝트 기본 VPC 수 한도",
+    "description": "프로젝트에 별도 한도가 설정되지 않았을 때 적용하는 VPC 수의 기본 한도입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "quota.account.enabled",
+    "name": "계정의 사용량 할당량 서비스 활성화",
+    "description": "해당 계정에 사용량 할당량 플러그인을 적용할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.activationrule.timeout",
+    "name": "할당량 요금 활성화 규칙 제한 시간",
+    "description": "할당량 요금표의 활성화 규칙을 실행할 최대 시간(밀리초)입니다.",
+    "type": "Long",
+    "default": "2000",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.currency.locale",
+    "name": "할당량 통화 표기 로캘",
+    "description": "할당량 금액의 표시 형식에 사용할 로캘입니다. 예를 들어 en-US는 미국 영어, pt-BR은 브라질 포르투갈어입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.currency.symbol",
+    "name": "할당량 통화 기호",
+    "description": "사용량 요금을 표시할 때 사용할 통화 기호입니다.",
+    "type": "String",
+    "default": "₩",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.email.footer",
+    "name": "할당량 이메일 바닥글",
+    "description": "할당량 이메일의 본문 뒤에 붙일 문구입니다. 본문과 바닥글 사이에 줄바꿈을 자동으로 삽입하지 않습니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.email.header",
+    "name": "할당량 이메일 머리글",
+    "description": "할당량 이메일의 본문 앞에 붙일 문구입니다. 머리글과 본문 사이에 줄바꿈을 자동으로 삽입하지 않습니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.enable.emails",
+    "name": "할당량 알림 이메일 사용",
+    "description": "계정에 할당량 알림 이메일을 보낼지 설정합니다. 활성화하면 quotaConfigureEmail API로 계정별 발송 여부를 지정할 수 있습니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.enable.enforcement",
+    "name": "사용량 할당량 초과 시 계정 잠금",
+    "description": "사용량 할당량을 강제할지 설정합니다. true이면 할당량을 초과한 계정을 잠급니다.",
+    "type": "String",
+    "default": "false",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.enable.service",
+    "name": "사용량 할당량 서비스 활성화",
+    "description": "사용량 할당량 플러그인을 사용할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.statement.period",
+    "name": "할당량 명세서 생성 주기",
+    "description": "할당량 명세서를 생성하는 주기입니다. 0은 두 달마다, 1은 매월, 2는 분기마다, 3은 반기마다, 4는 매년 생성합니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.usage.smtp.connection.timeout",
+    "name": "할당량 이메일 SMTP 연결 제한 시간 설정",
+    "description": "할당량 이메일의 SMTP 연결 제한 시간으로 등록된 값입니다. 현재 공통 메일 전송기는 서로 다른 키인 quota.usage.smtp.connectiontimeout을 읽습니다.",
+    "type": "String",
+    "default": "60",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.usage.smtp.enabledSecurityProtocols",
+    "name": "할당량 이메일 SMTP 보안 프로토콜",
+    "description": "할당량 이메일을 전송할 때 사용할 SMTP 보안 프로토콜 이름을 공백으로 구분해 입력합니다. 실제로 사용할 수 있는 프로토콜은 JVM 및 SMTP 서버 구성에 따릅니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "공백 구분 · SSLv2Hello,SSLv3,TLSv1,TLSv1.1,TLSv1.2",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.usage.smtp.host",
+    "name": "할당량 이메일 SMTP 호스트",
+    "description": "할당량 이메일을 전송할 때 연결할 SMTP 서버의 호스트 이름입니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.usage.smtp.password",
+    "name": "할당량 이메일 SMTP 비밀번호",
+    "description": "할당량 이메일을 전송할 때 사용할 SMTP 서버 비밀번호입니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.usage.smtp.port",
+    "name": "할당량 이메일 SMTP 포트",
+    "description": "할당량 이메일을 전송할 때 연결할 SMTP 서버의 포트 번호입니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.usage.smtp.sender",
+    "name": "할당량 이메일 발신 주소",
+    "description": "할당량 경고 이메일의 From 헤더에 표시할 발신 주소입니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.usage.smtp.useAuth",
+    "name": "할당량 이메일 SMTP 인증 활성화",
+    "description": "true로 설정하면 할당량 이메일을 전송할 때 SMTP 인증을 사용합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.usage.smtp.useStartTLS",
+    "name": "할당량 이메일 SMTP STARTTLS 사용",
+    "description": "quota.usage.smtp.useAuth가 활성화되어 있고 이 설정이 true이면 할당량 이메일을 전송할 때 STARTTLS로 연결을 보호합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "quota.usage.smtp.user",
+    "name": "할당량 이메일 SMTP 사용자 이름",
+    "description": "할당량 이메일을 전송할 때 사용할 SMTP 서버 사용자 이름입니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/quota/src/main/java/org/apache/cloudstack/quota/constant/QuotaConfig.java"
+  },
+  {
+    "key": "resource.limit.host.tags",
+    "name": "호스트 리소스 한도 태그",
+    "description": "호스트 리소스 한도를 적용할 태그를 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/com/cloud/user/ResourceLimitService.java"
+  },
+  {
+    "key": "resource.limit.storage.tags",
+    "name": "스토리지 리소스 한도 태그",
+    "description": "스토리지 리소스 한도를 적용할 태그를 쉼표로 구분해 입력합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/com/cloud/user/ResourceLimitService.java"
+  },
+  {
+    "key": "vm.guest.network.details.exec.output.limit.bytes",
+    "name": "게스트 네트워크 대체 수집 출력 한도",
+    "description": "허용된 QGA guest-exec에서 표준 출력이나 표준 오류를 디코딩했을 때 받아들일 최대 크기(바이트)입니다. 최소 1,024바이트를 적용합니다.",
+    "type": "Integer",
+    "default": "1048576",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/vm/guestnetwork/VmGuestNetworkCollector.java",
+    "change": "추가"
+  },
+  {
+    "key": "vm.strict.resource.limit.host.tag.check",
+    "name": "리소스 한도 호스트 태그 일치 요구",
+    "description": "true로 설정하면 resource.limit.host.tags에 지정한 태그도 vm.strict.host.tags의 필수 호스트 태그에 포함합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/vm/UserVmManager.java"
+  }
+]

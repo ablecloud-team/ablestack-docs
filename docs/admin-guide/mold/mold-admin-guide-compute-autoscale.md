@@ -1,269 +1,143 @@
+# Mold · 오토스케일 VM 그룹 { .gui-guide }
 
-# 오토스케일 VM 그룹
+웹 요청이 몰리는 시간대에만 VM을 늘리고 싶다면 부하 분산 대상과 증감 기준을 하나의 그룹에 연결합니다.
 
-## 개요
-AutoScale VM 그룹은 Mold에서 자동 확장 기능을 제공하는 인스턴스 그룹입니다. AutoScale을 사용하면 특정 정책에 따라 가상 머신을 자동으로 추가하거나 제거할 수 있어 트래픽 변화에 유연하게 대응할 수 있습니다. 이를 통해 비용을 절감하고 가용성을 향상시킬 수 있습니다.
+**화면 경로**　Mold → 컴퓨트 → 오토스케일 VM 그룹
 
-## 오토스케일 VM 그룹 조회
-오토스케일 VM 그룹 목록을 조회할 수 있습니다. 등록된 인스턴스 그룹의 이름, 계정, 도메인 등을 확인할 수 있습니다.
-![오토스케일 VM 그룹 목록 조회](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-1.png){ .imgCenter .imgBorder }
+## 대상과 작업 범위 확인
 
-## 오토스케일 VM 그룹 등록
-새로운 새 오토스케일 VM 그룹을 생성할 수 있습니다.
+대상 네트워크의 부하 분산 제공 여부와 준비된 템플릿, 자원 한도를 확인합니다. 개별 VM이 사라져도 세션과 업무 데이터가 유지되는 구조인지 검토합니다.
 
-1. Zone 선택
-![오토스케일 VM 그룹 등록](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-2-1.png){ .imgCenter .imgBorder }
+![Mold → 컴퓨트 → 오토스케일 VM 그룹 화면](../../assets/images/gui-europa/m04.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    오토스케일 VM 그룹의 Zone을 선택합니다.
+## 새 오토스케일 VM 그룹
 
-2. 템플릿 선택
-![오토스케일 VM 그룹 등록](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-2-2.png){ .imgCenter .imgBorder }
+새 오토스케일 VM 그룹에서 이미지와 컴퓨트, 스토리지, 네트워크와 부하 분산 규칙을 연결합니다. 최소·최대 대수와 확장·축소 조건을 분리하고 초기화가 끝날 시간을 확보합니다.
 
-    오토스케일 VM 그룹의 VM이 사용할 템플릿을 선택합니다.
+![새 오토스케일 VM 그룹 입력 화면](../../assets/images/gui-europa/m04f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-3. 컴퓨트 오퍼링 선택
-![오토스케일 VM 그룹 등록](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-2-3.png){ .imgCenter .imgBorder }
+## 목록에서 확인할 값
 
-    오토스케일 VM 그룹의 VM이 사용할 컴퓨트 오퍼링을 선택합니다.
+시험한 관리자와 일반 사용자 모두 이 메뉴를 볼 수 있었습니다. 보이는 자원과 변경 권한은 소유 범위에 따라 달라집니다.
 
-4. 데이터 디스크 활성화 및 선택
-![오토스케일 VM 그룹 등록](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-2-4.png){ .imgCenter .imgBorder }
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 상태 | 선택한 자원의 현재 처리 단계입니다. 생성·이동·삭제 중에는 새 작업을 요청하기 전에 이벤트의 완료 여부를 확인합니다. |
+| 조정 대상 VM · 범위 | 그룹에서 자동으로 늘리거나 줄일 인스턴스와 허용 대수입니다. |
+| 네트워크 · LB | 서비스 네트워크와 부하 분산 규칙의 연결입니다. 새 VM이 트래픽을 받을 경로를 확인합니다. |
+| 마지막 모니터 확인 | 자동 증감 조건을 마지막으로 확인한 시각입니다. 오래된 경우 수집과 정책 실행을 점검합니다. |
+| 소유자 | 자원에 대한 관리 책임을 가진 계정 또는 프로젝트입니다. |
 
-    오토스케일 VM 그룹의 VM이 사용할 데이터 디스크를 선택합니다.
+## 새 오토스케일 VM 그룹 · 입력 기준
 
-5. 네트워크 선택
-![오토스케일 VM 그룹 등록](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-2-5.png){ .imgCenter .imgBorder }
+마법사를 연 직후의 입력 항목입니다. 이후 단계는 앞에서 선택한 원본과 대상, 사용 가능한 자원에 따라 달라집니다.
 
-    오토스케일 VM 그룹의 VM이 사용할 네트워크를 선택합니다. 네트워크는 VM의 통신을 담당하며, 특히 부하 분산과 오토스케일링을 지원하는 격리된 네트워크 또는 VPC 계층이어야 합니다.
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| Zone | 필수 | 배치할 영역을 한 곳 선택합니다. 영역을 변경하면 오퍼링, 이미지, 호스트와 네트워크 후보를 다시 확인합니다. |
+| 이름 | 필수 | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| VM 삭제 유예 기간(초) | 필수 | 축소 대상으로 정한 VM을 제거하기 전에 기다리는 시간입니다. 기존 연결의 종료 시간을 고려해 초 단위 정수를 사용합니다. |
+| 최대 멤버 수 | 필수 | 자동 확장 시 도달할 수 있는 VM 대수입니다. 최소 대수 이상이며 계정 한도와 가용량 안에서 지정합니다. |
+| 최소 멤버 수 | 필수 | 축소 후에도 유지할 대수입니다. 최대 대수를 넘기지 않고 서비스 유지에 필요한 수를 확보합니다. |
+| 폴링 주기(초) | 필수 | 부하를 다시 평가할 간격입니다. 양의 정수 초를 입력합니다. 너무 짧으면 같은 부하를 반복해서 평가합니다. |
 
-6. 부하 분산
-![오토스케일 VM 그룹 등록](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-2-6.png){ .imgCenter .imgBorder }
+### 추가 설정과 다른 단계
 
-    오토스케일 VM 그룹이 생성되면, 해당 그룹의 트래픽을 효과적으로 관리하기 위해 로드 밸런서 규칙을 설정해야 합니다. 이를 통해 들어오는 네트워크 요청을 여러 VM 인스턴스로 자동으로 분배하여 부하를 균등하게 분산하고 서비스 가용성을 보장할 수 있습니다.
+확장과 축소 정책의 이름, 평가 기간과 대기 시간은 각 방향에서 별도로 정합니다. 지표가 반복 평가되는 시점을 비교하세요.
 
-    !!! info "INFO"
-        오토스케일 VM 그룹 생성을 위해 로드 밸런서 규칙을 미리 생성해야 합니다.
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 운영체제 | 선택 | 원본 이미지를 찾는 분류입니다. 선택한 계열로 필터만 바뀔 수 있으므로 검토 화면에서 실제 템플릿 이름을 확인합니다. |
+| 루트 디스크 오퍼링 무시 | 선택 | 컴퓨트 오퍼링의 루트 디스크 규격을 다른 규격으로 교체합니다. 변경을 허용하는 오퍼링만 지원합니다. 촬영 시 꺼짐 상태였습니다. |
+| 루트 디스크 크기 무시 | 선택 | 기존 오퍼링의 배치 조건은 유지하고 용량만 별도로 정합니다. 원본보다 작은 크기를 지정하지 않습니다. 촬영 시 꺼짐 상태였습니다. |
+| 기간(초) | 필수 | 정책 조건이 유지되어야 하는 시간입니다. 한 번의 측정만으로 증감하지 않도록 폴링 주기와 함께 정합니다. |
+| 재조정 대기 시간(초) | 선택 | 한 번 조정한 뒤 다음 조정을 허용할 때까지 대기합니다. 새 VM 준비 시간보다 짧으면 과도한 증감이 생길 수 있습니다. |
+| 사용자 데이터 | 선택 | 초기화할 게스트에 전달할 본문 또는 등록한 항목입니다. 이미지가 지원하는 형식과 인코딩을 사용하고 인증값을 직접 넣지 않습니다. 촬영 시 선택값은 설정 안함입니다. |
 
-7. 스케일업 정책
-![오토스케일 VM 그룹 등록](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-2-7.png){ .imgCenter .imgBorder }
+## 작업 메뉴와 실행 조건
 
-    이 옵션은 부하가 증가할 때 VM을 추가하는 정책입니다.
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-    - **이름** :스케일업 정책의 이름을 입력합니다.
-    - **기간** :조건을 평가할 주기를 설정합니다. 설정된 시간 동안 리소스를 모니터링하여 스케일링을 결정합니다. 예시로 300초를 설정하면 스케일링 조건을 5분 간격으로 평가하고, 조건이 충족되면 스케일업 정책을 실행합니다.
-    - **Quiet 시간 (Cooldown)** :스케일링 작업 후, 추가적인 스케일링 작업이 발생하지 않도록 대기 시간을 설정합니다. 이를 통해 과도한 스케일링을 방지합니다.
-    - **카운터** :스케일업 정책이 적용되는 조건을 설정합니다. 예를 들어, CPU 사용률이 일정 임계값을 초과하면 스케일업을 하도록 설정할 수 있습니다.
-    - **관계 연산자** :스케일링을 결정하는 기준이 되는 값(예: CPU 사용률)과 설정된 임계값(Threshold) 사이의 관계를 정의합니다.
-    - **임계값** :스케일다운 정책이 트리거되는 기준을 설정하는 값입니다
-    - **동작** :+ 상태 추가 버튼을 클릭하여 스케일업 정책을 설정합니다.
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 오토스케일 VM 그룹 활성화 | 상세·행 · enableAutoScaleVmGroup | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| 오토스케일 VM 그룹 비활성화 | 상세·행 · disableAutoScaleVmGroup | 새 요청이나 사용을 제한합니다. 이미 사용 중인 자원의 상태도 확인합니다. |
+| 오토스케일 VM 그룹 업데이트 | 상세·행 · updateAutoScaleVmGroup | 최소·최대 대수와 폴링 주기를 조정합니다. 변경한 주기가 정책의 평가 기간 이내여야 합니다. |
+| 오토스케일 VM 그룹 삭제 | 상세·행 · deleteAutoScaleVmGroup | 자동 조정을 끝냅니다. 연결한 부하 분산 규칙과 기존 멤버가 처리하는 요청을 확인합니다. |
 
-8. 스케일다운 정책
-![오토스케일 VM 그룹 등록](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-2-8.png){ .imgCenter .imgBorder }
+### 작업별 전달값과 선택 조건
 
-    부하가 감소했을 때 VM 인스턴스를 자동으로 제거하는 역할을 합니다. 스케일업 정책과 유사하게 설정할 수 있으며, 조건이 충족되면 기존에 설정된 임계값에 맞춰 자동으로 리소스를 축소합니다.
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
 
-    - **이름** :스케일다운 정책의 이름을 입력합니다.
-    - **기간** :조건을 평가할 주기를 설정합니다. 설정된 시간 동안 리소스를 모니터링하여 스케일링을 결정합니다. 예시로 300초를 설정하면 스케일링 조건을 5분 간격으로 평가하고, 조건이 충족되면 스케일다운 정책을 실행합니다.
-    - **Quiet 시간 (Cooldown)** :스케일링 작업 후, 추가적인 스케일링 작업이 발생하지 않도록 대기 시간을 설정합니다. 이를 통해 과도한 스케일링을 방지합니다.
-    - **카운터** :스케일업 정책이 적용되는 조건을 설정합니다. 예를 들어, CPU 사용률이 일정 임계값을 초과하면 스케일업을 하도록 설정할 수 있습니다.
-    - **관계 연산자** :스케일링을 결정하는 기준이 되는 값(예: CPU 사용률)과 설정된 임계값(Threshold) 사이의 관계를 정의합니다.
-    - **임계값** :스케일다운 정책이 트리거되는 기준을 설정하는 값입니다
-    - **동작** :+ 상태 추가 버튼을 클릭하여 스케일다운 정책을 설정합니다.
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 오토스케일 VM 그룹 삭제 | 정리 (선택) | 재시작 과정에서 기존 네트워크 구성요소를 다시 만들지 결정합니다. 관련 서비스의 중단을 먼저 검토합니다. |
 
-    !!! info "INFO"
-        카운터 항목은 ( VM CPU - average percentage, VM Memory - average percentage, Public Network - mbps received, Public Network - mbps transmit, Load Balancer - average connect ) 이 있는데 같은 스케일 업/다 운 정책에 중복 등록할 경우 카운터 조 건을 모두 만족 해야 하고, 스케일 정책을 추 가적으로 생성하면 하나만 만족 해도 스케일 업/다운이 동작합니다.
+## 상세 속성
 
-9. 확장 모드
-![오토스케일 VM 그룹 등록](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-2-9.png){ .imgCenter .imgBorder }
-10. 상세
-![오토스케일 VM 그룹 등록](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-2-10.png){ .imgCenter .imgBorder }
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-     - **이름** :오토스케일 VM 그룹의 이름을 입력합니다.
-     - **VM 삭제 유예 기간** :VM이 삭제되기 전에 대기하는 시간을 설정합니다. 스케일다운 이벤트가 발생했을 때 VM을 즉시 제거하는 것이 아니라, 설정된 유예 기간이 지난 후 삭제가 진행됩니다. 이를 통해 일시적인 부하 감소로 인한 과도한 스케일다운을 방지할 수 있습니다.
-     - **최대 멤버 수** :오토스케일 그룹에서 유지할 수 있는 최대 VM 개수를 설정합니다. 오토스케일링이 활성화되었을 때, 이 값을 초과하여 인스턴스를 생성하지 않습니다.
-     - **최대 멤버 수** :오토스케일 그룹에서 유지할 수 있는 최소 VM 개수를 설정합니다. 스케일다운 정책이 적용되더라도 최소 멤버 수 이하로 줄어들지 않습니다.
-     - **폴링 주기** :오토스케일 정책을 실행하기 위해 모니터링할 주기를 설정합니다. 일정한 간격으로 스케일링 조건을 평가하며, 설정된 시간마다 모니터링이 수행됩니다.
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 계정 | 자원을 소유하거나 사용하는 계정입니다. 로그인 사용자 이름과 다를 수 있습니다. |
+| 도메인 | 계정이 속하는 조직 경로입니다. 이름이 같은 하위 계정을 구별합니다. |
+| 연결된 네트워크 이름 | 이 주소 또는 장치를 사용하는 네트워크입니다. 회수 전 참조를 확인합니다. |
+| 연결된 네트워크 ID | 연결된 네트워크의 고유 식별자입니다. |
+| 로드 밸런서 ID | 해당 그룹에 트래픽을 전달하는 부하 분산 규칙의 식별자입니다. |
+| 로드 밸런서 제공자 | 분산 작업을 처리하는 장치나 서비스입니다. |
+| Public IP 주소 | 조직의 경계망 쪽 주소입니다. 외부에서 접근 가능한 포트는 NAT와 방화벽 규칙이 결정합니다. |
+| IP 주소 ID | 해당 주소를 참조하는 고유값입니다. 주소를 재사용하는 경우 ID가 달라질 수 있습니다. |
+| 공인 포트 | 경계 주소에서 요청을 수신하는 포트입니다. |
+| 게스트 포트 | 요청을 전달받는 게스트의 포트입니다. 수신 측 포트와 다를 수 있습니다. |
+| 최소 멤버 수 | 축소 후에도 유지할 대수입니다. 최대 대수를 넘기지 않고 서비스 유지에 필요한 수를 확보합니다. |
 
-    !!! info "가상머신에 오토스케일 VM 그룹 적용 방법"
-        오토스케일 VM 그룹을 생성한 후 가상머신 생성 시 이를 적용합니다.
+### 최대 멤버 수 등 추가 정보
 
-## 오토스케일 VM 그룹 비활성화
-오토스케일 VM 그룹 상세 화면 오른쪽 상단의 오토스케일 VM 그룹 업데이트 버튼을 클릭하여 오토스케일 VM 그룹을 비활성화하면 설정된 스케일업(Scale-Up) 및 스케일다운(Scale-Down) 정책이 일시적으로 중지되어, VM 인스턴스의 자동 조정을 멈출 수 있습니다.
-![오토스케일 VM 그룹 비활성화](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-3-1.png){ .imgCenter .imgBorder }
-![오토스케일 VM 그룹 비활성화](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-3-2.png){ .imgCenter .imgBorder }
+| 항목 | 해석 기준 |
+| --- | --- |
+| 최대 멤버 수 | 자동 확장 시 도달할 수 있는 VM 대수입니다. 최소 대수 이상이며 계정 한도와 가용량 안에서 지정합니다. |
+| 조정 대상 VM 수 | 자동 증감 정책이 관리하는 현재 VM 수입니다. |
+| 폴링 주기(초) | 부하를 다시 평가할 간격입니다. 양의 정수 초를 입력합니다. 너무 짧으면 같은 부하를 반복해서 평가합니다. |
+| 생성일 | 자원을 등록하거나 만든 시각입니다. 마지막 수정·실행 시각과 구분합니다. |
 
-## 오토스케일 VM 그룹 활성화
-오토스케일 VM 그룹 상세 화면 오른쪽 상단의 오토스케일 VM 그룹 업데이트 버튼을 클릭하여 오토스케일 VM 그룹을 활성화하면 설정된 스케일업(Scale-Up) 및 스케일다운(Scale-Down) 정책이 다시 시작되어, VM 인스턴스의 자동 조정을 시작할 수 있습니다.
-![오토스케일 VM 그룹 활성화](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-6-1.png){ .imgCenter .imgBorder }
-![오토스케일 VM 그룹 활성화](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-6-2.png){ .imgCenter .imgBorder }
+## 그룹을 만들 때 단계별로 결정할 값
 
-## 오토스케일 VM 그룹 업데이트
-오토스케일 VM 그룹 상세 화면 오른쪽 상단의 오토스케일 VM 그룹 업데이트 버튼을 클릭하여 오토스케일 VM 그룹을 업데이트할 수 있습니다.
-![오토스케일 VM 그룹 업데이트](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-4-1.png){ .imgCenter .imgBorder }
-![오토스케일 VM 그룹 업데이트](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-4-2.png){ .imgCenter .imgBorder }
+사내 웹 서비스의 접속량에 따라 VM 수를 조절하려면 먼저 자동으로 추가되는 VM 한 대의 구성을 정하고, 그다음에 대수를 변경할 조건을 설정합니다.
 
-## 오토스케일 VM 그룹 삭제
-오토스케일 VM 그룹 상세 화면 오른쪽 상단의 오토스케일 VM 그룹 삭제 버튼을 클릭하여 오토스케일 VM 그룹을 삭제할 수 있습니다.
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 1 기본 정보 | 필수 | 배치할 Zone과 그룹 이름을 정합니다. 평상시 남겨 둘 최소 VM 수와 피크 시간에 허용할 최대 VM 수를 정한 뒤 폴링 주기와 삭제 유예 시간을 초 단위로 입력합니다. |
+| 2 이미지·컴퓨트 | 필수 | 새 멤버에 공통으로 적용할 템플릿과 컴퓨트 오퍼링을 선택합니다. 자동 기동할 수 있는 이미지인지 확인합니다. |
+| 3 스토리지 | 조건부 | 이미지와 오퍼링에서 루트 디스크 구성이 정해지면 유지합니다. 디스크 오퍼링을 지정하도록 제한된 구성에서는 허용된 규격을 선택합니다. |
+| 4 네트워크·LB | 필수 | 그룹을 연결할 게스트망과 부하 분산 규칙을 지정합니다. 규칙이 수신하는 포트와 VM에서 서비스가 듣는 포트를 구별합니다. |
+| 5 확장 정책 | 필수 | 어떤 부하가 얼마 동안 지속될 때 멤버 수를 늘릴지 정합니다. |
+| 6 축소 정책 | 필수 | 부하가 낮아졌을 때 줄일 조건을 정합니다. 확장과 축소가 번갈아 일어나지 않도록 두 경계 사이에 여유를 둡니다. |
+| 7 고급 설정 | 선택 | 멤버가 처음 부팅할 때 실행할 초기화 내용이 있으면 사용자 데이터를 지정합니다. |
+| 8 검토 | 확인 | 최대 멤버 수만큼의 컴퓨트 한도와 IP 여유를 확인하고 생성합니다. 그룹 상세에서 멤버 수와 정책을 각각 확인합니다. |
 
-![오토스케일 VM 그룹 삭제](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-5-1.png){ .imgCenter .imgBorder }
-![오토스케일 VM 그룹 삭제](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-5-2.png){ .imgCenter .imgBorder }
+### 확장·축소 조건 추가
 
-   - **"정리" 스위치를 활성화** :오토스케일 VM 그룹과 함께 해당 그룹에서 실행 중인 VM 인스턴스도 삭제합니다.
-   - **"정리" 스위치를 비활성화** :오토스케일 VM 그룹만 삭제되고, 기존 VM 인스턴스는 그대로 유지됩니다.
+예를 들어 폴링 주기가 60초라면 기간으로 30초를 지정할 수 없습니다. 조건을 추가한 다음 두 정책의 기간과 대기 시간을 각각 확인합니다.
 
-## 오토스케일 VM 그룹 상세 탭
-인스턴스 그룹에 대한 상세 정보를 확인하는 화면입니다. 좌측 화면의 "가상머신 보기" 버튼을 통해 해당 오토스케일 VM 그룹을 적용중인 가상머신들을 확인할 수 있으며 우측 화면에서는 이름, 아이디, 계정, 도메인, 연결된 네트워크 이름, 연결된 네트워크 ID, 로드 밸런서 ID, 로드 밸런서 제공자, Public IP 주소, IP 주소 ID, Public 포트, 사설 포트, 최소 멤버 수, 최대 멤버 수, 사용 가능한 VMs, 폴링 주기(초), 상태, 생성일 등의 정보가 포함됩니다.
-![오토스케일 VM 그룹 상세 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-7-1.png){ .imgCenter .imgBorder }
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 카운터 | 필수 | 모니터링할 지표를 목록에서 선택합니다. 지표의 단위에 맞춰 임계값을 정합니다. |
+| 비교 연산자 | 필수 | GT는 초과, GE는 이상, LT는 미만, LE는 이하, EQ는 같음을 뜻합니다. |
+| 임계값 | 필수 | 카운터 값과 비교할 0 이상의 정수입니다. 백분율을 입력할 때는 숫자만 씁니다. |
+| 조건 추가·삭제 | 조건별 필수 | 조건을 작성한 뒤 추가해야 정책의 목록에 들어갑니다. 필요 없는 조건은 해당 행에서 지웁니다. |
+| 기간(초) | 필수 | 조건이 지속되어야 하는 시간입니다. 1~2,147,483,647 사이의 정수로 입력하며 폴링 주기보다 짧을 수 없습니다. |
+| 재조정 대기 시간(초) | 기본값 확인 | 정책을 실행한 뒤 다음 조정까지 기다리는 시간입니다. 0~2,147,483,647 사이의 정수를 사용합니다. |
 
-## 오토스케일 VM 그룹 오토스케일 VM 프로필 탭
+## 결과 확인
 
-!!! info "INFO"
-    오토스케일 VM 그룹이 비활성화된 경우에만 오토스케일 VM 프로필을 업데이트할 수 있습니다.
+시험 트래픽으로 대수가 늘 때 새 VM이 부하 분산에 편입되는지 확인합니다. 부하가 내려가면 연결을 처리한 뒤 지정한 최소 대수까지 줄어드는지 살펴봅니다.
 
-인스턴스 그룹에 대한 코멘트를 확인하는 화면입니다. 오토스케일 VM 프로필은 오토스케일 VM 그룹 내에서 실행되는 가상 머신(VM)의 구체적인 설정을 정의하는 구성 요소입니다. 이 프로필을 통해 각 VM 인스턴스에 필요한 리소스를 정밀하게 설정하고, 스케일링 동작을 최적화할 수 있습니다.
-![오토스케일 VM 그룹 오토스케일 VM 프로필 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-8-1.png){ .imgCenter .imgBorder }
-![오토스케일 VM 그룹 오토스케일 VM 프로필 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-8-2.png){ .imgCenter .imgBorder }
+## 동영상으로 따라 하기
 
-- **VM 삭제 유예 기간(초)** :오토스케일 VM 그룹에서 VM이 삭제되기 전에 기다리는 시간을 변경합니다.
-- **템플릿** :VM을 생성할 때 사용할 운영 체제 이미지 또는 가상 머신의 기본 이미지를 변경합니다.
-- **컴퓨트 오퍼링** :오토스케일 VM 그룹 내 생성되는 VM의 오퍼링을 변경합니다.
+- [오토스케일 VM 그룹과 확장 정책](../../video-guide/compute.md?v=sv-01)
 
-![오토스케일 VM 그룹 오토스케일 VM 프로필 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-8-3.png){ .imgCenter .imgBorder }
-AutoScale VM 그룹에서 사용자 데이터 재설정은 오토스케일 그룹 내에서 생성되는 VM에 대해 초기화 스크립트나 설정 파일을 새로 적용하는 작업입니다. 사용자 데이터(Userdata)는 VM이 부팅될 때 자동으로 실행되어, 예를 들어 소프트웨어 설치나 시스템 설정을 자동화하는 데 사용됩니다. 이를 재설정하면, 이후 생성되는 VM 인스턴스가 새로운 사용자 데이터를 기반으로 초기화되며, 이전에 설정된 사용자 데이터가 무시되고 새로운 데이터가 적용됩니다. 이 기능을 통해 VM이 오토스케일링될 때 일관된 환경을 유지할 수 있습니다.
+## 이어서 보기
 
-- **사용자 데이터 선택 또는 입력** :사전 정의된 사용자 데이터를 선택하거나 새로운 사용자 데이터를 입력합니다.
-
-![오토스케일 VM 그룹 오토스케일 VM 프로필 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-8-4.png){ .imgCenter .imgBorder }
-오토스케일 VM 그룹에서 매개변수는 가상 머신의 특정 설정을 추가하는 데 사용됩니다. 다양한 매개변수를 설정하여 VM을 커스터마이징할 수 있습니다. 다음은 변경 가능한 매개변수들입니다:
-
-- **rootdisksize** :루트 디스크의 크기를 입력합니다.
-- **diskofferingid** :디스크 오퍼링 ID를 입력합니다.
-- **size** :VM 크기를 입력합니다.
-- **securitygroupids** :보안 그룹 ID를 입력합니다.
-- **overridediskofferingid** :디스크 오퍼링을 덮어쓸 ID를 입력합니다.
-- **keypairs** :키 쌍 값을 입력합니다.
-- **affinitygroupids** :Affinity 그룹 ID를 입력합니다.
-- **networkids** :네트워크 ID를 입력합니다.
-
-![오토스케일 VM 그룹 오토스케일 VM 프로필 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-8-5.png){ .imgCenter .imgBorder }
-파라미터 삭제 기능은 특정 파라미터를 제거하여 가상 머신 또는 오토스케일 VM 그룹의 설정에서 해당 파라미터를 더 이상 사용하지 않도록 하는 기능입니다.
-
-## 오토스케일 VM 그룹 부하분산 탭
-인스턴스 그룹에 대한 오토스케일 VM 그룹과 관련된 로드 밸런서 설정을 관리하는 섹션입니다. 이 탭을 통해 오토스케일 VM 그룹에 대한 트래픽 분배를 제어할 수 있는 로드 밸런서 규칙을 설정하거나 변경할 수 있습니다.
-![오토스케일 VM 그룹 부하분산 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-9-1.png){ .imgCenter .imgBorder }
-![오토스케일 VM 그룹 부하분산 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-9-2.png){ .imgCenter .imgBorder }
-
-- 엄격성란의 Configure 버튼을 클릭하여 Sticky 방법을 선택 변경합니다.
-    - Stickiness method (Sticky 방법) : 로드 밸런서가 클라이언트 요청을 동일한 서버로 지속적으로 보내도록 하는 방법을 정의합니다. 다양한 방식으로 설정할 수 있습니다.
-      - LbCookie (로드 밸런서 쿠키) : 로드 밸런서가 직접 쿠키를 관리하므로 클라이언트 측에서 추가적인 설정이 필요하지 않습니다. 세션 지속성이 중요한 서비스에서 적합합니다.
-      - AppCookie (애플리케이션 쿠키) : 애플리케이션에서 특정 쿠키를 사용해 세션을 유지하려는 경우에 유용합니다. 클라이언트 측에서 애플리케이션 쿠키를 관리해야 합니다.
-      - Source 기반 (Source IP Hashing) : 클라이언트 IP가 일정한 경우에만 유효하며, IP 주소를 기준으로 요청을 처리해야 하는 환경에서 유용합니다.
-      - 없음 (None) : 세션 지속성이 필요 없는 간단한 부하 분산이 필요한 환경에서 사용됩니다.
-
-- 작업란의 편집 버튼을 클릭하여 부하 분산 규칙을 변경합니다.
-
-    ![오토스케일 VM 그룹 부하분산 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-9-3.png){ .imgCenter .imgBorder }
-    ![오토스케일 VM 그룹 부하분산 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-9-4.png){ .imgCenter .imgBorder }
-
-- 작업란의 태그 버튼을 클릭하여 부하 분산 규칙을 변경합니다.
-
-    ![오토스케일 VM 그룹 부하분산 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-9-5.png){ .imgCenter .imgBorder }
-    ![오토스케일 VM 그룹 부하분산 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-9-6.png){ .imgCenter .imgBorder }
-
-- 작업란의 삭제 버튼을 클릭하여 부하 분산 규칙을 변경합니다.
-
-    ![오토스케일 VM 그룹 부하분산 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-9-7.png){ .imgCenter .imgBorder }
-
-## 오토스케일 VM 그룹 스케일업 정책 탭
-오토스케일 VM 그룹의 확장(Scale-Up) 정책을 추가하거나 설정을 관리하는 섹션입니다.
-![오토스케일 VM 그룹 스케일업 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-10-1.png){ .imgCenter .imgBorder }
-
-- 정책 추가: 새로운 스케일업 정책을 추가합니다.
-
-    ![오토스케일 VM 그룹 스케일업 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-10-2.png){ .imgCenter .imgBorder }
-
-    - **이름** :스케일업 정책의 이름을 입력합니다.
-    - **기간** :조건을 평가할 주기를 설정합니다. 설정된 시간 동안 리소스를 모니터링하여 스케일링을 결정합니다. 예시로 300초를 설정하면 스케일링 조건을 5분 간격으로 평가하고, 조건이 충족되면 스케일업 정책을 실행합니다.
-    - **Quiet 시간 (Cooldown)** :스케일링 작업 후, 추가적인 스케일링 작업이 발생하지 않도록 대기 시간을 설정합니다. 이를 통해 과도한 스케일링을 방지합니다.
-    - **카운터** :스케일업 정책이 적용되는 조건을 설정합니다. 예를 들어, CPU 사용률이 일정 임계값을 초과하면 스케일업을 하도록 설정할 수 있습니다.
-    - **관계 연산자** :스케일링을 결정하는 기준이 되는 값(예: CPU 사용률)과 설정된 임계값(Threshold) 사이의 관계를 정의합니다.
-    - **임계값** :스케일업 정책이 트리거되는 기준을 설정하는 값입니다
-    - **동작** :+ 상태 추가 버튼을 클릭하여 스케일업 정책을 설정합니다.
-
-
-- 정책 삭제: 생성된 스케일업 정책을 삭제합니다.
-
-    ![오토스케일 VM 그룹 스케일업 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-10-3.png){ .imgCenter .imgBorder }
-
-- 정책 편집: 생성된 정책을 편집합니다. 먼저 편집 버튼을 눌러 편집기능을 활성화 한 후, 값을 변경하고 적용 버튼을 클릭합니다.
-
-    ![오토스케일 VM 그룹 스케일업 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-10-4.png){ .imgCenter .imgBorder }
-
-- 정책 조건 편집: 생성된 정책의 조건을 편집합니다.
-
-    ![오토스케일 VM 그룹 스케일업 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-10-5.png){ .imgCenter .imgBorder }
-    ![오토스케일 VM 그룹 스케일업 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-10-6.png){ .imgCenter .imgBorder }
-
-- 정책 조건 삭제: 생성된 정책의 조건을 삭제합니다.
-
-    ![오토스케일 VM 그룹 스케일업 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-10-7.png){ .imgCenter .imgBorder }
-
-- 정책 조건 추가: 상태 추가 버튼을 클릭하여 생성된 정책에 새로운 조건을 추가합니다.
-
-    ![오토스케일 VM 그룹 스케일업 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-10-8.png){ .imgCenter .imgBorder }
-
-
-## 오토스케일 VM 그룹 스케일다운 정책 탭
-오토스케일 VM 그룹의 축소(Scale-Down) 정책을 추가하거나 설정을 관리하는 섹션입니다.
-![오토스케일 VM 그룹 스케일다운 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-11-1.png){ .imgCenter .imgBorder }
-
-- 정책 추가: 새로운 스케일다운 정책을 추가합니다.
-
-    ![오토스케일 VM 그룹 스케일다운 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-11-2.png){ .imgCenter .imgBorder }
-
-    - **이름** :스케일다운 정책의 이름을 입력합니다.
-    - **기간** :조건을 평가할 주기를 설정합니다. 설정된 시간 동안 리소스를 모니터링하여 스케일링을 결정합니다. 예시로 300초를 설정하면 스케일링 조건을 5분 간격으로 평가하고, 조건이 충족되면 스케일다운 정책을 실행합니다.
-    - **Quiet 시간 (Cooldown)** :스케일링 작업 후, 추가적인 스케일링 작업이 발생하지 않도록 대기 시간을 설정합니다. 이를 통해 과도한 스케일링을 방지합니다.
-    - **카운터** :스케일다운 정책이 적용되는 조건을 설정합니다. 예를 들어, CPU 사용률이 일정 임계값을 초과하면 스케일업을 하도록 설정할 수 있습니다.
-    - **관계 연산자** :스케일링을 결정하는 기준이 되는 값(예: CPU 사용률)과 설정된 임계값(Threshold) 사이의 관계를 정의합니다.
-    - **임계값** :스케일다운 정책이 트리거되는 기준을 설정하는 값입니다
-    - **동작** :+ 상태 추가 버튼을 클릭하여 스케일다운 정책을 설정합니다.
-
-
-- 정책 삭제: 생성된 스케일다운 정책을 삭제합니다.
-
-    ![오토스케일 VM 그룹 스케일다운 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-11-3.png){ .imgCenter .imgBorder }
-
-- 정책 편집: 생성된 정책을 편집합니다. 먼저 편집 버튼을 눌러 편집기능을 활성화 한 후, 값을 변경하고 적용 버튼을 클릭합니다.
-
-    ![오토스케일 VM 그룹 스케일다운 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-11-4.png){ .imgCenter .imgBorder }
-
-- 정책 조건 편집: 생성된 정책의 조건을 편집합니다.
-
-    ![오토스케일 VM 그룹 스케일다운 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-11-5.png){ .imgCenter .imgBorder }
-    ![오토스케일 VM 그룹 스케일다운 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-11-6.png){ .imgCenter .imgBorder }
-
-- 정책 조건 삭제: 생성된 정책의 조건을 삭제합니다.
-
-    ![오토스케일 VM 그룹 스케일다운 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-11-7.png){ .imgCenter .imgBorder }
-
-- 정책 조건 추가: 상태 추가 버튼을 클릭하여 생성된 정책에 새로운 조건을 추가합니다.
-
-    ![오토스케일 VM 그룹 스케일다운 정책 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-11-8.png){ .imgCenter .imgBorder }
-
-
-## 오토스케일 VM 그룹 이벤트 탭
-인스턴스 그룹에 대한 이벤트를 확인하는 화면입니다.
-    ![오토스케일 VM 그룹 이벤트 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-12-1.png){ .imgCenter .imgBorder }
-
-## 오토스케일 VM 그룹 코멘트
-인스턴스 그룹에 대한 코멘트를 확인하는 화면입니다.
-    ![오토스케일 VM 그룹 이벤트 탭](../../assets/images/admin-guide/mold/compute/autoscale/mold-admin-guide-autoscale-13-1.png){ .imgCenter .imgBorder }
-
-## 용어사전
-
-* 스케일업(Scale Up), 스케일다운(Scale Down)
-    * 클라우드 환경에서 애플리케이션 또는 인프라의 처리 성능을 조정하기 위한 방법입니다.
-    * 스케일업(Scale Up): 기존 서버의 성능을 높이거나 리소스를 추가하여 처리 용량을 늘리는 방식입니다.
-    * 스케일다운(Scale Down): 불필요한 리소스를 감소시키거나 성능을 낮춰 비용을 절감하는 방식입니다.
-
+[컴퓨트 오퍼링](mold-admin-guide-offerings-compute-offerings.md) · [네트워크 오퍼링](mold-admin-guide-offerings-network-offerings.md)

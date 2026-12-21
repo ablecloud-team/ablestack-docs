@@ -1,0 +1,380 @@
+[
+  {
+    "key": "add.host.on.service.restart.kvm",
+    "name": "에이전트 재시작 시 KVM 호스트 재등록",
+    "description": "KVM 호스트의 에이전트 서비스를 재시작한 뒤 호스트를 다시 등록할지 설정합니다. false이면 에이전트를 다시 시작해도 호스트를 자동으로 추가하지 않습니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/configuration/ConfigurationManagerImpl.java"
+  },
+  {
+    "key": "agent.lb.enabled",
+    "name": "에이전트 부하 분산 활성화",
+    "description": "관리 서버 노드 간에 직접 연결 에이전트의 부하 분산을 활성화합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/ClusteredAgentManagerImpl.java"
+  },
+  {
+    "key": "agent.max.concurrent.new.connections",
+    "name": "에이전트 신규 동시 연결 한도",
+    "description": "관리 서버가 원격 에이전트에 허용하는 동시 신규 연결의 최대 수입니다. 기본값인 0이면 동시 신규 연결 수를 제한하지 않습니다.",
+    "type": "Integer",
+    "default": "0",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/AgentManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "agent.ssl.handshake.timeout",
+    "name": "에이전트 SSL 핸드셰이크 제한 시간",
+    "description": "간접 연결 에이전트와 SSL 핸드셰이크를 완료할 때까지 기다리는 제한 시간(초)입니다.",
+    "type": "Integer",
+    "default": "30",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/AgentManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "direct.agent.load.size",
+    "name": "한 차례에 연결할 직접 에이전트 수",
+    "description": "직접 연결 에이전트를 가져올 때 클러스터의 한 번당 조회 한도와 관리 서버의 AgentTaskPool 스레드 수에 함께 쓰입니다.",
+    "type": "Integer",
+    "default": "16",
+    "allowed": "양의 정수(스레드 풀 크기 및 스캔 건수)",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/ClusteredAgentManagerImpl.java",
+    "apply": "클러스터의 다음 직접 연결 스캔은 새 한도를 읽습니다. 이미 만들어진 작업 풀 크기는 해당 관리 서버의 mold.service를 다시 시작해야 바뀝니다.",
+    "mode": "mixed",
+    "readers": [
+      "engine/orchestration/src/main/java/com/cloud/agent/manager/ClusteredAgentManagerImpl.java#L217-L222",
+      "engine/orchestration/src/main/java/com/cloud/agent/manager/AgentManagerImpl.java#L275-L277",
+      "framework/config/src/main/java/org/apache/cloudstack/framework/config/ConfigKey.java#L399-L413"
+    ],
+    "apiMetadata": false
+  },
+  {
+    "key": "direct.agent.pool.size",
+    "name": "직접 연결 에이전트 작업자 풀 크기",
+    "description": "직접 연결 에이전트의 일반 작업과 예약 작업을 실행하는 스레드 풀의 크기입니다.",
+    "type": "Integer",
+    "default": "500",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/AgentManagerImpl.java"
+  },
+  {
+    "key": "direct.agent.scan.interval",
+    "name": "직접 연결 에이전트 검색 간격",
+    "description": "연결할 직접 에이전트를 검색하는 간격(초)입니다.",
+    "type": "Integer",
+    "default": "90",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/ClusteredAgentManagerImpl.java"
+  },
+  {
+    "key": "direct.agent.thread.cap",
+    "name": "직접 연결 에이전트 한 대의 스레드 상한 비율",
+    "description": "직접 연결 에이전트 한 대에서 요청을 처리할 스레드 상한을 direct.agent.pool.size에 대한 0과 1 사이의 비율로 지정합니다.",
+    "type": "Float",
+    "default": "1",
+    "allowed": "실수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/AgentManagerImpl.java"
+  },
+  {
+    "key": "enable.kvm.host.auto.enable.disable",
+    "name": "상태 검사에 따른 KVM 호스트 자동 활성화·비활성화",
+    "description": "클러스터의 KVM 호스트 상태 검사 결과에 따라 호스트를 자동으로 활성화하거나 비활성화할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/agent/AgentManager.java"
+  },
+  {
+    "key": "enable.usage.server",
+    "name": "사용량 서버 활성화",
+    "description": "사용량 서버를 사용하고 고가용성 관리 대상에 포함할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "global.allow.expose.host.hostname",
+    "name": "가상머신에 하이퍼바이저 호스트 이름 노출 허용",
+    "description": "true이면 가상머신이 실행되는 하이퍼바이저 호스트 이름을 가상머신에 제공할 수 있습니다. 해당 계정에서도 호스트 이름 노출을 허용해야 합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/api/src/main/java/com/cloud/vm/VirtualMachineManager.java"
+  },
+  {
+    "key": "host",
+    "name": "관리 서버 IP 주소",
+    "description": "에이전트와 시스템 구성 요소에 제공할 관리 서버 IP 주소입니다. 주소가 여러 개면 쉼표로 구분합니다.",
+    "type": "String",
+    "default": "localhost",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/config/ApiServiceConfiguration.java"
+  },
+  {
+    "key": "host.ping.retry.count",
+    "name": "호스트 응답 재확인 횟수",
+    "description": "호스트의 상태 검사 결과를 기다리면서 응답을 다시 확인할 횟수입니다.",
+    "type": "Integer",
+    "default": "0",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/DirectAgentAttache.java",
+    "note": "직접 연결 에이전트에서 참조하는 키입니다. listConfigurations에 등록된 경우에만 변경할 수 있습니다."
+  },
+  {
+    "key": "host.ping.retry.timer",
+    "name": "호스트 응답 재확인 간격",
+    "description": "호스트 상태 검사에서 응답을 받지 못했을 때 다음 확인까지 기다리는 시간(초)입니다. 재시도 횟수가 0이면 추가 대기는 발생하지 않습니다.",
+    "type": "Integer",
+    "default": "5",
+    "allowed": "정수(초)",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/DirectAgentAttache.java",
+    "note": "직접 연결 에이전트에서 참조하는 키입니다. listConfigurations에 등록된 경우에만 변경할 수 있습니다."
+  },
+  {
+    "key": "host.reservation.release.period",
+    "name": "호스트 예약 해제 확인 간격",
+    "description": "호스트 예약을 해제할 수 있는지 확인하는 간격(밀리초)입니다.",
+    "type": "Integer",
+    "default": "300000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "host.retry",
+    "name": "구형 볼륨 생성 호스트 재선택 횟수",
+    "description": "볼륨을 만들 때 호스트 선택을 다시 시도할 횟수로 등록된 구형 설정입니다. 현재 볼륨 생성 경로는 이 값을 읽지 않습니다.",
+    "type": "Integer",
+    "default": "2",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "host.tag.rule.execution.timeout",
+    "name": "호스트 태그 규칙 실행 제한 시간",
+    "description": "호스트 태그 규칙 실행의 제한 시간(밀리초)입니다.",
+    "type": "Long",
+    "default": "2000",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/schema/src/main/java/com/cloud/host/dao/HostTagsDao.java"
+  },
+  {
+    "key": "implicit.host.tags",
+    "name": "호스트의 속성·기능에 따른 자동 태그",
+    "description": "호스트를 검색할 때 호스트의 속성이나 지원 기능에 따라 자동으로 지정할 태그입니다.",
+    "type": "String",
+    "default": "GPU",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "indirect.agent.lb.algorithm",
+    "name": "간접 연결 에이전트의 부하 분산 알고리즘",
+    "description": "host에 지정한 관리 서버 목록을 간접 연결 에이전트에 전달할 때 사용할 순서입니다. static, roundrobin, shuffle 중에서 선택합니다. shuffle을 적용하면 에이전트의 선호 서버 재연결 검사를 중지합니다.",
+    "type": "String",
+    "default": "static",
+    "allowed": "static,roundrobin,shuffle",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/agent/lb/IndirectAgentLBServiceImpl.java"
+  },
+  {
+    "key": "indirect.agent.lb.check.interval",
+    "name": "간접 연결 에이전트의 선호 관리 서버 확인 간격",
+    "description": "간접 연결 에이전트가 선호 관리 서버를 확인하고 연결을 시도하는 간격(초)입니다. 선호 서버는 host에서 전달받은 목록의 첫 번째 관리 서버입니다. 0이면 이 동작을 비활성화합니다.",
+    "type": "Long",
+    "default": "0",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/agent/lb/IndirectAgentLBServiceImpl.java"
+  },
+  {
+    "key": "management.server.maintenance.ignore.maintenance.hosts",
+    "name": "관리 서버 유지보수 시 유지보수 중인 호스트 건너뛰기",
+    "description": "관리 서버를 유지보수 모드로 전환할 때 이미 유지보수 중인 호스트를 건너뛸지 설정합니다. 기본값은 false입니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/maintenance/src/main/java/org/apache/cloudstack/maintenance/ManagementServerMaintenanceManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "management.server.maintenance.timeout",
+    "name": "관리 서버 유지보수 최대 시간",
+    "description": "관리 서버의 유지보수 모드를 유지할 최대 시간(분)입니다. 기본값은 60분입니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/maintenance/src/main/java/org/apache/cloudstack/maintenance/ManagementServerMaintenanceManager.java",
+    "change": "추가"
+  },
+  {
+    "key": "ping.interval",
+    "name": "에이전트 연결 유지 확인 간격",
+    "description": "에이전트 연결이 유지되는지 확인하는 애플리케이션 수준의 핑 간격(초)입니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "양의 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/schema/src/main/java/com/cloud/configuration/ManagementServiceConfiguration.java"
+  },
+  {
+    "key": "ping.timeout",
+    "name": "에이전트 연결 시간 초과 배율",
+    "description": "에이전트의 연결 시간 초과를 판단하기 위해 ping.interval에 곱할 배율입니다.",
+    "type": "Float",
+    "default": "2.5",
+    "allowed": "실수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/schema/src/main/java/com/cloud/configuration/ManagementServiceConfiguration.java"
+  },
+  {
+    "key": "port",
+    "name": "간접 연결 에이전트 수신 포트",
+    "description": "관리 서버가 원격 간접 연결 에이전트의 연결을 수신할 포트 번호입니다.",
+    "type": "Integer",
+    "default": "8250",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/AgentManagerImpl.java"
+  },
+  {
+    "key": "set.host.down.to.maintenance",
+    "name": "다운 상태 호스트의 유지보수 모드 전환 허용",
+    "description": "다운 상태인 호스트도 유지보수 모드로 전환할 수 있는지 설정합니다. 이렇게 전환한 호스트는 다시 연결되어도 자동으로 활성화되지 않습니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/configuration/ConfigurationManagerImpl.java"
+  },
+  {
+    "key": "ssh.key.length",
+    "name": "SSH 키 길이",
+    "description": "SSH 키를 생성할 때 사용할 키 길이(비트)입니다.",
+    "type": "Integer",
+    "default": "2048",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/server/ManagementServerImpl.java"
+  },
+  {
+    "key": "workers",
+    "name": "간접 에이전트 연결 작업자 수",
+    "description": "간접 연결 에이전트의 요청을 처리하는 작업자 스레드 수의 기준값입니다.",
+    "type": "Integer",
+    "default": "5",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "engine/orchestration/src/main/java/com/cloud/agent/manager/AgentManagerImpl.java"
+  }
+]

@@ -169,7 +169,7 @@ Host, User, Password, Port, Database 정보를 사전에 구성된 DB 정보로 
 var connection = mysql.createPool({
 	host: '192.168.3.26',
 	user: 'root',
-	password: 'PASSWORD!',
+	password: '<PASSWORD>',
 	port: '3306',
 	database: 'galeradb'
 });
@@ -246,7 +246,7 @@ Samba 스토리지 마운트 시, 명령줄에 계정 및 패스워드를 노출
 username=user1
 
 # 패스워드를 입력하세요.
-password=PASSWORD
+password=<PASSWORD>
 ```
 
 Samba Storage 가상머신의 smb 서비스를 시작합니다.

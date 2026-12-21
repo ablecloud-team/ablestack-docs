@@ -1,0 +1,68 @@
+[
+  {
+    "key": "cloud-stack-components-specification",
+    "name": "구성요소 정의 파일",
+    "description": "서버에서 로드할 구성요소의 XML 정의 파일입니다.",
+    "type": "String",
+    "default": "components.xml",
+    "allowed": "XML 파일 이름",
+    "path": "/etc/cloudstack/management/environment.properties",
+    "source": "client/conf/environment.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "mount.parent",
+    "name": "상위 마운트 경로",
+    "description": "관리 서버가 저장소를 마운트하는 기준 디렉터리입니다.",
+    "type": "String",
+    "default": "설치 시 결정 (MSMNTDIR)",
+    "allowed": "디렉터리",
+    "path": "/etc/cloudstack/management/environment.properties",
+    "source": "client/conf/environment.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "paths.script",
+    "name": "공용 스크립트 경로",
+    "description": "서비스가 패키지로 설치한 작업 스크립트를 찾는 기준 디렉터리입니다.",
+    "type": "String",
+    "default": "설치 시 결정 (COMMONLIBDIR)",
+    "allowed": "디렉터리",
+    "path": "/etc/cloudstack/management/environment.properties",
+    "source": "client/conf/environment.properties.in",
+    "dynamic": false
+  },
+  {
+    "key": "BOOTSTRAP_CLASS",
+    "name": "관리 서버 부트스트랩 클래스",
+    "description": "관리 서버를 초기화할 Java 클래스입니다.",
+    "type": "String",
+    "default": "org.apache.cloudstack.ServerDaemon",
+    "allowed": "Java 클래스 전체 이름",
+    "path": "/etc/default/cloudstack-management",
+    "source": "packaging/systemd/cloudstack-management.default",
+    "dynamic": false
+  },
+  {
+    "key": "CLASSPATH",
+    "name": "관리 서버 Java 클래스 경로",
+    "description": "서비스가 클래스, 라이브러리 및 설정 파일을 찾을 경로입니다.",
+    "type": "String",
+    "default": "/usr/share/cloudstack-management/lib/*:/etc/cloudstack/management:/usr/share/cloudstack-common:/usr/share/cloudstack-management/setup:/usr/share/cloudstack-management:/usr/share/cloudstack-mysql-ha/lib/*",
+    "allowed": "콜론으로 구분한 경로",
+    "path": "/etc/default/cloudstack-management",
+    "source": "packaging/systemd/cloudstack-management.default",
+    "dynamic": false
+  },
+  {
+    "key": "JAVA_OPTS",
+    "name": "관리 서버 JVM 실행 옵션",
+    "description": "서비스 시작 시 JVM에 전달할 메모리 및 런타임 옵션입니다.",
+    "type": "String",
+    "default": "패키지에 정의된 JVM 인자 전체",
+    "allowed": "공백으로 구분한 JVM 인자",
+    "path": "/etc/default/cloudstack-management",
+    "source": "packaging/systemd/cloudstack-management.default",
+    "dynamic": false
+  }
+]

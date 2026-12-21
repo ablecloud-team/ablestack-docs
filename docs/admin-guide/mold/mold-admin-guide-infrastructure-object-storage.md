@@ -1,71 +1,66 @@
+# Mold · 오브젝트 스토리지 { .gui-guide }
 
-# Object 스토리지
+Silo의 버킷을 제공하려면 사용할 오브젝트 저장소를 관리 인프라에 연결해야 합니다. 저장소를 등록하는 관리자와 버킷을 소유하는 계정을 구분합니다.
 
-## 개요
-Object 스토리지는 대용량 비정형 데이터를 저장하는 시스템으로, 주로 이미지, 비디오, 로그 파일 등을 관리하는 데 사용됩니다. 데이터는 객체 단위로 저장되며 각 객체는 메타데이터와 고유 식별자를 가집니다. Object 스토리지는 높은 확장성과 고가용성을 제공하고, HTTP 기반의 REST API를 통해 데이터에 쉽게 접근할 수 있습니다. 이를 통해 ABLESTACK 클라우드 애플리케이션에서 대용량 파일 저장과 관리가 용이해집니다.
+**화면 경로**　Mold → 인프라스트럭쳐 → 오브젝트 스토리지
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. Object 스토리지 목록을 확인하는 화면입니다.
-    생성된 Object 스토리지 목록을 확인하거나 Object 스토리지 추가 버튼을 클릭하여 Object 스토리지를 추가할 수 있습니다.
-    ![object storage 목록 조회](../../assets/images/admin-guide/mold/infrastructure/object-storage/object-storage-list.png){ .imgCenter .imgBorder }
+게이트웨이의 서비스 상태, 접속 주소와 인증서, 사용할 제공자와 계정 권한을 확인합니다. 인증 정보는 관리자가 별도로 전달합니다.
 
-## Object 스토리지 추가
+![Mold → 인프라스트럭쳐 → 오브젝트 스토리지 화면](../../assets/images/gui-europa/m46.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-1. Object 스토리지 추가 버튼을 클릭하여 Object 스토리지 추가 팝업을 호출합니다.
+## 오브젝트 스토리지 추가
 
-    ![object storage 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/object-storage/object-storage-add-btn.png){ .imgCenter .imgBorder }
+오브젝트 스토리지 추가에서 제공자에 맞는 정보를 입력합니다. 여러 서비스가 있다면 이름에 제공 범위를 반영해 잘못된 계정 연결을 방지합니다.
 
-2. Object 스토리지 추가를 위한 항목을 입력합니다.
+![오브젝트 스토리지 추가 입력 화면](../../assets/images/gui-europa/m46f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    ![object storage 추가 화면](../../assets/images/admin-guide/mold/infrastructure/object-storage/object-storage-add.png){ .imgCenter .imgBorder }
+## 목록에서 확인할 값
 
-    * **이름** 이름을 입력합니다.
-    * **제공자:** 제공자를 선택합니다.
-    * **URL** URL을 입력합니다.
-    * **엑세스 키:** 엑세스 키를 입력합니다.
-    * **비밀 키:** 비밀 키를 입력합니다.
-    * **확인** 버튼을 클릭하여 Object 스토리지를 추가합니다.
+시험한 관리자 화면에 표시됐으며 일반 사용자 메뉴에는 없었습니다. 접근하려면 해당 역할과 서비스 제공 조건을 확인합니다.
 
-## 편집
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| URL | 대상 서비스나 파일에 접근할 주소입니다. 인증 토큰이 포함된 주소를 공유하지 않습니다. |
+| 제공자 | 서비스를 실제로 처리하는 모듈 또는 외부 시스템입니다. 선택한 제공자별로 허용 동작이 다릅니다. |
 
-1. 해당 Object 스토리지 정보를 편집합니다.
+## 오브젝트 스토리지 추가 · 입력 기준
 
-    ![object storage 편집 버튼](../../assets/images/admin-guide/mold/infrastructure/object-storage/object-storage-update-btn.png){ .imgCenter .imgBorder }
+해당 화면에서 **오브젝트 스토리지 추가**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
 
-    * **편집** 버튼을 클릭하여 편집 화면을 호출합니다.
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 이름 | 필수 | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| 제공자 | 선택 | 작업을 수행하는 연동 모듈입니다. 선택한 제공자가 요구하는 추가 인증과 연결 항목을 입력합니다. |
+| URL | 필수 | 버킷 API에 연결할 서비스 엔드포인트입니다. 대시보드 주소와 구분하고 해당 제공자의 TLS 구성을 확인합니다. |
+| 액세스 키 | 필수 | 오브젝트 서비스의 접근 계정 식별값입니다. 해당 비밀 키와 한 쌍으로 사용합니다. |
+| 비밀 키 | 필수 | 요청을 인증하는 비공개 값입니다. 다른 계정의 키와 섞거나 설명에 적지 않습니다. |
+| 운영자 추적 상한 (GiB) | 선택 | 운영자가 용량을 추적할 때 사용하는 GiB 단위 한도입니다. 실제 저장소의 물리 용량을 변경하지 않습니다. |
 
-    ![object storage 편집 화면](../../assets/images/admin-guide/mold/infrastructure/object-storage/object-storage-update.png){ .imgCenter .imgBorder }
+## 작업 메뉴와 실행 조건
 
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 Object 스토리지를 업데이트합니다.
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-## Object 스토리지 삭제
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 오브젝트 스토리지 수정 | 상세·행 · updateObjectStoragePool | 공급자 접속 정보와 추적 한도를 검토합니다. 버킷 접근을 다시 확인합니다. |
+| 관리자 키 교체 | 상세·행 · updateObjectStoragePool | 새 접속 키를 적용하고 원래 연결이 남아 있는지 확인합니다. |
+| 오브젝트 스토리지 삭제 | 상세·행 · deleteObjectStoragePool | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
 
-1. 해당 Object 스토리지를 삭제합니다.
+## 상세 속성
 
-    ![Object 스토리지 삭제 버튼](../../assets/images/admin-guide/mold/infrastructure/object-storage/object-storage-remove-btn.png){ .imgCenter .imgBorder }
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
 
-    * **Object 스토리지 삭제** 버튼을 클릭하여 Object 스토리지 삭제 화면을 호출합니다.
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
 
-    ![Object 스토리지 삭제 화면](../../assets/images/admin-guide/mold/infrastructure/object-storage/object-storage-remove.png){ .imgCenter .imgBorder }
+## 결과 확인
 
-    * **확인** 버튼을 클릭하여 Object 스토리지를 삭제합니다.
+연결 상태가 정상인지 확인하고 허용한 계정의 버킷 생성 화면에서 해당 저장소를 찾습니다. 저장소 제거 전에는 버킷과 데이터 보존 상태를 점검합니다.
 
-## 상세 탭
+## 이어서 보기
 
-1. Object 스토리지에 대한 상세정보를 조회하는 화면입니다. 해당 Object 스토리지의 이름, 아이디, URL, 제공자 등의 정보를 확인할 수 있습니다.
-
-    ![object storage 상세 탭](../../assets/images/admin-guide/mold/infrastructure/object-storage/object-storage-detail-tab.png){ .imgCenter .imgBorder }
-
-## 이벤트 탭
-
-1. Object 스토리지에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. Object 스토리지에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![object storage 이벤트 탭](../../assets/images/admin-guide/mold/infrastructure/object-storage/object-storage-events-tab.png){ .imgCenter .imgBorder }
-
-## 코멘트 탭
-
-1. Object 스토리지에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 Object 스토리지에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.
-
-    ![object storage 코멘트 탭](../../assets/images/admin-guide/mold/infrastructure/object-storage/object-storage-comments-tab.png){ .imgCenter .imgBorder }
+[개요](../glue/glue-admin-guide-og-overview.md) · [버킷](mold-admin-guide-storage-bucket.md)

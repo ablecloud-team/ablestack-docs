@@ -4,6 +4,221 @@
     margin-right: auto;
 }
 
+/* 외부 SVG와 확대 화면이 운영체제 대신 Material에서 선택한 테마를 따른다. */
+img[src*="/images/architecture/europa/"] {
+    color-scheme: light;
+    border-radius: .5rem;
+}
+
+@media screen {
+    /* 짧은 홈과 긴 문서 사이를 이동해도 스크롤바 때문에 좌우 기준선이 바뀌지 않게 한다. */
+    html {
+        scrollbar-gutter: stable;
+    }
+
+    body[data-md-color-scheme="slate"] img[src*="/images/architecture/europa/"] {
+        color-scheme: dark;
+    }
+
+    /* 모든 메뉴에서 헤더, 탭, 양쪽 사이드바를 포함한 본문과 푸터의 폭을 맞춘다. */
+    .md-grid {
+        max-width: 72rem;
+    }
+
+    .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide),
+    .md-main__inner:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) .md-nav__link {
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) {
+        --md-typeset-a-color: #91caff;
+        --md-accent-fg-color: #94efec;
+        color: #e1e8f3;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) :is(h1, h2, h3, th) {
+        color: #f3f7ff;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) th {
+        background-color: #293850;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) :is(th, td) {
+        border-color: #42516a;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) td {
+        background-color: #1e2129;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) tr:nth-child(even) td {
+        background-color: #222b3b;
+    }
+
+    [data-md-color-scheme="slate"] .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) tr:hover td {
+        background-color: #2a3b54;
+    }
+
+    [data-md-color-scheme="slate"] .md-main__inner:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) .md-nav__link--active {
+        color: #91caff;
+    }
+}
+
+/* 각 스크롤 영역의 색을 따로 지정해 상위 영역의 스크롤 상태가 전파되지 않게 한다. */
+@media screen and (forced-colors: none) {
+    .docs-scrollbars,
+    .docs-scrollbars * {
+        --docs-scroll-thumb: transparent;
+    }
+
+    [data-docs-scrolling] {
+        --docs-scroll-thumb: #7d8da5;
+    }
+
+    /* Material의 마우스 오버·포커스 색상보다 실제 스크롤 상태를 우선한다. */
+    @supports selector(::-webkit-scrollbar) {
+        .docs-scrollbars,
+        .docs-scrollbars * {
+            scrollbar-color: auto !important;
+            scrollbar-width: auto !important;
+        }
+
+        .docs-scrollbars ::-webkit-scrollbar,
+        .docs-scrollbars::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+            background: transparent;
+        }
+
+        .docs-scrollbars ::-webkit-scrollbar-thumb,
+        .docs-scrollbars::-webkit-scrollbar-thumb {
+            background-color: var(--docs-scroll-thumb) !important;
+            border-radius: 4px;
+        }
+
+        .docs-scrollbars ::-webkit-scrollbar-corner,
+        .docs-scrollbars::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+        .docs-scrollbars,
+        .docs-scrollbars * {
+            scrollbar-color: var(--docs-scroll-thumb) transparent !important;
+            scrollbar-width: thin !important;
+        }
+    }
+}
+
+.md-typeset img.architecture-figure,
+.md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) table:not([class]) {
+    width: 75%;
+    margin-inline: auto;
+}
+
+.md-typeset img.architecture-figure {
+    display: block;
+    height: auto;
+}
+
+/* Keep the full screenshot available in the zoom view, even for tall dialogs. */
+.md-typeset img.gui-screen {
+    display: block;
+    width: 75%;
+    max-width: 75%;
+    height: auto;
+    max-height: 39rem;
+    object-fit: contain;
+    margin: 1.1em auto 1.7em;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: .38rem;
+    background-color: var(--md-default-bg-color);
+    color-scheme: light;
+}
+
+.md-typeset:has(.gui-guide) .glightbox {
+    display: block;
+    width: 100%;
+}
+
+[data-md-color-scheme="slate"] .md-typeset img.gui-screen {
+    border-color: #52617a;
+    background-color: #1d283a;
+    filter: brightness(.92);
+}
+
+/* Material이 표를 감싸는 두 요소의 좌우 보정 여백을 제거한다. */
+.md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) :is(.md-typeset__scrollwrap, .md-typeset__table) {
+    display: block;
+    width: 100%;
+    margin-inline: 0;
+    padding-inline: 0;
+}
+
+.md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) table:not([class]) {
+    display: table;
+    max-height: none;
+    border-collapse: collapse;
+}
+
+.md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) table:not([class]) :is(th, td) {
+    min-width: 0;
+    padding: .65em .8em;
+    text-align: left;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 640px) {
+    .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) .headerlink {
+        display: none;
+    }
+
+    .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) table:not([class]) :is(th, td) {
+        padding: .45em;
+        word-break: normal;
+    }
+
+    .md-typeset:has(.architecture-figure, .release-note, .settings-reference, .api-guide, .gui-guide) table[data-stacked] {
+        display: block;
+        border: 0;
+    }
+
+    .md-typeset table[data-stacked] thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .md-typeset table[data-stacked] :is(tbody, tr, td) {
+        display: block;
+    }
+
+    .md-typeset table[data-stacked] tbody tr + tr {
+        margin-top: .8em;
+    }
+
+    .md-typeset table[data-stacked] td::before {
+        content: attr(data-column);
+        display: block;
+        color: var(--md-typeset-a-color);
+        font-size: .92em;
+        font-weight: 700;
+    }
+}
+
+@media print {
+    img.architecture-figure {
+        break-inside: avoid;
+        color-scheme: only light;
+    }
+}
+
 .imgBorder {
     border: 2px solid #ccc; /* 테두리 색상 */
     padding: 5px; /* 테두리 안쪽 여백 */
@@ -65,37 +280,314 @@ article ul ul ul {
     list-style-type: square !important;
 }
 
-.release-info {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-    align-items: center;
-    margin: 18px 0 22px;
-    padding: 10px 14px;
-    border: 1px solid #d7dde4;
-    border-radius: 6px;
-    background: #f8fafc;
-    color: #374151;
-    font-size: 13px;
-    line-height: 1.5;
+/* Material의 즉시 탐색에서도 홈 본문이 있을 때만 배경을 적용한다. */
+@media screen {
+    body:has(.docs-home) {
+        background: linear-gradient(180deg, #020d26a6, transparent 24%, transparent 66%, #020b20a6),
+                    #03112b url("../images/europa-cloud-ai.webp") 55% center / cover no-repeat;
+    }
+
+    body:has(.docs-home) :is(.md-header, .md-tabs, .md-footer, .md-footer-meta) {
+        background-color: transparent;
+        color: white;
+        box-shadow: none;
+    }
+
+    body:has(.docs-home) .md-header--shadow {
+        background-color: #03112bf5;
+    }
+
+    body:has(.docs-home) .md-main {
+        display: flex;
+        align-items: center;
+        padding-block: 12vh 2rem;
+    }
+
+    body:has(.docs-home) .md-main__inner {
+        width: 100%;
+        height: auto;
+        margin-block: 0;
+    }
+
+    body:has(.docs-home) .md-content__inner {
+        padding: 0;
+        margin-bottom: 0;
+    }
+
+    .docs-home {
+        max-width: min(46vw, 27rem);
+        color: #eef5ff;
+        font-size: clamp(16px, 1.4vw, 20px);
+        line-height: 1.75;
+        word-break: keep-all;
+    }
+
+    .docs-home h1 {
+        width: fit-content;
+        margin: 0 0 .15em;
+        color: white;
+        font-size: clamp(3rem, 6.3vw, 4.4rem);
+        font-weight: 700;
+        line-height: .75;
+        letter-spacing: -.045em;
+    }
+
+    /* 원본 로고의 투명 여백을 제외한 너비가 기존 제목의 약 70%가 된다. */
+    @media (forced-colors: none) {
+        .docs-home h1 {
+            color: transparent;
+            background: url("../images/white-logo-ablestack.png") left center / 72% auto no-repeat;
+        }
+    }
+
+    .docs-home h1 .headerlink {
+        display: none;
+    }
+
+    .docs-home p {
+        margin: 0;
+        text-wrap: balance;
+    }
+
+    .home-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .6rem;
+        margin-block: 1.5rem 1rem;
+    }
+
+    .home-actions .md-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .5em;
+        padding: .75em 1.4em;
+        border: 1px solid #ffffff9e;
+        border-radius: .4rem;
+        color: white;
+        font-size: .8rem;
+        line-height: 1.5;
+    }
+
+    .home-actions .md-button--primary {
+        background: white;
+        border-color: white;
+        color: #082152;
+    }
+
+    .home-actions .md-button:is(:hover, :focus) {
+        background: #95e6ff;
+        border-color: #95e6ff;
+        color: #03112b;
+    }
+
+    .docs-home .release-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .2rem .8rem;
+        font-size: .64rem;
+        color: #c3d3ec;
+    }
+
+    .docs-home .release-info span {
+        white-space: nowrap;
+    }
+
+    body:has(.docs-home) .md-footer-meta {
+        border-top: 1px solid #ffffff26;
+    }
 }
 
-.release-info strong {
-    color: #111827;
+@media screen and (max-aspect-ratio: 1/1), screen and (max-width: 600px) {
+    body:has(.docs-home) {
+        background-image: linear-gradient(180deg, transparent 32%, #020b2073 56%, #020b2066),
+                          url("../images/europa-cloud-ai-portrait.webp");
+        background-position: center 24%;
+    }
+
+    body:has(.docs-home) .md-main {
+        padding-block: 34svh 1.5rem;
+    }
+
+    .docs-home {
+        max-width: 27rem;
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    .docs-home h1 {
+        font-size: clamp(2rem, 12vw, 3.6rem);
+        margin-inline: auto;
+        background-position: center;
+    }
+
+    .home-actions, .docs-home .release-info {
+        justify-content: center;
+    }
 }
 
-.release-info span {
+@media screen and (max-width: 480px) {
+    .md-footer-meta__inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .md-footer-meta__inner .md-copyright {
+        width: auto;
+    }
+}
+
+@media screen and (max-width: 930px) {
+    .home-actions {
+        margin-block: 1.1rem .8rem;
+        gap: .5rem;
+    }
+
+    .home-actions .md-button {
+        padding-inline: .72em;
+        font-size: .7rem;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    .home-actions .md-button {
+        width: 100%;
+    }
+}
+
+@media screen and (min-aspect-ratio: 1/1) and (min-width: 601px) and (max-height: 500px) {
+    body:has(.docs-home) .md-main {
+        padding-block: 1rem;
+    }
+
+    .docs-home h1 {
+        font-size: 2.2rem;
+    }
+
+    .docs-home {
+        font-size: .75rem;
+        line-height: 1.55;
+    }
+}
+
+/* 설정 색인과 상세 항목 */
+.md-typeset:has(.settings-reference),
+.md-main__inner:has(.settings-reference) .md-nav__link {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.md-typeset .cfg-entry {
+    padding-bottom: 1em;
+    border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .cfg-entry .cfg-key,
+.md-typeset .cfg-results code {
+    background: none;
+    padding: 0;
+    color: var(--md-typeset-a-color);
+    font: 600 .94em/1.5 Consolas, monospace;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.md-typeset .cfg-entry dl {
+    display: grid;
+    grid-template-columns: 6.6em minmax(0, 1fr);
+    gap: .45em 1em;
+    margin: 1em 0 .4em;
+    padding: .85em 1em;
+    background: var(--md-code-bg-color);
+    font-size: .92em;
+    border-radius: .24rem;
+}
+
+.md-typeset .cfg-entry :is(dt, dd) {
+    margin: 0;
+}
+
+.cfg-tag, .cfg-source, .cfg-note, .cfg-status {
+    font-size: .85em;
+}
+
+.cfg-tag {
+    margin-left: .75em;
+    padding: .12em .55em;
+    color: var(--md-typeset-a-color);
+    border: 1px solid;
+    border-radius: .85em;
     white-space: nowrap;
 }
 
-@media (max-width: 768px) {
-    .release-info {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-    }
+.cfg-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    gap: .6em;
+    padding: 1em;
+    border-radius: .25rem;
+    background-color: var(--md-code-bg-color);
+    font-size: .9em;
+    font-weight: 600;
+}
 
-    .release-info span {
-        white-space: normal;
+.cfg-controls :is(input, select) {
+    display: block;
+    width: 100%;
+    margin-top: .32em;
+    padding: .54em;
+    border-radius: .16rem;
+    color: var(--md-default-fg-color);
+    background-color: var(--md-default-bg-color);
+    border: 1px solid var(--md-default-fg-color--lighter);
+    font: inherit;
+    font-weight: 400;
+    min-height: 2.8em;
+}
+
+.cfg-controls :is(input, select):focus-visible,
+.cfg-results a:focus-visible {
+    outline: 2px solid var(--md-typeset-a-color);
+}
+
+.cfg-status { margin: 1.15em 0 .35em; }
+.md-typeset .cfg-results, .md-typeset .cfg-results li { margin: 0; padding: 0; list-style: none; }
+.md-typeset .cfg-results a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: .22em 1em;
+    padding: .75em .5em;
+    border-bottom: 1px solid var(--md-default-fg-color--lightest);
+    color: var(--md-default-fg-color);
+}
+.md-typeset .cfg-results a:is(:hover, :focus-visible) { background: var(--md-code-bg-color); }
+.md-typeset .cfg-results small { grid-column: 1 / -1; color: var(--md-default-fg-color--light); }
+@media screen {
+    [data-md-color-scheme="slate"] .cfg-results small { color: #b3c1d4; }
+    [data-md-color-scheme="slate"] .cfg-controls input::placeholder { color: #afbdd1; }
+    [data-md-color-scheme="default"] .cfg-results small { color: #4a596b; }
+}
+.cfg-finder button { margin-top: 1em; }
+.cfg-finder [hidden], .cfg-finder[hidden] { display: none; }
+@media screen and (max-width: 78em) {
+    .cfg-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 40em) {
+    .md-typeset .cfg-results a, .md-typeset .cfg-entry dl { grid-template-columns: minmax(0, 1fr); }
+    .md-typeset .cfg-entry dt:not(:first-child) { margin-top: .45em; }
+    .cfg-controls { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+    .cfg-finder { display: none; }
+    .md-typeset:has(.settings-reference) h2 { break-after: avoid; }
+    .cfg-entry { break-inside: avoid; }
+    .md-typeset .cfg-entry dl { gap: .18em .65em; }
+}
+
+@media screen {
+    [data-md-color-scheme="slate"] .md-typeset:has(.api-guide, .gui-guide) .highlight {
+        --md-code-hl-constant-color: #c4afff;
+        --md-code-hl-number-color: #ffa69e;
     }
 }

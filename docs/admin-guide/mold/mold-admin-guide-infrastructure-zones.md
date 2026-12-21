@@ -1,543 +1,216 @@
+# Mold · Zone { .gui-guide }
 
-# Zone
+Zone은 VM 배치에 사용할 컴퓨트와 네트워크, 저장소를 묶는 관리 범위입니다. 새 데이터센터를 등록하기 전에 기존 Zone에서 처리할 수 있는 확장인지 판단합니다.
 
-## 개요
-Zone은 ABLESTACK 인프라의 자원을 관리하고 배치하는 기본 단위로, 물리적 또는 논리적 구분을 통해 효율적인 관리가 가능합니다. Zone은 서버, 스토리지, 네트워크 자원을 포함하며, 서로 다른 하이퍼바이저(VMware, KVM 등)를 기반으로 구성될 수 있습니다.
+**화면 경로**　Mold → 인프라스트럭쳐 → Zone
 
-## 목록 조회
+## 대상과 작업 범위 확인
 
-1. Zone 목록을 확인하는 화면입니다.
-    생성된 Zone 목록을 확인하거나 Zone 추가 버튼을 클릭하여 Zone을 생성할 수 있습니다.
-    ![zone 목록 조회](../../assets/images/admin-guide/mold/infrastructure/zones/zone-list.png){ .imgCenter .imgBorder }
+관리망과 게스트망, 시스템 VM용 IP, DNS, 하이퍼바이저와 저장소 설계를 확정합니다. 실제 인프라를 바꾸는 작업이므로 정비 승인을 받습니다.
 
-## Zone추가
+![Mold → 인프라스트럭쳐 → Zone 화면](../../assets/images/gui-europa/m40.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-1. Zone 추가 버튼을 클릭 하여 Zone 추가 팝업을 호출합니다.
+## Zone 추가
 
-    ![zone 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add-btn.png){ .imgCenter .imgBorder }
+Zone 추가에서 유형과 기본 정보를 선택하고 물리 네트워크에 트래픽 유형을 배정합니다. Pod와 클러스터, 호스트, 스토리지 등록을 진행하며 각 단계의 주소 범위를 검토합니다.
 
-2. Zone 구성을 위한 항목을 입력합니다.
+![Zone 추가 입력 화면](../../assets/images/gui-europa/m40f.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    !!! info
-        다음은 예시입니다. Zone 구성시 네트워크, 스토리지, 호스트 등 실제 구축하는 사이트 환경에 맞는 값을 입력해야합니다.
+상세 화면의 **상세**, **물리 네트워크**, **IPv4 서브넷**, **AS 번호**, **BGP 피어**, **시스템 VM** 탭에서 대상별 정보를 구분합니다.
 
-    ![zone 추가1](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add1.png){ .imgCenter .imgBorder }
+![Zone 상세 탭](../../assets/images/gui-europa/m40d.png){ .imgCenter .imgBorder .gui-screen loading=lazy }
 
-    * Zone의 유형을 선택하는 화면입니다.
-    * **Core:** Core를 선택합니다.
-    * **다음** 을 클릭합니다.
+## 목록에서 확인할 값
 
-    ![zone 추가2](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add2.png){ .imgCenter .imgBorder }
+시험한 관리자 화면에 표시됐으며 일반 사용자 메뉴에는 없었습니다. 접근하려면 해당 역할과 서비스 제공 조건을 확인합니다.
 
-    * **확장:** 확장을 선택한합니다.
-    * **다음** 을 클릭합니다.
+| 화면 항목 | 의미와 확인 기준 |
+| --- | --- |
+| 이름 | 목록과 상세에서 대상을 식별하는 명칭입니다. 작업 전 소유 범위와 ID를 대조합니다. |
+| 할당 상태 | 현재 배정 여부 또는 신규 배치 허용 상태입니다. 실제 서비스 연결 상태와 대조합니다. |
+| 유형 | 새 항목의 기능을 정하는 분류입니다. 제공자가 지원하는 조합에서 선택합니다. |
+| 네트워크 유형 | Zone에서 사용할 수 있는 네트워크 서비스와 배치 방식을 결정하는 구분입니다. |
+| HA 활성화 | 장애 시 자동 복구 대상으로 설정됐는지 나타냅니다. 별도 대기 VM을 사용하는 FT와 구분합니다. |
+| 순서 | 목록에서 제시하거나 적용하는 우선순위입니다. 순서 변경 작업이 있으면 변경 후 다시 조회합니다. |
+
+## Zone 추가 · 입력 기준
+
+해당 화면에서 **Zone 추가**을 선택합니다. 표시된 필수 항목은 값이 미리 채워져 있어도 제출 전에 유효해야 합니다.
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| Core | 선택 | 일반 데이터센터 영역의 유형입니다. 설계에 맞는 Zone 유형을 선택한 뒤 제공할 네트워크 형식을 결정합니다. |
+
+## 작업 메뉴와 실행 조건
 
-    ![zone 추가3](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add3.png){ .imgCenter .imgBorder }
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-    * Zone 에 대한 정보를 입력하는 화면 입니다.
-    * **이름:** 이름을 입력합니다.
-    * **IPv4 DNS1:** IPv4 DNS1을 입력합니다.
-    * **내부 DNS 1:** 내부 DNS1을 입력합니다.
-    * **하이퍼바이저:** 하이퍼바이저를 선택합니다.
-    * 입력 정보 확인 후에 **다음** 버튼을 클릭합니다.
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| Zone 편집 | 상세·행 · updateZone | 현재 설정을 불러옵니다. 변경할 값과 적용 범위를 확인한 뒤 저장합니다. |
+| Zone 비활성화 | 상세·행 · updateZone | 새 요청이나 사용을 제한합니다. 이미 사용 중인 자원의 상태도 확인합니다. |
+| Zone 활성화 | 상세·행 · updateZone | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| 원격 관리 활성화 | 상세·행 · enableOutOfBandManagementForZone | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| 원격 관리 비활성화 | 상세·행 · disableOutOfBandManagementForZone | 새 요청이나 사용을 제한합니다. 이미 사용 중인 자원의 상태도 확인합니다. |
+| HA 활성화 | 상세·행 · enableHAForZone | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| HA 비활성화 | 상세·행 · disableHAForZone | 새 요청이나 사용을 제한합니다. 이미 사용 중인 자원의 상태도 확인합니다. |
+| VMware 데이터 센터 추가 | 상세·행 · addVmwareDc | 대상 범위와 기존 항목의 중복 여부를 확인한 후 새 항목을 등록합니다. |
+| VMware 데이터 센터 업데이트 | 상세·행 · updateVmwareDc | 지정한 값으로 구성을 변경합니다. 저장 후 상세에서 실제 적용값을 확인합니다. |
+
+### VMware 데이터 센터 삭제 등 후속 작업
 
-    ![zone 추가4](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add4.png){ .imgCenter .imgBorder }
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| VMware 데이터 센터 삭제 | 상세·행 · removeVmwareDc | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
+| 롤링 유지 관리 시작 | 상세·행 · startRollingMaintenance | 실행 조건과 사용할 자원을 확인하고 완료 후 현재 상태를 조회합니다. |
+| Zone 삭제 | 상세·행 · deleteZone | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
+
+## 물리 네트워크 관련 작업
 
-    * Zone 의 네트워크 정보를 입력하는 화면입니다.
-    * **트래픽 유형** 의 **MANAGEMENT, GUEST, PUBLIC** 각각 편집 버튼을 클릭하여 트래픽 라벨을 입력합니다.
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-    ![zone 추가5](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add5.png){ .imgCenter .imgBorder }
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 물리 네트워크 추가 | 목록 · createPhysicalNetwork | 대상 범위와 기존 항목의 중복 여부를 확인한 후 새 항목을 등록합니다. |
+| 물리 네트워크 활성화 | 상세·행 · updatePhysicalNetwork | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+| 물리 네트워크 비활성화 | 상세·행 · updatePhysicalNetwork | 새 요청이나 사용을 제한합니다. 이미 사용 중인 자원의 상태도 확인합니다. |
+| 물리 네트워크 업데이트 | 상세·행 · updatePhysicalNetwork | 지정한 값으로 구성을 변경합니다. 저장 후 상세에서 실제 적용값을 확인합니다. |
+| 트래픽 유형 추가 | 상세·행 · addTrafficType | 대상 범위와 기존 항목의 중복 여부를 확인한 후 새 항목을 등록합니다. |
+| 트래픽 라벨 업데이트 | 상세·행 · updateTrafficType | 지정한 값으로 구성을 변경합니다. 저장 후 상세에서 실제 적용값을 확인합니다. |
+| 물리 네트워크 삭제 | 상세·행 · deletePhysicalNetwork | 대상과 종속 관계를 확인하고 필요한 데이터를 보존한 뒤 제거합니다. |
 
-    * **트래픽 유형** 에 따라 네트워크 서비스를 제공할 트래픽 라벨명을 입력합니다.
+## 네트워크 서비스 제공자 관련 작업
 
-    ![zone 추가6](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add6.png){ .imgCenter .imgBorder }
+선택한 대상에서 사용할 수 있는 작업을 찾을 때 참고합니다. 영문은 역할 규칙과 대조할 API 이름입니다. 같은 역할이라도 현재 상태·제공자·서비스 설정에 따라 일부 동작은 표시되지 않습니다.
 
-    * Zone 의 서비스용 네트워크 정보를 입력 하는 화면입니다.
-    * **게이트웨이:** 게이트웨이를 입력합니다.
-    * **넷마스크:** 넷마스크를 입력합니다.
-    * **가상 네트워크(VLAN):** 가상 네트워크(VLAN)을 입력합니다.
-    * **시작 IP 주소:** 시작 IP 주소를 입력합니다.
-    * **종료 IP 주소:** 종료 IP 주소를 입력합니다.
-    * **추가** 버튼을 클릭합니다.
-    * 입력한 정보를 확인 후 다음 버튼을 클릭합니다.
-
-    ![zone 추가7](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add7.png){ .imgCenter .imgBorder }
-
-    * Pod 네트워크 정보를 입력하는 화면 입니다.
-    * **이름:** 이름을 입력합니다.
-    * **예약된 시스템 게이트웨이:** 예약된 시스템 게이트웨이를 입력합니다.
-    * **예약된 시스템 넷마스크:** 예약된 시스템 넷마스크를 입력합니다.
-    * **예약된 시스템 시작 IP 주소:** 예약된 시스템 시작 IP 주소를 입력합니다.
-    * **예약된 시스템 종료 IP:** 예약된 시스템 종료 IP를 입력합니다.
-    * 입력한 정보를 확인 후 **다음** 버튼을 클릭합니다.
-
-    ![zone 추가8](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add8.png){ .imgCenter .imgBorder }
-
-    * 가상머신용 네트워크 정보를 입력하는 화면입니다.
-    * "VLAN 범위" 를 입력합니다.
-    * 입력한 정보를 확인 후 **다음** 버튼을 클릭합니다.
-
-    ![zone 추가9](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add9.png){ .imgCenter .imgBorder }
-
-    * 클라우드센터 클러스터 정보를 입력하는 화면입니다.
-    * **클러스터 이름:** 을 입력합니다.
-    * 입력한 정보를 확인 후 **다음** 버튼을 클릭합니다.
-
-    ![zone 추가10](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add10.png){ .imgCenter .imgBorder }
-
-    * 클라우드센터에 호스트를 추가하는 화면 입니다.
-    * **호스트 이름:** 호스트 이름을 입력합니다.
-    * **사용자 이름:** 사용자 이름을 입력합니다.
-    * **비밀번호:** 비밀번호을 입력합니다.
-    * **태그:** 태그를 입력합니다.
-    * 입력한 정보를 확인 후 **다음** 버튼을 클릭합니다.
-
-    ![zone 추가11](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add11.png){ .imgCenter .imgBorder }
-
-    * 기본 스토리지 추가하는 화면입니다.
-    * **이름:** 이름을 입력합니다.
-    * **범위:** 범위를 선택합니다.
-    * **제공자:** 제공자를 선택합니다.
-    * **프로토콜:** 프로토콜을 선택합니다.
-    * **Glue Block 모니터:** Glue Block 모니터를 입력합니다.(띄어쓰기 없음)
-    * **Glue Block 풀:** Glue Block 풀을 입력합니다.
-    * **Glue Block 사용자:** Glue Block 사용자를 입력합니다.
-
-    ![zone 추가12](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add12.png){ .imgCenter .imgBorder }
-
-    * **Glue Block 시크릿:** Glue Block 시크릿을 입력합니다.
-    * **Glue Block 경로:** Glue Block 경로를 입력합니다.
-    * 입력한 정보를 확인 후 **다음** 버튼을 클릭합니다.
-
-    ![zone 추가13](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add13.png){ .imgCenter .imgBorder }
-
-    * 2차 스토리지를 추가하는 화면입니다.
-    * **제공자:** 제공자를 선택합니다.
-    * **이름:** 이름을 입력합니다.
-    * **서버:** 서버를 입력합니다.
-    * **경로:** 경로를 입력합니다.
-    * 입력한 정보를 확인 후 다음 버튼을 클릭합니다.
-
-    ![zone 추가14](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add14.png){ .imgCenter .imgBorder }
-
-    * **Zone 시작** 버튼을 클릭하여 Zone 구성을 진행합니다.
-
-    ![zone 추가15](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add15.png){ .imgCenter .imgBorder }
-
-    * Zone 구성 진행 화면입니다. (입력값 및 구성이 올바르지 않을 경우 해당 입력 영역을 다시 입력하실수 있습니다.)
-
-    !!! info
-        입력값이나 구성이 올바르지 않은 경우, 해당 입력 영역을 다시 확인하여 입력할 수 있습니다.
-
-    ![zone 추가16](../../assets/images/admin-guide/mold/infrastructure/zones/zone-add16.png){ .imgCenter .imgBorder }
-
-    * 완료되면 목록에 추가된 Zone을 확인할 수 있습니다.
-
-## Zone 편집
-
-1. 해당 Zone 정보를 편집합니다.
-
-    ![Zone 편집 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/zone-update-btn.png){ .imgCenter .imgBorder }
-
-    * **Zone 편집** 버튼을 클릭하여 Zone 편집 화면을 호출합니다.
-
-    ![Zone 편집 화면](../../assets/images/admin-guide/mold/infrastructure/zones/zone-update.png){ .imgCenter .imgBorder }
-
-    * 수정할 **항목** 을 입력합니다.
-    * **확인** 버튼을 클릭하여 Zone 업데이트합니다.
-
-## Zone 비활성화
-
-1. 해당 Zone을 비활성화합니다.
-
-    ![Zone 비활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/zone-disable-btn.png){ .imgCenter .imgBorder }
-
-    * **Zone 비활성화** 버튼을 클릭하여 Zone 비활성화 화면을 호출합니다.
-
-    ![Zone 비활성화 화면](../../assets/images/admin-guide/mold/infrastructure/zones/zone-disable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 Zone 비활성화합니다.
-
-## Zone 활성화
-
-1. 해당 Zone을 활성화합니다.
-
-    ![Zone 활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/zone-enable-btn.png){ .imgCenter .imgBorder }
-
-    * **Zone 활성화** 버튼을 클릭하여 Zone 활성화 화면을 호출합니다.
-
-    ![Zone 활성화 화면](../../assets/images/admin-guide/mold/infrastructure/zones/zone-enable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 Zone 활성화합니다.
-
-## 원격 관리 비활성화
-
-1. 해당 Zone 원격 관리 비활성화합니다.
-
-    ![원격 관리 비활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/out-of-band-disable-btn.png){ .imgCenter .imgBorder }
-
-    * **원격 관리 비활성화** 버튼을 클릭하여 원격 관리 비활성화 화면을 호출합니다.
-
-    ![원격 관리 비활성화 화면](../../assets/images/admin-guide/mold/infrastructure/zones/out-of-band-disable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 원격 관리 비활성화합니다.
-
-## 원격 관리 활성화
-
-1. 해당 Zone 원격 관리 활성화합니다.
-
-    ![원격 관리 활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/out-of-band-enable-btn.png){ .imgCenter .imgBorder }
-
-    * **원격 관리 활성화** 버튼을 클릭하여 원격 관리 활성화 화면을 호출합니다.
-
-    ![원격 관리 활성화 화면](../../assets/images/admin-guide/mold/infrastructure/zones/out-of-band-enable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 원격 관리 활성화합니다.
-
-## HA 비활성화
-
-1. 해당 Zone HA 비활성화합니다.
-
-    ![HA 비활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/ha-disable-btn.png){ .imgCenter .imgBorder }
-
-    * **HA 비활성화** 버튼을 클릭하여 HA 비활성화 화면을 호출합니다.
-
-    ![HA 비활성화 화면](../../assets/images/admin-guide/mold/infrastructure/zones/ha-disable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 HA 비활성화합니다.
-
-## HA 활성화
-
-1. 해당 Zone HA 활성화합니다.
-
-    ![HA 활성화 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/ha-enable-btn.png){ .imgCenter .imgBorder }
-
-    * **HA 활성화** 버튼을 클릭하여 HA 활성화 화면을 호출합니다.
-
-    ![HA 활성화 화면](../../assets/images/admin-guide/mold/infrastructure/zones/ha-enable.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 HA 활성화합니다.
-
-## VMware 데이터 센터 추가
-
-1. 해당 Zone에 VMware 데이터 센터를 추가하는 기능입니다.
-
-    ![VMware 데이터 센터 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/vmware-center-add-btn.png){ .imgCenter .imgBorder }
-
-    * **VMware 데이터 센터 추가** 버튼을 클릭하여 VMware 데이터 센터 추가 화면을 호출합니다.
-
-    ![VMware 데이터 센터 추가 화면](../../assets/images/admin-guide/mold/infrastructure/zones/vmware-center-add.png){ .imgCenter .imgBorder }
-
-    * **이름:** 이름을 입력합니다.
-    * **VMware 데이터센터 vCenter:** VMware 데이터센터 vCenter를 입력합니다
-    * **사용자 이름:** 사용자 이름을 입력합니다.
-    * **비밀번호:** 비밀번호를 입력합니다.
-    * **확인** 버튼을 클릭하여 VMware 데이터 센터를 추가합니다.
-
-## 롤링 유지 관리 시작
-
-1. 해당 Zone에 호스트에 대하여 롤링 유지 관리하는 기능입니다.
-
-    ![롤링 유지 관리 시작 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/rolling-maintenance-btn.png){ .imgCenter .imgBorder }
-
-    * **롤링 유지 관리 시작** 버튼을 클릭하여 롤링 유지 관리 시작 화면을 호출합니다.
-
-    ![롤링 유지 관리 시작 화면](../../assets/images/admin-guide/mold/infrastructure/zones/rolling-maintenance.png){ .imgCenter .imgBorder }
-
-    * **시간초과:** 시간초과을 입력합니다.
-    * **payload:** payload에 실행할 명령을 입력합니다.
-    * **확인** 버튼을 클릭하여 롤링 유지 관리 시작합니다.
-
-## Zone 삭제
-
-!!! warning
-    Zone을 삭제하기 위해서는 pod, cluster, 호스트, 기본스토리지, 2차스토리지를 먼저 삭제해야 합니다.
-
-1. 해당 Zone을 삭제합니다.
-
-    ![Zone 삭제 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/zone-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **Zone 삭제** 버튼을 클릭하여 Zone 삭제 화면을 호출합니다.
-
-    ![Zone 삭제 화면](../../assets/images/admin-guide/mold/infrastructure/zones/zone-remove.png){ .imgCenter .imgBorder }
-
-    * **확인** 버튼을 클릭하여 Zone을 삭제합니다.
-
-## 상세 탭
-
-1. Zone에 대한 상세정보를 조회하는 화면입니다. 해당 Zone의 이름, 아이디, 할당 상태, 유형, 네트워크 유형, 게스트 CIDR, 사용자 VM에 로컬 스토리지 사용, 보안그룹 활성화, DNS, 내부 DNS,  AS Rnage, 전용 등의 정보를 확인할 수 있습니다.
-
-    ![zone 상세 탭](../../assets/images/admin-guide/mold/infrastructure/zones/zone-detail-tab.png){ .imgCenter .imgBorder }
-
-## 물리네트워크 탭
-
-1. Zone에서 사용하는 물리네트워크를 조회 및 관리하는 화면입니다. 해당 Zone 물리네트워크의 이름, 상태, Isolation 메소드 등의 정보를 확인할 수 있습니다.
-
-    ![physical network 탭](../../assets/images/admin-guide/mold/infrastructure/zones/physical-network-tab.png){ .imgCenter .imgBorder }
-
-### 물리네트워크 추가
-
-1. Zone에 물리네트워크를 추가하는 기능입니다.
-
-    !!! info
-        * 물리네트워크를 추가하기 위해서는 먼저 [Zone 을 비활성화](../mold/mold-admin-guide-infrastructure-zones.md/#zone_3) 해야 합니다. Zone 을 비활성화 해도 사용자 가상머신의 운영에는 영향이 없습니다.
-
-    ![physical network 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/physical-network-add-btn.png){ .imgCenter .imgBorder }
-
-    * **물리 네트워크 추가** 버튼을 클릭하여 볼륨 생성 및 추가 화면을 호출합니다.
-
-    ![physical network 추가 화면2](../../assets/images/admin-guide/mold/infrastructure/zones/physical-network-add.png){ .imgCenter .imgBorder }
-
-    * **이름:** 이름을 입력합니다.
-    * **Isolation 메소드:** Isolation 메소드를 선택합니다.
-    * **VLAN/VNI:** VLAN/VNI를 입력합니다.
-    * **태그:** 태그를 입력합니다.
-    * **네트워크 속도:** 네트워크 속도를 입력합니다.
-    * **브로드캐스트 도메인 범위:** 브로드캐스트 도메인 범위를 입력합니다.
-    * **확인** 버튼을 클릭하여 Zone을 추가합니다.
-
-    ![Guest 네트워크 설정1](../../assets/images/admin-guide/mold/infrastructure/zones/physical-network-add-guest.png){ .imgCenter .imgBorder }
-
-    * 생성된 물리네트워크로 들어가 트래픽 라벨을 업데이트 합니다.
-
-    ![Guest 네트워크 설정2](../../assets/images/admin-guide/mold/infrastructure/zones/physical-network-add-guest-traffic-label.png){ .imgCenter .imgBorder }
-
-    * 트래픽 유형을 GUEST 로 설정합니다.
-    * KVM 트래픽 라벨에 Cube 에서 추가한 bridge 명을 추가합니다.
-
-    ![Guest 네트워크 설정3](../../assets/images/admin-guide/mold/infrastructure/zones/physical-network-add-guest-traffic-category.png){ .imgCenter .imgBorder }
-
-    * 트래픽 유형 추가를 클릭합니다.
-
-    ![Guest 네트워크 설정4](../../assets/images/admin-guide/mold/infrastructure/zones/physical-network-add-guest-traffic-category2.png){ .imgCenter .imgBorder }
-
-    * 트래픽 유형을 GUEST 로 설정합니다.
-    * Isolation 메소드를 vlan 으로 선택합니다.
-
-    ![Guest 네트워크 설정5](../../assets/images/admin-guide/mold/infrastructure/zones/physical-network-add-guest-traffic-update.png){ .imgCenter .imgBorder }
-
-    * 물리 네트워크 업데이트를 클릭합니다.
-
-    ![Guest 네트워크 설정6](../../assets/images/admin-guide/mold/infrastructure/zones/physical-network-add-guest-traffic-update2.png){ .imgCenter .imgBorder }
-
-    * VLAN으로 나뉘어 있을 경우 VLAN 을 입력합니다.
-    * 해당 물리네크워크를 확인할 수있는 태그를 설정합니다.
-    !!! info
-        *추가한 물리네트워크를 이용하기 위해서는 [해당 물리네트워크의 태그를 단 네트워크 오퍼링을 생성](../mold/mold-admin-guide-offerings-network-offerings.md/#_1)해야 합니다. 
-
-
-
-## IPv4 서브넷 탭
-
-1. Zone에서 사용하는 IPv4 서브넷을 미리 할당하고 어떤 네트워크에서 사용되는지 조회 및 관리하는 화면입니다. 해당 Zone IPv4 서브넷의 서브넷, 도메인, 계정, 프로젝트, 작업 등의 정보를 확인할 수 있습니다.
-
-    ![IPv4 서브넷 탭](../../assets/images/admin-guide/mold/infrastructure/zones/ipv4-subnet-tab.png){ .imgCenter .imgBorder }
-
-### 라우트 네트워크용 IPv4 서브넷 추가
-
-1. Zone에 IPv4 서브넷을 추가하는 기능입니다.
-
-    ![IPv4 서브넷 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/ipv4-subnet-add-btn.png){ .imgCenter .imgBorder }
-
-    * **라우트 네트워크용 IPv4 서브넷 추가** 버튼을 클릭하여 라우트 네트워크용 IPv4 서브넷 추가 화면을 호출합니다.
-
-    ![IPv4 서브넷 추가 화면](../../assets/images/admin-guide/mold/infrastructure/zones/ipv4-subnet-add.png){ .imgCenter .imgBorder }
-
-    * **서브넷:** 서브넷을 입력합니다.
-    * **확인** 버튼을 클릭하여 IPv4 서브넷을 추가합니다.
-
-
-### 보기 IPv4 서브넷
-
-1. 해당 서브넷이 어떤 네트워크에서 사용중인지 확인할 수 있도록 IPv4 서브넷 목록 메뉴로 이동합니다.
-
-    ![보기 IPv4 서브넷 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/ipv4-subnet-view.png){ .imgCenter .imgBorder }
-
-    * 선택한 서브넷을 사용중인 네트워크를 확인하기 위해 **네트워크 > IPv4 서브넷** 메뉴로 이동합니다.
-
-### 계정 추가
-
-1. 해당 서브넷을 사용하는 계정을 추가하는 기능입니다.
-
-    ![계정 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/user-add-btn.png){ .imgCenter .imgBorder }
-
-    * **계정 추가** 버튼을 클릭하여 계정 추가 화면을 호출합니다.
-
-    ![계정 추가 화면](../../assets/images/admin-guide/mold/infrastructure/zones/user-add.png){ .imgCenter .imgBorder }
-
-    * **계정:** 계정을 입력합니다.
-    * **도메인:** 도메인을 선택합니다
-    * **확인** 버튼을 클릭하여 계정을 추가합니다.
-
-### 계정 해제
-
-1. 해당 서브넷을 사용하는 계정을 해제하는 기능입니다.
-
-    ![계정 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/user-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **계정 해제** 버튼을 클릭하여 계정을 해제합니다.
-
-### IPv4 서브넷 업데이트
-
-1. 해당 서브넷을 변경하는 기능입니다.
-
-    ![IPv4 서브넷 업데이트 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/ipv4-subnet-update-btn.png){ .imgCenter .imgBorder }
-
-    * **IPv4 서브넷 업데이트** 버튼을 클릭하여 IP 범위 업데이트 화면을 호출합니다.
-
-    ![IPv4 서브넷 업데이트 화면](../../assets/images/admin-guide/mold/infrastructure/zones/ipv4-subnet-update.png){ .imgCenter .imgBorder }
-
-    * **서브넷:** 서브넷을 입력합니다.
-    * **확인** 버튼을 클릭하여 서브넷 IP 주소 범위를 업데이트합니다.
-
-### IPv4 서브넷 제거
-
-1. 해당 IPv4 서브넷을 제거하는 기능입니다.
-
-    ![IPv4 서브넷 제거 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/ipv4-subnet-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **IPv4 서브넷 제거** 버튼을 클릭하여 IPv4 서브넷을 제거합니다.
-
-## AS Number 탭
-
-1. Zone에서 사용하는 AS Number를 조회 및 관리하는 화면입니다. 해당 Zone AS Number의 AS Range 등의 정보를 확인할 수 있습니다.
-
-    ![AS Number 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/as-number-tab.png){ .imgCenter .imgBorder }
-
-### AS Number 생성
-
-1. Zone에 AS Number의 범위를 생성하는 기능입니다.
-
-    ![AS Number 생성 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/as-number-add-btn.png){ .imgCenter .imgBorder }
-
-    * **AS Number 업데이트** 버튼을 클릭하여 IP 범위 업데이트 화면을 호출합니다.
-
-    ![AS Number 생성 화면](../../assets/images/admin-guide/mold/infrastructure/zones/as-number-add.png){ .imgCenter .imgBorder }
-
-    * **범위:** 범위를 입력합니다.
-    * **확인** 버튼을 클릭하여 AS Range를 생성합니다.
-
-### AS Number 삭제
-
-1. 해당 AS Number를 삭제하는 기능입니다.
-
-    ![AS Number 삭제 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/as-number-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **AS Number 삭제** 버튼을 클릭하여 AS Number를 제거합니다.
-
-## BGP 피어 탭
-
-1. Zone에서 사용하는 BGP 피어를 조회 및 관리하는 화면입니다. 해당 Zone BGP 피어의 AS Number, IP 주소, IPv6 IP 주소, 도메인, 계정, 프로젝트 등의 정보를 확인할 수 있습니다.
-
-    ![BGP 피어 탭](../../assets/images/admin-guide/mold/infrastructure/zones/bgp-peer-tab.png){ .imgCenter .imgBorder }
-
-### BGP 피어 추가
-
-1. Zone에 BGP 피어를 추가하는 기능입니다.
-
-    ![BGP 피어 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/bgp-peer-add-btn.png){ .imgCenter .imgBorder }
-
-    * **BGP 피어 추가** 버튼을 클릭하여 BGP 피어 추가 화면을 호출합니다.
-
-    ![BGP 피어 추가 화면](../../assets/images/admin-guide/mold/infrastructure/zones/bgp-peer-add.png){ .imgCenter .imgBorder }
-
-    * **AS Number:** AS Number를 입력합니다.
-    * **IP 주소:** IP 주소을 입력합니다.
-    * **비밀번호:** 비밀번호를 입력합니다.
-    * **확인** 버튼을 클릭하여 Zone을 추가합니다.
-
-### 보기 네트워크
-
-1. 해당 BGP 피어가 어떤 가상머신용 네트워크에서 사용중인지 확인할 수 있도록 네트워크 목록 메뉴로 이동합니다.
-
-    ![보기 네트워크](../../assets/images/admin-guide/mold/infrastructure/zones/bgp-peer-view.png){ .imgCenter .imgBorder }
-
-    * 선택한 BGP 피어가 사용중인 네트워크를 확인할 수 있도록 **네트워크 > 가상머신용 네트워크** 메뉴로 이동합니다.
-
-### 계정 추가
-
-1. 해당 BGP 피어를 사용하는 계정을 추가하는 기능입니다.
-
-    ![BGP 피어 계정 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/bgp-peer-user-add-btn.png){ .imgCenter .imgBorder }
-
-    * **계정 추가** 버튼을 클릭하여 계정 추가 화면을 호출합니다.
-
-    ![BGP 피어 계정 추가 화면](../../assets/images/admin-guide/mold/infrastructure/zones/bgp-peer-user-add.png){ .imgCenter .imgBorder }
-
-    * **계정:** 계정을 입력합니다.
-    * **도메인:** 도메인을 선택합니다
-    * **확인** 버튼을 클릭하여 계정을 추가합니다.
-
-### 계정 해제
-
-1. 해당 BGP 피어가 사용하는 계정을 해제하는 기능입니다.
-
-    ![BGP 피어 계정 추가 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/bgp-peer-user-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **계정 해제** 버튼을 클릭하여 계정을 해제합니다.
-
-### BGP 피어 업데이트
-
-1. 해당 BGP 피어를 변경하는 기능입니다.
-
-    ![BGP 피어 업데이트 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/bgp-peer-update-btn.png){ .imgCenter .imgBorder }
-
-    * **BGP 피어 업데이트** 버튼을 클릭하여 IP 범위 업데이트 화면을 호출합니다.
-
-    ![BGP 피어 업데이트 화면](../../assets/images/admin-guide/mold/infrastructure/zones/bgp-peer-update.png){ .imgCenter .imgBorder }
-
-    * **AS Number:** AS Number를 입력합니다.
-    * **IP 주소:** IP 주소를 입력합니다.
-    * **확인** 버튼을 클릭하여  BGP 피어를 업데이트합니다.
-
-### BGP 피어 제거
-
-1. 해당 BGP 피어을 제거하는 기능입니다.
-
-    ![BGP 피어 제거 버튼](../../assets/images/admin-guide/mold/infrastructure/zones/bgp-peer-remove-btn.png){ .imgCenter .imgBorder }
-
-    * **BGP 피어 제거** 버튼을 클릭하여 BGP 피어을 제거합니다.
-
-## 시스템 VM 탭
-
-1. Zone에 시스템 가상머신 (콘솔 가상머신, 2차 스토리지 가상머신)의 상태를 조회하는 화면입니다. 해당 Zone에서 실행중인 시스템 가상머신의 이름, VM 상태, Agent 상태, 유형, Public IP, 호스트 등의 정보를 확인할 수 있습니다.
-
-    ![시스템 VM 탭](../../assets/images/admin-guide/mold/infrastructure/zones/system-vm-tab.png){ .imgCenter .imgBorder }
-
-## 리소스 탭
-
-1. Zone에 할당된 자원의 상태를 조회하는 화면입니다. 해당 Zone에서 현재 할당량과 할당 가능량을 확인 가능하며 메모리, CPU, 기본 스토리지 사용량, 할당된 기본 스토리지, Public 주소, 관리 IP 주소, 2차 스토리지, VLAN/VNI, 직접 IP 주소, GPU, CPU 코어수 등의 정보를 확인할 수 있습니다.
-
-    ![리소스 탭](../../assets/images/admin-guide/mold/infrastructure/zones/allocated-resource-tab.png){ .imgCenter .imgBorder }
-
-## 설정 탭
-
-1. Zone에서 사용하는 설정을 조회 및 관리하는 화면입니다. 해당 Zone 설정 정보를 편집하고 초기값으로 원복할 수 있습니다.
-
-    ![설정 탭](../../assets/images/admin-guide/mold/infrastructure/zones/setting-tab.png){ .imgCenter .imgBorder }
-
-### 편집
-
-1. Zone에 설정 값을 변경합니다.
-
-    ![설정 편집](../../assets/images/admin-guide/mold/infrastructure/zones/setting-update-btn.png){ .imgCenter .imgBorder }
-
-    * 설정 값을 수정후 확인 버튼을 클릭하여 해당 Zone에 설정 값을 변경합니다.
-
-### 기본값으로 재설정
-
-1. Zone의 설정 값을 초기값으로 재설정합니다.
-
-    ![기본값으로 재설정](../../assets/images/admin-guide/mold/infrastructure/zones/setting-reset-btn.png){ .imgCenter .imgBorder }
-
-## 이벤트 탭
-
-1. Zone에 관련된 이벤트 정보를 확인할 수 있는 화면입니다. Zone에서 발생한 다양한 액션과 변경 사항을 쉽게 파악할 수 있습니다.
-
-    ![zone 이벤트 탭](../../assets/images/admin-guide/mold/infrastructure/zones/zone-events-tab.png){ .imgCenter .imgBorder }
-
-## 코멘트 탭
-
-1. Zone에 관련된 코멘트 정보를 확인하는 화면입니다. 각 사용자별로 해당 Zone에 대한 코멘트 정보를 조회 및 관리할 수 있는 화면입니다.
-
-    ![zone 코멘트 탭](../../assets/images/admin-guide/mold/infrastructure/zones/zone-comments-tab.png){ .imgCenter .imgBorder }
+| 메뉴 동작 | 위치와 권한 확인 | 용도와 실행 전 점검 |
+| --- | --- | --- |
+| 제공자 비활성화 | 상세·행 · updateNetworkServiceProvider | 새 요청이나 사용을 제한합니다. 이미 사용 중인 자원의 상태도 확인합니다. |
+| 제공자 활성화 | 상세·행 · updateNetworkServiceProvider | 사용할 수 있도록 전환합니다. 대상의 상태와 의존 기능을 먼저 확인합니다. |
+
+### 작업별 전달값과 선택 조건
+
+작업을 선택하면 현재 자원의 ID가 함께 전달됩니다. 아래 구분은 공통 작업 창에 연결된 요청 값 기준입니다. UI에서 직접 지정하는 필수 조건은 각 대화상자 설명을 우선하고, 기존 값이 있는 편집에서는 바꿀 항목을 구분합니다.
+
+| 관련 작업 | 입력 또는 전달값 | 의미와 제한 |
+| --- | --- | --- |
+| 원격 관리 활성화 · 원격 관리 비활성화 · HA 활성화 · HA 비활성화 · VMware 데이터 센터 추가 · VMware 데이터 센터 업데이트 · VMware 데이터 센터 삭제 | Zone (자동) | 배치할 영역을 한 곳 선택합니다. 영역을 변경하면 오퍼링, 이미지, 호스트와 네트워크 후보를 다시 확인합니다. |
+| VMware 데이터 센터 추가 · 물리 네트워크 추가 | 이름 (필수) | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| VMware 데이터 센터 추가 | vCenter (필수) | 이전 대상 센터의 관리 서버 주소입니다. 연결할 서버의 인증서를 확인합니다. |
+| VMware 데이터 센터 추가 · VMware 데이터 센터 업데이트 | 사용자 이름 (선택) | 로그인에 사용할 식별자입니다. 별도 인증 서버를 사용하는 경우 해당 서버의 등록명과 일치해야 합니다. |
+| VMware 데이터 센터 추가 · VMware 데이터 센터 업데이트 | 비밀번호 (선택) | 해당 서비스에서 인증할 비밀값입니다. 인증 방식이 비밀번호일 때 입력하며 기존 값을 화면에서 다시 확인할 수 없는 경우가 있습니다. |
+| VMware 데이터 센터 업데이트 | 이름 (선택) | 목록에서 대상을 찾을 이름입니다. 같은 소유 범위의 기존 이름을 먼저 검색하고 공백만 입력하지 않습니다. |
+| VMware 데이터 센터 업데이트 | vCenter (선택) | 이전 대상 센터의 관리 서버 주소입니다. 연결할 서버의 인증서를 확인합니다. |
+| 롤링 유지 관리 시작 | 제한 시간 (선택) | 작업을 기다리는 시간입니다. 시간 초과 후에는 요청 상태를 먼저 확인합니다. |
+| 롤링 유지 관리 시작 | 요청 본문 (선택) | 연동이나 작업에 전달할 데이터입니다. 지정한 형식에 맞추고 실제 개인 정보는 제외합니다. |
+| 롤링 유지 관리 시작 | 강제 (선택) | 정상 경로에서 차단되는 변경을 요청합니다. 검사 생략 또는 전원 차단의 영향이 다르므로 동작별 경고를 먼저 확인합니다. |
+| 롤링 유지 관리 시작 | Zone 목록 (선택) | 허용하거나 처리할 영역을 선택하고 다른 센터가 포함되지 않았는지 확인합니다. |
+| 물리 네트워크 추가 | Zone (필수) | 배치할 영역을 한 곳 선택합니다. 영역을 변경하면 오퍼링, 이미지, 호스트와 네트워크 후보를 다시 확인합니다. |
+| 물리 네트워크 추가 | 격리 방식 (선택) | 트래픽을 분리할 방식입니다. 대상 네트워크의 제공자와 맞아야 합니다. |
+| 물리 네트워크 추가 · 물리 네트워크 업데이트 | VLAN (선택) | 연결할 물리 네트워크가 허용하는 VLAN 번호 또는 범위입니다. |
+| 물리 네트워크 추가 · 물리 네트워크 업데이트 | 태그 (선택) | 배치나 분류에 쓰는 키워드입니다. 배치용 태그는 호스트 또는 풀에 등록한 값과 대조합니다. |
+| 물리 네트워크 추가 | 네트워크 속도(Mb/s) (선택) | 제공할 인터페이스 속도입니다. 초당 메가비트 단위로 입력합니다. 표시된 속도와 초당 바이트를 구분합니다. |
+| 물리 네트워크 추가 | 브로드캐스트 범위 (선택) | 같은 격리 식별자를 관리할 범위입니다. 기존 네트워크와 충돌하지 않게 합니다. |
+| 물리 네트워크 활성화 · 물리 네트워크 비활성화 · 제공자 비활성화 · 제공자 활성화 | 적용 상태 (선택) | 활성화·비활성화 등 변경 후의 목표 상태입니다. |
+| 트래픽 유형 추가 | 트래픽 유형 (필수) | 관리, 게스트, 스토리지 등 망의 사용 목적입니다. |
+| 트래픽 유형 추가 | 물리 네트워크 (필수) | 해당 트래픽이 통과하는 Zone의 물리망입니다. 서비스와 격리 방식이 일치하는 망만 선택합니다. |
+| 트래픽 유형 추가 | 격리 방식 (선택) | 해당 물리망에서 지원하는 VLAN이나 오버레이 방식을 선택합니다. |
+
+## 상세 속성
+
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| 아이디 | 시스템이 부여한 자원 식별자입니다. 이름을 변경해도 같은 자원을 추적할 때 사용합니다. |
+| 게스트 CIDR | 서비스되는 게스트 네트워크의 주소 범위입니다. |
+| 사용자 VM에 로컬 스토리지 사용 | 이 영역의 업무 VM에서 호스트 전용 저장소를 허용하는지 나타냅니다. |
+| 보안그룹 활성화 | 이 환경에서 보안 그룹을 사용하는지 표시합니다. |
+| DNS 1 | 우선 질의할 DNS 서버의 주소입니다. 대상 네트워크에서 통신할 수 있어야 합니다. |
+| DNS 2 | 보조 DNS 서버 주소입니다. 장애 대비용이면 첫 서버와 다른 경로의 서버를 지정합니다. |
+| IPv6 DNS1 | IPv6를 통해 우선 질의할 DNS 서버 주소입니다. |
+| IPv6 DNS2 | 기본 서버가 응답하지 않을 때 사용할 보조 IPv6 DNS 서버입니다. |
+| 네트워크 도메인 | 게스트의 이름 해석에 적용할 도메인 접미사입니다. 조직의 DNS 영역과 맞추고 주소나 프로토콜을 붙이지 않습니다. |
+| DNS 검색 순서 | 이름 해석 시 검색할 도메인 또는 서버의 적용 순서입니다. |
+| 내부 DNS 1 | 관리용 이름 해석의 기본 DNS 서버입니다. |
+| 내부 DNS 2 | 관리용 이름 해석의 보조 DNS 서버입니다. |
+
+### ASN 범위 등 추가 정보
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| ASN 범위 | 자동 또는 수동 배정할 수 있는 자율 시스템 번호 구간입니다. |
+| 스토리지 액세스 그룹 | 접근을 허용할 스토리지 범위를 제한합니다. 동일한 그룹을 사용해야 하는 풀과 상위 범위를 대조합니다. |
+
+## 물리 네트워크 · 상세 속성
+
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| 상태 | 선택한 자원의 현재 처리 단계입니다. 생성·이동·삭제 중에는 새 작업을 요청하기 전에 이벤트의 완료 여부를 확인합니다. |
+| Isolation 메소드 | 테넌트 간 트래픽을 분리할 기술입니다. 물리망과 제공자의 지원 조건을 대조합니다. |
+| VLAN/VNI | 물리 또는 오버레이 네트워크의 격리 식별자입니다. |
+| 브로드캐스트 도메인 범위 | 격리 번호와 브로드캐스트 영역을 공유하는 네트워크의 범위입니다. |
+| Zone | 배치 또는 서비스 제공 영역입니다. 다른 영역의 자원을 찾으려면 상단 필터도 변경합니다. |
+| 태그 | 배치나 분류에 쓰는 키워드입니다. 배치용 태그는 호스트 또는 풀에 등록한 값과 대조합니다. |
+
+## 네트워크 서비스 제공자 · 상세 속성
+
+목록과 겹치는 열은 앞의 설명을 따릅니다. 다음은 상세에서 추가로 확인할 수 있는 값입니다. 자원 유형과 역할에 따라 일부 행이 생략됩니다.
+
+| 항목 | 해석 기준 |
+| --- | --- |
+| 상태 | 선택한 자원의 현재 처리 단계입니다. 생성·이동·삭제 중에는 새 작업을 요청하기 전에 이벤트의 완료 여부를 확인합니다. |
+| 서비스 | 배치와 실행 상태를 관리할 데몬 그룹입니다. |
+| 물리 네트워크 | 해당 트래픽이 통과하는 Zone의 물리망입니다. 서비스와 격리 방식이 일치하는 망만 선택합니다. |
+
+## Zone 마법사에서 확인할 범위
+
+별도 Zone이 필요하면 호스트의 브리지와 스위치의 VLAN 구성을 먼저 대조합니다. 유형에 따라 필요한 입력 단계가 달라집니다.
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| Zone 유형 | 필수 | 전체 인프라를 등록할 때는 Core를 사용합니다. Edge가 제공되는 환경에서 소규모 원격 거점을 구성할 때는 해당 유형이 지원하는 자원과 네트워크를 먼저 확인합니다. |
+| Core Zone 유형 | Core에서 필수 | Advanced에서 게스트망의 분리 방식을 정합니다. Basic 옵션은 해당 기능이 허용된 환경에서 표시됩니다. |
+| Zone 상세 | 필수 | 이름, DNS, 하이퍼바이저와 이용 범위를 정합니다. 아래 표에서 먼저 결정할 항목을 확인합니다. |
+| 네트워크 | 필수 | 트래픽 종류를 물리 네트워크에 배치하고 호스트에 구성한 트래픽 라벨과 비교합니다. 사용하는 망에 맞춰 게이트웨이, 넷마스크, VLAN, IP 범위를 지정합니다. |
+| 리소스 추가 | 구성별 필수 | Pod의 관리 주소 범위, 클러스터와 호스트, 기본 및 2차 스토리지를 차례로 검토합니다. 네트워크 게이트웨이, 관리 서버, 이미 할당한 장비 주소는 배정 범위에서 뺍니다. |
+| 시작 | 실행 전 확인 | 단계별 등록 결과를 확인합니다. 실패했다면 이미 등록된 자원을 확인한 후 실패 지점부터 바로잡습니다. 호스트와 저장소, 시스템 VM이 준비되면 신규 할당을 허용합니다. |
+
+### Zone 상세 입력
+
+게스트용 DNS와 관리망용 내부 DNS는 접근 경로가 다릅니다. 서버 주소가 같더라도 두 경로에서 각각 조회가 가능한지 확인합니다.
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 이름 | 필수 | 호스트와 저장소를 등록할 때 목록에서 구별할 데이터센터 이름입니다. |
+| IPv4 DNS 1 | 필수 | 게스트에서 사용할 첫 번째 이름 서버의 IPv4 주소입니다. |
+| IPv4 DNS 2 | 선택 | 첫 번째 서버를 사용할 수 없을 때 조회할 보조 IPv4 주소입니다. |
+| IPv6 DNS 1·2 | IPv6 사용 시 | 게스트에서 접근 가능한 기본·보조 IPv6 이름 서버입니다. 각 칸에 IPv6 주소를 입력합니다. |
+| IPv6 CIDR | IPv6 구성 시 | 게스트 주소를 할당할 IPv6 네트워크와 접두사 길이를 함께 입력합니다. |
+| IPv6 게이트웨이 | IPv6 구성 시 | 지정한 망에서 다음 홉으로 사용하는 IPv6 주소입니다. |
+| 내부 DNS 1 | 필수 | 시스템 VM에서 내부 이름을 조회할 IPv4 주소입니다. 관리망에서 접근할 수 있어야 합니다. |
+| 내부 DNS 2 | 선택 | 내부 DNS 장애에 대비할 두 번째 IPv4 주소입니다. |
+| 하이퍼바이저 | 필수 | 등록할 클러스터의 가상화 방식입니다. 호스트 구성과 일치시킵니다. |
+| 네트워크 오퍼링 | 표시될 때 선택 | 해당 Zone 유형에서 기본 게스트망에 제공할 네트워크 서비스를 결정합니다. |
+
+#### 네트워크 도메인 이후 항목
+
+| 입력 항목 | 입력 구분 | 의미와 유효 조건 |
+| --- | --- | --- |
+| 네트워크 도메인 | 선택 | 게스트의 이름 해석에 사용할 DNS 도메인입니다. 자원 소유자를 구분하는 계정 도메인과 용도가 다릅니다. |
+| 격리 네트워크의 기본 게스트 CIDR | 조건부 | 보안 그룹을 사용하지 않는 Advanced 구성에서 새 격리망에 제안할 기본 대역입니다. 사내 라우팅 대역과 충돌하지 않게 정합니다. |
+| 전용 할당 | 선택 | 특정 도메인이나 계정만 이 Zone을 사용해야 할 때 선택합니다. |
+| 도메인 | 전용 할당 시 | Zone을 이용할 조직의 범위입니다. 변경하면 기존 계정 선택이 해제됩니다. |
+| 계정 | 선택 | 전용 범위를 더 좁힐 때 선택한 도메인에 속한 계정을 지정합니다. |
+| 로컬 스토리지 사용 | 선택 | 호스트 로컬 저장소에 VM 디스크를 배치하도록 허용합니다. 다른 호스트에서 같은 디스크에 접근할 수 있는지 먼저 확인합니다. |
+| 시스템 VM용 로컬 스토리지 | 조건부 | 로컬 스토리지를 허용한 경우 시스템 VM에도 같은 배치 방식을 쓸지 정합니다. |
+
+## 결과 확인
+
+등록 결과에서 할당 상태와 연결된 자원을 확인합니다. 시스템 VM과 네트워크가 준비된 후 전용 시험 VM 한 대로 배치를 검증합니다.
+
+## 이어서 보기
+
+[Pod](mold-admin-guide-infrastructure-pods.md) · [클러스터](mold-admin-guide-infrastructure-clusters.md) · [네트워크 오퍼링](mold-admin-guide-offerings-network-offerings.md)

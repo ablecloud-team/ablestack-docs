@@ -1,0 +1,390 @@
+[
+  {
+    "key": "allow.router.on.disabled.resources",
+    "name": "비활성 리소스에 가상 라우터 배포",
+    "description": "비활성화된 존, 팟 또는 클러스터에 가상 라우터를 배포할 수 있는지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/deploy/DeploymentPlanningManager.java"
+  },
+  {
+    "key": "dhcp.lease.timeout",
+    "name": "DHCP 임대 기간",
+    "description": "가상머신의 DHCP 임대 기간(초)입니다. 기본값인 0이면 임대 기간을 제한하지 않습니다.",
+    "type": "Integer",
+    "default": "0",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "engine/api/src/main/java/org/apache/cloudstack/engine/orchestration/service/NetworkOrchestrationService.java",
+    "change": "추가"
+  },
+  {
+    "key": "guest.vlan.bits",
+    "name": "게스트 서브넷의 VLAN 식별자 비트 수",
+    "description": "게스트 서브넷에서 VLAN 식별자에 할당할 비트 수입니다.",
+    "type": "Integer",
+    "default": "12",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "router.alerts.check.interval",
+    "name": "가상 라우터 경고 확인 간격",
+    "description": "가상 라우터의 경고를 확인하는 간격(초)입니다.",
+    "type": "Integer",
+    "default": "1800",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "router.check.interval",
+    "name": "이중화 가상 라우터 상태 확인 간격",
+    "description": "이중화 가상 라우터의 상태를 확인하는 간격(초)입니다.",
+    "type": "Integer",
+    "default": "30",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "router.check.poolsize",
+    "name": "이중화 가상 라우터 상태 확인 스레드 수",
+    "description": "이중화 가상 라우터 상태를 확인하는 작업자 스레드 수입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "router.cpu.mhz",
+    "name": "가상 라우터 기본 CPU 속도",
+    "description": "가상 라우터 가상머신에 사용할 기본 CPU 속도(MHz)입니다.",
+    "type": "Integer",
+    "default": "500",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "router.extra.public.nics",
+    "name": "가상 라우터 추가 공용 NIC 수",
+    "description": "가상 라우터에 추가할 공용 네트워크 인터페이스 수입니다. 최대 5개까지 지정할 수 있습니다.",
+    "type": "Integer",
+    "default": "2",
+    "allowed": "0-5",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "router.health.checks.advanced.interval",
+    "name": "가상 라우터 고급 상태 검사 간격",
+    "description": "가상 라우터에서 고급 상태 검사를 실행하는 간격(분)입니다. 0이면 고급 검사를 예약하지 않습니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java",
+    "parent": "router.health.checks.enabled"
+  },
+  {
+    "key": "router.health.checks.basic.interval",
+    "name": "가상 라우터 기본 상태 검사 간격",
+    "description": "가상 라우터에서 기본 상태 검사를 실행하는 간격(분)입니다. 0이면 기본 검사를 예약하지 않습니다.",
+    "type": "Integer",
+    "default": "3",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java",
+    "parent": "router.health.checks.enabled"
+  },
+  {
+    "key": "router.health.checks.config.refresh.interval",
+    "name": "가상 라우터 상태 검사 설정 갱신 간격",
+    "description": "관리 서버가 가상 라우터에 검사 주기와 제외 대상 등 상태 검사 설정을 갱신하는 간격(분)입니다. 새 검사 결과가 생성될 시간을 확보하려면 router.health.checks.basic.interval과 router.health.checks.advanced.interval보다 충분히 크게 설정합니다. 예를 들어 각 검사 주기의 2배를 사용할 수 있습니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java",
+    "parent": "router.health.checks.enabled"
+  },
+  {
+    "key": "router.health.checks.enabled",
+    "name": "가상 라우터 상태 검사 활성화",
+    "description": "가상 라우터 상태 검사와 결과 조회를 허용할지 설정합니다. false이면 예약 검사와 API에서 요청하는 즉시 검사를 비활성화합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "router.health.checks.failures.to.recreate.vr",
+    "name": "가상 라우터 재생성을 유발하는 상태 검사 실패",
+    "description": "실패 시 가상 라우터를 다시 생성할 검사 이름을 쉼표로 구분해 입력합니다. 상태 검사 스크립트 이름, connectivity.test, filesystem.writable.test 또는 서비스 이름을 지정할 수 있습니다. 비워 두면 검사 실패를 이유로 라우터를 다시 생성하지 않습니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java",
+    "parent": "router.health.checks.enabled"
+  },
+  {
+    "key": "router.health.checks.free.disk.space.threshold",
+    "name": "가상 라우터 상태 검사의 디스크 여유 공간 하한",
+    "description": "가상 라우터의 디스크 여유 공간이 이 값(MB) 미만이면 검사를 실패로 처리합니다.",
+    "type": "Double",
+    "default": "100",
+    "allowed": "실수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java",
+    "parent": "router.health.checks.enabled"
+  },
+  {
+    "key": "router.health.checks.max.cpu.usage.threshold",
+    "name": "가상 라우터 상태 검사의 CPU 사용률 상한",
+    "description": "가상 라우터의 CPU 사용률이 이 백분율을 초과하면 검사를 실패로 처리합니다.",
+    "type": "Double",
+    "default": "100",
+    "allowed": "실수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java",
+    "parent": "router.health.checks.enabled"
+  },
+  {
+    "key": "router.health.checks.max.memory.usage.threshold",
+    "name": "가상 라우터 상태 검사의 메모리 사용률 상한",
+    "description": "가상 라우터의 메모리 사용률이 이 백분율을 초과하면 검사를 실패로 처리합니다.",
+    "type": "Double",
+    "default": "100",
+    "allowed": "실수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java",
+    "parent": "router.health.checks.enabled"
+  },
+  {
+    "key": "router.health.checks.results.fetch.interval",
+    "name": "가상 라우터 상태 검사 결과 조회 간격",
+    "description": "관리 서버가 가상 라우터 상태 검사 결과를 가져오는 간격(분)입니다. 결과를 가져올 때마다 router.health.checks.failures.to.recreate.vr 설정에 따라 가상 라우터를 다시 생성할지 판단합니다. 새 결과가 생성될 시간을 확보하려면 router.health.checks.basic.interval과 router.health.checks.advanced.interval보다 충분히 크게 설정합니다. 예를 들어 각 검사 주기의 2배를 사용할 수 있습니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java",
+    "parent": "router.health.checks.enabled"
+  },
+  {
+    "key": "router.logrotate.frequency",
+    "name": "가상 라우터 로그 순환 실행 주기",
+    "description": "가상 라우터의 logrotate 실행 주기를 systemd OnCalendar의 시:분:초 표현으로 설정합니다. 기본값인 *:00:00은 매시간, *:*:00은 매분, */12:00:00은 12시간마다 실행합니다. 파일이 10 MiB 미만이면 서비스가 실행되어도 로그 파일을 순환하지 않습니다.",
+    "type": "String",
+    "default": "*:00:00",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "router.redundant.vrrp.interval",
+    "name": "이중화 가상 라우터 VRRP 광고 간격",
+    "description": "이중화 가상 라우터에서 VRRP 광고를 보내는 간격(초)입니다. 연속으로 세 번 광고를 수신하지 못하면 장애 조치가 시작됩니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "router.service.offering",
+    "name": "가상 라우터 컴퓨트 오퍼링",
+    "description": "가상 라우터에 사용할 컴퓨트 오퍼링의 UUID입니다. 적용할 오퍼링이 없으면 시스템 기본 오퍼링을 사용합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "router.version.check",
+    "name": "가상 라우터 최소 버전 검사",
+    "description": "true로 설정하면 가상 라우터에 명령을 보내기 전에 최소 요구 버전을 충족하는지 확인합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "virtual.router.userdata",
+    "name": "가상 라우터 및 부하 분산 가상머신 사용자 데이터",
+    "description": "가상 라우터, VPC 가상 라우터, 내부 및 탄력적 부하 분산 가상머신에 전달할 사용자 데이터의 UUID입니다. systemvm.userdata.enabled가 true일 때 적용합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java",
+    "note": "기본 관리자만 변경할 수 있습니다.",
+    "change": "추가"
+  },
+  {
+    "key": "vpc.cleanup.interval",
+    "name": "비활성 VPC 정리 간격",
+    "description": "비활성 VPC를 정리하는 작업의 실행 간격(초)입니다.",
+    "type": "Integer",
+    "default": "3600",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "vpc.max.networks",
+    "name": "VPC당 최대 네트워크 수",
+    "description": "VPC 하나에 생성할 수 있는 네트워크의 최대 수입니다.",
+    "type": "Integer",
+    "default": "3",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "vpc.tier.name.prepend",
+    "name": "VPC 계층 네트워크 이름에 VPC 이름 추가",
+    "description": "VPC 계층 네트워크를 만들 때 네트워크 이름 앞에 VPC 이름을 붙일지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/network/vpc/VpcManager.java"
+  },
+  {
+    "key": "vpc.tier.name.prepend.delimiter",
+    "name": "VPC 이름과 계층 네트워크 이름의 구분자",
+    "description": "VPC 이름을 계층 네트워크 이름 앞에 붙일 때 두 이름 사이에 넣을 구분 문자열입니다.",
+    "type": "String",
+    "default": " ",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/network/vpc/VpcManager.java"
+  },
+  {
+    "key": "vr.private.interface.max.mtu",
+    "name": "가상 라우터 사설 인터페이스 최대 MTU",
+    "description": "가상 라우터의 사설 네트워크 인터페이스에 지정할 수 있는 최대 MTU입니다.",
+    "type": "Integer",
+    "default": "1500",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/com/cloud/network/NetworkService.java"
+  },
+  {
+    "key": "vr.public.interface.max.mtu",
+    "name": "가상 라우터 공용 인터페이스 최대 MTU",
+    "description": "가상 라우터의 공용 네트워크 인터페이스에 지정할 수 있는 최대 MTU입니다.",
+    "type": "Integer",
+    "default": "1500",
+    "allowed": "정수",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/com/cloud/network/NetworkService.java"
+  },
+  {
+    "key": "vrouter.redundant.tiers.placement",
+    "name": "VPC 계층의 이중화 라우터 IP 할당 위치",
+    "description": "VPC 계층에서 이중화 가상 라우터에 IP 주소를 배정할 위치를 선택합니다. first는 사용 가능한 첫 번째 주소, last는 마지막 주소, random은 임의의 주소를 사용합니다. 특정 주소를 요청하면 그 주소를 먼저 적용합니다.",
+    "type": "String",
+    "default": "random",
+    "allowed": "first,last,random",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/network/IpAddressManager.java"
+  }
+]

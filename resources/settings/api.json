@@ -1,0 +1,376 @@
+[
+  {
+    "key": "api.allowed.source.cidr.list",
+    "name": "API 호출을 허용할 CIDR 목록",
+    "description": "API 호출을 허용할 IPv4·IPv6 CIDR을 쉼표로 구분합니다. 계정별로 범위를 좁힐 수 있습니다.",
+    "type": "String",
+    "default": "0.0.0.0/0,::/0",
+    "allowed": "IPv4 또는 IPv6 CIDR 목록, 쉼표 구분",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/config/ApiServiceConfiguration.java",
+    "note": "기존 api.allowed.source.cidr와 다른 키입니다."
+  },
+  {
+    "key": "api.allowed.source.ip",
+    "name": "구형 API 호출 허용 출발지 IP",
+    "description": "이전 버전에서 API 출발지 주소 지정에 사용한 설정입니다. 현재 일부 계정 설정 UI에는 이 키가 남아 있으며, 관리 서버의 API 및 로그인 출발지 검사는 api.allowed.source.cidr.list를 참조합니다.",
+    "type": "String",
+    "default": "0.0.0.0",
+    "allowed": "쉼표로 구분한 목록",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/config/ApiServiceConfiguration.java",
+    "change": "추가"
+  },
+  {
+    "key": "api.key.access",
+    "name": "API 키 접근 허용",
+    "description": "API 키와 비밀 키를 사용한 API 접근을 허용할지 설정합니다. 루트 관리자만 변경할 수 있습니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Domain"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/user/AccountManagerImpl.java"
+  },
+  {
+    "key": "api.sessionkey.check.locations",
+    "name": "API 세션 키 검사 위치",
+    "description": "API 요청의 sessionkey를 확인할 위치입니다. CookieOrParameter는 쿠키와 요청 파라미터 중 하나 이상을 요구합니다. ParameterOnly는 파라미터를 요구합니다. 기본값인 CookieAndParameter는 쿠키와 파라미터 모두를 요구합니다. 어느 모드에서든 제공된 세션 키는 유효해야 합니다.",
+    "type": "String",
+    "default": "CookieAndParameter",
+    "allowed": "CookieOrParameter, ParameterOnly, CookieAndParameter",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/api/ApiServer.java"
+  },
+  {
+    "key": "api.sessionkey.cookie.samesite",
+    "name": "API 세션 키 쿠키 SameSite 속성",
+    "description": "sessionkey 쿠키의 SameSite 속성입니다. 선택값은 Lax(기본값), Strict, NoneAndSecure, Null입니다. NoneAndSecure는 SameSite=None과 Secure를 함께 설정하며 Null은 SameSite 속성을 생략합니다.",
+    "type": "String",
+    "default": "Lax",
+    "allowed": "Lax, Strict, NoneAndSecure, Null",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/api/ApiServer.java"
+  },
+  {
+    "key": "api.source.cidr.checks.enabled",
+    "name": "API 출발지 검사 활성화",
+    "description": "API 요청과 로그인의 출발지 IP가 허용 주소 범위에 속하는지 검사할지 설정합니다. true이면 api.allowed.source.cidr.list의 범위를 기준으로 검사하고 false이면 검사하지 않습니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/config/ApiServiceConfiguration.java",
+    "note": "보안 기능을 활성화한 환경은 글로벌 설정 화면의 일반 목록에서 이 항목을 제외합니다."
+  },
+  {
+    "key": "api.throttling.cachesize",
+    "name": "API 호출 횟수 캐시 최대 항목 수",
+    "description": "계정별 API 호출 횟수를 저장하는 캐시의 최대 항목 수입니다.",
+    "type": "Integer",
+    "default": "50000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "api.throttling.enabled",
+    "name": "API 호출 횟수 제한",
+    "description": "계정에 대한 API 호출 횟수 제한을 적용할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "api.throttling.interval",
+    "name": "API 호출 횟수 집계 간격",
+    "description": "API 호출 횟수를 초기화하는 간격(초)입니다.",
+    "type": "Integer",
+    "default": "1",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "api.throttling.max",
+    "name": "집계 간격당 최대 API 호출 수",
+    "description": "설정한 집계 간격 동안 한 계정에 허용하는 최대 API 호출 수입니다.",
+    "type": "Integer",
+    "default": "25",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "default.page.size",
+    "name": "목록 조회 API 기본 페이지 크기",
+    "description": "목록 조회 API(list*)에 페이지 크기를 지정하지 않았을 때 한 페이지에 반환할 기본 항목 수입니다.",
+    "type": "Long",
+    "default": "500",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "dynamic.apichecker.cache.period",
+    "name": "동적 API 권한 검사 캐시 유지 시간",
+    "description": "동적 API 권한 검사 결과를 캐시에 유지하는 시간(초)입니다. 0으로 설정하면 캐시를 사용하지 않습니다.",
+    "type": "Integer",
+    "default": "0",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "api/src/main/java/org/apache/cloudstack/acl/RoleService.java",
+    "change": "추가"
+  },
+  {
+    "key": "dynamic.apichecker.enabled",
+    "name": "동적 역할 기반 API 접근 검사",
+    "description": "true로 설정하면 동적 역할 기반 API 접근 검사를 사용하고 기본 정적 역할 기반 검사를 비활성화합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/acl/RoleService.java"
+  },
+  {
+    "key": "enable.ec2.api",
+    "name": "구형 EC2 호환 API 활성화",
+    "description": "기반 플랫폼의 EC2 호환 API를 활성화하도록 등록된 구형 설정입니다. 현재 관리 서버의 API 등록 경로에 이 값을 적용하는 코드가 없습니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "enable.s3.api",
+    "name": "구형 Amazon S3 호환 API 활성화",
+    "description": "기반 플랫폼의 Amazon S3 호환 API를 활성화하도록 등록된 구형 설정입니다. 현재 관리 서버의 API 등록 경로에 이 값을 적용하는 코드가 없습니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "encode.api.response",
+    "name": "API 응답 URL 인코딩",
+    "description": "API 응답을 URL 인코딩할지 설정합니다. 기본값은 비활성화입니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/api/ApiServer.java"
+  },
+  {
+    "key": "endpoint.url",
+    "name": "CloudStack API 엔드포인트 URL",
+    "description": "원격으로 배포한 CloudStack 구성 요소와 서비스가 API를 호출할 때 사용할 엔드포인트 주소입니다.",
+    "type": "String",
+    "default": "https://localhost:18443/client/api",
+    "allowed": "URL",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/config/ApiServiceConfiguration.java",
+    "change": "변경",
+    "previous": "기본값 http://localhost:8080/client/api"
+  },
+  {
+    "key": "enforce.post.requests.and.timestamps",
+    "name": "상태 변경 API의 POST 요청과 타임스탬프 요구",
+    "description": "상태를 변경하는 API에 POST 메서드를 요구하고 해당 검증 경로에서 요청 타임스탬프를 확인할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/api/ApiServer.java",
+    "change": "추가"
+  },
+  {
+    "key": "expose.cloudstack.version.api.list.capabilities",
+    "name": "기능 조회 시 버전 표시",
+    "description": "listCapabilities 응답에 기반 소프트웨어 버전을 포함합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/server/ManagementServerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "expose.cloudstack.version.api.xml.response",
+    "name": "XML 응답에 버전 표시",
+    "description": "API XML 응답의 최상위 요소에 기반 소프트웨어 버전을 표시합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/server/ManagementServerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "expose.dns.externally",
+    "name": "공용 인터페이스에 DNS·DHCP·BOOTP 공개",
+    "description": "가상 라우터의 공용 인터페이스에서 DNS, DHCP 및 BOOTP를 제공할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/network/router/VirtualNetworkApplianceManager.java"
+  },
+  {
+    "key": "expose.errors.to.user",
+    "name": "일반 사용자에게 상세 오류 표시",
+    "description": "true이면 모든 역할에 상세 오류 메시지를 표시합니다. false이면 관리자에게만 상세 메시지를 표시합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/configuration/ConfigurationManagerImpl.java",
+    "change": "추가"
+  },
+  {
+    "key": "integration.api.port",
+    "name": "인증 없는 통합 API 포트",
+    "description": "통합 API가 인증 없이 요청을 받는 수신 포트입니다. 0 또는 음수로 설정하면 통합 API를 비활성화합니다.",
+    "type": "Integer",
+    "default": "0",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/api/ApiServer.java"
+  },
+  {
+    "key": "json.content.type",
+    "name": "JSON HTTP 응답 콘텐츠 유형",
+    "description": "JSON 형식의 API 응답에 사용할 HTTP Content-Type입니다.",
+    "type": "String",
+    "default": "application/json; charset=UTF-8",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/api/ApiServer.java"
+  },
+  {
+    "key": "list.vm.default.details.stats",
+    "name": "가상머신 목록에 통계 기본 포함",
+    "description": "listVirtualMachines 요청에서 details를 생략할 때 가상머신 통계를 포함할지 설정합니다. false이면 group, nics, secgrp, tmpl, servoff, diskoff, backoff, iso, volume, min, affgrp가 기본입니다. true이면 stats를 포함한 모든 세부 정보를 반환합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "api/src/main/java/org/apache/cloudstack/query/QueryService.java"
+  },
+  {
+    "key": "management.network.cidr",
+    "name": "관리 네트워크 CIDR",
+    "description": "관리 서버와 시스템 구성 요소가 사용하는 관리 네트워크의 CIDR입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "proxy.header.names",
+    "name": "프록시 출발지 주소 헤더 이름",
+    "description": "프록시가 전달하는 클라이언트 IP 주소를 확인할 HTTP 헤더 이름 목록입니다. proxy.cidr에 포함된 프록시에서 받은 요청에 적용합니다.",
+    "type": "String",
+    "default": "X-Forwarded-For,HTTP_CLIENT_IP,HTTP_X_FORWARDED_FOR",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/api/ApiServer.java"
+  },
+  {
+    "key": "proxy.header.verify",
+    "name": "프록시 전달 헤더에서 클라이언트 IP 확인",
+    "description": "신뢰할 수 있는 프록시가 전달한 HTTP 헤더에서 클라이언트 IP 주소를 확인할지 설정합니다. 허용할 헤더 이름은 proxy.header.names에서 지정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/api/ApiServer.java"
+  }
+]

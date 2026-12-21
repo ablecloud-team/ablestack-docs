@@ -1,0 +1,819 @@
+[
+  {
+    "key": "cloud.dr.service.enabled",
+    "name": "재해 복구 사이트·계획 서비스 활성화",
+    "description": "재해 복구 사이트와 계획 서비스를 사용할지 설정합니다. 구형 DR 클러스터 API는 계속 비활성 상태입니다. 설정을 변경한 뒤 관리 서버를 재시작해야 합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/disaster-recovery/src/main/java/com/cloud/dr/cluster/DisasterRecoveryClusterService.java"
+  },
+  {
+    "key": "cloud.ftctl.cloud.managed.failover.confirmations",
+    "name": "Cloud 관리 FTCTL 장애 조치 후보 연속 확인 횟수",
+    "description": "펜싱 처리로 넘어가기 전에 Cloud 관리 FTCTL 장애 조치 후보를 연속으로 확인해야 하는 횟수입니다. 최소 1회를 적용합니다.",
+    "type": "Integer",
+    "default": "2",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/ftctl-service/src/main/java/com/cloud/ftctl/FtctlService.java",
+    "change": "추가"
+  },
+  {
+    "key": "cloud.ftctl.cloud.managed.failover.monitor.enabled",
+    "name": "Cloud 관리 FTCTL 장애 조치 후보 점검",
+    "description": "Cloud 관리 FTCTL 자동 장애 조치 후보를 주기적으로 확인하고 상태를 조정할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/ftctl-service/src/main/java/com/cloud/ftctl/FtctlService.java",
+    "change": "추가"
+  },
+  {
+    "key": "cloud.ftctl.cloud.managed.failover.monitor.interval",
+    "name": "Cloud 관리 FTCTL 장애 조치 후보 점검 간격",
+    "description": "Cloud 관리 FTCTL 자동 장애 조치 후보를 확인하는 간격(초)입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/ftctl-service/src/main/java/com/cloud/ftctl/FtctlService.java",
+    "change": "추가"
+  },
+  {
+    "key": "cloud.ftctl.cloud.managed.failover.start.enabled",
+    "name": "FTCTL 장애 조치 시 대기 가상머신 자동 시작",
+    "description": "자동 장애 조치 대상이 확인되면 Cloud가 관리하는 FTCTL 대기 가상머신을 자동으로 시작할지 설정합니다. 기본값은 비활성화입니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/ftctl-service/src/main/java/com/cloud/ftctl/FtctlService.java",
+    "change": "추가"
+  },
+  {
+    "key": "cloud.ftctl.runtime.state.sync.enabled",
+    "name": "FTCTL 실행 상태 동기화",
+    "description": "Cloud가 에이전트를 통해 FTCTL의 실행 상태를 주기적으로 동기화할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/ftctl-service/src/main/java/com/cloud/ftctl/FtctlService.java",
+    "change": "추가"
+  },
+  {
+    "key": "cloud.ftctl.runtime.state.sync.interval",
+    "name": "FTCTL 실행 상태 동기화 간격",
+    "description": "에이전트를 통해 FTCTL의 실행 상태를 동기화하는 간격(초)입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/ftctl-service/src/main/java/com/cloud/ftctl/FtctlService.java",
+    "change": "추가"
+  },
+  {
+    "key": "cloud.ftctl.service.enabled",
+    "name": "FTCTL 통합 서비스 활성화",
+    "description": "FTCTL 통합 서비스 플러그인을 활성화할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/ftctl-service/src/main/java/com/cloud/ftctl/FtctlService.java",
+    "change": "추가"
+  },
+  {
+    "key": "cluster.heartbeat.interval",
+    "name": "관리 서버 클러스터 하트비트 간격",
+    "description": "관리 서버 노드 간 하트비트 확인 주기(밀리초)입니다.",
+    "type": "Integer",
+    "default": "10000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "framework/cluster/src/main/java/com/cloud/cluster/ClusterManager.java"
+  },
+  {
+    "key": "cluster.heartbeat.threshold",
+    "name": "관리 서버 클러스터 하트비트 임계 시간",
+    "description": "다른 관리 서버의 하트비트가 유효한지 판단하는 임계 시간(밀리초)입니다. 관리 서버의 활성 여부를 확인하고 펜싱을 판단할 때 사용합니다. management.server.stats.interval보다 크게 설정합니다.",
+    "type": "Integer",
+    "default": "150000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "framework/cluster/src/main/java/com/cloud/cluster/ClusterManager.java"
+  },
+  {
+    "key": "dr.projection.scheduler.batch.size",
+    "name": "주기당 DR 상태 반영 계획 수",
+    "description": "DR 상태 반영 스케줄러가 한 차례에 처리할 최대 계획 수입니다. 최소 1개를 적용합니다.",
+    "type": "Integer",
+    "default": "25",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/disaster-recovery/src/main/java/com/cloud/dr/DrProjectionScheduler.java",
+    "change": "추가"
+  },
+  {
+    "key": "dr.projection.scheduler.enabled",
+    "name": "DR 실행 상태 반영 작업 활성화",
+    "description": "DR 실행 상태를 주기적으로 반영하고 보호 상태 화면에 사용할 데이터를 캐시에 저장할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/disaster-recovery/src/main/java/com/cloud/dr/DrProjectionScheduler.java",
+    "change": "추가"
+  },
+  {
+    "key": "dr.projection.scheduler.interval",
+    "name": "DR 실행 상태 반영 간격",
+    "description": "보호가 활성화된 동안 DR 실행 상태를 반영하는 간격(초)입니다. 최소 2초를 적용합니다.",
+    "type": "Integer",
+    "default": "2",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/disaster-recovery/src/main/java/com/cloud/dr/DrProjectionScheduler.java",
+    "change": "추가"
+  },
+  {
+    "key": "dr.scheduler.recovery.batch.size",
+    "name": "주기당 DR 스케줄러 복구 평가 수",
+    "description": "한 차례에 복구 가능 여부를 평가할 최대 DR 스케줄러 수입니다. 최소 1개를 적용합니다.",
+    "type": "Integer",
+    "default": "25",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/disaster-recovery/src/main/java/com/cloud/dr/DrSchedulerRecoveryScheduler.java",
+    "change": "추가"
+  },
+  {
+    "key": "dr.scheduler.recovery.enabled",
+    "name": "DR 계획 스케줄러 자동 복구",
+    "description": "조건을 충족한 FTCTL_DR 계획의 스케줄러를 자동으로 복구할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/disaster-recovery/src/main/java/com/cloud/dr/DrSchedulerRecoveryScheduler.java",
+    "change": "추가"
+  },
+  {
+    "key": "dr.scheduler.recovery.interval",
+    "name": "DR 스케줄러 자동 복구 평가 간격",
+    "description": "DR 스케줄러 자동 복구 가능 여부를 평가하는 간격(초)입니다. 최소 10초를 적용합니다.",
+    "type": "Integer",
+    "default": "30",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/disaster-recovery/src/main/java/com/cloud/dr/DrSchedulerRecoveryScheduler.java",
+    "change": "추가"
+  },
+  {
+    "key": "dr.scheduler.recovery.source.health.max.age",
+    "name": "DR 스케줄러 복구에 사용할 원본 사이트 확인 결과의 유효 시간",
+    "description": "DR 스케줄러 자동 복구에서 원본 사이트의 상태 확인 결과를 유효한 것으로 보는 최대 경과 시간(초)입니다. 최소 30초를 적용합니다.",
+    "type": "Integer",
+    "default": "180",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/disaster-recovery/src/main/java/com/cloud/dr/DrSchedulerRecoveryScheduler.java",
+    "change": "추가"
+  },
+  {
+    "key": "dr.scheduler.recovery.source.healthy.checks",
+    "name": "DR 스케줄러 복구 전 원본 사이트 정상 연속 확인 횟수",
+    "description": "DR 스케줄러를 자동으로 복구하기 전에 원본 사이트가 정상임을 연속으로 확인해야 하는 횟수입니다. 최소 1회를 적용합니다.",
+    "type": "Integer",
+    "default": "3",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/disaster-recovery/src/main/java/com/cloud/dr/DrSchedulerRecoveryScheduler.java",
+    "change": "추가"
+  },
+  {
+    "key": "dr.site.health.check.batch.size",
+    "name": "주기당 DR 사이트 최대 점검 수",
+    "description": "하이퍼바이저 간 DR 사이트 상태를 확인하는 작업이 한 차례에 조사할 최대 사이트 수입니다. 최소 1개를 적용합니다.",
+    "type": "Integer",
+    "default": "25",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/disaster-recovery/src/main/java/com/cloud/dr/health/DrSiteHealthCheckScheduler.java",
+    "change": "추가"
+  },
+  {
+    "key": "dr.site.health.check.enabled",
+    "name": "하이퍼바이저 간 DR 사이트 상태 점검",
+    "description": "하이퍼바이저 간 DR 사이트의 상태를 주기적으로 확인할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/disaster-recovery/src/main/java/com/cloud/dr/health/DrSiteHealthCheckScheduler.java",
+    "change": "추가"
+  },
+  {
+    "key": "dr.site.health.check.history.retention.days",
+    "name": "하이퍼바이저 간 DR 사이트 점검 이력 보존 기간",
+    "description": "하이퍼바이저 간 DR 사이트의 상태 점검 이력을 보존할 기간(일)입니다.",
+    "type": "Integer",
+    "default": "30",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/disaster-recovery/src/main/java/com/cloud/dr/health/DrSiteHealthCheckScheduler.java",
+    "change": "추가"
+  },
+  {
+    "key": "dr.site.health.check.interval",
+    "name": "하이퍼바이저 간 DR 사이트 상태 점검 간격",
+    "description": "하이퍼바이저 간 DR 사이트의 상태를 확인하는 간격(초)입니다. 최소 60초를 적용합니다.",
+    "type": "Integer",
+    "default": "300",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/disaster-recovery/src/main/java/com/cloud/dr/health/DrSiteHealthCheckScheduler.java",
+    "change": "추가"
+  },
+  {
+    "key": "force.ha",
+    "name": "가상머신 설정과 무관하게 고가용성 적용",
+    "description": "가상머신에 고가용성(HA)이 설정되지 않은 경우에도 장애 복구 처리를 적용할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/ha/HighAvailabilityManager.java"
+  },
+  {
+    "key": "ha.checking.interval",
+    "name": "HA 리소스 상태 검사 간격",
+    "description": "고가용성(HA) 리소스의 정상 여부를 확인하는 백그라운드 작업의 실행 간격(초)입니다.",
+    "type": "Integer",
+    "default": "20",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/ha/HAManager.java",
+    "change": "변경",
+    "previous": "기본값 60"
+  },
+  {
+    "key": "ha.max.concurrent.activity.check.operations",
+    "name": "관리 서버별 HA 동시 활동 확인 작업 수",
+    "description": "관리 서버 한 대에서 활동 확인 대기열을 처리할 최대 동시 작업 수입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/ha/HAManager.java"
+  },
+  {
+    "key": "ha.max.concurrent.fence.operations",
+    "name": "관리 서버별 HA 동시 펜싱 작업 수",
+    "description": "관리 서버 한 대에서 동시에 실행할 수 있는 최대 펜싱 작업 수입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/ha/HAManager.java"
+  },
+  {
+    "key": "ha.max.concurrent.health.check.operations",
+    "name": "관리 서버별 HA 동시 상태 확인 작업 수",
+    "description": "관리 서버 한 대에서 상태 확인 대기열을 처리할 최대 동시 작업 수입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/ha/HAManager.java"
+  },
+  {
+    "key": "ha.max.concurrent.recovery.operations",
+    "name": "관리 서버별 HA 동시 복구 작업 수",
+    "description": "관리 서버 한 대에서 동시에 실행할 수 있는 최대 복구 작업 수입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/ha/HAManager.java"
+  },
+  {
+    "key": "ha.max.pending.activity.check.operations",
+    "name": "관리 서버별 HA 활동 확인 대기 한도",
+    "description": "관리 서버 한 대의 활동 확인 작업 대기열에 넣을 수 있는 최대 작업 수입니다.",
+    "type": "Integer",
+    "default": "100",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/ha/HAManager.java"
+  },
+  {
+    "key": "ha.max.pending.fence.operations",
+    "name": "관리 서버별 HA 펜싱 대기 한도",
+    "description": "관리 서버 한 대의 펜싱 작업 대기열에 넣을 수 있는 최대 작업 수입니다.",
+    "type": "Integer",
+    "default": "100",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/ha/HAManager.java"
+  },
+  {
+    "key": "ha.max.pending.health.check.operations",
+    "name": "관리 서버별 HA 상태 확인 대기 한도",
+    "description": "관리 서버 한 대의 상태 확인 작업 대기열에 넣을 수 있는 최대 작업 수입니다.",
+    "type": "Integer",
+    "default": "100",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/ha/HAManager.java"
+  },
+  {
+    "key": "ha.max.pending.recovery.operations",
+    "name": "관리 서버별 HA 복구 대기 한도",
+    "description": "관리 서버 한 대의 복구 작업 대기열에 넣을 수 있는 최대 작업 수입니다.",
+    "type": "Integer",
+    "default": "100",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/org/apache/cloudstack/ha/HAManager.java"
+  },
+  {
+    "key": "ha.tag",
+    "name": "고가용성 전용 호스트 태그",
+    "description": "고가용성(HA) 용도로만 사용할 호스트를 식별하는 태그입니다.",
+    "type": "String",
+    "default": "미지정",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "server/src/main/java/com/cloud/configuration/Config.java"
+  },
+  {
+    "key": "ha.vm.restart.hostup",
+    "name": "정상 호스트에서 외부 종료된 가상머신 재시작",
+    "description": "고가용성(HA) 대상 가상머신이 관리 경로 밖에서 중지됐고 호스트는 정상일 때 가상머신을 다시 시작할지 설정합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "engine/orchestration/src/main/java/com/cloud/vm/VirtualMachineManagerImpl.java"
+  },
+  {
+    "key": "ha.workers",
+    "name": "고가용성 작업자 수",
+    "description": "가상머신 고가용성(HA) 작업을 처리할 작업자 스레드 수입니다.",
+    "type": "Integer",
+    "default": "5",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/ha/HighAvailabilityManager.java"
+  },
+  {
+    "key": "investigate.retry.interval",
+    "name": "에이전트 연결 해제 시 가상머신 재확인 간격",
+    "description": "에이전트 연결이 끊어졌을 때 가상머신의 응답 상태를 다시 확인하기까지 기다리는 시간(초)입니다.",
+    "type": "Integer",
+    "default": "60",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/ha/HighAvailabilityManager.java"
+  },
+  {
+    "key": "kvm.ha.activity.check.failure.threshold",
+    "name": "활동 중단 연속 관측 횟수",
+    "description": "복구 단계로 넘어가기 전 DEAD가 연속으로 관측되어야 하는 횟수입니다. ALIVE 또는 UNKNOWN이면 다시 집계합니다.",
+    "type": "Long",
+    "default": "4",
+    "allowed": "1 이상",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java",
+    "note": "ALIVE·DEAD 관측은 연속 횟수로 판단합니다. 이전의 비율 기준과 구분하세요.",
+    "change": "추가"
+  },
+  {
+    "key": "kvm.ha.activity.check.interval",
+    "name": "KVM HA 활동 확인 간격",
+    "description": "KVM 고가용성(HA)에서 활동 상태를 확인하는 간격(초)입니다.",
+    "type": "Long",
+    "default": "10",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java",
+    "change": "변경",
+    "previous": "기본값 5"
+  },
+  {
+    "key": "kvm.ha.activity.check.success.threshold",
+    "name": "정상 활동 연속 관측 횟수",
+    "description": "호스트의 상태가 비정상일 때 ALIVE가 이 횟수만큼 연속 관측되면 성능 저하 상태로 전환합니다.",
+    "type": "Long",
+    "default": "3",
+    "allowed": "1 이상",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java",
+    "note": "ALIVE·DEAD 관측은 연속 횟수로 판단합니다. 이전의 비율 기준과 구분하세요.",
+    "change": "추가"
+  },
+  {
+    "key": "kvm.ha.activity.check.timeout",
+    "name": "KVM HA 활동 확인 제한 시간",
+    "description": "KVM 고가용성(HA)에서 활동 상태 확인이 완료되기를 기다리는 최대 시간(초)입니다.",
+    "type": "Long",
+    "default": "60",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java"
+  },
+  {
+    "key": "kvm.ha.degraded.max.period",
+    "name": "KVM HA 성능 저하 상태 최대 유지 시간",
+    "description": "건강 상태 확인만 수행하는 성능 저하 상태를 리소스가 유지할 수 있는 최대 시간(초)입니다.",
+    "type": "Long",
+    "default": "60",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java"
+  },
+  {
+    "key": "kvm.ha.fence.on.storage.heartbeat.failure",
+    "name": "스토리지 하트비트 실패 시 KVM 호스트 펜싱",
+    "description": "true로 설정하면 스토리지 풀 하나에서만 하트비트 확인에 실패해도 호스트 펜싱 판단에 실패로 반영합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": false,
+    "source": "engine/components-api/src/main/java/com/cloud/ha/HighAvailabilityManager.java"
+  },
+  {
+    "key": "kvm.ha.fence.power.off.confirmations",
+    "name": "펜싱 후 전원 차단 확인 횟수",
+    "description": "전원 차단 명령 이후 VM 복구를 예약하기 전에 필요한 연속 OFF 응답 수입니다.",
+    "type": "Long",
+    "default": "3",
+    "allowed": "1 이상",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java",
+    "change": "추가"
+  },
+  {
+    "key": "kvm.ha.fence.timeout",
+    "name": "KVM HA 펜싱 제한 시간",
+    "description": "KVM 고가용성(HA)의 펜싱 작업이 완료되기를 기다리는 최대 시간(초)입니다.",
+    "type": "Long",
+    "default": "60",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java"
+  },
+  {
+    "key": "kvm.ha.health.check.timeout",
+    "name": "KVM HA 건강 상태 확인 제한 시간",
+    "description": "KVM 고가용성(HA)에서 건강 상태 확인이 완료되기를 기다리는 최대 시간(초)입니다.",
+    "type": "Long",
+    "default": "20",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java",
+    "change": "변경",
+    "previous": "기본값 10"
+  },
+  {
+    "key": "kvm.ha.on.storage.heartbeat",
+    "name": "스토리지 풀 KVM HA 하트비트 확인",
+    "description": "이 스토리지 풀에서 KVM 고가용성(HA) 하트비트 확인을 수행할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "StoragePool"
+    ],
+    "dynamic": false,
+    "source": "engine/components-api/src/main/java/com/cloud/ha/HighAvailabilityManager.java"
+  },
+  {
+    "key": "kvm.ha.pcs.fence.cluster",
+    "name": "펜싱용 Corosync 클러스터",
+    "description": "Pacemaker를 통한 호스트 전원 차단을 별도로 검증한 경우 해당 Corosync 클러스터 이름을 지정합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java",
+    "change": "추가"
+  },
+  {
+    "key": "kvm.ha.pcs.fence.node.map",
+    "name": "호스트와 펜싱 노드 매핑",
+    "description": "Mold 호스트 UUID=Pacemaker 노드 이름을 쉼표로 구분합니다. 대상과 명령을 전송할 에이전트의 노드 식별자가 정확히 일치해야 합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "문자열",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java",
+    "change": "추가"
+  },
+  {
+    "key": "kvm.ha.power.check.interval",
+    "name": "펜싱 결과 조회 간격",
+    "description": "펜싱 결과를 검증할 때 BMC 전원 상태를 다시 조회하는 간격(초)입니다.",
+    "type": "Long",
+    "default": "3",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java",
+    "change": "추가"
+  },
+  {
+    "key": "kvm.ha.power.check.timeout",
+    "name": "BMC 전원 조회 제한 시간",
+    "description": "BMC의 전원 상태를 한 번 확인할 때 기다리는 시간(초)입니다. 상태 검사 제한 시간 안에 조회가 끝나도록 정합니다.",
+    "type": "Long",
+    "default": "1",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java",
+    "change": "추가"
+  },
+  {
+    "key": "kvm.ha.power.off.check.enabled",
+    "name": "호스트 전원 꺼짐 조기 감지",
+    "description": "각 상태 검사에서 BMC 전원 상태를 조회하고 새로 받은 OFF 응답이 연속되는지 확인합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java",
+    "change": "추가"
+  },
+  {
+    "key": "kvm.ha.power.off.confirmations",
+    "name": "전원 꺼짐 판정 횟수",
+    "description": "서로 다른 상태 검사에서 OFF 응답을 몇 회 연속 수신해야 전원 차단으로 판단할지 정합니다.",
+    "type": "Long",
+    "default": "5",
+    "allowed": "1 이상",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java",
+    "change": "추가"
+  },
+  {
+    "key": "kvm.ha.power.off.max.interval",
+    "name": "OFF 응답의 최대 간격",
+    "description": "두 OFF 응답 간격이 지정한 시간(초)을 넘으면 횟수를 처음부터 다시 셉니다.",
+    "type": "Long",
+    "default": "60",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java",
+    "change": "추가"
+  },
+  {
+    "key": "kvm.ha.recover.failure.threshold",
+    "name": "KVM HA 복구 최대 시도 횟수",
+    "description": "펜싱으로 전환하기 전에 리소스를 복구할 최대 시도 횟수입니다. 건강 상태 확인에 성공하면 복구 시도 횟수를 초기화합니다.",
+    "type": "Long",
+    "default": "1",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java"
+  },
+  {
+    "key": "kvm.ha.recover.timeout",
+    "name": "KVM HA 복구 작업 제한 시간",
+    "description": "KVM 고가용성(HA)의 복구 작업이 완료되기를 기다리는 최대 시간(초)입니다.",
+    "type": "Long",
+    "default": "60",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java"
+  },
+  {
+    "key": "kvm.ha.recover.wait.period",
+    "name": "KVM HA 리소스 복구 대기 시간",
+    "description": "리소스가 복구되기를 기다리는 최대 시간(초)입니다.",
+    "type": "Long",
+    "default": "600",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "plugins/hypervisors/kvm/src/main/java/org/apache/cloudstack/kvm/ha/KVMHAConfig.java"
+  },
+  {
+    "key": "max.retries",
+    "name": "복구 작업 재시도 횟수",
+    "description": "장애 처리 중 VM 이동, 삭제, 정지 등 작업을 다시 시도할 수 있는 횟수입니다.",
+    "type": "Integer",
+    "default": "5",
+    "allowed": "정수",
+    "scope": [
+      "Cluster"
+    ],
+    "dynamic": true,
+    "source": "engine/components-api/src/main/java/com/cloud/ha/HighAvailabilityManager.java"
+  },
+  {
+    "key": "vm.ha.alerts.enabled",
+    "name": "가상머신 고가용성 경고",
+    "description": "가상머신 고가용성(HA) 작업에 대한 경고를 보낼지 설정합니다. 기본값은 활성화입니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/ha/HighAvailabilityManagerImpl.java"
+  },
+  {
+    "key": "vm.ha.enabled",
+    "name": "가상머신 고가용성",
+    "description": "가상머신 고가용성(HA) 관리자를 활성화할지 설정합니다. 기본값은 활성화입니다. 비활성화하면 새 HA 작업을 등록할 수 없으며 예약 작업은 다시 활성화될 때까지 vm.ha.migration.max.retries의 한도 내에서 재시도합니다. 처리되지 않은 작업은 time.between.failures의 보존 시간이 지난 뒤 time.between.cleanup 간격으로 실행되는 작업에서 정리합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Zone"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/ha/HighAvailabilityManagerImpl.java"
+  },
+  {
+    "key": "vm.ha.migration.max.retries",
+    "name": "가상머신 HA 마이그레이션 최대 시도 횟수",
+    "description": "가상머신 고가용성(HA) 관리자가 마이그레이션을 시도할 수 있는 최대 횟수입니다.",
+    "type": "Integer",
+    "default": "5",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "server/src/main/java/com/cloud/ha/HighAvailabilityManagerImpl.java"
+  }
+]

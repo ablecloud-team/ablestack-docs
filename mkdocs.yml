@@ -17,6 +17,13 @@ repo_url: https://github.com/ablecloud-team/ablestack-docs
 # Copyright
 copyright: Copyright &copy; 2021-2026 ABLECLOUD Co. Ltd.
 
+# 이전 제품 문서는 기존 Mike 버전에 보존하고 Europa 사이트와 검색에서 제외합니다.
+exclude_docs: |
+  /architecture/book-of-powerflex.md
+  /architecture/book-of-works.md
+  /getting-started/install-guide-powerflex-*.md
+  /getting-started/install-guide-works.md
+
 validation:
   absolute_links: ignore
   unrecognized_links: ignore
@@ -73,6 +80,10 @@ theme:
 
 hooks:
   - pdf-title-hook.py
+  - scripts/settings_reference.py
+  - scripts/video_guide.py
+  - scripts/api_guide.py
+  - scripts/europa_scope.py
 
 # Plugin
 plugins:
@@ -88,6 +99,8 @@ plugins:
           concurrency: 1
           stylesheets:
             - resources/stylesheets/pdf.scss
+          scripts:
+            - resources/scripts/pdf-images.js
           covers:
             front: resources/templates/covers/front.html.j2
             back: resources/templates/covers/back.html.j2
@@ -117,16 +130,35 @@ extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/ablecloud-team
+      name: ABLECLOUD GitHub
+    - icon: material/home
+      link: https://www.ablecloud.io
+      name: 에이블클라우드 홈페이지
+    - icon: material/newspaper-variant-outline
+      link: https://blog.ablecloud.io
+      name: 에이블클라우드 블로그
+    - icon: material/forum
+      link: https://community.ablecloud.io
+      name: 에이블클라우드 포럼
   version:
     provider: mike
   release:
-    version: !ENV [DOCS_RELEASE_VERSION, "local"]
+    version: !ENV [DOCS_RELEASE_VERSION, "4.10 Europa"]
     id: !ENV [DOCS_RELEASE_ID, "local"]
     built_at: !ENV [DOCS_RELEASE_BUILT_AT, "local build"]
     commit: !ENV [DOCS_RELEASE_COMMIT, "local"]
 
 extra_css:
   - assets/css/basic.css
+  - assets/css/video-guide.css
+  - assets/css/api-guide.css
+
+extra_javascript:
+  - assets/javascripts/architecture.js
+  - assets/javascripts/scrollbars.js
+  - assets/javascripts/settings.js
+  - assets/javascripts/video-guide.js
+  - assets/javascripts/api-guide.js
 
 # Extensions
 markdown_extensions:
@@ -142,7 +174,8 @@ markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.betterem:
-      smart_enable: all
+      # 별표 뒤에 한글 조사가 바로 붙어도 강조를 유지한다.
+      smart_enable: underscore
   - pymdownx.caret
   - pymdownx.critic
   - pymdownx.details
@@ -173,24 +206,128 @@ markdown_extensions:
 nav:
   - 환영합니다: index.md
   - 아키텍처:
-    - ABLESTACK의 탄생:
-      - 데이터센터의 역사와 문제점: architecture/architecture-overview.md
-      - 문제해결방법-ABLESTACK: architecture/birth-of-ablestack.md
-      - ABLESTACK 제품 및 구성 : architecture/product-and-component.md
-    - ABLESTACK 물리 아키텍처:
-      - ABLESTACK의 기본구조 : architecture/ablestack-basic-structure.md
-      - 호스트 아키텍처 : architecture/host-architecture.md
-      - 네트워크 아키텍처 : architecture/network-architecture.md
-    - ABLESTACK 구성요소:
-      - Cube 알아보기 : architecture/book-of-cube.md
-      - Cell 알아보기 : architecture/book-of-cell.md
-      - Glue 알아보기 :
-        - Glue (ABLESTACK HCI) : architecture/book-of-glue.md
-        - Glue (ABLESTACK PowerFlex) : architecture/book-of-powerflex.md
-      - Mold 알아보기 : architecture/book-of-mold.md
-      - Wall 알아보기 : architecture/book-of-wall.md
-      - Koral 알아보기 : architecture/book-of-koral.md
-      - Genie 알아보기 : architecture/book-of-genie.md
+    - 데이터센터 혁신과 ABLESTACK:
+      - 기업 데이터센터의 진화와 운영 과제: architecture/architecture-overview.md
+      - 서버 가상화와 프라이빗 클라우드: architecture/birth-of-ablestack.md
+      - AI 시대의 Europa 설계 원칙: architecture/europa-design.md
+    - 제품 및 시스템 아키텍처:
+      - ABLESTACK VM과 HCI 선택: architecture/product-and-component.md
+      - 논리 구조와 11개 구성요소: architecture/ablestack-basic-structure.md
+      - 물리 배치와 장애 도메인: architecture/physical-topology.md
+      - 가상머신 요청부터 서비스까지: architecture/vm-lifecycle.md
+    - 소프트웨어 정의 인프라:
+      - 컴퓨팅과 서버 가상화: architecture/host-architecture.md
+      - 스토리지와 데이터 경로: architecture/storage-architecture.md
+      - 물리망과 가상 네트워크: architecture/network-architecture.md
+      - 자원 관리와 워크로드 배치: architecture/resource-placement.md
+    - 인공지능 기반 인프라:
+      - 데이터 준비부터 학습과 추론까지: architecture/ai-infrastructure.md
+      - GPU 할당과 사용량 관측: architecture/gpu-architecture.md
+      - AI 데이터와 네트워크 설계: architecture/ai-data-network.md
+      - VM과 Kubernetes 실행 환경: architecture/ai-runtime.md
+      - AI 서비스 구성 예시와 자원 격리: architecture/ai-scenarios.md
+    - 지능형 인프라 운영 및 자동화:
+      - 랙에서 가상머신까지 관측: architecture/observability.md
+      - 장애 분석과 AI 운영 지원: architecture/intelligent-operations.md
+      - 정책 자동화와 API 연동: architecture/operations-automation.md
+    - 가용성·데이터 보호·인프라 전환:
+      - 장애 대응과 고가용성: architecture/high-availability.md
+      - FT·백업·재해복구 설계: architecture/data-protection.md
+      - VMware·Nutanix에서 전환: architecture/infrastructure-migration.md
+      - 라이브 마이그레이션과 순차 유지보수: architecture/rolling-maintenance.md
+    - 구성요소 상세:
+      - Cube · 호스트 운영체제: architecture/book-of-cube.md
+      - Cell · 서버 가상화: architecture/book-of-cell.md
+      - Glue · HCI 분산 스토리지: architecture/book-of-glue.md
+      - Mold · 가상화와 프라이빗 클라우드 관리: architecture/book-of-mold.md
+      - Wall · 모니터링과 알람: architecture/book-of-wall.md
+      - Track · 가상 네트워크: architecture/book-of-track.md
+      - Koral · Kubernetes 관리: architecture/book-of-koral.md
+      - Genie · 인프라 자동화: architecture/book-of-genie.md
+      - Link · VNF와 보안그룹: architecture/book-of-link.md
+      - Over · DR, FT, 백업: architecture/book-of-over.md
+      - Silo · 오브젝트 스토리지와 SharedFS: architecture/book-of-silo.md
+  - 릴리즈 노트:
+    - 4.10 Europa 주요 변경 사항: releaseNote/release-europa.md
+    - 4.0 Diplo 전체 기능: releaseNote/release-diplo.md
+    - Cerato: releaseNote/release-cerato.md
+    - Bronto: releaseNote/release-note.md
+  - 설정:
+    - 설정 찾기: settings/index.md
+    - 적용 범위와 변경 절차: settings/apply.md
+    - Diplo에서 달라진 설정: settings/changes.md
+    - Mold 글로벌 설정:
+      - 계정과 프로젝트: settings/accounts.md
+      - 인증과 디렉터리 연동: settings/identity.md
+      - 보안·암호·인증서: settings/security.md
+      - API와 요청 처리: settings/api.md
+      - 자원 한도: settings/quota.md
+      - 가상머신과 서비스 규격: settings/compute.md
+      - 자원 배치와 용량: settings/allocation.md
+      - GPU와 vGPU: settings/gpu.md
+      - 이관과 마이그레이션: settings/migration.md
+      - 호스트와 관리 서버: settings/host.md
+      - 하이퍼바이저: settings/hypervisors.md
+      - 시스템 VM과 콘솔: settings/systemvm.md
+      - 스토리지와 공유 서비스: settings/storage.md
+      - 이미지와 2차 스토리지: settings/images.md
+      - 볼륨과 스냅샷: settings/snapshots.md
+      - 네트워크와 IP 주소: settings/network.md
+      - 가상 라우터와 VPC: settings/routers.md
+      - 네트워크 서비스와 보안: settings/netservices.md
+      - HA·DR·FT: settings/recovery.md
+      - 백업·검증·복원: settings/backup.md
+      - 백업 제공자 연동: settings/backup-vendor.md
+      - Kubernetes와 CSI: settings/containers.md
+      - 통계·이벤트·알림: settings/observability.md
+      - Wall과 외부 연동: settings/integrations.md
+      - 명령·작업·정리 주기: settings/lifecycle.md
+      - 확장 모듈과 처리 순서: settings/plugins.md
+      - 관리 환경과 공통 동작: settings/management.md
+      - 선택 모듈과 호환 설정: settings/compat.md
+    - 호스트 에이전트:
+      - 관리 서버 연결: settings/agent-connect.md
+      - 명령과 작업 스레드: settings/agent-threads.md
+      - VM 실행과 자원: settings/agent-vm.md
+      - 라이브 이동과 이관: settings/agent-move.md
+      - 디스크와 백업: settings/agent-storage.md
+      - 호스트 네트워크: settings/agent-network.md
+      - 호스트 보호와 순차 정비: settings/agent-ha.md
+      - 작업 스크립트와 훅: settings/agent-hooks.md
+      - NetBackup 연동 파일: settings/agent-netbackup.md
+      - Veeam 작업별 파일: settings/agent-veeam.md
+      - 에이전트 실행 환경: settings/agent-env.md
+      - 에이전트 로그: settings/agent-log.md
+    - Mold 관리 서버:
+      - 웹 서버와 API 접속: settings/server.md
+      - 운영 DB 연결: settings/database.md
+      - 사용량 및 시험 DB 연결: settings/db-aux.md
+      - 관리 서버 실행 환경: settings/server-env.md
+      - 관리 서버 로그: settings/server-log.md
+      - 사용량 서비스: settings/usage-db.md
+      - 사용량 서비스 로그: settings/usage-log.md
+    - 하이퍼바이저 연동:
+      - UEFI와 TPM: settings/uefi.md
+      - libvirt와 QEMU: settings/libvirt.md
+    - ABLESTACK QEMU 도구:
+      - v2k · VMware 이관: settings/v2k.md
+      - v2k · 대상 VM과 디스크: settings/v2k-target.md
+      - v2k · 실행 환경: settings/v2k-env.md
+      - n2k · Nutanix 이관: settings/n2k.md
+      - n2k · Prism과 복구 지점: settings/n2k-source.md
+      - n2k · 대상 VM과 디스크: settings/n2k-target.md
+      - n2k · 실행 환경: settings/n2k-env.md
+      - hangctl · VM 응답 관측: settings/hangctl.md
+      - hangctl · 보호 검사: settings/hangctl-guard.md
+      - hangctl · 진단과 기록: settings/hangctl-log.md
+      - ftctl · 보호 정책: settings/ftctl.md
+      - ftctl · 클러스터와 호스트: settings/ftctl-cluster.md
+      - ftctl · VM별 프로필: settings/ftctl-profile.md
+      - ftctl · VM별 격리와 COLO: settings/ftctl-profile-io.md
+      - ftctl · 디스크 복제와 DR: settings/ftctl-dr.md
+      - ftctl · COLO 통신: settings/ftctl-colo.md
+    - 호환성 확인:
+      - 이전 키와 대체 설정: settings/retired.md
   - 시작하기:
     - ABLESTACK HCI 설치 가이드:
       - 설치전 준비사항: getting-started/getting-started-overview.md
@@ -202,14 +339,6 @@ nav:
         - Genie 설치 가이드: getting-started/install-guide-genie.md
       - ABLESTACK HCI 구성관리:
         - 호스트 추가 가이드: getting-started/install-guide-add-host.md
-    # - ABLESTACK PowerFlex 설치 가이드:
-    #   - 설치전 준비사항: getting-started/install-guide-powerflex-overview.md
-    #   - 구성요소별 설치 가이드:
-    #     - Cube 설치 가이드: getting-started/install-guide-powerflex-cube.md
-    #     - Glue 설치 가이드: getting-started/install-guide-powerflex-glue.md
-    #     - PFMP 설치 가이드: getting-started/install-guide-powerflex-pfmp.md
-    #     - Mold 설치 가이드: getting-started/install-guide-powerflex-mold.md
-    #     - Wall 설치 가이드: getting-started/install-guide-powerflex-wall.md
     - ABLESTACK VM 설치 가이드:
       - 설치전 준비사항: getting-started/install-guide-general-virtualization-overview.md
       - 구성요소별 설치 가이드:
@@ -236,316 +365,281 @@ nav:
     - 구성 확인: getting-started/checklist.md
     - 퀵 가이드:
       - Mold 퀵 가이드: admin-guide/mold/quick-guide-mold.md
-  - 관리 가이드:
-    - Cube 가이드:
-      - 개요: admin-guide/cube/cube-admin-guide-outline.md
-      - 기록: admin-guide/cube/cube-admin-guide-record.md
-      - 저장소: admin-guide/cube/cube-admin-guide-repository.md
-      - 네트워킹: admin-guide/cube/cube-admin-guide-networking.md
-      - 계정: admin-guide/cube/cube-admin-guide-account.md
-      - 서비스: admin-guide/cube/cube-admin-guide-service.md
+  - GUI 가이드:
+    - 화면과 업무 찾기: gui-guide/index.md
+    - Cube:
+      - 시스템:
+        - 개요: admin-guide/cube/cube-admin-guide-outline.md
+        - 기록: admin-guide/cube/cube-admin-guide-record.md
+        - 저장소: admin-guide/cube/cube-admin-guide-repository.md
+        - 네트워킹: admin-guide/cube/cube-admin-guide-networking.md
+        - 포드맨 컨테이너: admin-guide/cube/europa-podman.md
+        - 가상 머신: admin-guide/cube/europa-local-vm.md
+        - 계정: admin-guide/cube/cube-admin-guide-account.md
+        - 서비스: admin-guide/cube/cube-admin-guide-service.md
       - ABLESTACK:
         - ABLESTACK HCI: admin-guide/cube/cube-admin-guide-ablestack-hci.md
         - ABLESTACK VM: admin-guide/cube/cube-admin-guide-ablestack-vm.md
-      - 소프트웨어 최신화: admin-guide/cube/cube-admin-guide-software-updates.md
-      - 응용프로그램: admin-guide/cube/cube-admin-guide-application.md
-      - 진단 보고서: admin-guide/cube/cube-admin-guide-diagnostic-report.md
-      - 커널 덤프: admin-guide/cube/cube-admin-guide-kernel-dump.md
-      - 터미널: admin-guide/cube/cube-admin-guide-terminal.md
-      - SELinux: admin-guide/cube/cube-admin-guide-selinux.md
-    # - Mold 가이드 :
-    #   - 사용자 인터페이스: administration/mold/userinterface-guide.md
-    #   - 계정 및 사용자 관리: administration/mold/account-mngt-guide.md
-    #   - 프로젝트 관리: administration/mold/project-mngt-guide.md
-    #   - 서비스오퍼링 관리 : administration/mold/serviceoffering-mngt-guide.md
-    #   - 사용자 네트워크 관리 : administration/mold/network-mngt-guide.md
-    #   - 가상머신 관리: administration/mold/vm-mngt-guide.md
-    #   - 템플릿 및 ISO 관리: administration/mold/template&ISO-mngt-guide.md
-    #   - 호스트 관리: administration/mold/host-mngt-guide.md
-    #   - 스토리지 관리: administration/mold/storage-mngt-guide.md
-    #   - 네트워크 및 트래픽 관리: administration/mold/network&traffic-mngt-guide.md
-    #   - 시스템VM 관리: administration/mold/systemvm-mngt-guide.md
-    #   - Usage 관리: administration/mold/usage-mngt-guide.md
-    #   - Cloud 관리: administration/mold/cloud-mngt-guide.md
-    #   - 고가용성(HA) 관리: administration/mold/ha-mngt-guide.md
-    #   - 재난 복구(DR) 관리: administration/mold/dr-mngt-guide.md
-    #   - 이벤트 관리: administration/mold/event-mngt-guide.md
-    - Mold 가이드:
-      - 대시보드:
-        - 대시보드: admin-guide/mold/mold-admin-guide-dashboard.md
+      - 도구:
+        - 소프트웨어 최신화: admin-guide/cube/cube-admin-guide-software-updates.md
+        - 응용프로그램: admin-guide/cube/cube-admin-guide-application.md
+        - 진단 보고서: admin-guide/cube/cube-admin-guide-diagnostic-report.md
+        - 커널 덤프: admin-guide/cube/cube-admin-guide-kernel-dump.md
+        - 터미널: admin-guide/cube/cube-admin-guide-terminal.md
+        - 파일 탐색기: admin-guide/cube/europa-files.md
+        - SELinux: admin-guide/cube/cube-admin-guide-selinux.md
+    - Mold:
+      - 대시보드: admin-guide/mold/mold-admin-guide-dashboard.md
       - 컴퓨트:
         - 가상머신: admin-guide/mold/mold-admin-guide-compute-vm.md
+        - 가상머신 생성 6단계: gui-guide/europa-create.md
+        - VM 작업과 상태 확인: gui-guide/europa-manage.md
+        - IP 구성·메트릭·프로세스: gui-guide/europa-observe.md
+        - 데이터 디스크 연결과 분리: gui-guide/europa-data.md
         - VM 스냅샷: admin-guide/mold/mold-admin-guide-compute-vm-snapshots.md
         - 쿠버네티스: admin-guide/mold/mold-admin-guide-compute-kubernetes.md
         - 오토스케일 VM 그룹: admin-guide/mold/mold-admin-guide-compute-autoscale.md
         - 가상머신 그룹: admin-guide/mold/mold-admin-guide-compute-vm-group.md
         - SSH 키 쌍: admin-guide/mold/mold-admin-guide-compute-sshkeypairs.md
-        - 사용자 데이터: admin-guide/mold/mold-admin-guide-compute-userdata.md
+        - 사용자 데이터 라이브러리: admin-guide/mold/mold-admin-guide-compute-userdata.md
+        - CNI 구성: admin-guide/mold/europa-cni.md
         - Affinity 그룹: admin-guide/mold/mold-admin-guide-compute-affinity-group.md
+        - FT 장애보호: admin-guide/mold/europa-fault-tolerance.md
       - 스토리지:
         - 볼륨: admin-guide/mold/mold-admin-guide-storage-volume.md
         - 스냅샷: admin-guide/mold/mold-admin-guide-storage-snapshot.md
+        - 스냅샷 정책: admin-guide/mold/europa-snapshot-policy.md
         - 백업: admin-guide/mold/mold-admin-guide-storage-backup.md
+        - 백업 스케줄: gui-guide/europa-schedule.md
         - 버킷: admin-guide/mold/mold-admin-guide-storage-bucket.md
         - 공유 파일 시스템: admin-guide/mold/mold-admin-guide-storage-shared-file-system.md
       - 네트워크:
         - 가상머신용 네트워크: admin-guide/mold/mold-admin-guide-network-guest-networks.md
         - VPC: admin-guide/mold/mold-admin-guide-network-vpc.md
-        - 보안그룹: admin-guide/mold/mold-admin-guide-network-security-group.md
+        - 보안 그룹: admin-guide/mold/mold-admin-guide-network-security-group.md
         - VNF 기기: admin-guide/mold/mold-admin-guide-network-vnf.md
         - Public IP 주소: admin-guide/mold/mold-admin-guide-network-public-ip.md
-        - AS Numbers: admin-guide/mold/mold-admin-guide-network-as-numbers.md
+        - AS 번호: admin-guide/mold/mold-admin-guide-network-as-numbers.md
         - 사이트간 사설네트워크(VPN): admin-guide/mold/mold-admin-guide-network-sitetosite-vpn.md
+        - 사이트 간 VPN 연결: admin-guide/mold/europa-vpn-link.md
+        - 네트워크 ACL: admin-guide/mold/europa-network-acl.md
         - VPN 사용자: admin-guide/mold/mold-admin-guide-network-vpn-users.md
         - VPN 고객 게이트웨이: admin-guide/mold/mold-admin-guide-network-vpn-customer-gateway.md
         - 게스트 VLAN: admin-guide/mold/mold-admin-guide-network-guest-vlan.md
         - IPv4 서브넷: admin-guide/mold/mold-admin-guide-network-ipv4-subnets.md
+        - DNS 영역: admin-guide/mold/europa-dns-zone.md
+        - DNS 서버: admin-guide/mold/europa-dns-server.md
       - 이미지:
         - 템플릿: admin-guide/mold/mold-admin-guide-image-template.md
         - ISO: admin-guide/mold/mold-admin-guide-image-iso.md
         - 쿠버네티스 ISO: admin-guide/mold/mold-admin-guide-image-kubernetes-iso.md
-      - 오토메이션:
-        - 컨트롤러 템플릿: admin-guide/mold/mold-admin-guide-automation-controller-templates.md
-        - 오토메이션 컨트롤러: admin-guide/mold/mold-admin-guide-automation-controller.md
-        - 배포된 패키지: admin-guide/mold/mold-admin-guide-automation-deployed-packages.md
-      - 이벤트:
+      - 키 관리:
+        - KMS 키: admin-guide/mold/europa-kms.md
+        - HSM 프로파일: admin-guide/mold/europa-hsm.md
+      - 이벤트·접근 관리:
         - 이벤트: admin-guide/mold/mold-admin-guide-events.md
-      - 프로젝트:
         - 프로젝트: admin-guide/mold/mold-admin-guide-projects.md
-      - 역할:
         - 역할: admin-guide/mold/mold-admin-guide-roles.md
-      - 계정:
         - 계정: admin-guide/mold/mold-admin-guide-accounts.md
-      - 도메인:
         - 도메인: admin-guide/mold/mold-admin-guide-domains.md
       - 인프라스트럭쳐:
         - 요약: admin-guide/mold/mold-admin-guide-infrastructure-summary.md
         - Zone: admin-guide/mold/mold-admin-guide-infrastructure-zones.md
-        - Pods: admin-guide/mold/mold-admin-guide-infrastructure-pods.md
+        - Pod: admin-guide/mold/mold-admin-guide-infrastructure-pods.md
         - 클러스터: admin-guide/mold/mold-admin-guide-infrastructure-clusters.md
         - 호스트: admin-guide/mold/mold-admin-guide-infrastructure-hosts.md
         - 기본 스토리지: admin-guide/mold/mold-admin-guide-infrastructure-primary-storage.md
         - 2차 스토리지: admin-guide/mold/mold-admin-guide-infrastructure-secondary-storage.md
-        - Object 스토리지: admin-guide/mold/mold-admin-guide-infrastructure-object-storage.md
+        - 오브젝트 스토리지: admin-guide/mold/mold-admin-guide-infrastructure-object-storage.md
         - 시스템 VM: admin-guide/mold/mold-admin-guide-infrastructure-system-vms.md
         - 가상 라우터: admin-guide/mold/mold-admin-guide-infrastructure-virtual-routers.md
         - 내부 LB: admin-guide/mold/mold-admin-guide-infrastructure-internal-lb.md
         - 관리 서버: admin-guide/mold/mold-admin-guide-infrastructure-management-server.md
-        - 재난 복구 클러스터: admin-guide/mold/mold-admin-guide-infrastructure-dr-cluster.md
         - CPU 소켓: admin-guide/mold/mold-admin-guide-infrastructure-cpu-sockets.md
         - DB/Usage 서버: admin-guide/mold/mold-admin-guide-infrastructure-db-usage-server.md
-        - 알림: admin-guide/mold/mold-admin-guide-infrastructure-alerts.md
+        - 경보: admin-guide/mold/mold-admin-guide-infrastructure-alerts.md
+        - 경보 규칙: admin-guide/mold/europa-alert-rules.md
+        - 백업 저장소: admin-guide/mold/mold-admin-guide-configration-backup-repository.md
       - 서비스 오퍼링:
         - 컴퓨트 오퍼링: admin-guide/mold/mold-admin-guide-offerings-compute-offerings.md
-        - 디스크 오퍼링: admin-guide/mold/mold-admin-guide-offerings-disk-offerings.md
-        - 백업 오퍼링: admin-guide/mold/mold-admin-guide-offerings-backup-offerings.md
         - 시스템 오퍼링: admin-guide/mold/mold-admin-guide-offerings-system-offerings.md
+        - 디스크 오퍼링: admin-guide/mold/mold-admin-guide-offerings-disk-offerings.md
         - 네트워크 오퍼링: admin-guide/mold/mold-admin-guide-offerings-network-offerings.md
         - VPC 오퍼링: admin-guide/mold/mold-admin-guide-offerings-vpc-offerings.md
+        - 백업 오퍼링: admin-guide/mold/mold-admin-guide-offerings-backup-offerings.md
       - 구성:
         - 글로벌 설정: admin-guide/mold/mold-admin-guide-configration-global-settings.md
         - LDAP 구성: admin-guide/mold/mold-admin-guide-configration-ldap.md
         - OAuth 구성: admin-guide/mold/mold-admin-guide-configration-oauth.md
-        - 백업 저장소: admin-guide/mold/mold-admin-guide-configration-backup-repository.md
         - 하이퍼바이저 기능: admin-guide/mold/mold-admin-guide-configration-hypervisor-capability.md
+        - 게스트 OS 카테고리들: admin-guide/mold/europa-os-categories.md
         - 게스트 OS: admin-guide/mold/mold-admin-guide-configration-guest-os.md
         - 게스트 OS 매핑: admin-guide/mold/mold-admin-guide-configration-guest-os-hypervisor-mapping.md
+        - GPU 카드 유형: admin-guide/mold/europa-gpu.md
+      - 확장: admin-guide/mold/europa-extensions.md
       - 도구:
         - 코멘트: admin-guide/mold/mold-admin-guide-tools-comments.md
         - 사용량: admin-guide/mold/mold-admin-guide-tools-usage.md
-        - 인스턴스 가져오기-내보내기: admin-guide/mold/mold-admin-guide-tools-import-export-instances.md
+        - 인스턴스 가져오기와 이관: admin-guide/mold/mold-admin-guide-tools-import-export-instances.md
         - 데이터 볼륨 가져오기: admin-guide/mold/mold-admin-guide-tools-import-data-volumes.md
         - Webhooks: admin-guide/mold/mold-admin-guide-tools-webhooks.md
-    - Glue 가이드:
-      - 대시보드:
-        - 대시보드: admin-guide/glue/glue-admin-guide-dashboard.md
+        - Storage Service 런타임 번들: admin-guide/mold/europa-runtime-bundle.md
+        - API 문서: admin-guide/mold/europa-api-doc.md
+      - 재해복구:
+        - DR 사이트: admin-guide/mold/mold-admin-guide-infrastructure-dr-cluster.md
+        - DR 계획: gui-guide/europa-dr-plan.md
+      - 오토메이션:
+        - 컨트롤러 템플릿: admin-guide/mold/mold-admin-guide-automation-controller-templates.md
+        - 오토메이션 컨트롤러: admin-guide/mold/mold-admin-guide-automation-controller.md
+        - 배포된 패키지: admin-guide/mold/mold-admin-guide-automation-deployed-packages.md
+    - Glue:
+      - 클러스터 개요: admin-guide/glue/glue-admin-guide-dashboard.md
+      - 멀티 클러스터:
+        - 개요: admin-guide/glue/europa-multi-overview.md
+        - 클러스터 관리: admin-guide/glue/europa-multi-management.md
       - 클러스터:
+        - 스토리지 풀: admin-guide/glue/glue-admin-guide-pools.md
         - 호스트: admin-guide/glue/glue-admin-guide-cluster-hosts.md
-        - 물리디스크: admin-guide/glue/glue-admin-guide-cluster-physical-disks.md
-        - 모니터: admin-guide/glue/glue-admin-guide-cluster-monitors.md
-        - 서비스: admin-guide/glue/glue-admin-guide-cluster-services.md
         - 스토리지 디바이스: admin-guide/glue/glue-admin-guide-cluster-osds.md
-        - 설정: admin-guide/glue/glue-admin-guide-cluster-configuration.md
-        - 크러쉬 맵: admin-guide/glue/glue-admin-guide-cluster-crush-map.md
+        - 물리 디스크: admin-guide/glue/glue-admin-guide-cluster-physical-disks.md
+        - 모니터: admin-guide/glue/glue-admin-guide-cluster-monitors.md
+        - CRUSH 맵: admin-guide/glue/glue-admin-guide-cluster-crush-map.md
+      - 관리:
         - 매니저 모듈: admin-guide/glue/glue-admin-guide-cluster-manager-modules.md
-        - Ceph User: admin-guide/glue/glue-admin-guide-cluster-ceph-users.md
-        - 로그: admin-guide/glue/glue-admin-guide-cluster-logs.md
-        - 경고: admin-guide/glue/glue-admin-guide-cluster-alerts.md
-        - Upgrade: admin-guide/glue/glue-admin-guide-cluster-upgrade.md
-      - 데이터 풀:
-        - 데이터 풀: admin-guide/glue/glue-admin-guide-pools.md
-      - 블럭 디바이스:
+        - 서비스: admin-guide/glue/glue-admin-guide-cluster-services.md
+        - 업그레이드: admin-guide/glue/glue-admin-guide-cluster-upgrade.md
+        - Glue 사용자: admin-guide/glue/glue-admin-guide-cluster-ceph-users.md
+        - 설정: admin-guide/glue/glue-admin-guide-cluster-configuration.md
+      - 블록 장치:
         - 이미지: admin-guide/glue/glue-admin-guide-block-images.md
         - 미러링: admin-guide/glue/glue-admin-guide-block-mirroring.md
         - iSCSI: admin-guide/glue/glue-admin-guide-block-iscsi.md
-      - NFS:
-        - NFS: admin-guide/glue/glue-admin-guide-nfs.md
-      - 파일 시스템:
-        - 파일 시스템: admin-guide/glue/glue-admin-guide-file-systems.md
-      - 오브젝트 게이트웨이:
+        - NVMe/TCP: admin-guide/glue/europa-nvme.md
+      - 오브젝트:
         - 개요: admin-guide/glue/glue-admin-guide-og-overview.md
-        - 게이트웨이: admin-guide/glue/glue-admin-guide-og-gateways.md
-        - 사용자: admin-guide/glue/glue-admin-guide-og-users.md
+        - 사용자 관리: admin-guide/glue/glue-admin-guide-og-users.md
         - 버킷: admin-guide/glue/glue-admin-guide-og-buckets.md
-        - Multi-Site: admin-guide/glue/glue-admin-guide-og-multi-site.md
-    - Wall 가이드 :
-      - 사용자 인터페이스 : administration/wall/userinterface-guide.md
-      - 대시보드 검색 : administration/wall/dashboard-search.md
-      - 생성 : administration/wall/create.md
-      - 대시보드 : administration/wall/dashboard.md
-      - 탐색 : administration/wall/explore.md
-      - 경고 : administration/wall/alerting.md
-      - 환경 설정 : administration/wall/preferences.md
-      - Netdive : administration/wall/netdive-guide.md
-    - Genie 가이드:
-      - 사용자 인터페이스: administration/genie/userinterface-guide.md
-      - Quick Start: administration/genie/quick-start.md
-      - Views: administration/genie/views.md
-      - 리소스: administration/genie/resources.md
-      - 액세스: administration/genie/access.md
-      - 관리: administration/genie/management.md
-      - 설정: administration/genie/configuration.md
-    - ABLESTACK 시스템점검: administration/system-check.md
-    - ABLESTACK 시스템 재기동:
+        - 알림 대상: admin-guide/glue/europa-destinations.md
+        - 스토리지 클래스: admin-guide/glue/europa-storage-class.md
+        - 멀티 사이트: admin-guide/glue/glue-admin-guide-og-multi-site.md
+        - 게이트웨이: admin-guide/glue/glue-admin-guide-og-gateways.md
+        - 오브젝트 NFS: admin-guide/glue/europa-rgw-nfs.md
+        - 게이트웨이 설정: admin-guide/glue/europa-rgw-config.md
+      - 파일:
+        - 파일 시스템: admin-guide/glue/glue-admin-guide-file-systems.md
+        - 파일 NFS: admin-guide/glue/glue-admin-guide-nfs.md
+        - SMB: admin-guide/glue/europa-smb.md
+      - 모니터링:
+        - 로그: admin-guide/glue/glue-admin-guide-cluster-logs.md
+        - 알림: admin-guide/glue/glue-admin-guide-cluster-alerts.md
+    - Wall:
+      - 대시보드:
+        - 종합 대시보드와 화면 안내: administration/wall/userinterface-guide.md
+        - 호스트 종합·상세 현황: administration/wall/dashboard-search.md
+        - 호스트 장치 정보: administration/wall/europa-device.md
+        - 스토리지센터와 클라우드센터: administration/wall/europa-center.md
+        - 사용자 VM 종합·상세 현황: administration/wall/dashboard.md
+        - 자원 사용량 추이 예측: administration/wall/europa-trend.md
+        - 로그 탐색: administration/wall/explore.md
+        - 핵심 운영 모니터링: administration/wall/europa-pulse.md
+        - 경고와 세부 지표: administration/wall/alerting.md
+        - 클러스터·VM 보고서: administration/wall/europa-report.md
+      - 관리와 개인 설정:
+        - 대시보드 만들기: administration/wall/create.md
+        - 개인 환경 설정: administration/wall/preferences.md
+      - 넷다이브: administration/wall/netdive-guide.md
+    - Genie:
+      - Genie 접속과 실행 권한: administration/genie/userinterface-guide.md
+      - 조회 작업 한 번 실행하기: administration/genie/quick-start.md
+      - 작업과 일정 확인: administration/genie/views.md
+      - 프로젝트·인벤토리·템플릿: administration/genie/resources.md
+      - 조직·사용자·팀: administration/genie/access.md
+      - 실행 환경과 알림: administration/genie/management.md
+      - 컨트롤러 설정: administration/genie/configuration.md
+    - 공통 운영:
+      - ABLESTACK 시스템점검: administration/system-check.md
       - ABLESTACK HCI 재기동 절차: administration/system-restart-hci.md
       - ABLESTACK VM 재기동 절차: administration/system-restart-vm.md
-    # - Cube 가이드:
-    #   - 개요:
-    #     - 개요: admin-guide/cube/cube-admin-guide-outline.md
-    #   - 기록:
-    #     - 기록: admin-guide/cube/cube-admin-guide-record.md
-    #   - 저장소:
-    #     - 저장소: admin-guide/cube/cube-admin-guide-repository.md
-    #   - 네트워킹:
-    #     - 네트워킹: admin-guide/cube/cube-admin-guide-networking.md
-    #   - 포드맨 컨테이너:
-    #     - 포드맨 컨테이너: admin-guide/cube/cube-admin-guide-podman-container.md
-    #   - 가상 머신:
-    #     - 가상 머신: admin-guide/cube/cube-admin-guide-vm.md
-    #   - 계정:
-    #     - 계정: admin-guide/cube/cube-admin-guide-account.md
-    #   - 서비스:
-    #     - 서비스: admin-guide/cube/cube-admin-guide-service.md
-    #   - ABLESTACK:
-    #     - ABLESTACK: admin-guide/cube/cube-admin-guide-ablestack.md
-    #   - 소프트웨어 최신화:
-    #     - 소프트웨어 최신화: admin-guide/cube/cube-admin-guide-software-updates.md
-    #   - 응용프로그램:
-    #     - 응용프로그램: admin-guide/cube/cube-admin-guide-application.md
-    #   - 진단 보고서:
-    #     - 진단 보고서: admin-guide/cube/cube-admin-guide-diagnostic-report.md
-    #   - 커널 덤프:
-    #     - 커널 덤프: admin-guide/cube/cube-admin-guide-kernel-dump.md
-    #   - 터미널:
-    #     - 터미널: admin-guide/cube/cube-admin-guide-terminal.md
-    #   - SELinux:
-    #     - SELinux:  admin-guide/cube/cube-admin-guide-selinux.md
-    # - Glue 가이드:
-    #   - 대시보드:
-    #     - 대시보드: admin-guide/glue/glue-admin-guide-dashboard.md
-    #   - 클러스터:
-    #     - 호스트: admin-guide/glue/glue-admin-guide-cluster-hosts.md
-    #     - 물리디스크: admin-guide/glue/glue-admin-guide-cluster-physical-disks.md
-    #     - 모니터: admin-guide/glue/glue-admin-guide-cluster-monitors.md
-    #     - 서비스: admin-guide/glue/glue-admin-guide-cluster-services.md
-    #     - 스토리지 디바이스: admin-guide/glue/glue-admin-guide-cluster-osds.md
-    #     - 설정: admin-guide/glue/glue-admin-guide-cluster-configuration.md
-    #     - 크러쉬 맵: admin-guide/glue/glue-admin-guide-cluster-crush-map.md
-    #     - 매니저 모듈: admin-guide/glue/glue-admin-guide-cluster-manager-modules.md
-    #     - Ceph User: admin-guide/glue/glue-admin-guide-cluster-ceph-users.md
-    #     - 로그: admin-guide/glue/glue-admin-guide-cluster-logs.md
-    #     - 경고: admin-guide/glue/glue-admin-guide-cluster-alerts.md
-    #     - Upgrade: admin-guide/glue/glue-admin-guide-cluster-upgrade.md
-    #   - 데이터 풀:
-    #     - 데이터 풀: admin-guide/glue/glue-admin-guide-pools.md
-    #   - 블럭 디바이스:
-    #     - 이미지: admin-guide/glue/glue-admin-guide-block-images.md
-    #     - 미러링: admin-guide/glue/glue-admin-guide-block-mirroring.md
-    #     - iSCSI: admin-guide/glue/glue-admin-guide-block-iscsi.md
-    #   - NFS:
-    #     - NFS: admin-guide/glue/glue-admin-guide-nfs.md
-    #   - 파일 시스템:
-    #     - 파일 시스템: admin-guide/glue/glue-admin-guide-file-systems.md
-    #   - 오브젝트 게이트웨이:
-    #     - 개요: admin-guide/glue/glue-admin-guide-og-overview.md
-    #     - 게이트웨이: admin-guide/glue/glue-admin-guide-og-gateways.md
-    #     - 사용자: admin-guide/glue/glue-admin-guide-og-users.md
-    #     - 버킷: admin-guide/glue/glue-admin-guide-og-buckets.md
-    #     - Multi-Site: admin-guide/glue/glue-admin-guide-og-multi-site.md
-  - 레퍼런스 가이드 :
-    - CentOS 가상머신 가이드 :
-      - ISO를 이용한 VM/템플릿 생성 : userGuide/vms/centos-guide-prepare-vm.md
-      - 템플릿을 이용한 VM 생성 : userGuide/vms/centos-guide-add-and-use-vm.md
-      - 비밀번호/SSH Key 관리기능 추가 : userGuide/vms/centos-guide-ssh-key-use.md
-      - UserData 적용 기능 추가 : userGuide/vms/centos-guide-userdata.md
-      - 가상머신 볼륨 사용 : userGuide/vms/centos-guide-storage.md
-      - 가상머신 NIC 사용 : userGuide/vms/centos-guide-nics.md
-    - Ubuntu 가상머신 가이드 :
-      - ISO를 이용한 VM/템플릿 생성 : userGuide/vms/ubuntu-guide-prepare-vm.md
-      - 템플릿을 이용한 VM 생성 : userGuide/vms/ubuntu-guide-add-and-use-vm.md
-      - 비밀번호/SSH Key 관리기능 추가 : userGuide/vms/ubuntu-guide-ssh-key-use.md
-      - UserData 적용 기능 추가 : userGuide/vms/ubuntu-guide-userdata.md
-      - 가상머신 볼륨 사용 : userGuide/vms/ubuntu-guide-storage.md
-      - 가상머신 NIC 사용 : userGuide/vms/ubuntu-guide-nics.md
-    - Windows 가상머신 가이드 :
-      - ISO를 이용한 VM/템플릿 생성 : userGuide/vms/windows-guide-prepare-vm.md
-      - 템플릿을 이용한 VM 생성 : userGuide/vms/windows-guide-add-and-use-vm.md
-      - 가상머신 설정 자동화 적용 : userGuide/vms/windows-guide-password-userdata.md
-      - 가상머신 볼륨 사용 : userGuide/vms/windows-guide-storage.md
-      - 가상머신 NIC 사용 : userGuide/vms/windows-guide-nics.md
-    - Windows 기반 3Tier 구성 가이드 :
-      - 구성 개요 : userGuide/3tiers/windows/windows-guide-architecture.md
-      - 네트워크 구성 : userGuide/3tiers/windows/windows-guide-network.md
-      - DB 구성 : userGuide/3tiers/windows/windows-guide-db.md
-      - WAS 구성 : userGuide/3tiers/windows/windows-guide-was.md
-      - WEB 구성 : userGuide/3tiers/windows/windows-guide-web.md
-    - Linux 기반 3Tier 구성 가이드:
-      - 구성 개요: userGuide/3tiers/linux/3tiers-linux-guide-prepare.md
-      - 네트워크 구성: userGuide/3tiers/linux/3tiers-linux-guide-network.md
-      - 관리 가상머신 구성: userGuide/3tiers/linux/3tiers-linux-guide-add-manage-vm.md
-      - DB 구성: userGuide/3tiers/linux/3tiers-linux-guide-db.md
-      - WAS 구성: userGuide/3tiers/linux/3tiers-linux-guide-was.md
-      - WEB 서버 구성: userGuide/3tiers/linux/3tiers-linux-guide-web.md
-    - 재난 복구(DR) 관리: administration/mold/dr-mngt-guide.md
-    - Kubernete 구성 가이드:
-      - 구성 개요: userGuide/kubernetes/kubernetes-cluster-prepare.md
-      - 네트워크 생성: userGuide/kubernetes/kubernetes-cluster-network-create.md
-      - Kubernetes ISO 등록: userGuide/kubernetes/kubernetes-cluster-iso-add.md
-      - Cluster 생성: userGuide/kubernetes/kubernetes-cluster-create.md
-      - Cluster 설정: userGuide/kubernetes/kubernetes-cluster-setting.md
-      - 공유 볼륨 설정: userGuide/kubernetes/kubernetes-cluster-shared-volume-create.md
-      - 서비스 배포: userGuide/kubernetes/kubernetes-cluster-service-add.md
-    - Oracle RAC 구성 가이드:
-      - 구성 개요: userGuide/oraclerac/oracle-rac-prepare.md
-      - 가상환경 구성: userGuide/oraclerac/oracle-rac-infra-setup.md
-      - ASM 및 GI 구성: userGuide/oraclerac/oracle-rac-asm-gi-setup.md
-      - Oracle 데이터베이스 구성: userGuide/oraclerac/oracle-rac-db-setup.md
-    - Glue Service 관리 가이드:
-      - 게이트웨이 가상머신 관리 및 기능: userGuide/glue/gwvm-manage-feature.md
-      - Glue FS 관리 및 기능: userGuide/glue/fs-manage-feature.md
-      - Glue NFS 관리 및 기능: userGuide/glue/nfs-manage-feature.md
-      - Glue Object Gateway 관리 및 기능: userGuide/glue/rgw-manage-feature.md
-      - Glue Ingress 관리 및 기능: userGuide/glue/ingress-manage-feature.md
-      - Glue iSCSI 관리 및 기능: userGuide/glue/iscsi-manage-feature.md
-      - Glue NVMe-oF 관리 및 기능: userGuide/glue/nvmeof-manage-feature.md
-      - Glue Samba 관리 및 기능: userGuide/glue/samba-manage-feature.md
-    - Mold Fence Agent 활용한 HA 구성 가이드:
-      - 구성 개요: userGuide/mold_fence/mold-fence-prepare.md
-      - 구성 환경: userGuide/mold_fence/mold-fence-configuration-environment.md
-      - Pacemaker 클러스터 구성: userGuide/mold_fence/mold-fence-configuration-pacemaker-cluster.md
-      - Shared Volume를 활용한 Mysql 구성: userGuide/mold_fence/mold-fence-configuration-shared-volume.md
-      - MOLD Fence Agent 설치 및 STONITH 구성: userGuide/mold_fence/mold-fence-configuration-mold-fence.md
-      - Mysql 이중화를 위한 PCS Resource 구성: userGuide/mold_fence/mold-fence-configuration-pcs-ha-resource.md
-      - 마이그레이션 및 Agent 정상 동작 테스트: userGuide/mold_fence/mold-fence-test.md
-    - 압축/중복제거 볼륨 사용방법 가이드:
-      - 압축/중복제거 볼륨 사용방법: userGuide/compress_dedup/compress_dedup_guide.md
-    - 도메인 활용 방안:
-      # - 도메인 별 자원 분리 방안: userGuide/using-domain/using-domain-guide.md
-      - 학과별 도메인 분리 방안: userGuide/using-domain/using-domain-guide.md
-    - ABLESTACK VM IP 변경 가이드: userGuide/change-ip/ablestack-vm-change-ip-guide.md
-    - NAS 백업 구성 가이드: userGuide/nas-backup/nas-backup-guide.md
-  - 릴리즈노트 :
-    - Cerato : releaseNote/release-cerato.md
-    - Bronto : releaseNote/release-note.md
-  - 지식베이스 :
-    - 문제해결사례 : troubleshooting/troubleshooting.md
+  - 활용 가이드:
+    - 실습 선택과 준비: practice/index.md
+    - 01. 첫 업무 VM 만들기:
+      - 템플릿으로 첫 Linux VM을 만들고 접속하기: practice/01-1.md
+      - 데이터 디스크를 붙이고 파일 보존 확인하기: practice/01-2.md
+      - 업무망과 관리망을 구분해 두 번째 NIC 연결하기: practice/01-3.md
+      - 변경 전 스냅샷으로 시험 파일 되돌리기: practice/01-4.md
+    - 02. 표준 서버 반복 배포:
+      - Linux ISO로 표준 템플릿 만들기: practice/02-1.md
+      - Windows Server 설치 후 표준 이미지 만들기: practice/02-2.md
+      - SSH 키와 사용자 데이터로 초기 설정 자동화하기: practice/02-3.md
+    - 03. 사내 통신과 접근 제어:
+      - 서비스용 격리망에 웹 서버 배치하기: practice/03-1.md
+      - VNF와 보안 그룹으로 업무 경로 제한하기: practice/03-2.md
+      - 서버 두 대에 트래픽 분산하기: practice/03-3.md
+    - 04. 부서별 운영 환경:
+      - 개발팀과 업무 부서의 자원 분리하기: practice/04-1.md
+      - 표준 오퍼링과 한도로 셀프서비스 허용하기: practice/04-2.md
+      - 태그로 담당자와 회수 대상을 찾기: practice/04-3.md
+      - 부서 간 프로젝트 협업과 권한 회수하기: practice/04-4.md
+    - 05. 업무 시스템 구축:
+      - Linux 기반 사내 포털 구성하기: practice/05-1.md
+      - Windows 기반 업무 시스템 구성하기: practice/05-2.md
+      - 웹 서버를 증설하고 점검 중 서비스 유지하기: practice/05-3.md
+    - 06. 파일과 데이터 서비스:
+      - SharedFS로 서버 간 파일 공유하기: practice/06-1.md
+      - S3 호환 버킷에 업무 산출물 보관하기: practice/06-2.md
+      - 외부 서버에서 블록 스토리지 연결하기: practice/06-3.md
+      - 압축·중복 제거 전후의 용량 비교하기: practice/06-4.md
+    - 07. 관측과 계획 정비:
+      - 느린 VM의 원인을 프로세스부터 호스트까지 좁히기: practice/07-1.md
+      - 스토리지 지연이 발생한 구간 찾기: practice/07-2.md
+      - VM을 이동하고 호스트 한 대 점검하기: practice/07-3.md
+      - 관리 IP 대역과 VLAN을 변경하고 복구하기: practice/07-4.md
+    - 08. 백업과 업무 연속성:
+      - NAS 백업에서 선택한 시점의 데이터 복원하기: practice/08-1.md
+      - 외부 백업 정책 연결하고 복구 지점 확인하기: practice/08-2.md
+      - HA 복구와 FT 전환의 차이 측정하기: practice/08-3.md
+      - 센터 간 DR 시험 전환과 원복하기: practice/08-4.md
+      - Pacemaker와 vBMC로 DB 이중화하기: practice/08-5.md
+      - PostgreSQL 스트리밍 복제와 계획 전환 실습: practice/08-6.md
+      - Oracle RAC 26ai 노드 장애와 서비스 복구 검증하기: practice/08-7.md
+    - 09. 기존 업무 이관:
+      - VMware VM을 증분 방식으로 이관하기: practice/09-1.md
+      - Nutanix VM을 증분 방식으로 이관하기: practice/09-2.md
+      - 최종 동기화 후 업무 전환과 복귀 판단하기: practice/09-3.md
+    - 10. Kubernetes 서비스 운영:
+      - 역할별 사양으로 클러스터 만들기: practice/10-1.md
+      - ABLESTACK CSI와 CNI로 앱 배포하기: practice/10-2.md
+      - 워커를 증설하고 서비스를 유지하며 점검하기: practice/10-3.md
+    - 11. GPU와 AI 업무:
+      - GPU 직접 할당과 vGPU로 연산 환경 만들기: practice/11-1.md
+      - vGPU 사용량을 비교하고 실시간 이동 시험하기: practice/11-2.md
+      - GPU 워커에서 사내 추론 서비스 실행하기: practice/11-3.md
+    - 12. 반복 작업 자동화:
+      - Genie에서 조회 작업을 검증하고 예약하기: practice/12-1.md
+      - Mold API와 CMK로 자원 현황표 만들기: practice/12-2.md
+      - Terraform과 Ansible로 시험 환경 재현하기: practice/12-3.md
+  - API 가이드:
+    - 처음 시작하기: api-guide/index.md
+    - Mold API: api-guide/mold.md
+    - CMK CLI: api-guide/cmk.md
+    - Java 연동: api-guide/java.md
+    - Python 연동: api-guide/python.md
+    - Go 연동: api-guide/go.md
+    - Ansible 연동: api-guide/ansible.md
+    - Terraform 연동: api-guide/terraform.md
+    - Europa 운영 예제: api-guide/operations.md
+    - 운영 자동화와 오류 처리: api-guide/automation.md
+    - API 레퍼런스: api-guide/reference.md
+  - 동영상 가이드:
+    - 전체 영상 찾기: video-guide/index.md
+    - 인프라 현황과 운영: video-guide/infrastructure.md
+    - 오퍼링 관리: video-guide/offerings.md
+    - 설치 이미지와 템플릿: video-guide/images.md
+    - 가상머신 운영: video-guide/virtual-machines.md
+    - 스토리지 관리: video-guide/storage.md
+    - 네트워크: video-guide/network.md
+    - 계정과 접근 관리: video-guide/access.md
+    - 컴퓨트 서비스: video-guide/compute.md
+    - 공유 볼륨과 고가용성: video-guide/high-availability.md
+    - 백업·재해복구·장애보호: video-guide/protection.md
+    - 외부 가상머신 이전: video-guide/migration.md

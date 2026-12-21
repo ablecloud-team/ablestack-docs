@@ -209,7 +209,7 @@ vi /etc/cluster.json 파일 변경     # 변경된 IP로 수정
     2. 터미널 작업
         ```
         1. ssh ccvm                                     # CCVM SSH 접속
-        2. mysql -u root -p cloud     PW:Ablecloud1!    # CCVM DB 접속
+        2. mysql -u root -p cloud     접속 시 암호 입력    # CCVM DB 접속
         3. Zone의 물리 네트워크의 Management 탭 변경
             1. select * from host_pod_ref;              # 변경할 ID 값 조회
             2. update host_pod_ref set gateway='10.10.0.1' where id=1;  # 변경할 게이트웨이 입력

@@ -1,0 +1,234 @@
+[
+  {
+    "key": "cloud.kubernetes.cluster.add.node.timeout",
+    "name": "Kubernetes 외부 노드 추가 제한 시간",
+    "description": "가상머신 또는 베어메탈 호스트를 외부 노드로 Kubernetes 클러스터에 추가하는 작업의 제한 시간(초)입니다.",
+    "type": "Long",
+    "default": "3600",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "cloud.kubernetes.cluster.experimental.features.enabled",
+    "name": "Kubernetes 클러스터 실험 기능 활성화",
+    "description": "Docker 프라이빗 레지스트리 등 Kubernetes 클러스터의 실험적 기능을 활성화할지 설정합니다.",
+    "type": "Boolean",
+    "default": "false",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled"
+  },
+  {
+    "key": "cloud.kubernetes.cluster.max.size",
+    "name": "Kubernetes 클러스터 최대 노드 수",
+    "description": "Kubernetes 클러스터를 만들거나 확장할 때 적용할 최대 노드 수입니다.",
+    "type": "Integer",
+    "default": "10",
+    "allowed": "정수",
+    "scope": [
+      "Account"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled"
+  },
+  {
+    "key": "cloud.kubernetes.cluster.network.offering",
+    "name": "Kubernetes 클러스터 네트워크 오퍼링",
+    "description": "Kubernetes 클러스터 가상머신이 사용할 격리 네트워크를 만들 때 적용할 네트워크 오퍼링의 이름입니다.",
+    "type": "String",
+    "default": "DefaultNetworkOfferingforKubernetesService",
+    "allowed": "문자열",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled",
+    "change": "변경",
+    "previous": "기본값 쿠버네테스 서비스에 대한 기본 네트워크오퍼링 · 재시작 필요"
+  },
+  {
+    "key": "cloud.kubernetes.cluster.remove.node.timeout",
+    "name": "Kubernetes 외부 노드 제거 제한 시간",
+    "description": "Kubernetes 클러스터에서 외부 가상머신 또는 베어메탈 노드를 제거하는 작업의 제한 시간(초)입니다.",
+    "type": "Long",
+    "default": "900",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "cloud.kubernetes.cluster.scale.timeout",
+    "name": "Kubernetes 클러스터 규모 조정 제한 시간",
+    "description": "Kubernetes 클러스터의 규모 조정 작업이 완료되기를 기다리는 제한 시간(초)입니다.",
+    "type": "Long",
+    "default": "3600",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled"
+  },
+  {
+    "key": "cloud.kubernetes.cluster.start.timeout",
+    "name": "Kubernetes 클러스터 시작 제한 시간",
+    "description": "Kubernetes 클러스터의 시작 작업이 완료되기를 기다리는 제한 시간(초)입니다.",
+    "type": "Long",
+    "default": "3600",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled"
+  },
+  {
+    "key": "cloud.kubernetes.cluster.upgrade.retries",
+    "name": "Kubernetes 클러스터 업그레이드 재시도 횟수",
+    "description": "노드 드레인 실패나 etcd 리더 변경 등으로 업그레이드가 실패했을 때 다시 시도할 횟수입니다.",
+    "type": "Integer",
+    "default": "3",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled"
+  },
+  {
+    "key": "cloud.kubernetes.cluster.upgrade.timeout",
+    "name": "Kubernetes 클러스터 업그레이드 제한 시간",
+    "description": "Kubernetes 클러스터의 업그레이드 작업이 완료되기를 기다리는 제한 시간(초)입니다. 노드에서 이미 진행 중인 업그레이드에는 이 시간을 엄격히 적용하지 않습니다.",
+    "type": "Long",
+    "default": "3600",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled"
+  },
+  {
+    "key": "cloud.kubernetes.control.node.install.attempt.wait.duration",
+    "name": "Kubernetes 제어 노드 설치 재시도 간격",
+    "description": "제어 노드 설치에 실패했을 때 다시 시도하기까지 기다리는 시간(초)입니다.",
+    "type": "Long",
+    "default": "15",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "cloud.kubernetes.control.node.install.reattempt.count",
+    "name": "Kubernetes 제어 노드 설치 재시도 횟수",
+    "description": "제어 노드에 Kubernetes를 오프라인으로 다시 설치할 수 있는 최대 횟수입니다.",
+    "type": "Long",
+    "default": "100",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "cloud.kubernetes.etcd.node.start.port",
+    "name": "Kubernetes etcd 노드 포트 포워딩 시작 포트",
+    "description": "etcd 노드의 포트 포워딩 규칙을 구성할 때 사용할 첫 포트 번호입니다.",
+    "type": "Integer",
+    "default": "50000",
+    "allowed": "정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "cloud.kubernetes.service.enabled",
+    "name": "Kubernetes 서비스 활성화",
+    "description": "Kubernetes 서비스 플러그인을 활성화할지 설정합니다. 설정을 변경하면 관리 서버를 재시작해야 합니다.",
+    "type": "Boolean",
+    "default": "true",
+    "allowed": "true / false",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": false,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java"
+  },
+  {
+    "key": "cloud.kubernetes.worker.node.install.attempt.wait.duration",
+    "name": "Kubernetes 작업자 노드 설치 재시도 간격",
+    "description": "작업자 노드 설치에 실패했을 때 다시 시도하기까지 기다리는 시간(초)입니다.",
+    "type": "Long",
+    "default": "30",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "cloud.kubernetes.worker.node.install.reattempt.count",
+    "name": "Kubernetes 작업자 노드 설치 재시도 횟수",
+    "description": "작업자 노드에 Kubernetes를 오프라인으로 다시 설치할 수 있는 최대 횟수입니다.",
+    "type": "Long",
+    "default": "40",
+    "allowed": "64비트 정수",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesClusterService.java",
+    "parent": "cloud.kubernetes.service.enabled",
+    "change": "추가"
+  },
+  {
+    "key": "kubernetes.csi.sharedfs.approved.sources",
+    "name": "CSI에서 허용할 SharedFS 원본",
+    "description": "새 DATA를 만들 때는 클러스터 UUID/SharedFS UUID, 프로토콜만 활성화할 때는 클러스터 UUID/SharedFS UUID/DATA UUID를 등록합니다.",
+    "type": "String",
+    "default": "빈 문자열",
+    "allowed": "UUID/UUID 또는 UUID/UUID/UUID",
+    "scope": [
+      "Global"
+    ],
+    "dynamic": true,
+    "source": "plugins/integrations/kubernetes-service/src/main/java/com/cloud/kubernetes/cluster/KubernetesSharedFSCsiAccess.java",
+    "change": "추가"
+  }
+]

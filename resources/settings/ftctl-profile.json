@@ -1,0 +1,440 @@
+[
+  {
+    "key": "FTCTL_PROFILE_NAME",
+    "name": "프로필 이름",
+    "description": "보호 대상의 설정 묶음을 식별합니다.",
+    "type": "문자열",
+    "default": "default",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L134",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/orchestrator.sh#L266"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_MODE",
+    "name": "보호 모드",
+    "description": "가상머신 재기동, 재해복구, 내결함성 중 사용할 보호 방식을 선택합니다.",
+    "type": "문자열",
+    "default": "ha (모드 생략 시 생성 경로)",
+    "allowed": "ha / dr / ft",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L494",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L819",
+      "plugins/hypervisors/kvm/src/main/java/com/cloud/hypervisor/kvm/resource/wrapper/LibvirtFtctlSyncProfileCommandWrapper.java#L41"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_PRIMARY_URI",
+    "name": "주 호스트 주소",
+    "description": "현재 원본 도메인을 제어하는 libvirt 주소입니다.",
+    "type": "문자열",
+    "default": "FTCTL_DEFAULT_PRIMARY_URI 상속",
+    "allowed": "libvirt URI",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L135",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L377"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_SECONDARY_URI",
+    "name": "보조 호스트 주소",
+    "description": "대기 VM을 관리할 상대 호스트를 지정합니다.",
+    "type": "문자열",
+    "default": "FTCTL_DEFAULT_PEER_URI 상속",
+    "allowed": "libvirt URI",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L136",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L705"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_DISK_MAP",
+    "name": "보호 디스크 대응 관계",
+    "description": "원본과 복제 디스크의 대응 관계입니다. 공유 범위와 대상 경로를 먼저 확인합니다.",
+    "type": "문자열",
+    "default": "auto",
+    "allowed": "auto 또는 디스크 매핑",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L137",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L397"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_BACKEND_MODE",
+    "name": "복제 경로",
+    "description": "공유 스토리지 복제 또는 보조 호스트의 NBD 내보내기 방식을 지정합니다.",
+    "type": "문자열",
+    "default": "shared-blockcopy",
+    "allowed": "shared-blockcopy / remote-nbd",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L138",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L856"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_PROVISIONING_BACKEND",
+    "name": "스토리지 준비 방식",
+    "description": "복제 대상의 생성과 관리를 담당하는 구현을 구분합니다.",
+    "type": "문자열",
+    "default": "libvirt-managed",
+    "allowed": "libvirt-managed / cloud-managed",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L139",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L450"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_PROVISIONING_STATE",
+    "name": "스토리지 준비 상태",
+    "description": "이미 준비한 저장소 상태를 연동 도구가 전달합니다. 관리 화면과 대조합니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L140",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/state.sh#L106"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_TARGET_STORAGE_SCOPE",
+    "name": "복제 저장소 범위",
+    "description": "공유 복제는 shared, 원격 NBD 복제는 secondary-local을 사용합니다.",
+    "type": "문자열",
+    "default": "shared",
+    "allowed": "shared / secondary-local",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L141",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L2723"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_SECONDARY_VM_NAME",
+    "name": "대기 VM 이름",
+    "description": "보조 호스트에서 관리하는 도메인의 이름입니다.",
+    "type": "문자열",
+    "default": "VM 이름-standby",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L142",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/state.sh#L868"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_SECONDARY_TARGET_DIR",
+    "name": "보조 디스크 디렉터리",
+    "description": "remote-nbd에서 보조 호스트의 디스크를 만들 위치입니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "디렉터리",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L143",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L627"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_SECONDARY_SSH_KEY_FILE",
+    "name": "보조 호스트 SSH 키 경로",
+    "description": "보조 호스트에 연결할 때 사용하는 키 파일 위치입니다. 관리형 프로필에서는 생성된 경로를 유지합니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "보호된 키 파일 경로",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L144",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/dr_ablestack.sh#L687"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_REMOTE_NBD_EXPORT_ADDR",
+    "name": "원격 NBD 주소",
+    "description": "복제 대상에 연결할 주소입니다. remote-nbd 선택 시 필요합니다.",
+    "type": "문자열",
+    "default": "미지정",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L145",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L706"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_REMOTE_NBD_EXPORT_PORT",
+    "name": "원격 NBD 포트",
+    "description": "자동 할당을 사용하거나 개별 포트를 지정합니다.",
+    "type": "문자열",
+    "default": "auto",
+    "allowed": "auto 또는 TCP 포트",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L146",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L959"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_REMOTE_NBD_EXPORT_NAME",
+    "name": "NBD 내보내기 이름",
+    "description": "원격 디스크 내보내기를 식별합니다.",
+    "type": "문자열",
+    "default": "VM 이름",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L147",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L2593"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_NETWORK_MAP",
+    "name": "가상 네트워크 매핑",
+    "description": "대상에서 원본 네트워크 이름을 유지할지 별도 매핑을 사용할지 정합니다.",
+    "type": "문자열",
+    "default": "inherit",
+    "allowed": "inherit 또는 네트워크 매핑",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L148",
+      "lib/ftctl/profile.sh#L124-L133"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_TRANSPORT_TOLERANCE_SEC",
+    "name": "전송 장애 허용 구간",
+    "description": "복제 통신의 일시 중단과 복구 필요 상태를 구분하는 시간입니다.",
+    "type": "정수",
+    "default": "FTCTL_TRANSIENT_NET_GRACE_SEC 상속",
+    "allowed": "정수(초)",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L149",
+      "lib/ftctl/profile.sh#L124-L133"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_AUTO_REARM",
+    "name": "보호 재연결",
+    "description": "복구 조건을 만족하면 보호 관계를 다시 구성할지 결정합니다.",
+    "type": "문자열",
+    "default": "1",
+    "allowed": "0 / 1",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L150",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/orchestrator.sh#L130"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_DOMAIN_PERSISTENCE",
+    "name": "도메인 정의 유지",
+    "description": "전환 후에도 도메인 정의가 유지되어야 하는지 결정합니다.",
+    "type": "문자열",
+    "default": "auto",
+    "allowed": "auto / yes / no",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L166",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L2713"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_RECOVERY_PRIORITY",
+    "name": "복구 우선순위",
+    "description": "같은 운영 환경에서 복구할 가상머신의 우선순위를 지정합니다.",
+    "type": "정수",
+    "default": "100",
+    "allowed": "정수",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L167",
+      "lib/ftctl/profile.sh#L124-L133"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_QGA_POLICY",
+    "name": "게스트 에이전트 사용 정책",
+    "description": "복구 과정에서 게스트 에이전트에 의존할 범위를 지정합니다.",
+    "type": "문자열",
+    "default": "optional",
+    "allowed": "optional / required / off",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L168",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/xcolo.sh#L830"
+    ]
+  },
+  {
+    "key": "FTCTL_PROFILE_FAILBACK_DISK_MAP",
+    "name": "복귀 디스크 매핑",
+    "description": "원래 호스트로 복귀할 때 사용할 디스크 경로를 정합니다.",
+    "type": "문자열",
+    "default": "FTCTL_FAILBACK_DISK_MAP 상속",
+    "allowed": "프로필 문자열",
+    "path": "/etc/ablestack/ftctl.d/{VM 이름}.conf",
+    "tool": "ftctl",
+    "context": "VM별 보호 프로필",
+    "dynamic": true,
+    "mode": "next",
+    "apply": "다음 명령이 해당 VM 프로필을 읽을 때 반영합니다. 실행 중인 VM의 장치·연결은 원래 구성을 유지합니다.",
+    "source": "lib/ftctl/profile.sh",
+    "readers": [
+      "lib/ftctl/profile.sh#L169",
+      "lib/ftctl/profile.sh#L124-L133",
+      "lib/ftctl/blockcopy.sh#L2177"
+    ]
+  }
+]
