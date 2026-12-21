@@ -1,5 +1,12 @@
 [
   {
+    "version": "4.10 Europa",
+    "title": "4.10 Europa",
+    "aliases": [
+      "latest"
+    ]
+  },
+  {
     "version": "4.0-Diplo-20260707-130842",
     "title": "4.0-Diplo-20260707-130842",
     "aliases": []
@@ -17,9 +24,7 @@
   {
     "version": "4.0 Diplo",
     "title": "4.0 Diplo",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "3.0 Cerato",

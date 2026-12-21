@@ -1,0 +1,26 @@
+﻿# Run in Windows PowerShell as the local SQL installation administrator.
+function Invoke-OfficeSql {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][string]$Sql)
+    $connection = New-Object System.Data.SqlClient.SqlConnection 'Server=.;Database=master;Integrated Security=True'
+    try {
+        $connection.Open()
+        foreach ($batch in ($Sql -split '(?im)^\s*GO\s*$')) {
+            if ([string]::IsNullOrWhiteSpace($batch)) { continue }
+            $command = $connection.CreateCommand()
+            $command.CommandText = $batch
+            $adapter = New-Object System.Data.SqlClient.SqlDataAdapter $command
+            $data = New-Object System.Data.DataSet
+            try {
+                [void]$adapter.Fill($data)
+                foreach ($table in $data.Tables) { $table | Format-Table -AutoSize }
+            } finally {
+                $adapter.Dispose()
+                $command.Dispose()
+                $data.Dispose()
+            }
+        }
+    } finally {
+        $connection.Dispose()
+    }
+}

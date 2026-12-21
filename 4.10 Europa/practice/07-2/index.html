@@ -1,0 +1,5310 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="ABLECLOUD Co. Ltd" name="author"/>
+<link href="../07-1/" rel="prev"/>
+<link href="../07-3/" rel="next"/>
+<link href="../../assets/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.6.2" name="generator"/>
+<title>스토리지 지연이 발생한 구간 찾기 - ABLESTACK Online Docs</title>
+<link href="../../assets/stylesheets/main.d7758b05.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.06af60db.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CCutive+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"Cutive Mono"}</style>
+<link href="../../assets/css/basic.css" rel="stylesheet"/>
+<link href="../../assets/css/video-guide.css" rel="stylesheet"/>
+<link href="../../assets/css/api-guide.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+<body data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="default" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#_1">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="ABLESTACK Online Docs" class="md-header__button md-logo" data-md-component="logo" href="../.." title="ABLESTACK Online Docs">
+<img alt="logo" src="../../assets/logo.png"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            ABLESTACK Online Docs
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              스토리지 지연이 발생한 구간 찾기
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-label="Switch to light mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_0" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_1" hidden="" title="Switch to light mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
+</label>
+<input aria-label="Switch to dark mode" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: light)" data-md-color-primary="indigo" data-md-color-scheme="default" id="__palette_1" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_2" hidden="" title="Switch to dark mode">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+<input aria-label="Switch to system preference" class="md-option" data-md-color-accent="indigo" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-primary="black" data-md-color-scheme="slate" id="__palette_2" name="__palette" type="radio"/>
+<label class="md-header__button md-icon" for="__palette_0" hidden="" title="Switch to system preference">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+</label>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/ablecloud-team/ablestack-docs" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"></path></svg>
+</div>
+<div class="md-source__repository">
+    ablecloud-team/ablestack-docs
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../..">
+        
+  
+    
+  
+  환영합니다
+
+      </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../architecture/architecture-overview/">
+          
+  
+  아키텍처
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../releaseNote/release-europa/">
+          
+  
+  릴리즈 노트
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../settings/">
+          
+  
+  설정
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../getting-started/getting-started-overview/">
+          
+  
+  시작하기
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../gui-guide/">
+          
+  
+  GUI 가이드
+
+        </a>
+</li>
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../">
+          
+  
+  활용 가이드
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../api-guide/">
+          
+  
+  API 가이드
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../video-guide/">
+          
+  
+  동영상 가이드
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="ABLESTACK Online Docs" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="ABLESTACK Online Docs">
+<img alt="logo" src="../../assets/logo.png"/>
+</a>
+    ABLESTACK Online Docs
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/ablecloud-team/ablestack-docs" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"></path></svg>
+</div>
+<div class="md-source__repository">
+    ablecloud-team/ablestack-docs
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    환영합니다
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-ellipsis">
+    아키텍처
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            아키텍처
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+<span class="md-ellipsis">
+    데이터센터 혁신과 ABLESTACK
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_1">
+<span class="md-nav__icon md-icon"></span>
+            데이터센터 혁신과 ABLESTACK
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/architecture-overview/">
+<span class="md-ellipsis">
+    기업 데이터센터의 진화와 운영 과제
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/birth-of-ablestack/">
+<span class="md-ellipsis">
+    서버 가상화와 프라이빗 클라우드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/europa-design/">
+<span class="md-ellipsis">
+    AI 시대의 Europa 설계 원칙
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    제품 및 시스템 아키텍처
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_2">
+<span class="md-nav__icon md-icon"></span>
+            제품 및 시스템 아키텍처
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/product-and-component/">
+<span class="md-ellipsis">
+    ABLESTACK VM과 HCI 선택
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/ablestack-basic-structure/">
+<span class="md-ellipsis">
+    논리 구조와 11개 구성요소
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/physical-topology/">
+<span class="md-ellipsis">
+    물리 배치와 장애 도메인
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/vm-lifecycle/">
+<span class="md-ellipsis">
+    가상머신 요청부터 서비스까지
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+<span class="md-ellipsis">
+    소프트웨어 정의 인프라
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_3">
+<span class="md-nav__icon md-icon"></span>
+            소프트웨어 정의 인프라
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/host-architecture/">
+<span class="md-ellipsis">
+    컴퓨팅과 서버 가상화
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/storage-architecture/">
+<span class="md-ellipsis">
+    스토리지와 데이터 경로
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/network-architecture/">
+<span class="md-ellipsis">
+    물리망과 가상 네트워크
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/resource-placement/">
+<span class="md-ellipsis">
+    자원 관리와 워크로드 배치
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+<span class="md-ellipsis">
+    인공지능 기반 인프라
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_4">
+<span class="md-nav__icon md-icon"></span>
+            인공지능 기반 인프라
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/ai-infrastructure/">
+<span class="md-ellipsis">
+    데이터 준비부터 학습과 추론까지
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/gpu-architecture/">
+<span class="md-ellipsis">
+    GPU 할당과 사용량 관측
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/ai-data-network/">
+<span class="md-ellipsis">
+    AI 데이터와 네트워크 설계
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/ai-runtime/">
+<span class="md-ellipsis">
+    VM과 Kubernetes 실행 환경
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/ai-scenarios/">
+<span class="md-ellipsis">
+    AI 서비스 구성 예시와 자원 격리
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+<span class="md-ellipsis">
+    지능형 인프라 운영 및 자동화
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_5">
+<span class="md-nav__icon md-icon"></span>
+            지능형 인프라 운영 및 자동화
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/observability/">
+<span class="md-ellipsis">
+    랙에서 가상머신까지 관측
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/intelligent-operations/">
+<span class="md-ellipsis">
+    장애 분석과 AI 운영 지원
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/operations-automation/">
+<span class="md-ellipsis">
+    정책 자동화와 API 연동
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+<span class="md-ellipsis">
+    가용성·데이터 보호·인프라 전환
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_6">
+<span class="md-nav__icon md-icon"></span>
+            가용성·데이터 보호·인프라 전환
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/high-availability/">
+<span class="md-ellipsis">
+    장애 대응과 고가용성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/data-protection/">
+<span class="md-ellipsis">
+    FT·백업·재해복구 설계
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/infrastructure-migration/">
+<span class="md-ellipsis">
+    VMware·Nutanix에서 전환
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/rolling-maintenance/">
+<span class="md-ellipsis">
+    라이브 마이그레이션과 순차 유지보수
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+<span class="md-ellipsis">
+    구성요소 상세
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_7">
+<span class="md-nav__icon md-icon"></span>
+            구성요소 상세
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/book-of-cube/">
+<span class="md-ellipsis">
+    Cube · 호스트 운영체제
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/book-of-cell/">
+<span class="md-ellipsis">
+    Cell · 서버 가상화
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/book-of-glue/">
+<span class="md-ellipsis">
+    Glue · HCI 분산 스토리지
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/book-of-mold/">
+<span class="md-ellipsis">
+    Mold · 가상화와 프라이빗 클라우드 관리
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/book-of-wall/">
+<span class="md-ellipsis">
+    Wall · 모니터링과 알람
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/book-of-track/">
+<span class="md-ellipsis">
+    Track · 가상 네트워크
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/book-of-koral/">
+<span class="md-ellipsis">
+    Koral · Kubernetes 관리
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/book-of-genie/">
+<span class="md-ellipsis">
+    Genie · 인프라 자동화
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/book-of-link/">
+<span class="md-ellipsis">
+    Link · VNF와 보안그룹
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/book-of-over/">
+<span class="md-ellipsis">
+    Over · DR, FT, 백업
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../architecture/book-of-silo/">
+<span class="md-ellipsis">
+    Silo · 오브젝트 스토리지와 SharedFS
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+<span class="md-ellipsis">
+    릴리즈 노트
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            릴리즈 노트
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../releaseNote/release-europa/">
+<span class="md-ellipsis">
+    4.10 Europa 주요 변경 사항
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../releaseNote/release-diplo/">
+<span class="md-ellipsis">
+    4.0 Diplo 전체 기능
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../releaseNote/release-cerato/">
+<span class="md-ellipsis">
+    Cerato
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../releaseNote/release-note/">
+<span class="md-ellipsis">
+    Bronto
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+<span class="md-ellipsis">
+    설정
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            설정
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/">
+<span class="md-ellipsis">
+    설정 찾기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/apply/">
+<span class="md-ellipsis">
+    적용 범위와 변경 절차
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/changes/">
+<span class="md-ellipsis">
+    Diplo에서 달라진 설정
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+<span class="md-ellipsis">
+    Mold 글로벌 설정
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_4">
+<span class="md-nav__icon md-icon"></span>
+            Mold 글로벌 설정
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/accounts/">
+<span class="md-ellipsis">
+    계정과 프로젝트
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/identity/">
+<span class="md-ellipsis">
+    인증과 디렉터리 연동
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/security/">
+<span class="md-ellipsis">
+    보안·암호·인증서
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/api/">
+<span class="md-ellipsis">
+    API와 요청 처리
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/quota/">
+<span class="md-ellipsis">
+    자원 한도
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/compute/">
+<span class="md-ellipsis">
+    가상머신과 서비스 규격
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/allocation/">
+<span class="md-ellipsis">
+    자원 배치와 용량
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/gpu/">
+<span class="md-ellipsis">
+    GPU와 vGPU
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/migration/">
+<span class="md-ellipsis">
+    이관과 마이그레이션
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/host/">
+<span class="md-ellipsis">
+    호스트와 관리 서버
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/hypervisors/">
+<span class="md-ellipsis">
+    하이퍼바이저
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/systemvm/">
+<span class="md-ellipsis">
+    시스템 VM과 콘솔
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/storage/">
+<span class="md-ellipsis">
+    스토리지와 공유 서비스
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/images/">
+<span class="md-ellipsis">
+    이미지와 2차 스토리지
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/snapshots/">
+<span class="md-ellipsis">
+    볼륨과 스냅샷
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/network/">
+<span class="md-ellipsis">
+    네트워크와 IP 주소
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/routers/">
+<span class="md-ellipsis">
+    가상 라우터와 VPC
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/netservices/">
+<span class="md-ellipsis">
+    네트워크 서비스와 보안
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/recovery/">
+<span class="md-ellipsis">
+    HA·DR·FT
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/backup/">
+<span class="md-ellipsis">
+    백업·검증·복원
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/backup-vendor/">
+<span class="md-ellipsis">
+    백업 제공자 연동
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/containers/">
+<span class="md-ellipsis">
+    Kubernetes와 CSI
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/observability/">
+<span class="md-ellipsis">
+    통계·이벤트·알림
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/integrations/">
+<span class="md-ellipsis">
+    Wall과 외부 연동
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/lifecycle/">
+<span class="md-ellipsis">
+    명령·작업·정리 주기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/plugins/">
+<span class="md-ellipsis">
+    확장 모듈과 처리 순서
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/management/">
+<span class="md-ellipsis">
+    관리 환경과 공통 동작
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/compat/">
+<span class="md-ellipsis">
+    선택 모듈과 호환 설정
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+<span class="md-ellipsis">
+    호스트 에이전트
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_5">
+<span class="md-nav__icon md-icon"></span>
+            호스트 에이전트
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/agent-connect/">
+<span class="md-ellipsis">
+    관리 서버 연결
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/agent-threads/">
+<span class="md-ellipsis">
+    명령과 작업 스레드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/agent-vm/">
+<span class="md-ellipsis">
+    VM 실행과 자원
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/agent-move/">
+<span class="md-ellipsis">
+    라이브 이동과 이관
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/agent-storage/">
+<span class="md-ellipsis">
+    디스크와 백업
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/agent-network/">
+<span class="md-ellipsis">
+    호스트 네트워크
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/agent-ha/">
+<span class="md-ellipsis">
+    호스트 보호와 순차 정비
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/agent-hooks/">
+<span class="md-ellipsis">
+    작업 스크립트와 훅
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/agent-netbackup/">
+<span class="md-ellipsis">
+    NetBackup 연동 파일
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/agent-veeam/">
+<span class="md-ellipsis">
+    Veeam 작업별 파일
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/agent-env/">
+<span class="md-ellipsis">
+    에이전트 실행 환경
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/agent-log/">
+<span class="md-ellipsis">
+    에이전트 로그
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+<span class="md-ellipsis">
+    Mold 관리 서버
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_6">
+<span class="md-nav__icon md-icon"></span>
+            Mold 관리 서버
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/server/">
+<span class="md-ellipsis">
+    웹 서버와 API 접속
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/database/">
+<span class="md-ellipsis">
+    운영 DB 연결
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/db-aux/">
+<span class="md-ellipsis">
+    사용량 및 시험 DB 연결
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/server-env/">
+<span class="md-ellipsis">
+    관리 서버 실행 환경
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/server-log/">
+<span class="md-ellipsis">
+    관리 서버 로그
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/usage-db/">
+<span class="md-ellipsis">
+    사용량 서비스
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/usage-log/">
+<span class="md-ellipsis">
+    사용량 서비스 로그
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+<span class="md-ellipsis">
+    하이퍼바이저 연동
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_7">
+<span class="md-nav__icon md-icon"></span>
+            하이퍼바이저 연동
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/uefi/">
+<span class="md-ellipsis">
+    UEFI와 TPM
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/libvirt/">
+<span class="md-ellipsis">
+    libvirt와 QEMU
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+<span class="md-ellipsis">
+    ABLESTACK QEMU 도구
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_8_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_8">
+<span class="md-nav__icon md-icon"></span>
+            ABLESTACK QEMU 도구
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/v2k/">
+<span class="md-ellipsis">
+    v2k · VMware 이관
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/v2k-target/">
+<span class="md-ellipsis">
+    v2k · 대상 VM과 디스크
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/v2k-env/">
+<span class="md-ellipsis">
+    v2k · 실행 환경
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/n2k/">
+<span class="md-ellipsis">
+    n2k · Nutanix 이관
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/n2k-source/">
+<span class="md-ellipsis">
+    n2k · Prism과 복구 지점
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/n2k-target/">
+<span class="md-ellipsis">
+    n2k · 대상 VM과 디스크
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/n2k-env/">
+<span class="md-ellipsis">
+    n2k · 실행 환경
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/hangctl/">
+<span class="md-ellipsis">
+    hangctl · VM 응답 관측
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/hangctl-guard/">
+<span class="md-ellipsis">
+    hangctl · 보호 검사
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/hangctl-log/">
+<span class="md-ellipsis">
+    hangctl · 진단과 기록
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/ftctl/">
+<span class="md-ellipsis">
+    ftctl · 보호 정책
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/ftctl-cluster/">
+<span class="md-ellipsis">
+    ftctl · 클러스터와 호스트
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/ftctl-profile/">
+<span class="md-ellipsis">
+    ftctl · VM별 프로필
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/ftctl-profile-io/">
+<span class="md-ellipsis">
+    ftctl · VM별 격리와 COLO
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/ftctl-dr/">
+<span class="md-ellipsis">
+    ftctl · 디스크 복제와 DR
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/ftctl-colo/">
+<span class="md-ellipsis">
+    ftctl · COLO 통신
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+<span class="md-ellipsis">
+    호환성 확인
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_9_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_9">
+<span class="md-nav__icon md-icon"></span>
+            호환성 확인
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../settings/retired/">
+<span class="md-ellipsis">
+    이전 키와 대체 설정
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+<span class="md-ellipsis">
+    시작하기
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_5">
+<span class="md-nav__icon md-icon"></span>
+            시작하기
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+<span class="md-ellipsis">
+    ABLESTACK HCI 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_1">
+<span class="md-nav__icon md-icon"></span>
+            ABLESTACK HCI 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/getting-started-overview/">
+<span class="md-ellipsis">
+    설치전 준비사항
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_1_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_1_2" id="__nav_5_1_2_label" tabindex="0">
+<span class="md-ellipsis">
+    구성요소별 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_1_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_1_2">
+<span class="md-nav__icon md-icon"></span>
+            구성요소별 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-cube/">
+<span class="md-ellipsis">
+    Cube 설치 가이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-glue/">
+<span class="md-ellipsis">
+    Glue 설치 가이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-mold/">
+<span class="md-ellipsis">
+    Mold 설치 가이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-wall/">
+<span class="md-ellipsis">
+    Wall 설치 가이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-genie/">
+<span class="md-ellipsis">
+    Genie 설치 가이드
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_1_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_1_3" id="__nav_5_1_3_label" tabindex="0">
+<span class="md-ellipsis">
+    ABLESTACK HCI 구성관리
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_1_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_1_3">
+<span class="md-nav__icon md-icon"></span>
+            ABLESTACK HCI 구성관리
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-add-host/">
+<span class="md-ellipsis">
+    호스트 추가 가이드
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+<span class="md-ellipsis">
+    ABLESTACK VM 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_2">
+<span class="md-nav__icon md-icon"></span>
+            ABLESTACK VM 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-general-virtualization-overview/">
+<span class="md-ellipsis">
+    설치전 준비사항
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_2_2" id="__nav_5_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    구성요소별 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_2_2">
+<span class="md-nav__icon md-icon"></span>
+            구성요소별 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-general-virtualization-cube/">
+<span class="md-ellipsis">
+    Cube 설치 가이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-general-virtualization-mold/">
+<span class="md-ellipsis">
+    Mold 설치 가이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-general-virtualization-wall/">
+<span class="md-ellipsis">
+    Wall 설치 가이드
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_2_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_2_3" id="__nav_5_2_3_label" tabindex="0">
+<span class="md-ellipsis">
+    ABLESTACK VM 구성관리
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_2_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_2_3">
+<span class="md-nav__icon md-icon"></span>
+            ABLESTACK VM 구성관리
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-general-virtualization-host-add/">
+<span class="md-ellipsis">
+    호스트 추가 가이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-general-virtualization-clvm-disk-management/">
+<span class="md-ellipsis">
+    CLVM 관리 가이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-general-virtualization-gfs-disk-management/">
+<span class="md-ellipsis">
+    GFS 관리 가이드
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+<span class="md-ellipsis">
+    ABLESTACK STANALONE 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_3">
+<span class="md-nav__icon md-icon"></span>
+            ABLESTACK STANALONE 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-standalone-overview/">
+<span class="md-ellipsis">
+    설치전 준비사항
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_3_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_3_2" id="__nav_5_3_2_label" tabindex="0">
+<span class="md-ellipsis">
+    구성요소별 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_3_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_3_2">
+<span class="md-nav__icon md-icon"></span>
+            구성요소별 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-standalone-cube/">
+<span class="md-ellipsis">
+    Cube 설치 가이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-standalone-mold/">
+<span class="md-ellipsis">
+    Mold 설치 가이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-standalone-wall/">
+<span class="md-ellipsis">
+    Wall 설치 가이드
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+<span class="md-ellipsis">
+    ABLESTACK HCI Filesystem 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_4">
+<span class="md-nav__icon md-icon"></span>
+            ABLESTACK HCI Filesystem 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-hci-filesystem-overview/">
+<span class="md-ellipsis">
+    설치전 준비사항
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_4_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
+<span class="md-ellipsis">
+    구성요소별 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_4_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_4_2">
+<span class="md-nav__icon md-icon"></span>
+            구성요소별 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-hci-filesystem-cube/">
+<span class="md-ellipsis">
+    Cube 설치 가이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-hci-filesystem-glue/">
+<span class="md-ellipsis">
+    Glue 설치 가이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-hci-filesystem-mold/">
+<span class="md-ellipsis">
+    Mold 설치 가이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/install-guide-hci-filesystem-wall/">
+<span class="md-ellipsis">
+    Wall 설치 가이드
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../getting-started/checklist/">
+<span class="md-ellipsis">
+    구성 확인
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+<span class="md-ellipsis">
+    퀵 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_6">
+<span class="md-nav__icon md-icon"></span>
+            퀵 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/quick-guide-mold/">
+<span class="md-ellipsis">
+    Mold 퀵 가이드
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+<span class="md-ellipsis">
+    GUI 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_6">
+<span class="md-nav__icon md-icon"></span>
+            GUI 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../gui-guide/">
+<span class="md-ellipsis">
+    화면과 업무 찾기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+<span class="md-ellipsis">
+    Cube
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_2">
+<span class="md-nav__icon md-icon"></span>
+            Cube
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_2_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_2_1" id="__nav_6_2_1_label" tabindex="0">
+<span class="md-ellipsis">
+    시스템
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_2_1_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_2_1">
+<span class="md-nav__icon md-icon"></span>
+            시스템
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-outline/">
+<span class="md-ellipsis">
+    개요
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-record/">
+<span class="md-ellipsis">
+    기록
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-repository/">
+<span class="md-ellipsis">
+    저장소
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-networking/">
+<span class="md-ellipsis">
+    네트워킹
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/europa-podman/">
+<span class="md-ellipsis">
+    포드맨 컨테이너
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/europa-local-vm/">
+<span class="md-ellipsis">
+    가상 머신
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-account/">
+<span class="md-ellipsis">
+    계정
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-service/">
+<span class="md-ellipsis">
+    서비스
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_2_2" id="__nav_6_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    ABLESTACK
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_2_2">
+<span class="md-nav__icon md-icon"></span>
+            ABLESTACK
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-ablestack-hci/">
+<span class="md-ellipsis">
+    ABLESTACK HCI
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-ablestack-vm/">
+<span class="md-ellipsis">
+    ABLESTACK VM
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_2_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_2_3" id="__nav_6_2_3_label" tabindex="0">
+<span class="md-ellipsis">
+    도구
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_2_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_2_3">
+<span class="md-nav__icon md-icon"></span>
+            도구
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-software-updates/">
+<span class="md-ellipsis">
+    소프트웨어 최신화
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-application/">
+<span class="md-ellipsis">
+    응용프로그램
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-diagnostic-report/">
+<span class="md-ellipsis">
+    진단 보고서
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-kernel-dump/">
+<span class="md-ellipsis">
+    커널 덤프
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-terminal/">
+<span class="md-ellipsis">
+    터미널
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/europa-files/">
+<span class="md-ellipsis">
+    파일 탐색기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/cube/cube-admin-guide-selinux/">
+<span class="md-ellipsis">
+    SELinux
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+<span class="md-ellipsis">
+    Mold
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_3">
+<span class="md-nav__icon md-icon"></span>
+            Mold
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-dashboard/">
+<span class="md-ellipsis">
+    대시보드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3_2" id="__nav_6_3_2_label" tabindex="0">
+<span class="md-ellipsis">
+    컴퓨트
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_3_2">
+<span class="md-nav__icon md-icon"></span>
+            컴퓨트
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-compute-vm/">
+<span class="md-ellipsis">
+    가상머신
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../gui-guide/europa-create/">
+<span class="md-ellipsis">
+    가상머신 생성 6단계
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../gui-guide/europa-manage/">
+<span class="md-ellipsis">
+    VM 작업과 상태 확인
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../gui-guide/europa-observe/">
+<span class="md-ellipsis">
+    IP 구성·메트릭·프로세스
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../gui-guide/europa-data/">
+<span class="md-ellipsis">
+    데이터 디스크 연결과 분리
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-compute-vm-snapshots/">
+<span class="md-ellipsis">
+    VM 스냅샷
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-compute-kubernetes/">
+<span class="md-ellipsis">
+    쿠버네티스
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-compute-autoscale/">
+<span class="md-ellipsis">
+    오토스케일 VM 그룹
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-compute-vm-group/">
+<span class="md-ellipsis">
+    가상머신 그룹
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-compute-sshkeypairs/">
+<span class="md-ellipsis">
+    SSH 키 쌍
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-compute-userdata/">
+<span class="md-ellipsis">
+    사용자 데이터 라이브러리
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-cni/">
+<span class="md-ellipsis">
+    CNI 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-compute-affinity-group/">
+<span class="md-ellipsis">
+    Affinity 그룹
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-fault-tolerance/">
+<span class="md-ellipsis">
+    FT 장애보호
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3_3" id="__nav_6_3_3_label" tabindex="0">
+<span class="md-ellipsis">
+    스토리지
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_3_3">
+<span class="md-nav__icon md-icon"></span>
+            스토리지
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-storage-volume/">
+<span class="md-ellipsis">
+    볼륨
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-storage-snapshot/">
+<span class="md-ellipsis">
+    스냅샷
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-snapshot-policy/">
+<span class="md-ellipsis">
+    스냅샷 정책
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-storage-backup/">
+<span class="md-ellipsis">
+    백업
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../gui-guide/europa-schedule/">
+<span class="md-ellipsis">
+    백업 스케줄
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-storage-bucket/">
+<span class="md-ellipsis">
+    버킷
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-storage-shared-file-system/">
+<span class="md-ellipsis">
+    공유 파일 시스템
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3_4" id="__nav_6_3_4_label" tabindex="0">
+<span class="md-ellipsis">
+    네트워크
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_4_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_3_4">
+<span class="md-nav__icon md-icon"></span>
+            네트워크
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-network-guest-networks/">
+<span class="md-ellipsis">
+    가상머신용 네트워크
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-network-vpc/">
+<span class="md-ellipsis">
+    VPC
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-network-security-group/">
+<span class="md-ellipsis">
+    보안 그룹
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-network-vnf/">
+<span class="md-ellipsis">
+    VNF 기기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-network-public-ip/">
+<span class="md-ellipsis">
+    Public IP 주소
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-network-as-numbers/">
+<span class="md-ellipsis">
+    AS 번호
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-network-sitetosite-vpn/">
+<span class="md-ellipsis">
+    사이트간 사설네트워크(VPN)
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-vpn-link/">
+<span class="md-ellipsis">
+    사이트 간 VPN 연결
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-network-acl/">
+<span class="md-ellipsis">
+    네트워크 ACL
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-network-vpn-users/">
+<span class="md-ellipsis">
+    VPN 사용자
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-network-vpn-customer-gateway/">
+<span class="md-ellipsis">
+    VPN 고객 게이트웨이
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-network-guest-vlan/">
+<span class="md-ellipsis">
+    게스트 VLAN
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-network-ipv4-subnets/">
+<span class="md-ellipsis">
+    IPv4 서브넷
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-dns-zone/">
+<span class="md-ellipsis">
+    DNS 영역
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-dns-server/">
+<span class="md-ellipsis">
+    DNS 서버
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3_5" id="__nav_6_3_5_label" tabindex="0">
+<span class="md-ellipsis">
+    이미지
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_5_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_3_5">
+<span class="md-nav__icon md-icon"></span>
+            이미지
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-image-template/">
+<span class="md-ellipsis">
+    템플릿
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-image-iso/">
+<span class="md-ellipsis">
+    ISO
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-image-kubernetes-iso/">
+<span class="md-ellipsis">
+    쿠버네티스 ISO
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3_6" id="__nav_6_3_6_label" tabindex="0">
+<span class="md-ellipsis">
+    키 관리
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_6_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_3_6">
+<span class="md-nav__icon md-icon"></span>
+            키 관리
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-kms/">
+<span class="md-ellipsis">
+    KMS 키
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-hsm/">
+<span class="md-ellipsis">
+    HSM 프로파일
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3_7" id="__nav_6_3_7_label" tabindex="0">
+<span class="md-ellipsis">
+    이벤트·접근 관리
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_7_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_3_7">
+<span class="md-nav__icon md-icon"></span>
+            이벤트·접근 관리
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-events/">
+<span class="md-ellipsis">
+    이벤트
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-projects/">
+<span class="md-ellipsis">
+    프로젝트
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-roles/">
+<span class="md-ellipsis">
+    역할
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-accounts/">
+<span class="md-ellipsis">
+    계정
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-domains/">
+<span class="md-ellipsis">
+    도메인
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3_8" id="__nav_6_3_8_label" tabindex="0">
+<span class="md-ellipsis">
+    인프라스트럭쳐
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_8_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_3_8">
+<span class="md-nav__icon md-icon"></span>
+            인프라스트럭쳐
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-summary/">
+<span class="md-ellipsis">
+    요약
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-zones/">
+<span class="md-ellipsis">
+    Zone
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-pods/">
+<span class="md-ellipsis">
+    Pod
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-clusters/">
+<span class="md-ellipsis">
+    클러스터
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-hosts/">
+<span class="md-ellipsis">
+    호스트
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-primary-storage/">
+<span class="md-ellipsis">
+    기본 스토리지
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-secondary-storage/">
+<span class="md-ellipsis">
+    2차 스토리지
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-object-storage/">
+<span class="md-ellipsis">
+    오브젝트 스토리지
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-system-vms/">
+<span class="md-ellipsis">
+    시스템 VM
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-virtual-routers/">
+<span class="md-ellipsis">
+    가상 라우터
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-internal-lb/">
+<span class="md-ellipsis">
+    내부 LB
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-management-server/">
+<span class="md-ellipsis">
+    관리 서버
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-cpu-sockets/">
+<span class="md-ellipsis">
+    CPU 소켓
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-db-usage-server/">
+<span class="md-ellipsis">
+    DB/Usage 서버
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-alerts/">
+<span class="md-ellipsis">
+    경보
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-alert-rules/">
+<span class="md-ellipsis">
+    경보 규칙
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-configration-backup-repository/">
+<span class="md-ellipsis">
+    백업 저장소
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3_9" id="__nav_6_3_9_label" tabindex="0">
+<span class="md-ellipsis">
+    서비스 오퍼링
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_9_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_3_9">
+<span class="md-nav__icon md-icon"></span>
+            서비스 오퍼링
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-offerings-compute-offerings/">
+<span class="md-ellipsis">
+    컴퓨트 오퍼링
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-offerings-system-offerings/">
+<span class="md-ellipsis">
+    시스템 오퍼링
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-offerings-disk-offerings/">
+<span class="md-ellipsis">
+    디스크 오퍼링
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-offerings-network-offerings/">
+<span class="md-ellipsis">
+    네트워크 오퍼링
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-offerings-vpc-offerings/">
+<span class="md-ellipsis">
+    VPC 오퍼링
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-offerings-backup-offerings/">
+<span class="md-ellipsis">
+    백업 오퍼링
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3_10" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3_10" id="__nav_6_3_10_label" tabindex="0">
+<span class="md-ellipsis">
+    구성
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_10_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_3_10">
+<span class="md-nav__icon md-icon"></span>
+            구성
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-configration-global-settings/">
+<span class="md-ellipsis">
+    글로벌 설정
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-configration-ldap/">
+<span class="md-ellipsis">
+    LDAP 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-configration-oauth/">
+<span class="md-ellipsis">
+    OAuth 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-configration-hypervisor-capability/">
+<span class="md-ellipsis">
+    하이퍼바이저 기능
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-os-categories/">
+<span class="md-ellipsis">
+    게스트 OS 카테고리들
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-configration-guest-os/">
+<span class="md-ellipsis">
+    게스트 OS
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-configration-guest-os-hypervisor-mapping/">
+<span class="md-ellipsis">
+    게스트 OS 매핑
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-gpu/">
+<span class="md-ellipsis">
+    GPU 카드 유형
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-extensions/">
+<span class="md-ellipsis">
+    확장
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3_12" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3_12" id="__nav_6_3_12_label" tabindex="0">
+<span class="md-ellipsis">
+    도구
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_12_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_3_12">
+<span class="md-nav__icon md-icon"></span>
+            도구
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-tools-comments/">
+<span class="md-ellipsis">
+    코멘트
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-tools-usage/">
+<span class="md-ellipsis">
+    사용량
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-tools-import-export-instances/">
+<span class="md-ellipsis">
+    인스턴스 가져오기와 이관
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-tools-import-data-volumes/">
+<span class="md-ellipsis">
+    데이터 볼륨 가져오기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-tools-webhooks/">
+<span class="md-ellipsis">
+    Webhooks
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-runtime-bundle/">
+<span class="md-ellipsis">
+    Storage Service 런타임 번들
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/europa-api-doc/">
+<span class="md-ellipsis">
+    API 문서
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3_13" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3_13" id="__nav_6_3_13_label" tabindex="0">
+<span class="md-ellipsis">
+    재해복구
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_13_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_3_13">
+<span class="md-nav__icon md-icon"></span>
+            재해복구
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-infrastructure-dr-cluster/">
+<span class="md-ellipsis">
+    DR 사이트
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../gui-guide/europa-dr-plan/">
+<span class="md-ellipsis">
+    DR 계획
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_3_14" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_3_14" id="__nav_6_3_14_label" tabindex="0">
+<span class="md-ellipsis">
+    오토메이션
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_3_14_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_3_14">
+<span class="md-nav__icon md-icon"></span>
+            오토메이션
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-automation-controller-templates/">
+<span class="md-ellipsis">
+    컨트롤러 템플릿
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-automation-controller/">
+<span class="md-ellipsis">
+    오토메이션 컨트롤러
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/mold-admin-guide-automation-deployed-packages/">
+<span class="md-ellipsis">
+    배포된 패키지
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+<span class="md-ellipsis">
+    Glue
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_4">
+<span class="md-nav__icon md-icon"></span>
+            Glue
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-dashboard/">
+<span class="md-ellipsis">
+    클러스터 개요
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_4_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_4_2" id="__nav_6_4_2_label" tabindex="0">
+<span class="md-ellipsis">
+    멀티 클러스터
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_4_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_4_2">
+<span class="md-nav__icon md-icon"></span>
+            멀티 클러스터
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/europa-multi-overview/">
+<span class="md-ellipsis">
+    개요
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/europa-multi-management/">
+<span class="md-ellipsis">
+    클러스터 관리
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_4_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_4_3" id="__nav_6_4_3_label" tabindex="0">
+<span class="md-ellipsis">
+    클러스터
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_4_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_4_3">
+<span class="md-nav__icon md-icon"></span>
+            클러스터
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-pools/">
+<span class="md-ellipsis">
+    스토리지 풀
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-cluster-hosts/">
+<span class="md-ellipsis">
+    호스트
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-cluster-osds/">
+<span class="md-ellipsis">
+    스토리지 디바이스
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-cluster-physical-disks/">
+<span class="md-ellipsis">
+    물리 디스크
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-cluster-monitors/">
+<span class="md-ellipsis">
+    모니터
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-cluster-crush-map/">
+<span class="md-ellipsis">
+    CRUSH 맵
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_4_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_4_4" id="__nav_6_4_4_label" tabindex="0">
+<span class="md-ellipsis">
+    관리
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_4_4_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_4_4">
+<span class="md-nav__icon md-icon"></span>
+            관리
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-cluster-manager-modules/">
+<span class="md-ellipsis">
+    매니저 모듈
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-cluster-services/">
+<span class="md-ellipsis">
+    서비스
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-cluster-upgrade/">
+<span class="md-ellipsis">
+    업그레이드
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-cluster-ceph-users/">
+<span class="md-ellipsis">
+    Glue 사용자
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-cluster-configuration/">
+<span class="md-ellipsis">
+    설정
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_4_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_4_5" id="__nav_6_4_5_label" tabindex="0">
+<span class="md-ellipsis">
+    블록 장치
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_4_5_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_4_5">
+<span class="md-nav__icon md-icon"></span>
+            블록 장치
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-block-images/">
+<span class="md-ellipsis">
+    이미지
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-block-mirroring/">
+<span class="md-ellipsis">
+    미러링
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-block-iscsi/">
+<span class="md-ellipsis">
+    iSCSI
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/europa-nvme/">
+<span class="md-ellipsis">
+    NVMe/TCP
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_4_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_4_6" id="__nav_6_4_6_label" tabindex="0">
+<span class="md-ellipsis">
+    오브젝트
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_4_6_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_4_6">
+<span class="md-nav__icon md-icon"></span>
+            오브젝트
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-og-overview/">
+<span class="md-ellipsis">
+    개요
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-og-users/">
+<span class="md-ellipsis">
+    사용자 관리
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-og-buckets/">
+<span class="md-ellipsis">
+    버킷
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/europa-destinations/">
+<span class="md-ellipsis">
+    알림 대상
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/europa-storage-class/">
+<span class="md-ellipsis">
+    스토리지 클래스
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-og-multi-site/">
+<span class="md-ellipsis">
+    멀티 사이트
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-og-gateways/">
+<span class="md-ellipsis">
+    게이트웨이
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/europa-rgw-nfs/">
+<span class="md-ellipsis">
+    오브젝트 NFS
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/europa-rgw-config/">
+<span class="md-ellipsis">
+    게이트웨이 설정
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_4_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_4_7" id="__nav_6_4_7_label" tabindex="0">
+<span class="md-ellipsis">
+    파일
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_4_7_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_4_7">
+<span class="md-nav__icon md-icon"></span>
+            파일
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-file-systems/">
+<span class="md-ellipsis">
+    파일 시스템
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-nfs/">
+<span class="md-ellipsis">
+    파일 NFS
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/europa-smb/">
+<span class="md-ellipsis">
+    SMB
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_4_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_4_8" id="__nav_6_4_8_label" tabindex="0">
+<span class="md-ellipsis">
+    모니터링
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_4_8_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_4_8">
+<span class="md-nav__icon md-icon"></span>
+            모니터링
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-cluster-logs/">
+<span class="md-ellipsis">
+    로그
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/glue/glue-admin-guide-cluster-alerts/">
+<span class="md-ellipsis">
+    알림
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+<span class="md-ellipsis">
+    Wall
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_5">
+<span class="md-nav__icon md-icon"></span>
+            Wall
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_5_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_5_1" id="__nav_6_5_1_label" tabindex="0">
+<span class="md-ellipsis">
+    대시보드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_5_1_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_5_1">
+<span class="md-nav__icon md-icon"></span>
+            대시보드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/wall/userinterface-guide/">
+<span class="md-ellipsis">
+    종합 대시보드와 화면 안내
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/wall/dashboard-search/">
+<span class="md-ellipsis">
+    호스트 종합·상세 현황
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/wall/europa-device/">
+<span class="md-ellipsis">
+    호스트 장치 정보
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/wall/europa-center/">
+<span class="md-ellipsis">
+    스토리지센터와 클라우드센터
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/wall/dashboard/">
+<span class="md-ellipsis">
+    사용자 VM 종합·상세 현황
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/wall/europa-trend/">
+<span class="md-ellipsis">
+    자원 사용량 추이 예측
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/wall/explore/">
+<span class="md-ellipsis">
+    로그 탐색
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/wall/europa-pulse/">
+<span class="md-ellipsis">
+    핵심 운영 모니터링
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/wall/alerting/">
+<span class="md-ellipsis">
+    경고와 세부 지표
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/wall/europa-report/">
+<span class="md-ellipsis">
+    클러스터·VM 보고서
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_5_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_5_2" id="__nav_6_5_2_label" tabindex="0">
+<span class="md-ellipsis">
+    관리와 개인 설정
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_5_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_6_5_2">
+<span class="md-nav__icon md-icon"></span>
+            관리와 개인 설정
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/wall/create/">
+<span class="md-ellipsis">
+    대시보드 만들기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/wall/preferences/">
+<span class="md-ellipsis">
+    개인 환경 설정
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/wall/netdive-guide/">
+<span class="md-ellipsis">
+    넷다이브
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+<span class="md-ellipsis">
+    Genie
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_6">
+<span class="md-nav__icon md-icon"></span>
+            Genie
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/genie/userinterface-guide/">
+<span class="md-ellipsis">
+    Genie 접속과 실행 권한
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/genie/quick-start/">
+<span class="md-ellipsis">
+    조회 작업 한 번 실행하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/genie/views/">
+<span class="md-ellipsis">
+    작업과 일정 확인
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/genie/resources/">
+<span class="md-ellipsis">
+    프로젝트·인벤토리·템플릿
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/genie/access/">
+<span class="md-ellipsis">
+    조직·사용자·팀
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/genie/management/">
+<span class="md-ellipsis">
+    실행 환경과 알림
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/genie/configuration/">
+<span class="md-ellipsis">
+    컨트롤러 설정
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_6_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+<span class="md-ellipsis">
+    공통 운영
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_6_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_6_7">
+<span class="md-nav__icon md-icon"></span>
+            공통 운영
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/system-check/">
+<span class="md-ellipsis">
+    ABLESTACK 시스템점검
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/system-restart-hci/">
+<span class="md-ellipsis">
+    ABLESTACK HCI 재기동 절차
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../administration/system-restart-vm/">
+<span class="md-ellipsis">
+    ABLESTACK VM 재기동 절차
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+<span class="md-ellipsis">
+    활용 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_7_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_7">
+<span class="md-nav__icon md-icon"></span>
+            활용 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../">
+<span class="md-ellipsis">
+    실습 선택과 준비
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+<span class="md-ellipsis">
+    01. 첫 업무 VM 만들기
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_2">
+<span class="md-nav__icon md-icon"></span>
+            01. 첫 업무 VM 만들기
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../01-1/">
+<span class="md-ellipsis">
+    템플릿으로 첫 Linux VM을 만들고 접속하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../01-2/">
+<span class="md-ellipsis">
+    데이터 디스크를 붙이고 파일 보존 확인하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../01-3/">
+<span class="md-ellipsis">
+    업무망과 관리망을 구분해 두 번째 NIC 연결하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../01-4/">
+<span class="md-ellipsis">
+    변경 전 스냅샷으로 시험 파일 되돌리기
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+<span class="md-ellipsis">
+    02. 표준 서버 반복 배포
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_3">
+<span class="md-nav__icon md-icon"></span>
+            02. 표준 서버 반복 배포
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../02-1/">
+<span class="md-ellipsis">
+    Linux ISO로 표준 템플릿 만들기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../02-2/">
+<span class="md-ellipsis">
+    Windows Server 설치 후 표준 이미지 만들기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../02-3/">
+<span class="md-ellipsis">
+    SSH 키와 사용자 데이터로 초기 설정 자동화하기
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+<span class="md-ellipsis">
+    03. 사내 통신과 접근 제어
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_4">
+<span class="md-nav__icon md-icon"></span>
+            03. 사내 통신과 접근 제어
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../03-1/">
+<span class="md-ellipsis">
+    서비스용 격리망에 웹 서버 배치하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../03-2/">
+<span class="md-ellipsis">
+    VNF와 보안 그룹으로 업무 경로 제한하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../03-3/">
+<span class="md-ellipsis">
+    서버 두 대에 트래픽 분산하기
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_5" id="__nav_7_5_label" tabindex="0">
+<span class="md-ellipsis">
+    04. 부서별 운영 환경
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_5">
+<span class="md-nav__icon md-icon"></span>
+            04. 부서별 운영 환경
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../04-1/">
+<span class="md-ellipsis">
+    개발팀과 업무 부서의 자원 분리하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../04-2/">
+<span class="md-ellipsis">
+    표준 오퍼링과 한도로 셀프서비스 허용하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../04-3/">
+<span class="md-ellipsis">
+    태그로 담당자와 회수 대상을 찾기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../04-4/">
+<span class="md-ellipsis">
+    부서 간 프로젝트 협업과 권한 회수하기
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_6" id="__nav_7_6_label" tabindex="0">
+<span class="md-ellipsis">
+    05. 업무 시스템 구축
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_6">
+<span class="md-nav__icon md-icon"></span>
+            05. 업무 시스템 구축
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../05-1/">
+<span class="md-ellipsis">
+    Linux 기반 사내 포털 구성하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../05-2/">
+<span class="md-ellipsis">
+    Windows 기반 업무 시스템 구성하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../05-3/">
+<span class="md-ellipsis">
+    웹 서버를 증설하고 점검 중 서비스 유지하기
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_7" id="__nav_7_7_label" tabindex="0">
+<span class="md-ellipsis">
+    06. 파일과 데이터 서비스
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_7">
+<span class="md-nav__icon md-icon"></span>
+            06. 파일과 데이터 서비스
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../06-1/">
+<span class="md-ellipsis">
+    SharedFS로 서버 간 파일 공유하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../06-2/">
+<span class="md-ellipsis">
+    S3 호환 버킷에 업무 산출물 보관하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../06-3/">
+<span class="md-ellipsis">
+    외부 서버에서 블록 스토리지 연결하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../06-4/">
+<span class="md-ellipsis">
+    압축·중복 제거 전후의 용량 비교하기
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_7_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_8" id="__nav_7_8_label" tabindex="0">
+<span class="md-ellipsis">
+    07. 관측과 계획 정비
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_7_8_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_8">
+<span class="md-nav__icon md-icon"></span>
+            07. 관측과 계획 정비
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../07-1/">
+<span class="md-ellipsis">
+    느린 VM의 원인을 프로세스부터 호스트까지 좁히기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    스토리지 지연이 발생한 구간 찾기
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    스토리지 지연이 발생한 구간 찾기
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_2">
+<span class="md-ellipsis">
+      시작 전 확인
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm">
+<span class="md-ellipsis">
+      비교할 VM과 저장 경로 준비하기
+    </span>
+</a>
+<nav aria-label="비교할 VM과 저장 경로 준비하기" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-vm">
+<span class="md-ellipsis">
+      1. 두 호스트에 시험 VM 세 대 배치하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2">
+<span class="md-ellipsis">
+      2. 새 데이터 볼륨의 이름과 크기 입력하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-vm">
+<span class="md-ellipsis">
+      3. 대상 풀과 연결할 VM 선택하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-id">
+<span class="md-ellipsis">
+      4. 실제 연결 결과와 볼륨 ID 기록하기
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_3">
+<span class="md-ellipsis">
+      측정 장치 확인하기
+    </span>
+</a>
+<nav aria-label="측정 장치 확인하기" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5">
+<span class="md-ellipsis">
+      5. 게스트에서 새 디스크 찾기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6">
+<span class="md-ellipsis">
+      6. 빈 시험 볼륨에만 파일시스템 만들기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-wall">
+<span class="md-ellipsis">
+      7. Wall에서 볼륨 이름과 장치 이름 맞추기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-glue">
+<span class="md-ellipsis">
+      8. Glue 상태 확인하기
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm_1">
+<span class="md-ellipsis">
+      세 VM에서 동시에 쓰기 부하 조절하기
+    </span>
+</a>
+<nav aria-label="세 VM에서 동시에 쓰기 부하 조절하기" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9">
+<span class="md-ellipsis">
+      9. 공통 시작 시각 정하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#10">
+<span class="md-ellipsis">
+      10. 세 터미널에 같은 숫자로 실행 예약하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11">
+<span class="md-ellipsis">
+      11. 기준 구간에서 쓰기 대기 시간 읽기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#12">
+<span class="md-ellipsis">
+      12. 집중 쓰기 구간에서 세 장치 비교하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#13">
+<span class="md-ellipsis">
+      13. 부하를 낮춘 뒤 결과 읽기
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#wall">
+<span class="md-ellipsis">
+      Wall에서 같은 시간대 비교하기
+    </span>
+</a>
+<nav aria-label="Wall에서 같은 시간대 비교하기" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#14">
+<span class="md-ellipsis">
+      14. 쓰기 부하가 겹친 시간 찾기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#15">
+<span class="md-ellipsis">
+      15. 요청 한 건당 평균 쓰기 시간 계산하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#16">
+<span class="md-ellipsis">
+      16. 호스트와 스토리지센터 비교하기
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_4">
+<span class="md-ellipsis">
+      결과 확인
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_5">
+<span class="md-ellipsis">
+      예상과 다를 때
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_6">
+<span class="md-ellipsis">
+      실습 자원 정리
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_7">
+<span class="md-ellipsis">
+      관련 가이드
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../07-3/">
+<span class="md-ellipsis">
+    VM을 이동하고 호스트 한 대 점검하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../07-4/">
+<span class="md-ellipsis">
+    관리 IP 대역과 VLAN을 변경하고 복구하기
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_9" id="__nav_7_9_label" tabindex="0">
+<span class="md-ellipsis">
+    08. 백업과 업무 연속성
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_9_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_9">
+<span class="md-nav__icon md-icon"></span>
+            08. 백업과 업무 연속성
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../08-1/">
+<span class="md-ellipsis">
+    NAS 백업에서 선택한 시점의 데이터 복원하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../08-2/">
+<span class="md-ellipsis">
+    외부 백업 정책 연결하고 복구 지점 확인하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../08-3/">
+<span class="md-ellipsis">
+    HA 복구와 FT 전환의 차이 측정하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../08-4/">
+<span class="md-ellipsis">
+    센터 간 DR 시험 전환과 원복하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../08-5/">
+<span class="md-ellipsis">
+    Pacemaker와 vBMC로 DB 이중화하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../08-6/">
+<span class="md-ellipsis">
+    PostgreSQL 스트리밍 복제와 계획 전환 실습
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../08-7/">
+<span class="md-ellipsis">
+    Oracle RAC 26ai 노드 장애와 서비스 복구 검증하기
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_10" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_10" id="__nav_7_10_label" tabindex="0">
+<span class="md-ellipsis">
+    09. 기존 업무 이관
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_10_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_10">
+<span class="md-nav__icon md-icon"></span>
+            09. 기존 업무 이관
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../09-1/">
+<span class="md-ellipsis">
+    VMware VM을 증분 방식으로 이관하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../09-2/">
+<span class="md-ellipsis">
+    Nutanix VM을 증분 방식으로 이관하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../09-3/">
+<span class="md-ellipsis">
+    최종 동기화 후 업무 전환과 복귀 판단하기
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_11" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_11" id="__nav_7_11_label" tabindex="0">
+<span class="md-ellipsis">
+    10. Kubernetes 서비스 운영
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_11_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_11">
+<span class="md-nav__icon md-icon"></span>
+            10. Kubernetes 서비스 운영
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../10-1/">
+<span class="md-ellipsis">
+    역할별 사양으로 클러스터 만들기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../10-2/">
+<span class="md-ellipsis">
+    ABLESTACK CSI와 CNI로 앱 배포하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../10-3/">
+<span class="md-ellipsis">
+    워커를 증설하고 서비스를 유지하며 점검하기
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_12" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_12" id="__nav_7_12_label" tabindex="0">
+<span class="md-ellipsis">
+    11. GPU와 AI 업무
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_12_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_12">
+<span class="md-nav__icon md-icon"></span>
+            11. GPU와 AI 업무
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../11-1/">
+<span class="md-ellipsis">
+    GPU 직접 할당과 vGPU로 연산 환경 만들기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../11-2/">
+<span class="md-ellipsis">
+    vGPU 사용량을 비교하고 실시간 이동 시험하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../11-3/">
+<span class="md-ellipsis">
+    GPU 워커에서 사내 추론 서비스 실행하기
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_7_13" type="checkbox"/>
+<label class="md-nav__link" for="__nav_7_13" id="__nav_7_13_label" tabindex="0">
+<span class="md-ellipsis">
+    12. 반복 작업 자동화
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_7_13_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_7_13">
+<span class="md-nav__icon md-icon"></span>
+            12. 반복 작업 자동화
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../12-1/">
+<span class="md-ellipsis">
+    Genie에서 조회 작업을 검증하고 예약하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../12-2/">
+<span class="md-ellipsis">
+    Mold API와 CMK로 자원 현황표 만들기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../12-3/">
+<span class="md-ellipsis">
+    Terraform과 Ansible로 시험 환경 재현하기
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_8" type="checkbox"/>
+<label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+<span class="md-ellipsis">
+    API 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_8_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_8">
+<span class="md-nav__icon md-icon"></span>
+            API 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api-guide/">
+<span class="md-ellipsis">
+    처음 시작하기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api-guide/mold/">
+<span class="md-ellipsis">
+    Mold API
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api-guide/cmk/">
+<span class="md-ellipsis">
+    CMK CLI
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api-guide/java/">
+<span class="md-ellipsis">
+    Java 연동
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api-guide/python/">
+<span class="md-ellipsis">
+    Python 연동
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api-guide/go/">
+<span class="md-ellipsis">
+    Go 연동
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api-guide/ansible/">
+<span class="md-ellipsis">
+    Ansible 연동
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api-guide/terraform/">
+<span class="md-ellipsis">
+    Terraform 연동
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api-guide/operations/">
+<span class="md-ellipsis">
+    Europa 운영 예제
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api-guide/automation/">
+<span class="md-ellipsis">
+    운영 자동화와 오류 처리
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api-guide/reference/">
+<span class="md-ellipsis">
+    API 레퍼런스
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+<span class="md-ellipsis">
+    동영상 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_9_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_9">
+<span class="md-nav__icon md-icon"></span>
+            동영상 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../video-guide/">
+<span class="md-ellipsis">
+    전체 영상 찾기
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../video-guide/infrastructure/">
+<span class="md-ellipsis">
+    인프라 현황과 운영
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../video-guide/offerings/">
+<span class="md-ellipsis">
+    오퍼링 관리
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../video-guide/images/">
+<span class="md-ellipsis">
+    설치 이미지와 템플릿
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../video-guide/virtual-machines/">
+<span class="md-ellipsis">
+    가상머신 운영
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../video-guide/storage/">
+<span class="md-ellipsis">
+    스토리지 관리
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../video-guide/network/">
+<span class="md-ellipsis">
+    네트워크
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../video-guide/access/">
+<span class="md-ellipsis">
+    계정과 접근 관리
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../video-guide/compute/">
+<span class="md-ellipsis">
+    컴퓨트 서비스
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../video-guide/high-availability/">
+<span class="md-ellipsis">
+    공유 볼륨과 고가용성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../video-guide/protection/">
+<span class="md-ellipsis">
+    백업·재해복구·장애보호
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../video-guide/migration/">
+<span class="md-ellipsis">
+    외부 가상머신 이전
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_2">
+<span class="md-ellipsis">
+      시작 전 확인
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm">
+<span class="md-ellipsis">
+      비교할 VM과 저장 경로 준비하기
+    </span>
+</a>
+<nav aria-label="비교할 VM과 저장 경로 준비하기" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-vm">
+<span class="md-ellipsis">
+      1. 두 호스트에 시험 VM 세 대 배치하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2">
+<span class="md-ellipsis">
+      2. 새 데이터 볼륨의 이름과 크기 입력하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-vm">
+<span class="md-ellipsis">
+      3. 대상 풀과 연결할 VM 선택하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-id">
+<span class="md-ellipsis">
+      4. 실제 연결 결과와 볼륨 ID 기록하기
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_3">
+<span class="md-ellipsis">
+      측정 장치 확인하기
+    </span>
+</a>
+<nav aria-label="측정 장치 확인하기" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#5">
+<span class="md-ellipsis">
+      5. 게스트에서 새 디스크 찾기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#6">
+<span class="md-ellipsis">
+      6. 빈 시험 볼륨에만 파일시스템 만들기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#7-wall">
+<span class="md-ellipsis">
+      7. Wall에서 볼륨 이름과 장치 이름 맞추기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#8-glue">
+<span class="md-ellipsis">
+      8. Glue 상태 확인하기
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm_1">
+<span class="md-ellipsis">
+      세 VM에서 동시에 쓰기 부하 조절하기
+    </span>
+</a>
+<nav aria-label="세 VM에서 동시에 쓰기 부하 조절하기" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#9">
+<span class="md-ellipsis">
+      9. 공통 시작 시각 정하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#10">
+<span class="md-ellipsis">
+      10. 세 터미널에 같은 숫자로 실행 예약하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#11">
+<span class="md-ellipsis">
+      11. 기준 구간에서 쓰기 대기 시간 읽기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#12">
+<span class="md-ellipsis">
+      12. 집중 쓰기 구간에서 세 장치 비교하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#13">
+<span class="md-ellipsis">
+      13. 부하를 낮춘 뒤 결과 읽기
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#wall">
+<span class="md-ellipsis">
+      Wall에서 같은 시간대 비교하기
+    </span>
+</a>
+<nav aria-label="Wall에서 같은 시간대 비교하기" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#14">
+<span class="md-ellipsis">
+      14. 쓰기 부하가 겹친 시간 찾기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#15">
+<span class="md-ellipsis">
+      15. 요청 한 건당 평균 쓰기 시간 계산하기
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#16">
+<span class="md-ellipsis">
+      16. 호스트와 스토리지센터 비교하기
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_4">
+<span class="md-ellipsis">
+      결과 확인
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_5">
+<span class="md-ellipsis">
+      예상과 다를 때
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_6">
+<span class="md-ellipsis">
+      실습 자원 정리
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#_7">
+<span class="md-ellipsis">
+      관련 가이드
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset"><a class="md-content__button md-icon" download="스토리지 지연이 발생한 구간 찾기.pdf" href="index.pdf" title="Download as PDF"><html><body><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m14 2 6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm4 18V9h-5V4H6v16zm-6-1-4-4h2.5v-3h3v3H16z"></path></svg></body></html></a><a class="md-content__button md-icon" href="index.pdf" target="_blank" title="View as PDF"><html><body><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 .41.12.8.34 1.12.07.11.16.21.25.29.36.37.86.59 1.41.59h7.53c-.53-.58-.92-1.25-1.18-2H6V4h7v5h5v3c.7 0 1.37.12 2 .34V8zm4 21 5-4.5-3-2.7-2-1.8v3h-4v3h4z"></path></svg></body></html></a>
+
+<h1 class="gui-guide" id="_1">스토리지 지연이 발생한 구간 찾기<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<p><strong>운영 · 07.2</strong>　관측과 계획 정비</p>
+<p>업무 서버 두 대에서 동시에 저장이 늦어진다면 어느 경로부터 확인해야 할까요? 먼저 두 VM이 같은 스토리지 풀을 사용하는지 확인합니다. 이어서 같은 호스트에서 다른 풀을 쓰는 VM을 하나 더 골라 같은 부하를 줍니다. 이렇게 하면 지연이 호스트를 따라 나타나는지, 저장 경로를 따라 나타나는지 비교할 수 있습니다.</p>
+<h2 id="_2">시작 전 확인<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<ul>
+<li>Mold에서 VM과 볼륨을 만들고 연결할 수 있는 계정, Wall과 Glue 조회 권한, 호스트 셸과 게스트의 관리자 권한을 준비합니다.</li>
+<li>쓰기 시험은 격리된 시험 환경에서만 진행합니다. 업무 지연을 조사할 때는 부하를 추가하지 않고 이미 수집된 지표를 대조합니다.</li>
+<li>호스트와 VM이 같은 시각을 가리키는지 확인합니다. 백업, 스냅샷, 이관, 스토리지 복구와 운영체제 업데이트가 끝난 뒤 시작합니다.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">검증 범위</p>
+<p>Ubuntu 26.04 LTS VM 세 대에서 같은 시각에 쓰기 부하를 높였다가 낮췄습니다. 게스트의 완료 지연과 Wall의 장치별 지표를 대조하고 Glue 상태를 확인했습니다. 장치를 분리하거나 장애를 일으키는 시험은 하지 않았습니다.</p>
+</div>
+<h2 id="vm">비교할 VM과 저장 경로 준비하기<a class="headerlink" href="#vm" title="Permanent link">¶</a></h2>
+<h3 id="1-vm">1. 두 호스트에 시험 VM 세 대 배치하기<a class="headerlink" href="#1-vm" title="Permanent link">¶</a></h3>
+<p><a href="../02-1/">Linux ISO 설치 절차</a>에 따라 Ubuntu 26.04 LTS를 설치합니다. 세 VM 모두 4 vCPU, 메모리 8 GiB, Glue RBD 루트 디스크 40 GiB를 사용하고 같은 격리 네트워크에 연결합니다. 설치 후 ISO를 분리하고 재부팅합니다. Mold에서 <strong>컴퓨트 → 가상머신</strong>으로 이동해 이름의 공통 부분인 <code>io72-19f7</code>을 검색합니다. 세 대가 모두 <strong>실행 중</strong>이면 이름을 눌러 호스트를 확인합니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/vms.png"><img alt="Mold에서 확인한 시험 VM 세 대의 내부 이름과 실행 상태" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/vms.png"/></a></p>
+<p>Wall에서는 VM의 내부 이름으로 대상을 선택합니다. A와 B는 호스트가 다르고 A와 C는 호스트가 같습니다. 아래 표에서 마지막 열은 다음 단계에 연결할 <strong>데이터 볼륨</strong>의 위치입니다.</p>
+<table>
+<thead>
+<tr>
+<th>VM</th>
+<th>Mold 이름</th>
+<th>내부 이름</th>
+<th>호스트</th>
+<th>데이터 풀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>io72-19f7-a</td>
+<td>i-2-120-VM</td>
+<td>호스트 3</td>
+<td>Glue RBD</td>
+</tr>
+<tr>
+<td>B</td>
+<td>io72-19f7-b</td>
+<td>i-2-117-VM</td>
+<td>호스트 2</td>
+<td>Glue RBD</td>
+</tr>
+<tr>
+<td>C</td>
+<td>io72-19f7-c</td>
+<td>i-2-115-VM</td>
+<td>호스트 3</td>
+<td>GFS2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2">2. 새 데이터 볼륨의 이름과 크기 입력하기<a class="headerlink" href="#2" title="Permanent link">¶</a></h3>
+<p><strong>스토리지 → 볼륨 → 볼륨 생성</strong>을 엽니다. VM과 같은 계정과 Zone을 선택합니다. A의 볼륨 이름은 <code>io72-19f7-data-a</code>로 입력하고 <strong>Glue RBD 사용자 정의 디스크</strong>를 선택합니다. 크기에 <code>8</code>을 입력합니다. 실습 환경의 오퍼링 이름이 다르면 대상 풀과 크기를 지정할 수 있는 오퍼링을 선택합니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/form-name.png"><img alt="A 볼륨의 소유자, 이름, 디스크 오퍼링과 크기 설정" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/form-name.png"/></a></p>
+<h3 id="3-vm">3. 대상 풀과 연결할 VM 선택하기<a class="headerlink" href="#3-vm" title="Permanent link">¶</a></h3>
+<p><strong>스토리지에 생성</strong>을 켜고 <strong>기본 스토리지</strong>에서 <strong>Glue RBD</strong>를 선택합니다. <strong>인스턴스에 연결</strong>을 켜고 <strong>VM ID</strong>에서 A를 검색해 선택합니다. <strong>장치 ID</strong>는 비워 두고 <strong>확인</strong>을 누릅니다. B도 같은 방법으로 이름 끝을 <code>-b</code>로 바꾸고 B에 연결합니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/form-a.png"><img alt="Glue RBD 풀과 A를 선택한 상태" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/form-a.png"/></a></p>
+<p>C는 이름 끝을 <code>-c</code>로 바꾸고 <strong>디스크 오퍼링</strong>과 <strong>기본 스토리지</strong>를 모두 GFS2용으로 선택합니다. 크기가 8이고 VM ID가 C인지 확인한 뒤 <strong>확인</strong>을 누릅니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/form-c.png"><img alt="GFS2 풀과 C를 선택한 상태" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/form-c.png"/></a></p>
+<h3 id="4-id">4. 실제 연결 결과와 볼륨 ID 기록하기<a class="headerlink" href="#4-id" title="Permanent link">¶</a></h3>
+<p>볼륨 목록에서 <code>io72-19f7-data</code>를 검색합니다. 각 행의 유형이 <strong>DATADISK</strong>이고 VM 이름 끝이 볼륨 이름 끝과 일치하는지 확인합니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/disks.png"><img alt="8 GiB 데이터 볼륨 세 개와 연결 대상" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/disks.png"/></a></p>
+<p>각 볼륨의 이름을 눌러 <strong>아이디</strong>를 복사하고 <strong>스토리지 풀</strong>을 확인합니다. A와 B는 Glue RBD, C는 GFS2여야 합니다. 이 환경에서 GFS2는 외장 스토리지의 다중 경로를 사용합니다. 다른 환경에서는 풀 이름이 달라도 같은 물리 장치를 공유할 수 있으므로 기본 스토리지의 실제 연결 경로를 확인합니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/detail-a.png"><img alt="A의 데이터 볼륨 ID와 Glue RBD 연결 정보" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/detail-a.png"/></a></p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/detail-b.png"><img alt="B의 데이터 볼륨 ID와 Glue RBD 연결 정보" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/detail-b.png"/></a></p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/detail-c.png"><img alt="C의 데이터 볼륨 ID와 GFS2 연결 정보" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/detail-c.png"/></a></p>
+<h2 id="_3">측정 장치 확인하기<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h3 id="5">5. 게스트에서 새 디스크 찾기<a class="headerlink" href="#5" title="Permanent link">¶</a></h3>
+<p>세 VM에 각각 로그인해 아래 명령을 실행합니다. <code>fio</code>는 쓰기 부하를 만들고 <code>sysstat</code>에 포함된 <code>iostat</code>은 장치의 대기 시간을 보여 줍니다.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>fio<span class="w"> </span>sysstat
+fio<span class="w"> </span>--version
+lsblk<span class="w"> </span>-o<span class="w"> </span>NAME,SIZE,TYPE,SERIAL,MOUNTPOINTS
+</code></pre></div>
+<p>이 환경에서 SCSI 디스크의 <strong>SERIAL</strong>은 Mold 볼륨 ID에서 하이픈을 뺀 앞 20자와 일치했습니다. A의 볼륨 ID는 <code>35991a7d-11cc-4298-b165-d87d872dd285</code>입니다. 일련번호가 <code>35991a7d11cc4298b165</code>인 8 GiB 디스크가 A의 시험 대상입니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/serial-a.png"><img alt="A에서 sdb가 새 8 GiB 데이터 디스크인 경우" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/serial-a.png"/></a></p>
+<p>B에서는 재부팅 후 <strong>sda</strong>가 8 GiB 데이터 디스크이고 <strong>sdb</strong> 아래에 루트 파일시스템이 있습니다. 장치 이름만 보고 A와 같은 명령으로 sdb를 초기화하면 B의 운영체제를 손상시킬 수 있습니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/serial-b.png"><img alt="B에서 sda가 데이터 디스크이고 sdb에 루트 파일시스템이 있는 경우" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/serial-b.png"/></a></p>
+<h3 id="6">6. 빈 시험 볼륨에만 파일시스템 만들기<a class="headerlink" href="#6" title="Permanent link">¶</a></h3>
+<div class="admonition danger">
+<p class="admonition-title">새로 만든 데이터 볼륨에만 한 번 실행합니다</p>
+<p><code>mkfs.ext4</code>는 디스크에 파일시스템을 새로 만듭니다. 기존 데이터가 없는 전용 볼륨인지 먼저 확인합니다. 일련번호가 없거나 ID와 다르면 중단합니다. 기존 서명이 없다는 사실만으로 빈 디스크라고 판단하지 않습니다.</p>
+</div>
+<p>각 VM에서 예제의 <code>id</code>를 해당 VM의 <strong>데이터 볼륨 ID</strong>로 바꿉니다. 아래 명령은 일련번호가 일치하는 디스크가 한 개이고 크기가 8 GiB이며 파티션, 마운트, 파일시스템 서명이 없을 때만 다음 단계로 넘어갑니다.</p>
+<div class="highlight"><pre><span></span><code><span class="o">(</span>
+<span class="w">  </span><span class="nb">set</span><span class="w"> </span>-eu
+<span class="w">  </span><span class="nv">id</span><span class="o">=</span><span class="s1">'35991a7d-11cc-4298-b165-d87d872dd285'</span>
+<span class="w">  </span><span class="nv">serial</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$id</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>-d<span class="w"> </span><span class="s1">'-'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-c1-20<span class="k">)</span>
+<span class="w">  </span><span class="nv">dev</span><span class="o">=</span><span class="k">$(</span>lsblk<span class="w"> </span>-dpno<span class="w"> </span>NAME,SERIAL<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-v<span class="w"> </span><span class="nv">s</span><span class="o">=</span><span class="s2">"</span><span class="nv">$serial</span><span class="s2">"</span><span class="w"> </span><span class="s1">'$2 == s {print $1}'</span><span class="k">)</span>
+<span class="w">  </span><span class="nb">test</span><span class="w"> </span>-b<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">test</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>lsblk<span class="w"> </span>-dno<span class="w"> </span>SERIAL<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$serial</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">test</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>sudo<span class="w"> </span>blockdev<span class="w"> </span>--getsize64<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8589934592</span>
+<span class="w">  </span><span class="nb">test</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>lsblk<span class="w"> </span>-pnro<span class="w"> </span>NAME<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2">"</span>
+<span class="w">  </span><span class="nv">mounts</span><span class="o">=</span><span class="k">$(</span>lsblk<span class="w"> </span>-no<span class="w"> </span>MOUNTPOINTS<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">  </span><span class="nv">signatures</span><span class="o">=</span><span class="k">$(</span>sudo<span class="w"> </span>wipefs<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">  </span><span class="nb">test</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="nv">$mounts$signatures</span><span class="s2">"</span>
+<span class="w">  </span>sudo<span class="w"> </span>mkdir<span class="w"> </span>/mnt/lab
+<span class="w">  </span>sudo<span class="w"> </span>mkfs.ext4<span class="w"> </span>-E<span class="w"> </span>nodiscard,lazy_itable_init<span class="o">=</span><span class="m">0</span>,lazy_journal_init<span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2">"</span>
+<span class="w">  </span>sudo<span class="w"> </span>mount<span class="w"> </span><span class="s2">"</span><span class="nv">$dev</span><span class="s2">"</span><span class="w"> </span>/mnt/lab
+<span class="w">  </span>sudo<span class="w"> </span>chown<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>id<span class="w"> </span>-un<span class="k">)</span><span class="s2">:</span><span class="k">$(</span>id<span class="w"> </span>-gn<span class="k">)</span><span class="s2">"</span><span class="w"> </span>/mnt/lab
+<span class="w">  </span>findmnt<span class="w"> </span>/mnt/lab
+<span class="o">)</span>
+</code></pre></div>
+<p><code>findmnt /mnt/lab</code>의 SOURCE가 앞에서 찾은 장치이고 FSTYPE이 <code>ext4</code>인지 확인합니다. 이 실습에서는 한 번만 사용할 마운트라서 부팅 설정을 변경하지 않습니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/serial-c.png"><img alt="C에서 GFS2에 만든 디스크를 게스트의 /mnt/lab에 마운트한 결과" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/serial-c.png"/></a></p>
+<h3 id="7-wall">7. Wall에서 볼륨 이름과 장치 이름 맞추기<a class="headerlink" href="#7-wall" title="Permanent link">¶</a></h3>
+<p>Wall의 <strong>탐색</strong> 화면에서 데이터 소스 <strong>Wall</strong>을 선택합니다. <strong>Code</strong>로 전환하고 다음 식의 <code>io72-19f7-data-</code>를 실습 볼륨의 공통 이름으로 바꿉니다. 쿼리 유형을 <strong>Instant</strong>로 설정하고 <strong>쿼리 실행</strong>을 누릅니다.</p>
+<div class="highlight"><pre><span></span><code><span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="nv">domain</span><span class="p">,</span><span class="w"> </span><span class="nv">target_device</span><span class="p">,</span><span class="w"> </span><span class="nv">mold_disk_name</span><span class="p">,</span><span class="w"> </span><span class="nv">serial</span><span class="o">)</span><span class="w"> </span><span class="o">(</span>
+<span class="w">  </span><span class="nv">libvirt_domain_block_meta</span><span class="p">{</span><span class="nl">mold_disk_name</span><span class="o">=~</span><span class="p">"</span><span class="s">io72-19f7-data-.*</span><span class="p">"}</span>
+<span class="o">)</span>
+</code></pre></div>
+<p>결과에서 <strong>domain</strong>은 VM 내부 이름, <strong>mold_disk_name</strong>은 볼륨 이름입니다. <strong>serial</strong>이 게스트 일련번호와 같은 행의 <strong>target_device</strong>를 기록합니다. 이 값이 Wall의 장치 필터입니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/meta.png"><img alt="Wall 탐색에서 조회한 데이터 볼륨 세 개의 일련번호와 장치 이름" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/meta.png"/></a></p>
+<p>같은 디스크라도 게스트와 하이퍼바이저의 이름은 다를 수 있습니다. B에서는 게스트 명령에 <code>sda</code>, Wall 쿼리에 <code>sdb</code>를 사용합니다.</p>
+<table>
+<thead>
+<tr>
+<th>VM</th>
+<th>일련번호</th>
+<th>게스트</th>
+<th>Wall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code>35991a7d11cc4298b165</code></td>
+<td>sdb</td>
+<td>sdb</td>
+</tr>
+<tr>
+<td>B</td>
+<td><code>0c8653c1ff2247798a9e</code></td>
+<td>sda</td>
+<td>sdb</td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>c621ba67ca5e4309bc1c</code></td>
+<td>sdb</td>
+<td>sdb</td>
+</tr>
+</tbody>
+</table>
+<h3 id="8-glue">8. Glue 상태 확인하기<a class="headerlink" href="#8-glue" title="Permanent link">¶</a></h3>
+<p>Glue에서 <strong>클러스터 → 스토리지 풀</strong>을 열고 <code>rbd</code> 행의 PG 상태와 쓰기 작업 수를 확인합니다. 이 화면에는 같은 풀을 사용하는 다른 VM의 작업도 포함됩니다. C의 GFS2 데이터 디스크는 이 풀의 측정 대상에서 제외됩니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/before-pool.png"><img alt="Glue 스토리지 풀 목록에서 rbd의 PG 상태와 읽기 및 쓰기 작업 수 확인" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/before-pool.png"/></a></p>
+<p>호스트 셸에서 다음 명령을 실행합니다. 상태가 <code>HEALTH_OK</code>이고 모든 OSD가 <strong>up</strong> 및 <strong>in</strong>인지 확인합니다. PG가 <code>active+clean</code> 상태이고 복구나 재배치가 없을 때 시험을 시작합니다.</p>
+<div class="highlight"><pre><span></span><code>date<span class="w"> </span>-Is
+glue<span class="w"> </span>-s
+glue<span class="w"> </span>osd<span class="w"> </span>perf
+</code></pre></div>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/pre.png"><img alt="부하를 주기 전 Glue 상태와 OSD 24개 및 PG 65개 확인" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/pre.png"/></a></p>
+<h2 id="vm_1">세 VM에서 동시에 쓰기 부하 조절하기<a class="headerlink" href="#vm_1" title="Permanent link">¶</a></h2>
+<h3 id="9">9. 공통 시작 시각 정하기<a class="headerlink" href="#9" title="Permanent link">¶</a></h3>
+<p><a href="../examples/io72.py">실습용 측정 스크립트</a>를 관리 PC에 <code>io72.py</code>로 저장합니다. 세 VM에 접속할 수 있는 터미널을 열고 각 주소에 맞춰 파일을 복사합니다. 아래 예에서 <code>labops</code>는 마운트 경로의 소유자입니다.</p>
+<div class="highlight"><pre><span></span><code>scp<span class="w"> </span>io72.py<span class="w"> </span>labops@VM_A주소:~/
+scp<span class="w"> </span>io72.py<span class="w"> </span>labops@VM_B주소:~/
+scp<span class="w"> </span>io72.py<span class="w"> </span>labops@VM_C주소:~/
+</code></pre></div>
+<p>각 VM에서 <code>date -u</code>와 <code>date +%s</code>로 시각을 비교합니다. 차이가 1초 이상이면 시계를 동기화한 후 다시 확인합니다. 세 곳에서 <code>findmnt /mnt/lab</code>으로 마운트를 확인하고 <code>ls -la /mnt/lab</code>에 <code>io72</code>가 없는지 확인합니다. 스크립트는 이미 같은 이름의 폴더가 있으면 중단합니다.</p>
+<p><strong>한 VM에서만</strong> 아래 명령으로 2분 뒤의 시작 시각을 구합니다. 출력된 숫자를 복사합니다.</p>
+<div class="highlight"><pre><span></span><code>date<span class="w"> </span>-d<span class="w"> </span><span class="s1">'+2 minutes'</span><span class="w"> </span>+%s
+</code></pre></div>
+<h3 id="10">10. 세 터미널에 같은 숫자로 실행 예약하기<a class="headerlink" href="#10" title="Permanent link">¶</a></h3>
+<p>세 VM에서 각각 먼저 <code>read -r START</code>를 실행하고 앞에서 복사한 <strong>같은 숫자</strong>를 붙여 넣은 뒤 Enter를 누릅니다. 이어서 두 번째 줄을 실행합니다. 시작 15초 전까지 모두 실행하고 종료할 때까지 터미널을 유지합니다.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>START
+python3<span class="w"> </span>io72.py<span class="w"> </span><span class="s2">"</span><span class="nv">$START</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>io72.log
+</code></pre></div>
+<p>각 VM은 <code>/mnt/lab/io72/io72.bin</code>에 512 MiB를 미리 기록합니다. 다른 터미널에서 <code>cat io72.log</code>를 실행해 세 VM 모두 <strong>Ready</strong> 뒤에 같은 UTC 시작 시각을 표시하는지 확인합니다. 한 대라도 준비되지 않았거나 Glue 상태가 달라지면 세 곳에서 Ctrl+C로 중단합니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/ready.png"><img alt="A의 전용 마운트, 512 MiB 파일과 UTC 시작 예약" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/ready.png"/></a></p>
+<p>세 구간 모두 16 KiB 임의 쓰기, 직접 I/O, 작업 한 개를 사용합니다. 아래의 IOPS는 VM 한 대에 설정한 목표치입니다. 각 구간 사이에 5초를 두고 다음 작업을 시작합니다.</p>
+<table>
+<thead>
+<tr>
+<th>구간</th>
+<th>한국 시각</th>
+<th style="text-align: right;">길이</th>
+<th style="text-align: right;">목표 IOPS</th>
+<th style="text-align: right;">동시 요청 상한</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기준 before</td>
+<td>11:29:13~11:34:13</td>
+<td style="text-align: right;">300초</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>집중 load</td>
+<td>11:34:18~11:36:18</td>
+<td style="text-align: right;">120초</td>
+<td style="text-align: right;">1,500</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>회복 after</td>
+<td>11:36:23~11:41:23</td>
+<td style="text-align: right;">300초</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11">11. 기준 구간에서 쓰기 대기 시간 읽기<a class="headerlink" href="#11" title="Permanent link">¶</a></h3>
+<p>별도 터미널에서 다음 명령을 실행합니다. 첫 번째 열에서 게스트의 시험 장치를 찾습니다. <code>w/s</code>는 초당 쓰기 횟수, <code>wMB/s</code>는 초당 쓰기 용량, <code>w_await</code>는 대기와 처리를 합한 쓰기 한 건의 평균 시간(ms), <code>wareq-sz</code>는 평균 쓰기 크기(KiB), <code>aqu-sz</code>는 평균 대기열 길이입니다. 예제는 Ubuntu 26.04의 열 순서를 사용합니다. 헤더가 다르면 필터를 빼고 열 이름으로 확인합니다.</p>
+<div class="highlight"><pre><span></span><code>date<span class="w"> </span>-u
+iostat<span class="w"> </span>-dyxm<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'/^Device|^sd/{print $1,$8,$9,$12,$13,$(NF-1)}'</span>
+</code></pre></div>
+<p>A의 sdb에서 초당 40건을 쓸 때 첫 번째 1초 표본의 <code>w_await</code>는 1.40 ms입니다. 이런 짧은 표본은 구간을 알아보는 데 쓰고, 최종 비교에는 전체 구간의 측정값을 사용합니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/before-a.png"><img alt="A의 기준 구간에서 초당 40건의 쓰기 확인" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/before-a.png"/></a></p>
+<h3 id="12">12. 집중 쓰기 구간에서 세 장치 비교하기<a class="headerlink" href="#12" title="Permanent link">¶</a></h3>
+<p>각 VM의 <code>io72.log</code>에 <strong>load</strong>가 보이면 같은 <code>iostat</code> 명령을 다시 실행합니다. 세 곳에서 <code>w/s</code>가 함께 증가하는지 확인하고 같은 줄의 <code>w_await</code>와 <code>aqu-sz</code>를 읽습니다. <strong>B에서는 sda</strong>를 확인합니다. 집중 구간의 첫 1초 표본에서 A는 1,501건에 2.49 ms, B는 1,501건에 2.21 ms, C는 1,503건에 0.50 ms였습니다. 세 VM이 비슷한 양을 기록하는 동안 요청당 대기 시간은 서로 달랐습니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/load-a.png"><img alt="A의 Glue RBD 데이터 디스크 집중 쓰기" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/load-a.png"/></a></p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/load-b.png"><img alt="B의 sda에서 확인한 집중 쓰기" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/load-b.png"/></a></p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/load-c.png"><img alt="C의 GFS2 데이터 디스크 집중 쓰기" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/load-c.png"/></a></p>
+<p>같은 시간에 Glue 스토리지 풀 목록을 새로 고칩니다. 호스트에서 <code>glue -s</code>와 <code>glue osd perf</code>를 다시 실행합니다. 실습 중 풀 목록에서 쓰기 작업 수가 <code>N/A</code>로 표시됐습니다. 이 표시는 쓰기 0건을 의미하지 않습니다. 같은 구간에 <code>glue -s</code>의 클러스터 전체 쓰기는 55 MiB/s였고 65개 PG가 모두 <code>active+clean</code>이었습니다. 각 VM이 기록한 양은 Wall의 볼륨별 그래프로 구분합니다. OSD의 commit과 apply 값은 정수 밀리초로 표시되므로 0으로 보여도 게스트 대기 시간은 남을 수 있습니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/load-pool.png"><img alt="집중 쓰기 중 Glue의 rbd 풀과 PG 상태" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/load-pool.png"/></a></p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/load-glue.png"><img alt="집중 구간의 클러스터 상태와 전체 쓰기 처리량" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/load-glue.png"/></a></p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/load-perf.png"><img alt="집중 구간의 OSD별 commit과 apply 지연" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/load-perf.png"/></a></p>
+<h3 id="13">13. 부하를 낮춘 뒤 결과 읽기<a class="headerlink" href="#13" title="Permanent link">¶</a></h3>
+<p><strong>after</strong>가 시작되면 목표 쓰기 횟수가 다시 초당 40건으로 내려갑니다. A에서 같은 명령으로 대기 시간이 어떻게 달라지는지 확인합니다. 세 곳에서 측정 스크립트가 종료된 뒤 다음 명령을 실행합니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/after-a.png"><img alt="목표 부하를 기준 수준으로 낮춘 뒤 A의 장치 통계" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/after-a.png"/></a></p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>io72.log
+python3<span class="w"> </span>io72.py<span class="w"> </span>report
+</code></pre></div>
+<p>시작 시각은 로그의 <code>epoch</code> 값으로 맞춥니다. UTC 문자열은 초 미만을 버리므로 경계에서 1초 차이가 보일 수 있습니다. 각 파일의 <strong>before</strong>, <strong>load</strong>, <strong>after</strong> 순서와 시작 시각을 대조합니다. 결과에서 <strong>err</strong>가 0이고 <strong>ios</strong>가 0보다 큰지 먼저 확인합니다. <strong>mean</strong>은 요청을 제출한 후 완료되기까지 걸린 평균 시간입니다. <strong>p95</strong>와 <strong>p99</strong>는 각각 쓰기 요청의 95%와 99%가 그 시간 안에 완료됐다는 뜻입니다. 평균이 비슷해도 일부 저장 요청이 오래 걸린다면 p99에서 차이가 드러납니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/result-a.png"><img alt="A의 세 구간별 실행 시각과 fio 결과" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/result-a.png"/></a></p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/result-b.png"><img alt="B의 세 구간별 실행 시각과 fio 결과" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/result-b.png"/></a></p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/result-c.png"><img alt="C의 세 구간별 실행 시각과 fio 결과" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/result-c.png"/></a></p>
+<h2 id="wall">Wall에서 같은 시간대 비교하기<a class="headerlink" href="#wall" title="Permanent link">¶</a></h2>
+<h3 id="14">14. 쓰기 부하가 겹친 시간 찾기<a class="headerlink" href="#14" title="Permanent link">¶</a></h3>
+<p>Wall에서 <strong>08. 사용자 가상머신 별 상세 현황</strong>을 열고 A의 내부 이름을 선택합니다. 오른쪽 위 시간 선택기에서 <strong>절대 시간 범위</strong>를 사용해 실습 날짜의 시작과 종료를 지정합니다. 예제는 2026년 12월 18일 한국 시각 11시 29분 13초부터 11시 41분 23초까지입니다. <strong>디스크 처리량 (bytes)</strong> 패널에서 데이터 볼륨의 쓰기 선을 찾습니다. 같은 시간 범위를 유지하고 B와 C도 확인합니다. 그래프에서 쓰기는 0선 아래에 그려집니다. 집중 구간에 포인터를 올리고 <strong>Write</strong> 옆의 장치와 볼륨 이름을 대조하면 세 장치에서 각각 약 23.4 MiB/s로 쓰기가 늘어난 것을 확인할 수 있습니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/wall-a.png"><img alt="A의 쓰기 처리량이 증가한 시간대" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/wall-a.png"/></a></p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/wall-b.png"><img alt="B의 동일한 시간대 데이터 볼륨 처리량" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/wall-b.png"/></a></p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/wall-c.png"><img alt="C의 동일한 시간대 데이터 볼륨 처리량" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/wall-c.png"/></a></p>
+<h3 id="15">15. 요청 한 건당 평균 쓰기 시간 계산하기<a class="headerlink" href="#15" title="Permanent link">¶</a></h3>
+<p>처리량만으로는 저장 요청 하나가 얼마나 기다렸는지 알 수 없습니다. Wall <strong>탐색 → Wall → Code</strong>에서 아래 식의 VM 내부 이름과 장치를 7단계에서 확인한 값으로 바꿉니다. 장치 이름이 서로 다르면 같은 장치 이름을 쓰는 VM끼리 나눠 실행합니다.</p>
+<div class="highlight"><pre><span></span><code><span class="mi">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sum</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="nv">domain</span><span class="o">)</span><span class="w"> </span><span class="o">(</span>
+<span class="w">  </span><span class="nv">libvirt_domain_block_stats_write_time_seconds_total</span><span class="p">{</span>
+<span class="w">    </span><span class="nl">domain</span><span class="o">=~</span><span class="p">"</span><span class="s">i-2-120-VM|i-2-117-VM|i-2-115-VM</span><span class="p">",</span><span class="w"> </span><span class="nl">target_device</span><span class="o">=</span><span class="p">"</span><span class="s">sdb</span><span class="p">"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="o">-</span><span class="w"> </span><span class="nv">libvirt_domain_block_stats_write_time_seconds_total</span><span class="p">{</span>
+<span class="w">    </span><span class="nl">domain</span><span class="o">=~</span><span class="p">"</span><span class="s">i-2-120-VM|i-2-117-VM|i-2-115-VM</span><span class="p">",</span><span class="w"> </span><span class="nl">target_device</span><span class="o">=</span><span class="p">"</span><span class="s">sdb</span><span class="p">"</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">offset</span><span class="w"> </span><span class="s">1m</span>
+<span class="o">)</span>
+<span class="o">/</span>
+<span class="o">(</span><span class="k">sum</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="nv">domain</span><span class="o">)</span><span class="w"> </span><span class="o">(</span>
+<span class="w">  </span><span class="nv">libvirt_domain_block_stats_write_requests_total</span><span class="p">{</span>
+<span class="w">    </span><span class="nl">domain</span><span class="o">=~</span><span class="p">"</span><span class="s">i-2-120-VM|i-2-117-VM|i-2-115-VM</span><span class="p">",</span><span class="w"> </span><span class="nl">target_device</span><span class="o">=</span><span class="p">"</span><span class="s">sdb</span><span class="p">"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="o">-</span><span class="w"> </span><span class="nv">libvirt_domain_block_stats_write_requests_total</span><span class="p">{</span>
+<span class="w">    </span><span class="nl">domain</span><span class="o">=~</span><span class="p">"</span><span class="s">i-2-120-VM|i-2-117-VM|i-2-115-VM</span><span class="p">",</span><span class="w"> </span><span class="nl">target_device</span><span class="o">=</span><span class="p">"</span><span class="s">sdb</span><span class="p">"</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">offset</span><span class="w"> </span><span class="s">1m</span>
+<span class="o">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span>
+</code></pre></div>
+<p>쿼리 유형을 <strong>Range</strong>로 바꿔 실행합니다. 그래프의 한 점은 직전 60초 동안 증가한 쓰기 시간(초)을 같은 구간의 요청 수 증가량으로 나눈 뒤 1,000을 곱한 값(ms)입니다. 쓰기 요청이 없으면 이 식은 값을 표시하지 않습니다. VM 재시작이나 장치 재연결로 누적값이 초기화된 구간도 비교에서 제외합니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/latency.png"><img alt="Wall에서 직전 60초의 요청당 평균 쓰기 시간을 VM별로 비교한 결과" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/latency.png"/></a></p>
+<p>같은 식을 <strong>Instant</strong>로 실행하면 종료 시각의 값을 읽을 수 있습니다. 기준 구간의 A에서는 60초 동안 쓰기 시간이 3.07172초, 요청 수가 2,422건 증가했습니다. 따라서 요청당 평균은 <code>3.07172 × 1000 ÷ 2422 ≈ 1.268 ms</code>입니다. 경계에서 앞 구간의 부하가 섞이지 않도록 세 구간 안쪽에서 각각 60초를 선택합니다.</p>
+<p>아래 표는 Wall에서 읽은 요청당 평균 시간입니다. 같은 행의 시각을 세 VM에 공통으로 적용했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>구간과 한국 시각</th>
+<th style="text-align: right;">A (ms)</th>
+<th style="text-align: right;">B (ms)</th>
+<th style="text-align: right;">C (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기준 11:30:38~11:31:38</td>
+<td style="text-align: right;">1.268</td>
+<td style="text-align: right;">1.227</td>
+<td style="text-align: right;">0.206</td>
+</tr>
+<tr>
+<td>집중 11:34:53~11:35:53</td>
+<td style="text-align: right;">2.314</td>
+<td style="text-align: right;">2.288</td>
+<td style="text-align: right;">0.543</td>
+</tr>
+<tr>
+<td>회복 11:38:33~11:39:33</td>
+<td style="text-align: right;">1.349</td>
+<td style="text-align: right;">1.313</td>
+<td style="text-align: right;">0.402</td>
+</tr>
+</tbody>
+</table>
+<p>세 VM의 지연이 모두 줄었지만 C의 회복 표본은 기준보다 높습니다. Wall에는 게스트 파일시스템이 추가로 기록한 내용도 포함됩니다. 애플리케이션의 쓰기만 측정한 <code>fio</code>와 구간 길이도 다르므로 두 값의 변화 방향을 비교합니다.</p>
+<h3 id="16">16. 호스트와 스토리지센터 비교하기<a class="headerlink" href="#16" title="Permanent link">¶</a></h3>
+<p>Wall의 <strong>03. 호스트 상세 현황</strong>에서 호스트 3과 호스트 2를 차례로 선택합니다. <strong>CPU 사용 현황</strong>에서 <code>iowait</code>가 오른 시간과 VM의 지연 구간을 대조합니다. 호스트 전체 CPU의 대기 비율은 VM 한 대의 디스크 응답 시간과 단위가 다릅니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/host-a.png"><img alt="A와 C가 함께 실행된 호스트 3의 CPU 사용 현황" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/host-a.png"/></a></p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/host-b.png"><img alt="B가 실행된 호스트 2의 CPU 사용 현황" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/host-b.png"/></a></p>
+<p>이어서 <strong>05. 스토리지센터 가상머신 상세 현황</strong>에서 같은 클러스터의 스토리지센터 VM을 선택합니다. <strong>스토리지 상세 → 디스크 쓰기 평균 지연 (sec)</strong>을 펼치고 특정 장치의 지연이 부하가 낮아진 뒤에도 계속되는지 확인합니다. 이 예에서는 두 번째 스토리지센터 VM을 확인했습니다. 한 장치만 계속 느리면 해당 장치와 연결된 OSD를 찾아 다른 스토리지센터 VM과 비교합니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/scvm.png"><img alt="두 번째 스토리지센터 VM의 디스크 쓰기 평균 지연" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/scvm.png"/></a></p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/practice/io/after-glue.png"><img alt="회복 구간의 클러스터와 PG 상태" class="imgCenter imgBorder gui-screen" loading="lazy" src="../../assets/images/practice/io/after-glue.png"/></a></p>
+<h2 id="_4">결과 확인<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<p>세 VM이 집중 구간에서 합계 539,995건을 오류 없이 기록했습니다. 아래 표의 값은 각 구간 전체에서 <code>fio</code>가 측정한 <strong>평균 / p99</strong>이며 단위는 ms입니다. 왼쪽부터 부하를 높이기 전, 높인 동안, 다시 낮춘 뒤의 순서로 비교합니다.</p>
+<table>
+<thead>
+<tr>
+<th>VM</th>
+<th style="text-align: right;">기준 5분</th>
+<th style="text-align: right;">집중 2분</th>
+<th style="text-align: right;">회복 5분</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · Glue RBD</td>
+<td style="text-align: right;">1.295 / 4.047</td>
+<td style="text-align: right;">2.378 / 6.980</td>
+<td style="text-align: right;">1.337 / 4.424</td>
+</tr>
+<tr>
+<td>B · Glue RBD</td>
+<td style="text-align: right;">1.252 / 4.080</td>
+<td style="text-align: right;">2.333 / 6.914</td>
+<td style="text-align: right;">1.303 / 4.227</td>
+</tr>
+<tr>
+<td>C · GFS2</td>
+<td style="text-align: right;">0.319 / 2.572</td>
+<td style="text-align: right;">0.579 / 5.865</td>
+<td style="text-align: right;">0.441 / 3.097</td>
+</tr>
+</tbody>
+</table>
+<p><strong>어디서 같이 느려졌나요?</strong> 서로 다른 호스트에서 Glue RBD를 사용한 A와 B의 평균 지연은 각각 약 1.1 ms 늘었습니다. A와 같은 호스트에서 GFS2를 사용한 C는 약 0.26 ms 늘었습니다. 그러므로 A와 B 업무의 지연을 조사한다면 두 호스트가 공유하는 RBD 경로부터 확인합니다. C도 집중 구간의 p99가 5.865 ms로 높아졌으므로 긴 응답이 문제인 업무에서는 평균만 보고 C를 제외하지 않습니다.</p>
+<p><strong>부하를 낮춘 뒤에는 어떻게 달라졌나요?</strong> A와 B의 평균은 기준과 각각 0.042 ms, 0.051 ms 차이를 보였습니다. C는 집중 구간보다 낮아졌지만 회복 중에도 Wall 그래프에 지연이 한 차례 더 올라간 구간이 보입니다. C의 대기가 반복되면 해당 시각의 외장 스토리지와 다중 경로 기록을 함께 확인합니다.</p>
+<p><strong>장애로 판단할 수 있나요?</strong> 집중 구간의 같은 시각에 호스트 iowait는 호스트 3에서 3.98%, 호스트 2에서 3.39%였습니다. 시험 전후를 포함해 <code>glue -s</code>를 75회 조회하는 동안 모두 <code>HEALTH_OK</code>였고 65개 PG가 <code>active+clean</code>이었습니다. 측정 중 같은 환경에서 별도 VM 생성 작업도 진행됐습니다. 이 결과로 확인한 범위는 동시 쓰기에 따른 대기 시간 변화입니다. 특정 장치의 고장 여부나 풀의 최대 성능을 판단하려면 다른 작업을 분리하고 부하 조건을 하나씩 바꿔 추가 측정해야 합니다.</p>
+<h2 id="_5">예상과 다를 때<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>한 대만 느립니다.</strong> 해당 VM의 데이터 볼륨이 맞는지 다시 확인합니다. 게스트의 <code>iostat</code>으로 쓰기가 집중된 장치를 찾고 Mold에서 개별 볼륨과 디스크 오퍼링의 IOPS 제한을 확인합니다.</li>
+<li><strong>같은 풀의 VM만 함께 느립니다.</strong> 두 호스트에서 공통으로 사용하는 스토리지 네트워크, 풀의 복구 작업과 장치별 지연을 비교합니다. 복구 작업이 겹쳤다면 완료 후 같은 부하로 다시 측정합니다.</li>
+<li><strong>같은 호스트의 두 VM만 느립니다.</strong> 다른 호스트의 같은 풀과 비교해 해당 호스트의 CPU 대기, 네트워크 오류와 다중 경로 상태부터 점검합니다.</li>
+<li><strong>Wall 값이 비거나 차트가 어긋납니다.</strong> 이름과 일련번호를 다시 조회합니다. 게스트 UTC에 9시간을 더해 한국 시각으로 맞추고, 두 표본이 수집될 때까지 기다립니다. 요청이 없던 구간은 0 ms로 기록하지 않습니다.</li>
+<li><strong>실험을 중단했습니다.</strong> <code>pgrep -ax fio</code>로 쓰기가 끝났는지 확인합니다. <code>io72</code>가 이미 있으면 기존 결과를 먼저 보관하고 새 시험 볼륨을 준비합니다.</li>
+</ul>
+<h2 id="_6">실습 자원 정리<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<p>각 VM에서 <code>io72.log</code>와 <code>/mnt/lab/io72/*.json</code>을 관리 PC로 복사합니다. Wall에서 비교한 시간 범위와 볼륨 ID도 기록합니다. 쓰기가 끝나고 결과 파일을 열 수 있는지 확인한 뒤 VM마다 다음 명령을 실행합니다.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~
+findmnt<span class="w"> </span>/mnt/lab
+sudo<span class="w"> </span>umount<span class="w"> </span>/mnt/lab
+findmnt<span class="w"> </span>/mnt/lab
+</code></pre></div>
+<p>마지막 조회에 마운트 정보가 없어야 합니다. 사용 중이라는 메시지가 나오면 해당 파일을 열고 있는 작업을 종료한 후 다시 시도합니다.</p>
+<p>Mold에서 <strong>스토리지 → 볼륨</strong>을 엽니다. 기록한 ID와 일치하는 세 DATADISK만 VM에서 분리하고 삭제합니다. 이번에 새로 만든 VM만 종료하고 삭제한 뒤 완전 삭제합니다. 실습 전용 포트 전달과 방화벽 규칙, 격리 네트워크, ISO와 오퍼링을 정리합니다. 기존 VM과 공용 오퍼링은 유지합니다. 마지막으로 같은 접두어로 VM과 볼륨을 검색해 시험 자원이 남지 않았는지 확인합니다.</p>
+<h2 id="_7">관련 가이드<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<p><a href="../../administration/wall/dashboard/">사용자 VM 종합·상세 현황</a> · <a href="../../administration/wall/europa-center/">스토리지센터와 클라우드센터</a> · <a href="../../admin-guide/glue/glue-admin-guide-pools/">스토리지 풀</a> · <a href="../../admin-guide/glue/glue-admin-guide-cluster-osds/">스토리지 디바이스</a> · <a href="../../video-guide/infrastructure/">주제별 동영상</a> · <a href="../">전체 실습</a></p>
+
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Copyright © 2021-2026 ABLECLOUD Co. Ltd.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/ablecloud-team" rel="noopener" target="_blank" title="ABLECLOUD GitHub">
+<svg viewbox="0 0 496 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</a>
+<a class="md-social__link" href="https://www.ablecloud.io" rel="noopener" target="_blank" title="에이블클라우드 홈페이지">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg>
+</a>
+<a class="md-social__link" href="https://blog.ablecloud.io" rel="noopener" target="_blank" title="에이블클라우드 블로그">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 5v14H4V5zm0-2H4c-1.11 0-2 .89-2 2v14c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2m-2 12H6v2h12zm-8-8H6v6h4zm2 2h6V7h-6zm6 2h-6v2h6z"></path></svg>
+</a>
+<a class="md-social__link" href="https://community.ablecloud.io" rel="noopener" target="_blank" title="에이블클라우드 포럼">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 12V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v14l4-4h10a1 1 0 0 0 1-1m4-6h-2v9H6v2a1 1 0 0 0 1 1h11l4 4V7a1 1 0 0 0-1-1"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "navigation.tracking", "content.code.annotate", "content.code.copy"], "search": "../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+<script src="../../assets/javascripts/bundle.f13b1293.min.js"></script>
+<script src="../../assets/javascripts/architecture.js"></script>
+<script src="../../assets/javascripts/scrollbars.js"></script>
+<script src="../../assets/javascripts/settings.js"></script>
+<script src="../../assets/javascripts/video-guide.js"></script>
+<script src="../../assets/javascripts/api-guide.js"></script>
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
