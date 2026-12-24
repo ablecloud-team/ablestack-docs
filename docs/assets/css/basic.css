@@ -125,7 +125,8 @@ img[src*="/images/architecture/europa/"] {
 }
 
 /* Keep the full screenshot available in the zoom view, even for tall dialogs. */
-.md-typeset img.gui-screen {
+.md-typeset img.gui-screen,
+article.md-typeset:has(> h1.getting-started-guide) img {
     display: block;
     width: 75%;
     max-width: 75%;
@@ -144,10 +145,19 @@ img[src*="/images/architecture/europa/"] {
     width: 100%;
 }
 
-[data-md-color-scheme="slate"] .md-typeset img.gui-screen {
+[data-md-color-scheme="slate"] .md-typeset img.gui-screen,
+[data-md-color-scheme="slate"] article.md-typeset:has(> h1.getting-started-guide) img {
     border-color: #52617a;
     background-color: #1d283a;
     filter: brightness(.92);
+}
+
+/* Align captures inside numbered steps with the article, including on narrow screens. */
+@media screen {
+    article.md-typeset:has(> h1.getting-started-guide) > ol > li > p > a.glightbox:has(> img) {
+        margin-inline-start: -1.875em;
+        width: calc(100% + 1.875em);
+    }
 }
 
 /* Material이 표를 감싸는 두 요소의 좌우 보정 여백을 제거한다. */

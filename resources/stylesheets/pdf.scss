@@ -152,6 +152,13 @@ body {
   text-rendering: geometricPrecision;
 }
 
+.md-typeset table[data-getting-started] {
+  width: 75%;
+  margin-inline: auto;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+
 .md-typeset img.gui-screen {
   display: block;
   width: 75%;
