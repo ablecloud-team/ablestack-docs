@@ -363,16 +363,17 @@ nav:
         - 5. Mold 설치와 Zone 구성: getting-started/install-guide-standalone-mold.md
         - 6. Wall 모니터링센터 구성: getting-started/install-guide-standalone-wall.md
         - 7. 설치 완료 확인과 시험 VM: getting-started/install-guide-standalone-verify.md
-    - ABLESTACK 구성 체크리스트: getting-started/checklist.md
-    - Mold 시험 VM 배포 가이드: admin-guide/mold/quick-guide-mold.md
-    - ABLESTACK 관리 가이드:
+    - 설치 후 구성 및 운영:
+      - 설치 검증:
+        - ABLESTACK 구성 체크리스트: getting-started/checklist.md
+        - Mold 시험 VM 배포 가이드: admin-guide/mold/quick-guide-mold.md
       - 호스트 추가 가이드:
         - HCI 호스트 추가: getting-started/install-guide-add-host.md
         - VM 호스트 추가: getting-started/install-guide-general-virtualization-host-add.md
       - VM 관리 가이드:
         - CLVM 디스크 관리: getting-started/install-guide-general-virtualization-clvm-disk-management.md
         - GFS2 디스크 관리: getting-started/install-guide-general-virtualization-gfs-disk-management.md
-    - Genie 설치 가이드: getting-started/install-guide-genie.md
+      - Genie 설치 가이드: getting-started/install-guide-genie.md
   - GUI 가이드:
     - 화면과 업무 찾기: gui-guide/index.md
     - Cube:
