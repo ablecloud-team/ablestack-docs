@@ -3,17 +3,18 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="ABLECLOUD Co. Ltd" name="author"/>
-<link href="../install-guide-general-virtualization-cube/" rel="prev"/>
+<link href="../install-guide-general-virtualization-gfs/" rel="prev"/>
 <link href="../install-guide-general-virtualization-wall/" rel="next"/>
 <link href="../../assets/favicon.png" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.6.2" name="generator"/>
-<title>Mold 설치 가이드 - ABLESTACK Online Docs</title>
+<title>5. Mold 설치와 Zone 구성 - ABLESTACK Online Docs</title>
 <link href="../../assets/stylesheets/main.d7758b05.min.css" rel="stylesheet"/>
 <link href="../../assets/stylesheets/palette.06af60db.min.css" rel="stylesheet"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CCutive+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
 <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"Cutive Mono"}</style>
 <link href="../../assets/css/basic.css" rel="stylesheet"/>
+<link href="../guide.css" rel="stylesheet"/>
 <link href="../../assets/css/video-guide.css" rel="stylesheet"/>
 <link href="../../assets/css/api-guide.css" rel="stylesheet"/>
 <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -33,7 +34,7 @@
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#ablestack-vm-mold">
+<a class="md-skip" href="#vm-mold-zone">
           Skip to content
         </a>
 </div>
@@ -59,7 +60,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              Mold 설치 가이드
+              5. Mold 설치와 Zone 구성
             
           </span>
 </div>
@@ -161,7 +162,7 @@
         </a>
 </li>
 <li class="md-tabs__item md-tabs__item--active">
-<a class="md-tabs__link" href="../getting-started-overview/">
+<a class="md-tabs__link" href="../">
           
   
   시작하기
@@ -1393,141 +1394,39 @@
             시작하기
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_1" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../">
 <span class="md-ellipsis">
-    ABLESTACK HCI 설치 가이드
+    ABLESTACK 제품 타입 선택
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+<span class="md-ellipsis">
+    HCI 설치 가이드
     
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_1_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_5_1">
+<nav aria-expanded="false" aria-labelledby="__nav_5_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_2">
 <span class="md-nav__icon md-icon"></span>
-            ABLESTACK HCI 설치 가이드
+            HCI 설치 가이드
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
 <a class="md-nav__link" href="../getting-started-overview/">
 <span class="md-ellipsis">
-    설치전 준비사항
+    설치 전 준비사항
     
   </span>
 </a>
 </li>
 <li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_1_2" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_1_2" id="__nav_5_1_2_label" tabindex="0">
-<span class="md-ellipsis">
-    구성요소별 설치 가이드
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_1_2_label" class="md-nav" data-md-level="3">
-<label class="md-nav__title" for="__nav_5_1_2">
-<span class="md-nav__icon md-icon"></span>
-            구성요소별 설치 가이드
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-cube/">
-<span class="md-ellipsis">
-    Cube 설치 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-glue/">
-<span class="md-ellipsis">
-    Glue 설치 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-mold/">
-<span class="md-ellipsis">
-    Mold 설치 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-wall/">
-<span class="md-ellipsis">
-    Wall 설치 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-genie/">
-<span class="md-ellipsis">
-    Genie 설치 가이드
-    
-  </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_1_3" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_1_3" id="__nav_5_1_3_label" tabindex="0">
-<span class="md-ellipsis">
-    ABLESTACK HCI 구성관리
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_1_3_label" class="md-nav" data-md-level="3">
-<label class="md-nav__title" for="__nav_5_1_3">
-<span class="md-nav__icon md-icon"></span>
-            ABLESTACK HCI 구성관리
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-add-host/">
-<span class="md-ellipsis">
-    호스트 추가 가이드
-    
-  </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item md-nav__item--active md-nav__item--nested">
-<input checked="" class="md-nav__toggle md-toggle" id="__nav_5_2" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
-<span class="md-ellipsis">
-    ABLESTACK VM 설치 가이드
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="true" aria-labelledby="__nav_5_2_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_5_2">
-<span class="md-nav__icon md-icon"></span>
-            ABLESTACK VM 설치 가이드
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-general-virtualization-overview/">
-<span class="md-ellipsis">
-    설치전 준비사항
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item md-nav__item--active md-nav__item--nested">
-<input checked="" class="md-nav__toggle md-toggle" id="__nav_5_2_2" type="checkbox"/>
+<input class="md-nav__toggle md-toggle" id="__nav_5_2_2" type="checkbox"/>
 <label class="md-nav__link" for="__nav_5_2_2" id="__nav_5_2_2_label" tabindex="0">
 <span class="md-ellipsis">
     구성요소별 설치 가이드
@@ -1535,16 +1434,156 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="true" aria-labelledby="__nav_5_2_2_label" class="md-nav" data-md-level="3">
+<nav aria-expanded="false" aria-labelledby="__nav_5_2_2_label" class="md-nav" data-md-level="3">
 <label class="md-nav__title" for="__nav_5_2_2">
 <span class="md-nav__icon md-icon"></span>
             구성요소별 설치 가이드
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-cube/">
+<span class="md-ellipsis">
+    Cube 설치 개요
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-cube-ipmi/">
+<span class="md-ellipsis">
+    1. IPMI 원격 콘솔과 ISO 부팅
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-cube-os/">
+<span class="md-ellipsis">
+    2. Cube OS 설치
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-cube-network/">
+<span class="md-ellipsis">
+    3. Cube 설치 후 네트워크 설정
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-cube-license/">
+<span class="md-ellipsis">
+    4. HCI 라이선스 등록
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-cube-cluster/">
+<span class="md-ellipsis">
+    5. 클러스터 구성 준비
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-glue/">
+<span class="md-ellipsis">
+    6. Glue 설치와 스토리지센터 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-mold/">
+<span class="md-ellipsis">
+    7. Mold 설치와 Zone 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-wall/">
+<span class="md-ellipsis">
+    8. Wall 모니터링센터 구성
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_5_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+<span class="md-ellipsis">
+    VM 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_5_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_3">
+<span class="md-nav__icon md-icon"></span>
+            VM 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-overview/">
+<span class="md-ellipsis">
+    설치 전 준비사항
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_5_3_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_3_2" id="__nav_5_3_2_label" tabindex="0">
+<span class="md-ellipsis">
+    구성요소별 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_5_3_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_3_2">
+<span class="md-nav__icon md-icon"></span>
+            구성요소별 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-ipmi/">
+<span class="md-ellipsis">
+    1. IPMI 원격 콘솔과 ISO 부팅
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-os/">
+<span class="md-ellipsis">
+    2. Cube OS 설치
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../install-guide-general-virtualization-cube/">
 <span class="md-ellipsis">
-    Cube 설치 가이드
+    3. Cube 설치 후 설정
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-gfs/">
+<span class="md-ellipsis">
+    4. GFS2 공유 스토리지 구성
     
   </span>
 </a>
@@ -1553,14 +1592,14 @@
 <input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
 <label class="md-nav__link md-nav__link--active" for="__toc">
 <span class="md-ellipsis">
-    Mold 설치 가이드
+    5. Mold 설치와 Zone 구성
     
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
 <a class="md-nav__link md-nav__link--active" href="./">
 <span class="md-ellipsis">
-    Mold 설치 가이드
+    5. Mold 설치와 Zone 구성
     
   </span>
 </a>
@@ -1571,153 +1610,121 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ablestack">
+<a class="md-nav__link" href="#vm-ccvm-deploy">
 <span class="md-ellipsis">
-      ABLESTACK 메인 화면
+      1. 클라우드센터 가상머신 배포
     </span>
 </a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#1">
-<span class="md-ellipsis">
-      라이선스 관리(1번 호스트)
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#1_1">
-<span class="md-ellipsis">
-      클러스터 구성 준비(1번 호스트)
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#2">
-<span class="md-ellipsis">
-      라이선스 관리(2번 호스트)
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#2_1">
-<span class="md-ellipsis">
-      클러스터 구성 준비(2번 호스트)
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#3">
-<span class="md-ellipsis">
-      라이선스 관리(3번 호스트)
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#3_1">
-<span class="md-ellipsis">
-      클러스터 구성 준비(3번 호스트)
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#gfs">
-<span class="md-ellipsis">
-      GFS 스토리지 구성
-    </span>
-</a>
-</li>
+<nav aria-label="1. 클라우드센터 가상머신 배포" class="md-nav">
+<ul class="md-nav__list">
 <li class="md-nav__item">
 <a class="md-nav__link" href="#_1">
 <span class="md-ellipsis">
-      클라우드센터 가상머신 배포
+      배포 전 확인
     </span>
 </a>
-<nav aria-label="클라우드센터 가상머신 배포" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#intel-nic">
-<span class="md-ellipsis">
-      Intel NIC 사용 시
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#broadcom-nic">
-<span class="md-ellipsis">
-      Broadcom NIC 사용 시
-    </span>
-</a>
-</li>
-</ul>
-</nav>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#_2">
 <span class="md-ellipsis">
-      클라우드센터 가상머신 웹콘솔 구성
+      마법사 열기와 클러스터 민감도 지정
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#zone">
+<a class="md-nav__link" href="#cpu">
 <span class="md-ellipsis">
-      클라우드센터 Zone 구성
-    </span>
-</a>
-<nav aria-label="클라우드센터 Zone 구성" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#intel-nic_1">
-<span class="md-ellipsis">
-      Intel NIC 사용 시
+      CPU·메모리와 네트워크 지정
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#broadcom-nic_1">
+<a class="md-nav__link" href="#ccvm">
 <span class="md-ellipsis">
-      Broadcom NIC 사용 시
+      호스트 프로파일과 CCVM IP 주소 확인
     </span>
 </a>
 </li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#agent">
-<span class="md-ellipsis">
-      호스트 agent 구성
-    </span>
-</a>
-<nav aria-label="호스트 agent 구성" class="md-nav">
-<ul class="md-nav__list">
 <li class="md-nav__item">
 <a class="md-nav__link" href="#_3">
 <span class="md-ellipsis">
-      호스트 고정 메모리 할당
+      배포 실행과 완료 확인
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-mold-login">
+<span class="md-ellipsis">
+      2. 클라우드센터 구성과 최초 로그인
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#agent_1">
+<a class="md-nav__link" href="#vm-mold-zone-network">
 <span class="md-ellipsis">
-      호스트 agent 파일 수정
+      3. Zone 유형, 물리 네트워크와 IP 주소 범위 구성
     </span>
 </a>
-<nav aria-label="호스트 agent 파일 수정" class="md-nav">
+<nav aria-label="3. Zone 유형, 물리 네트워크와 IP 주소 범위 구성" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#broadcom-nic_2">
+<a class="md-nav__link" href="#vm">
 <span class="md-ellipsis">
-      Broadcom NIC 사용 시
+      서비스용·시스템 VM·게스트 IP 주소 지정
     </span>
 </a>
 </li>
 </ul>
 </nav>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-zone-first-host">
+<span class="md-ellipsis">
+      4. 클러스터와 첫 Cube 호스트 등록
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-mold-storage">
+<span class="md-ellipsis">
+      5. GFS2 기본 스토리지와 NFS 2차 스토리지 등록
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-zone-verify">
+<span class="md-ellipsis">
+      6. Zone 활성화, 나머지 호스트와 시스템 VM 확인
+    </span>
+</a>
+<nav aria-label="6. Zone 활성화, 나머지 호스트와 시스템 VM 확인" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-mold-add-hosts">
+<span class="md-ellipsis">
+      나머지 호스트 등록
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-mold-health">
+<span class="md-ellipsis">
+      Zone 구성 결과 확인
+    </span>
+</a>
+</li>
 </ul>
 </nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-existing-mold">
+<span class="md-ellipsis">
+      기존 Mold에 클러스터 등록
+    </span>
+</a>
 </li>
 </ul>
 </nav>
@@ -1725,117 +1732,15 @@
 <li class="md-nav__item">
 <a class="md-nav__link" href="../install-guide-general-virtualization-wall/">
 <span class="md-ellipsis">
-    Wall 설치 가이드
-    
-  </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_2_3" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_2_3" id="__nav_5_2_3_label" tabindex="0">
-<span class="md-ellipsis">
-    ABLESTACK VM 구성관리
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_2_3_label" class="md-nav" data-md-level="3">
-<label class="md-nav__title" for="__nav_5_2_3">
-<span class="md-nav__icon md-icon"></span>
-            ABLESTACK VM 구성관리
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-general-virtualization-host-add/">
-<span class="md-ellipsis">
-    호스트 추가 가이드
+    6. Wall 모니터링센터 구성
     
   </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-general-virtualization-clvm-disk-management/">
+<a class="md-nav__link" href="../install-guide-general-virtualization-verify/">
 <span class="md-ellipsis">
-    CLVM 관리 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-general-virtualization-gfs-disk-management/">
-<span class="md-ellipsis">
-    GFS 관리 가이드
-    
-  </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_3" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
-<span class="md-ellipsis">
-    ABLESTACK STANALONE 설치 가이드
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_3_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_5_3">
-<span class="md-nav__icon md-icon"></span>
-            ABLESTACK STANALONE 설치 가이드
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-standalone-overview/">
-<span class="md-ellipsis">
-    설치전 준비사항
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_3_2" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_3_2" id="__nav_5_3_2_label" tabindex="0">
-<span class="md-ellipsis">
-    구성요소별 설치 가이드
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_3_2_label" class="md-nav" data-md-level="3">
-<label class="md-nav__title" for="__nav_5_3_2">
-<span class="md-nav__icon md-icon"></span>
-            구성요소별 설치 가이드
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-standalone-cube/">
-<span class="md-ellipsis">
-    Cube 설치 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-standalone-mold/">
-<span class="md-ellipsis">
-    Mold 설치 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-standalone-wall/">
-<span class="md-ellipsis">
-    Wall 설치 가이드
+    7. 설치 완료 확인과 시험 VM
     
   </span>
 </a>
@@ -1850,7 +1755,7 @@
 <input class="md-nav__toggle md-toggle" id="__nav_5_4" type="checkbox"/>
 <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
 <span class="md-ellipsis">
-    ABLESTACK HCI Filesystem 설치 가이드
+    Standalone 설치 가이드
     
   </span>
 <span class="md-nav__icon md-icon"></span>
@@ -1858,13 +1763,13 @@
 <nav aria-expanded="false" aria-labelledby="__nav_5_4_label" class="md-nav" data-md-level="2">
 <label class="md-nav__title" for="__nav_5_4">
 <span class="md-nav__icon md-icon"></span>
-            ABLESTACK HCI Filesystem 설치 가이드
+            Standalone 설치 가이드
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-hci-filesystem-overview/">
+<a class="md-nav__link" href="../install-guide-standalone-overview/">
 <span class="md-ellipsis">
-    설치전 준비사항
+    설치 전 준비사항
     
   </span>
 </a>
@@ -1885,33 +1790,57 @@
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-hci-filesystem-cube/">
+<a class="md-nav__link" href="../install-guide-standalone-ipmi/">
 <span class="md-ellipsis">
-    Cube 설치 가이드
+    1. IPMI 원격 콘솔과 ISO 부팅
     
   </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-hci-filesystem-glue/">
+<a class="md-nav__link" href="../install-guide-standalone-os/">
 <span class="md-ellipsis">
-    Glue 설치 가이드
+    2. Cube OS 설치
     
   </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-hci-filesystem-mold/">
+<a class="md-nav__link" href="../install-guide-standalone-cube/">
 <span class="md-ellipsis">
-    Mold 설치 가이드
+    3. Cube 설치 후 설정
     
   </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-hci-filesystem-wall/">
+<a class="md-nav__link" href="../install-guide-standalone-storage/">
 <span class="md-ellipsis">
-    Wall 설치 가이드
+    4. 로컬 스토리지 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-standalone-mold/">
+<span class="md-ellipsis">
+    5. Mold 설치와 Zone 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-standalone-wall/">
+<span class="md-ellipsis">
+    6. Wall 모니터링센터 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-standalone-verify/">
+<span class="md-ellipsis">
+    7. 설치 완료 확인과 시험 VM
     
   </span>
 </a>
@@ -1921,34 +1850,128 @@
 </li>
 </ul>
 </nav>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../checklist/">
-<span class="md-ellipsis">
-    구성 확인
-    
-  </span>
-</a>
 </li>
 <li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_6" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+<input class="md-nav__toggle md-toggle" id="__nav_5_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
 <span class="md-ellipsis">
-    퀵 가이드
+    설치 후 구성 및 운영
     
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_6_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_5_6">
+<nav aria-expanded="false" aria-labelledby="__nav_5_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_5">
 <span class="md-nav__icon md-icon"></span>
-            퀵 가이드
+            설치 후 구성 및 운영
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_5_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_5_1" id="__nav_5_5_1_label" tabindex="0">
+<span class="md-ellipsis">
+    설치 검증
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_5_1_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_5_1">
+<span class="md-nav__icon md-icon"></span>
+            설치 검증
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="../checklist/">
+<span class="md-ellipsis">
+    ABLESTACK 구성 체크리스트
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../../admin-guide/mold/quick-guide-mold/">
 <span class="md-ellipsis">
-    Mold 퀵 가이드
+    Mold 시험 VM 배포 가이드
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_5_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_5_2" id="__nav_5_5_2_label" tabindex="0">
+<span class="md-ellipsis">
+    호스트 추가 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_5_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_5_2">
+<span class="md-nav__icon md-icon"></span>
+            호스트 추가 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-add-host/">
+<span class="md-ellipsis">
+    HCI 호스트 추가
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-host-add/">
+<span class="md-ellipsis">
+    VM 호스트 추가
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_5_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_5_3" id="__nav_5_5_3_label" tabindex="0">
+<span class="md-ellipsis">
+    VM 관리 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_5_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_5_3">
+<span class="md-nav__icon md-icon"></span>
+            VM 관리 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-clvm-disk-management/">
+<span class="md-ellipsis">
+    CLVM 디스크 관리
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-gfs-disk-management/">
+<span class="md-ellipsis">
+    GFS2 디스크 관리
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-genie/">
+<span class="md-ellipsis">
+    Genie 설치 가이드
     
   </span>
 </a>
@@ -4658,153 +4681,121 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ablestack">
+<a class="md-nav__link" href="#vm-ccvm-deploy">
 <span class="md-ellipsis">
-      ABLESTACK 메인 화면
+      1. 클라우드센터 가상머신 배포
     </span>
 </a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#1">
-<span class="md-ellipsis">
-      라이선스 관리(1번 호스트)
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#1_1">
-<span class="md-ellipsis">
-      클러스터 구성 준비(1번 호스트)
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#2">
-<span class="md-ellipsis">
-      라이선스 관리(2번 호스트)
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#2_1">
-<span class="md-ellipsis">
-      클러스터 구성 준비(2번 호스트)
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#3">
-<span class="md-ellipsis">
-      라이선스 관리(3번 호스트)
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#3_1">
-<span class="md-ellipsis">
-      클러스터 구성 준비(3번 호스트)
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#gfs">
-<span class="md-ellipsis">
-      GFS 스토리지 구성
-    </span>
-</a>
-</li>
+<nav aria-label="1. 클라우드센터 가상머신 배포" class="md-nav">
+<ul class="md-nav__list">
 <li class="md-nav__item">
 <a class="md-nav__link" href="#_1">
 <span class="md-ellipsis">
-      클라우드센터 가상머신 배포
+      배포 전 확인
     </span>
 </a>
-<nav aria-label="클라우드센터 가상머신 배포" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#intel-nic">
-<span class="md-ellipsis">
-      Intel NIC 사용 시
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#broadcom-nic">
-<span class="md-ellipsis">
-      Broadcom NIC 사용 시
-    </span>
-</a>
-</li>
-</ul>
-</nav>
 </li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#_2">
 <span class="md-ellipsis">
-      클라우드센터 가상머신 웹콘솔 구성
+      마법사 열기와 클러스터 민감도 지정
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#zone">
+<a class="md-nav__link" href="#cpu">
 <span class="md-ellipsis">
-      클라우드센터 Zone 구성
-    </span>
-</a>
-<nav aria-label="클라우드센터 Zone 구성" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#intel-nic_1">
-<span class="md-ellipsis">
-      Intel NIC 사용 시
+      CPU·메모리와 네트워크 지정
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#broadcom-nic_1">
+<a class="md-nav__link" href="#ccvm">
 <span class="md-ellipsis">
-      Broadcom NIC 사용 시
+      호스트 프로파일과 CCVM IP 주소 확인
     </span>
 </a>
 </li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#agent">
-<span class="md-ellipsis">
-      호스트 agent 구성
-    </span>
-</a>
-<nav aria-label="호스트 agent 구성" class="md-nav">
-<ul class="md-nav__list">
 <li class="md-nav__item">
 <a class="md-nav__link" href="#_3">
 <span class="md-ellipsis">
-      호스트 고정 메모리 할당
+      배포 실행과 완료 확인
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-mold-login">
+<span class="md-ellipsis">
+      2. 클라우드센터 구성과 최초 로그인
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#agent_1">
+<a class="md-nav__link" href="#vm-mold-zone-network">
 <span class="md-ellipsis">
-      호스트 agent 파일 수정
+      3. Zone 유형, 물리 네트워크와 IP 주소 범위 구성
     </span>
 </a>
-<nav aria-label="호스트 agent 파일 수정" class="md-nav">
+<nav aria-label="3. Zone 유형, 물리 네트워크와 IP 주소 범위 구성" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#broadcom-nic_2">
+<a class="md-nav__link" href="#vm">
 <span class="md-ellipsis">
-      Broadcom NIC 사용 시
+      서비스용·시스템 VM·게스트 IP 주소 지정
     </span>
 </a>
 </li>
 </ul>
 </nav>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-zone-first-host">
+<span class="md-ellipsis">
+      4. 클러스터와 첫 Cube 호스트 등록
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-mold-storage">
+<span class="md-ellipsis">
+      5. GFS2 기본 스토리지와 NFS 2차 스토리지 등록
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-zone-verify">
+<span class="md-ellipsis">
+      6. Zone 활성화, 나머지 호스트와 시스템 VM 확인
+    </span>
+</a>
+<nav aria-label="6. Zone 활성화, 나머지 호스트와 시스템 VM 확인" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-mold-add-hosts">
+<span class="md-ellipsis">
+      나머지 호스트 등록
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-mold-health">
+<span class="md-ellipsis">
+      Zone 구성 결과 확인
+    </span>
+</a>
+</li>
 </ul>
 </nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#vm-existing-mold">
+<span class="md-ellipsis">
+      기존 Mold에 클러스터 등록
+    </span>
+</a>
 </li>
 </ul>
 </nav>
@@ -4812,1057 +4803,220 @@
 </div>
 </div>
 <div class="md-content" data-md-component="content">
-<article class="md-content__inner md-typeset"><a class="md-content__button md-icon" download="Mold 설치 가이드.pdf" href="index.pdf" title="Download as PDF"><html><body><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m14 2 6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm4 18V9h-5V4H6v16zm-6-1-4-4h2.5v-3h3v3H16z"></path></svg></body></html></a><a class="md-content__button md-icon" href="index.pdf" target="_blank" title="View as PDF"><html><body><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 .41.12.8.34 1.12.07.11.16.21.25.29.36.37.86.59 1.41.59h7.53c-.53-.58-.92-1.25-1.18-2H6V4h7v5h5v3c.7 0 1.37.12 2 .34V8zm4 21 5-4.5-3-2.7-2-1.8v3h-4v3h4z"></path></svg></body></html></a>
+<article class="md-content__inner md-typeset"><a class="md-content__button md-icon" download="5. Mold 설치와 Zone 구성.pdf" href="index.pdf" title="Download as PDF"><html><body><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m14 2 6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm4 18V9h-5V4H6v16zm-6-1-4-4h2.5v-3h3v3H16z"></path></svg></body></html></a><a class="md-content__button md-icon" href="index.pdf" target="_blank" title="View as PDF"><html><body><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 .41.12.8.34 1.12.07.11.16.21.25.29.36.37.86.59 1.41.59h7.53c-.53-.58-.92-1.25-1.18-2H6V4h7v5h5v3c.7 0 1.37.12 2 .34V8zm4 21 5-4.5-3-2.7-2-1.8v3h-4v3h4z"></path></svg></body></html></a>
 
-<h1 id="ablestack-vm-mold">ABLESTACK VM Mold 설치진행<a class="headerlink" href="#ablestack-vm-mold" title="Permanent link">¶</a></h1>
-<div class="admonition danger">
-<p class="admonition-title">Danger</p>
-<p>이 문서는 기술지원 용도의 문서입니다. 기술지원 엔지니어가 아닌 사용자가 조작할 때 시스템에 문제가 발생할 수 있습니다.
-해당 설치과정에 사용되는 IP 및 입력 정보는 예시이며, 현장에 맞게 수정하시기 바랍니다.</p>
-</div>
-<p>ABLESTACK VM Mold 설치 진행 가이드 입니다.
-이 문서에서는 ABLESTACK VM Mold 용 가상머신 생성 및 Mold 웹콘솔을 이용하여 Zone 구성까지 가이드 하고 있습니다.
-ABLESTACK VM Cube 의 웹콘솔과 ABLESTACK VM Mold 웹콘솔을 이용하여 진행이 되며 웹 접속 IP는 별도의 표시를 하지 않고 진행됩니다.
-기존에 구성된 IP 정보에 맞게 웹콘솔을 접속 하시면 됩니다.</p>
-<h2 id="ablestack">ABLESTACK 메인 화면<a class="headerlink" href="#ablestack" title="Permanent link">¶</a></h2>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-01.png"><img alt="ABLESTACK 메인 화면" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-01.png"/></a>
-- 왼쪽 ABLESTACK 메뉴 클릭시 보이는 화면입니다.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>ABLESTACK VM 클러스터는 1식의 이상 호스트로 구성되어야 합니다.</p>
-<p>이 문서에서는 3식의 호스트를 기준으로 가이드를 제공하고 있습니다.</p>
-</div>
-<h2 id="1">라이선스 관리(1번 호스트)<a class="headerlink" href="#1" title="Permanent link">¶</a></h2>
-<div class="admonition check">
-<p class="admonition-title">Check</p>
-<p>라이선스를 등록하기 위해서는 ABLECLOUD로부터 발급된 라이선스 파일이 필요합니다.
-라이선스 관련 문의 사항은 ABLECLOUD 고객 지원 번호 및 이메일로 문의해 주시기 바랍니다.</p>
-</div>
+<h1 class="getting-started-guide" id="vm-mold-zone"><span class="legacy-heading" id="ablestack-vm-mold" aria-hidden="true"></span>VM용 Mold 설치와 Zone 구성<a class="headerlink" href="#vm-mold-zone" title="Permanent link">¶</a></h1>
+<p>Cube에서 GFS2 공유 스토리지를 준비한 뒤 Mold를 구성합니다. 새 클라우드센터를 배포하는 환경에서는 CCVM을 만든 후 Mold에 Zone을 구성합니다. 준비 단계에서 기존 Mold를 선택했다면 <a href="#vm-existing-mold">기존 Mold에 클러스터 등록</a>으로 이동합니다.</p>
+<h2 id="vm-ccvm-deploy">1. 클라우드센터 가상머신 배포<a class="headerlink" href="#vm-ccvm-deploy" title="Permanent link">¶</a></h2>
+<h3 id="_1"><span class="legacy-heading" id="ablestack" aria-hidden="true"></span><span class="legacy-heading" id="1" aria-hidden="true"></span><span class="legacy-heading" id="1_1" aria-hidden="true"></span><span class="legacy-heading" id="2" aria-hidden="true"></span><span class="legacy-heading" id="2_1" aria-hidden="true"></span><span class="legacy-heading" id="3" aria-hidden="true"></span><span class="legacy-heading" id="3_1" aria-hidden="true"></span><span class="legacy-heading" id="gfs" aria-hidden="true"></span>배포 전 확인<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
+<ul>
+<li><a href="../install-guide-general-virtualization-gfs/#vm-gfs-ready">GFS2 공유 스토리지</a>에서 모든 예정 호스트의 펜스·잠금·마운트 상태와 <code>/mnt/glue-gfs</code>의 여유 공간을 확인합니다. CCVM의 루트 디스크는 이 공유 경로에 배치됩니다.</li>
+<li>첫 호스트의 <a href="../install-guide-general-virtualization-cube/#vm-cluster-first-host">클러스터 구성 파일</a>에서 <strong>이 클러스터에 클라우드센터 배포</strong>를 선택했는지 확인합니다. 작업표에서 CCVM의 관리망 IP·접두 길이·게이트웨이·DNS를 확인하고 다른 장비 IP 주소와 겹치지 않는지 대조합니다.</li>
+<li>CCVM을 실행할 호스트에서 <a href="../install-guide-general-virtualization-cube/#vm-cube-network">관리 브리지</a>가 활성 상태인지 확인합니다. 별도 서비스망으로 클라우드센터에 접속하는 경우 서비스 브리지와 IP 주소도 준비합니다.</li>
+</ul>
+<h3 id="_2">마법사 열기와 클러스터 민감도 지정<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
 <ol>
-<li>
-<p>라이선스 등록
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-license1-01.png"><img alt="라이선스 등록" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-license1-01.png"/></a></p>
-<ul>
-<li>시스템 구축 전, 발급받은 <strong>트라이얼 또는 정식 라이선스 파일</strong> 을 등록해주시기 바랍니다.</li>
-</ul>
-</li>
-<li>
-<p>라이선스 확인
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-license1-02.png"><img alt="라이선스 확인" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-license1-02.png"/></a></p>
-<ul>
-<li>등록된 라이선스 정보를 확인할 수 있는 화면입니다.</li>
-</ul>
-</li>
+<li>첫 Cube 호스트에서 <strong>ABLESTACK 설치 및 구성 단계 → 클라우드센터 가상머신 배포</strong>를 엽니다. 개요에서 준비 항목을 확인하고 <strong>다음</strong>을 누릅니다.</li>
+<li><strong>클라우드센터 VM 설정 → 클러스터 민감도</strong>를 확인합니다. 기본값은 <strong>30초</strong>입니다. 조정이 필요한 경우 승인된 장애 감지 기준에 맞춰 <strong>5~300초</strong> 범위에서 입력합니다. 이 값은 클러스터가 노드 간 통신이 끊겼다고 판단하는 데 영향을 줍니다.</li>
 </ol>
-<h2 id="1_1">클러스터 구성 준비(1번 호스트)<a class="headerlink" href="#1_1" title="Permanent link">¶</a></h2>
-<ol>
-<li>
-<p>개요
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-02.png"><img alt="클러스터 구성 준비 개요" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-02.png"/></a></p>
-<ul>
-<li>상단 리본의 <strong>클러스터 구성 준비</strong> 링크를 클릭하면 보이는 화면입니다.</li>
-<li>ABLESTACK VM를 구성을 하는데 필요한 정보를 입력 받아 클러스터 구성을 준비하는 마법사 화면입니다.</li>
-<li><strong>다음</strong> 버튼을 눌러 클러스터 구성 준비를 시작합니다.</li>
-</ul>
-</li>
-<li>
-<p>클러스터 종류
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-03.png"><img alt="클러스터 종류" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-03.png"/></a></p>
-<ul>
-<li>클러스터 종류를 설정하는 화면입니다.</li>
-<li><strong>ABLESTACK-VM</strong> 를 선택합니다.</li>
-<li><strong>다음</strong> 버튼을 클릭하여 클러스터 종류를 선택합니다.</li>
-</ul>
-</li>
-<li>
-<p>SSH Key 파일(신규생성)
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-04.png"><img alt="SSH Key 파일" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-04.png"/></a></p>
-<ul>
-<li>모든 호스트 및 가상 머신은 동일한 SSH Key 를 공유하고 있어야 구성이 가능합니다.</li>
-<li><strong>SSH Key 준비 방법</strong> 에서 <strong>신규 생성</strong> 을 선택하고 <strong>다음</strong> 버튼을 클릭하여 신규 SSH Key 를 생성합니다.</li>
-</ul>
-</li>
-<li>
-<p>클러스터 구성 파일
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-05.png"><img alt="클러스터 구성 파일" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-05.png"/></a></p>
-<ul>
-<li>클러스터 구성 설정하는 화면입니다. <strong>클러스터 호스트 구분</strong> 을 <strong>신규 클러스터 호스트</strong> 로 선택한다.</li>
-<li><strong>클러스터 구성 파일 준비</strong> 에서 <strong>신규 생성</strong> 을 선택합니다.</li>
-<li><strong>현재 호스트명</strong> 은 해당 호스트의 이름을 자동으로 불러옵니다.</li>
-<li><strong>iSCSI 스토리지 전용</strong> 은 비활성화 합니다.</li>
-<li><strong>구성 호스트 수</strong> 3대로 입력합니다.</li>
-<li><strong>클러스터 구성 프로파일</strong> 호스트 명 및 IP 정보를 입력 합니다.
-<a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-05-1.png"><img alt="클러스터 구성 파일1" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-05-1.png"/></a></li>
-<li><strong>CCVM 관리 IP</strong> 정보를 입력 합니다.</li>
-<li><strong>관리 NIC CIDR</strong> 정보를 입력 합니다.</li>
-<li><strong>관리 NIC Gateway</strong> 정보를 입력 합니다.</li>
-<li><strong>관리 NIC DNS</strong> 정보를 입력 합니다.</li>
-<li>위 항목을 입력 및 확인 후에 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>idx 순서에 맞게 호스트 명과 ip 정보를 입력해야 합니다.<br/>
-현재 호스트명을 자동으로 불러오며, 클러스터 구성 프로파일에 현재 호스트명과 동일한 호스트 명이 존재해야 합니다.<br/>
-호스트 파일을 신규로 구성 호스트 수를 선택하면 하단의 호스트 파일에 호스트 수 만큼의 예제 항목이 생성됩니다.<br/></p>
-</div>
-<div class="admonition example">
-<p class="admonition-title">Example</p>
-<ul>
-<li>호스트 프로파일 예제</li>
-</ul>
+<p><a class="glightbox" data-gallery="vm-install-light" data-type="image" data-width="min(80vw, 1120px)" href="../../assets/images/getting-started/vm-install/ccvm-sensitivity-light.png"><img alt="클러스터 민감도 단계와 기본값 30초" class="cube-capture-light" loading="lazy" src="../../assets/images/getting-started/vm-install/ccvm-sensitivity-light.png"/></a>
+<a class="glightbox" data-gallery="vm-install-dark" data-type="image" data-width="min(80vw, 1120px)" href="../../assets/images/getting-started/vm-install/ccvm-sensitivity-dark.png"><img alt="클러스터 민감도 단계와 기본값 30초" class="cube-capture-dark" loading="lazy" src="../../assets/images/getting-started/vm-install/ccvm-sensitivity-dark.png"/></a></p>
+<h3 id="cpu"><span class="legacy-heading" id="intel-nic" aria-hidden="true"></span><span class="legacy-heading" id="broadcom-nic" aria-hidden="true"></span>CPU·메모리와 네트워크 지정<a class="headerlink" href="#cpu" title="Permanent link">¶</a></h3>
+<p><strong>컴퓨트</strong>에서 관리할 호스트 수에 따라 아래와 같이 <strong>CPU</strong>와 <strong>Memory</strong>를 선택합니다. <strong>ROOT Disk</strong>는 <strong>650 GiB (THIN Provisioning)</strong>입니다. 실제 데이터 사용량만큼 GFS2의 공간을 사용하므로 여유 용량을 확인합니다.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: center;">idx</th>
-<th style="text-align: center;">호스트 명</th>
-<th style="text-align: center;">호스트 IP</th>
+<th>관리 호스트 수</th>
+<th>CPU</th>
+<th>Memory</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">ablecube1</td>
-<td style="text-align: center;">10.10.12.1</td>
+<td>10대 미만</td>
+<td>8 vCore</td>
+<td>16 GiB</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">ablecube2</td>
-<td style="text-align: center;">10.10.12.2</td>
+<td>10~20대</td>
+<td>16 vCore 이상</td>
+<td>32 GiB</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">ablecube3</td>
-<td style="text-align: center;">10.10.12.3</td>
+<td>21대 이상</td>
+<td>16 vCore 이상</td>
+<td>64 GiB</td>
 </tr>
 </tbody>
 </table>
-</div>
-<div class="admonition check">
-<p class="admonition-title">스토리지 전용 네트워크 사용할 시</p>
 <ol>
-<li>스토리지 전용 네트워크 구성
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-05-2.png"><img alt="클러스터 구성 파일" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-05-2.png"/></a><ul>
-<li>클러스터 구성 설정하는 화면입니다. <strong>클러스터 호스트 구분</strong> 을 <strong>신규 클러스터 호스트</strong> 로 선택한다.</li>
-<li><strong>클러스터 구성 파일 준비</strong> 에서 <strong>신규 생성</strong> 을 선택합니다.</li>
-<li><strong>현재 호스트명</strong> 은 해당 호스트의 이름을 자동으로 불러옵니다.</li>
-<li><strong>iSCSI 스토리지 전용</strong> 을 활성화합니다.</li>
-<li><strong>구성 호스트 수</strong> 3대로 입력합니다.</li>
-<li><strong>클러스터 구성 프로파일</strong> 호스트 명 및 IP 정보를 입력 합니다.</li>
-</ul>
-</li>
+<li><strong>네트워크 → 관리네트워크</strong>에서 호스트의 관리 브리지를 지정합니다. 예시는 <code>bridge0</code>입니다. OVS로 구성한 호스트에서는 실제 관리망에 연결한 OVS 브리지를 선택합니다.</li>
+<li>별도 서비스망을 통해 Mold에 접속할 경우 <strong>서비스네트워크</strong>를 활성화하고 해당 망의 브리지를 선택합니다. 관리망으로만 접속할 경우 <strong>서비스네트워크</strong>는 선택 해제 상태로 둡니다.</li>
+<li>브리지가 선택 목록에 없으면 <a href="../install-guide-general-virtualization-cube/#vm-cube-network">VM 호스트 네트워크</a>에서 브리지와 업링크의 상태를 확인한 뒤 목록을 다시 엽니다.</li>
 </ol>
-</div>
-</li>
-<li>
-<p>시간서버</p>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>ABLESTACK VM 시간서버는 매우 중요한 역할을 합니다. <br/>
-시간동기화가 맞지 않으면 스토리지 데이터들의 무결성 확보에 치명적일 수 있습니다.<br/>
-따라서 시간서버는 반드시 구성해야합니다.<br/>
-인터넷등 외부 통신이 가능한 환경이어서 외부 공인된 시간서버(NTP)에 접속이 가능하거나 내부에 별도의 시간서버(NTP)가 존재하는 경우에는 "외부 시간 서버"를 입력하여 진행하고, 없으시면 "다음" 으로 넘어가시면 됩니다.<br/>
-폐쇄적인 네트워크 환경으로 외부 공인된 시간서버와 통신이 불가하고 내부에 별도의 시간서버가 없을 경우에는 ABLESTACK VM애서 자체적으로 시간서버를 구성합니다.</p>
-</div>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-06.png"><img alt="시간 서비" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-06.png"/></a></p>
-<ul>
-<li>시간 서버 구성하는 화면입니다.</li>
-<li>클러스터 구성 정보를 토대로 시간 서버 입력값을 기본 세팅합니다.</li>
-<li>기본적으로 idx1 = Master Server, idx2 = Second Server, idx3 이상 = Other Server로 설정 됩니다.</li>
-<li><strong>외부 시간서버</strong> 가 존재하는 경우에는 입력 하고, 존재하지 않을 경우에는 빈칸으로 남겨두고 넘어 갑니다.</li>
-</ul>
-</li>
-<li>
-<p>설정확인
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-07.png"><img alt="설정확인" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-07.png"/></a></p>
-<ul>
-<li>구성 준비에 입력값에 대한 설정을 확인하는 화면입니다.</li>
-<li>설정된 값을 확인 후 이상이 없는 경우 <strong>완료</strong> 버튼을 클릭합니다.</li>
-</ul>
-</li>
-<li>
-<p>완료
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-08.png"><img alt="진행" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-08.png"/></a></p>
-<ul>
-<li>클러스터 구성 준비 3단계 진행상황을 확인합니다.</li>
-<li>정상적으로 끝날 경우 완료 화면이 호출 됩니다.</li>
-</ul>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-09.png"><img alt="완료" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-09.png"/></a></p>
-<ul>
-<li>1번 호스트의 사전구성 완료 화면입니다.</li>
-<li><strong>Private SSH Key</strong>, <strong>Public SSH Key</strong>, <strong>클러스터 구성 프로파일</strong> 을 재사용하기 위하여 링크를 클릭하여 다운로드 합니다.</li>
-</ul>
-</li>
-</ol>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>SSH Key 및 클러스터 구성 프로파일을 다운로드 한 후에 2번 호스트, 3번 호스트 구성시 다운로드한 파일을 재사용 해야 정상적으로 구성이 됩니다.</p>
-</div>
-<h2 id="2">라이선스 관리(2번 호스트)<a class="headerlink" href="#2" title="Permanent link">¶</a></h2>
-<div class="admonition check">
-<p class="admonition-title">Check</p>
-<p>라이선스를 등록하기 위해서는 ABLECLOUD로부터 발급된 라이선스 파일이 필요합니다.
-라이선스 관련 문의 사항은 ABLECLOUD 고객 지원 번호 및 이메일로 문의해 주시기 바랍니다.</p>
-</div>
-<ol>
-<li>
-<p>라이선스 등록
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-license2-01.png"><img alt="라이선스 등록" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-license2-01.png"/></a></p>
-<ul>
-<li>시스템 구축 전, 발급받은 <strong>트라이얼 또는 정식 라이선스 파일</strong> 을 등록해주시기 바랍니다.</li>
-</ul>
-</li>
-<li>
-<p>라이선스 확인
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-license2-02.png"><img alt="라이선스 확인" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-license2-02.png"/></a></p>
-<ul>
-<li>등록된 라이선스 정보를 확인할 수 있는 화면입니다.</li>
-</ul>
-</li>
-</ol>
-<h2 id="2_1">클러스터 구성 준비(2번 호스트)<a class="headerlink" href="#2_1" title="Permanent link">¶</a></h2>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>2번 호스트 구성 방법 입니다. (기본적인 절차는 1번 호스트와 동일합니다)</p>
-</div>
-<ol>
-<li>
-<p>개요
-   <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-10.png"><img alt="클러스터 구성 준비 개요" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-10.png"/></a></p>
-<ul>
-<li>상단 리본의 <strong>클러스터 구성 준비</strong> 링크를 클릭하면 보이는 화면입니다.</li>
-<li>ABLESTACK VM 구성을 하는데 필요한 정보를 입력 받아 클러스터 구성을 준비하는 마법사 화면입니다.</li>
-<li><strong>다음</strong> 버튼을 눌러 클러스터 구성 준비를 시작합니다.</li>
-</ul>
-</li>
-<li>
-<p>클러스터 종류
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-11.png"><img alt="클러스터 종류" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-11.png"/></a></p>
-<ul>
-<li>클러스터 종류를 설정하는 화면입니다.</li>
-<li><strong>ABLESTACK-VM</strong> 를 선택합니다.</li>
-<li><strong>다음</strong> 버튼을 클릭하여 클러스터 종류를 선택합니다.</li>
-</ul>
-</li>
-<li>
-<p>SSH Key 파일(기존파일사용)
-   <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-12.png"><img alt="SSH Key 파일" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-12.png"/></a></p>
-<ul>
-<li>모든 호스트 및 가상 머신은 동일한 SSH Key 를 공유하고 있어야 구성이 가능합니다.</li>
-<li><strong>SSH Key 준비 방법</strong> 에서 <strong>기존 파일 사용</strong> 을 선택하고 <strong>SSH 개인 Key</strong> 와 <strong>SSH 공개 Key</strong> 를 <strong>파일 선택</strong> 버튼을 눌러 1번 호스트 클러스터 구성 준비 단계에서
-다운로드한 SSH Key 를 등록합니다.</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>SSH 개인 Key 파일 명은 <strong>id_rsa</strong>, SSH 공개 Key 파일명은 <strong>id_rsa.pub</strong> 으로 고정되어 있습니다.
-다운로드한 Key 의 파일 명을 수정할 경우 등록이 불가능 합니다.</p>
-</div>
-</li>
-<li>
-<p>클러스터 구성 파일
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-13.png"><img alt="클러스터 구성 파일" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-13.png"/></a></p>
-<ul>
-<li>클러스터 구성 설정하는 화면입니다. <strong>클러스터 호스트 구분</strong> 을 <strong>신규 클러스터 호스트</strong> 로 선택한다.</li>
-<li><strong>클러스터 구성 파일 준비</strong> 에서 <strong>기존 파일 사용</strong> 을 선택합니다.</li>
-<li><strong>클러스터 구성 파일</strong> 에서 cluster.json 파일을 업로드 클러스터 정보를 자동입력 합니다.</li>
-<li><strong>현재 호스트명</strong> 은 해당 호스트의 이름을 자동으로 불러옵니다.</li>
-<li><strong>구성 호스트 수</strong> 는 기존 파일 사용 선택시 수정 불가능 상태가 됩니다.</li>
-<li><strong>클러스터 구성 프로파일</strong> 정보를 확인합니다.
-<a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-14.png"><img alt="클러스터 구성 파일1" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-14.png"/></a></li>
-<li><strong>CCVM 관리 IP</strong> 정보를 입력 합니다.</li>
-<li><strong>관리 NIC CIDR</strong> 정보를 입력 합니다.</li>
-<li><strong>관리 NIC Gateway</strong> 정보를 입력 합니다.</li>
-<li><strong>관리 NIC DNS</strong> 정보를 입력 합니다.</li>
-<li>위 항목을 입력 및 확인 후에 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>idx 순서에 맞게 호스트 명과 ip 정보를 입력해야 합니다.<br/>
-현재 호스트명을 자동으로 불러오며, 클러스터 구성 프로파일에 현재 호스트명과 동일한 호스트 명이 존재해야 합니다.<br/>
-호스트 파일을 신규로 구성 호스트 수를 선택하면 하단의 호스트 파일에 호스트 수 만큼의 예제 항목이 생성됩니다.<br/></p>
-</div>
-<div class="admonition example">
-<p class="admonition-title">Example</p>
-<ul>
-<li>호스트 프로파일 예제</li>
-</ul>
+<h3 id="ccvm">호스트 프로파일과 CCVM IP 주소 확인<a class="headerlink" href="#ccvm" title="Permanent link">¶</a></h3>
+<p><strong>클러스터 및 네트워크 정보</strong>에서 Cube가 <code>cluster.json</code>을 불러온 결과를 확인합니다. 표의 호스트 수가 실제 대수와 일치하는지 확인합니다. 아래 화면은 <code>ablecube1</code>~<code>ablecube3</code>을 사용하는 3대 예시입니다. 각 호스트의 이름과 관리 IP를 <a href="../install-guide-general-virtualization-overview/#vm-network-plan">작업표</a>와 대조합니다.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: center;">idx</th>
-<th style="text-align: center;">호스트 명</th>
-<th style="text-align: center;">호스트 IP</th>
+<th>화면 항목</th>
+<th>확인할 값</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">ablecube1</td>
-<td style="text-align: center;">10.10.12.1</td>
+<td>호스트명(CCVM)</td>
+<td>예시 <code>ccvm</code></td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">ablecube2</td>
-<td style="text-align: center;">10.10.12.2</td>
+<td>관리 NIC IP</td>
+<td>예시 <code>192.168.0.10/24</code>. 호스트, 예약 IP 주소 및 DHCP 범위와 겹치지 않는 실제 CCVM IP 주소를 사용합니다.</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">ablecube3</td>
-<td style="text-align: center;">10.10.12.3</td>
+<td>관리 NIC Gateway / DNS</td>
+<td>예시 <code>192.168.0.254</code> / <code>192.168.0.53</code>. 작업표와 같은지 확인합니다.</td>
+</tr>
+<tr>
+<td>서비스 NIC IP / Gateway / DNS</td>
+<td>별도 서비스망을 선택한 경우 해당 망의 IP 주소 계획을 적용합니다.</td>
 </tr>
 </tbody>
 </table>
-</div>
-<div class="admonition check">
-<p class="admonition-title">스토리지 전용 네트워크 사용할 시</p>
+<p><a class="glightbox" data-gallery="vm-install-light" data-type="image" data-width="min(80vw, 1120px)" href="../../assets/images/getting-started/vm-install/ccvm-profile-light.png"><img alt="Cube 호스트 프로파일 세 행과 CCVM 관리 IP·게이트웨이·DNS" class="cube-capture-light" loading="lazy" src="../../assets/images/getting-started/vm-install/ccvm-profile-light.png"/></a>
+<a class="glightbox" data-gallery="vm-install-dark" data-type="image" data-width="min(80vw, 1120px)" href="../../assets/images/getting-started/vm-install/ccvm-profile-dark.png"><img alt="Cube 호스트 프로파일 세 행과 CCVM 관리 IP·게이트웨이·DNS" class="cube-capture-dark" loading="lazy" src="../../assets/images/getting-started/vm-install/ccvm-profile-dark.png"/></a></p>
+<h3 id="_3">배포 실행과 완료 확인<a class="headerlink" href="#_3" title="Permanent link">¶</a></h3>
 <ol>
-<li>스토리지 전용 네트워크 구성
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-14-1.png"><img alt="클러스터 구성 파일" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-14-1.png"/></a><ul>
-<li>클러스터 구성 설정하는 화면입니다. <strong>클러스터 호스트 구분</strong> 을 <strong>신규 클러스터 호스트</strong> 로 선택한다.</li>
-<li><strong>클러스터 구성 파일 준비</strong> 에서 <strong>기존 파일 사용</strong> 을 선택합니다.</li>
-<li><strong>현재 호스트명</strong> 은 해당 호스트의 이름을 자동으로 불러옵니다.</li>
-<li><strong>iSCSI 스토리지 전용</strong> , <strong>구성 호스트 수</strong> , <strong>클러스터 구성 프로파일</strong> 이 자동으로 활성화 및 입력됩니다.</li>
-</ul>
-</li>
+<li><strong>설정확인</strong>에서 민감도, CPU·메모리, 관리 브리지, 호스트 프로파일과 CCVM IP 주소를 대조합니다. 잘못된 값이 있으면 해당 단계로 돌아가 수정합니다.</li>
+<li><strong>배포</strong>를 누르고 확인 창에서 실행합니다. <strong>구성</strong>에서 <strong>호스트 상태 체크</strong>, <strong>클라우드센터 초기화</strong>, <strong>가상머신 초기 설정 이미지 생성</strong>, <strong>클라우드센터 가상머신 생성</strong>, <strong>OS 이미지 적재 및 가상머신 시작</strong>, <strong>가상머신 초기 설정 확인 및 라이선스 등록</strong>을 확인합니다.</li>
+<li>이미지 복제와 최초 부팅에는 시간이 걸릴 수 있습니다. <strong>로그 보기</strong>에서 복제 진행률이나 현재 작업을 확인합니다. 라이선스 등록에서만 실패하고 <strong>라이선스 다시 등록</strong>이 표시되면 대상 호스트 라이선스와 CCVM 접속 상태를 확인한 뒤 해당 단계부터 이어서 진행합니다.</li>
+<li><strong>클라우드센터 가상머신 배포가 완료되었습니다.</strong>라는 완료 안내와 각 항목의 <strong>완료</strong> 상태를 확인하고 <strong>완료</strong>를 누릅니다. Cube의 <strong>클라우드센터 가상머신 상태</strong>에서 CCVM이 실행 중인지 확인합니다.</li>
 </ol>
-</div>
+<h2 id="vm-mold-login">2. 클라우드센터 구성과 최초 로그인<a class="headerlink" href="#vm-mold-login" title="Permanent link">¶</a></h2>
 <ol>
-<li>시간서버
-   <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-15.png"><img alt="Host 파일" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-15.png"/></a></li>
-<li>시간 서버 구성하는 화면입니다.</li>
-<li>클러스터 구성 정보를 토대로 시간 서버 입력값을 기본 세팅합니다.</li>
-<li><strong>외부 시간서버</strong> 가 존재할 경우, 자동으로 기본 셋팅합니다.</li>
-<li>기본적으로 idx1 = Master Server, idx2 = Second Server, idx3 이상 = Other Server로 설정 됩니다.</li>
+<li>Cube의 <strong>ABLESTACK 설치 및 구성 단계 → 클라우드센터 구성</strong>을 열고 확인 창에서 <strong>구성</strong>을 누릅니다. 클러스터당 한 번 실행합니다. 진행 로그에서 데이터베이스 초기화, Mold 서비스 시작 및 시스템 가상머신 템플릿 등록을 확인합니다. <strong>클라우드센터 구성이 완료되었습니다.</strong>가 표시되면 <strong>닫기</strong>를 누릅니다.</li>
+<li><strong>관리 페이지 바로가기 → 클라우드센터</strong>로 접속합니다. 예시 주소는 <code>https://192.168.0.10:18443/</code>입니다. 구성 완료 직후에도 서버와 네트워크 성능에 따라 웹 서비스가 응답하기까지 시간이 걸릴 수 있습니다. 접속 안내가 나타나면 잠시 기다렸다가 다시 열고, 계속 지연되면 CCVM의 실행 상태와 관리 브리지, 관리 단말에서 CCVM의 <code>18443</code> 포트로 연결할 수 있는지 확인합니다.</li>
+<li><strong>포털 로그인</strong>에서 사용자 이름 <code>ablestack</code>과 초기 비밀번호 <code>password</code>를 입력합니다. <strong>도메인</strong>은 비워 둡니다. 최초 로그인 시 표시되는 변경 화면에서 새 비밀번호를 두 번 입력한 뒤 변경된 비밀번호로 다시 로그인합니다.</li>
+<li><strong>ABLESTACK 마법사</strong>가 표시되면 <strong>설치 계속</strong>을 누릅니다. 대시보드가 바로 열리면 <strong>인프라스트럭처 → Zone → Zone 추가</strong>를 선택합니다.</li>
 </ol>
-</li>
-<li>
-<p>설정확인
-   <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-16.png"><img alt="설정확인" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-16.png"/></a></p>
-<ul>
-<li>구성 준비에 입력값에 대한 설정을 확인하는 화면입니다.</li>
-<li>설정된 값을 확인 후 이상이 없는경우 <strong>완료</strong> 버튼을 클릭합니다.</li>
-</ul>
-</li>
-<li>
-<p>완료
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-17.png"><img alt="진행" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-17.png"/></a></p>
-<ul>
-<li>클러스터 구성 준비 3단계 진행상황을 확인합니다.</li>
-<li>정상적으로 끝날 경우 완료 화면이 호출 됩니다.</li>
-</ul>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-18.png"><img alt="완료" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-18.png"/></a></p>
-<ul>
-<li>2번 호스트의 사전구성 완료 화면입니다.</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>SSH Key 및  클러스터 구성 파일은 1번 호스트에서 다운로드 하셨다면 해당 화면에서 다운로드 하지 않으셔도 됩니다.</p>
-</div>
-</li>
-</ol>
-<h2 id="3">라이선스 관리(3번 호스트)<a class="headerlink" href="#3" title="Permanent link">¶</a></h2>
-<div class="admonition check">
-<p class="admonition-title">Check</p>
-<p>라이선스를 등록하기 위해서는 ABLECLOUD로부터 발급된 라이선스 파일이 필요합니다.
-라이선스 관련 문의 사항은 ABLECLOUD 고객 지원 번호 및 이메일로 문의해 주시기 바랍니다.</p>
-</div>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/getting-started/hci-mold-zone/zone-setup-wizard.jpg"><img alt="Mold의 초기 설치 마법사에서 설치 계속을 선택하는 화면" class="cube-capture-light" loading="lazy" src="../../assets/images/getting-started/hci-mold-zone/zone-setup-wizard.jpg"/></a>
+<a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/getting-started/hci-mold-zone/zone-setup-wizard-dark.jpg"><img alt="Mold의 초기 설치 마법사에서 설치 계속을 선택하는 화면" class="cube-capture-dark" loading="lazy" src="../../assets/images/getting-started/hci-mold-zone/zone-setup-wizard-dark.jpg"/></a></p>
+<h2 id="vm-mold-zone-network"><span class="legacy-heading" id="zone" aria-hidden="true"></span>3. Zone 유형, 물리 네트워크와 IP 주소 범위 구성<a class="headerlink" href="#vm-mold-zone-network" title="Permanent link">¶</a></h2>
+<p>아래 단계는 <strong>Core → 확장</strong> Zone을 구성하는 예시입니다. 실제로 승인받은 DNS, 게이트웨이, 서브넷과 브리지 이름은 <a href="../install-guide-general-virtualization-overview/#vm-network-plan">IP 주소 작업표</a>에서 확인합니다.</p>
 <ol>
-<li>
-<p>라이선스 등록
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-license3-01.png"><img alt="라이선스 등록" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-license3-01.png"/></a></p>
-<ul>
-<li>시스템 구축 전, 발급받은 <strong>트라이얼 또는 정식 라이선스 파일</strong> 을 등록해주시기 바랍니다.</li>
-</ul>
-</li>
-<li>
-<p>라이선스 확인
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-license3-02.png"><img alt="라이선스 확인" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-license3-02.png"/></a></p>
-<ul>
-<li>등록된 라이선스 정보를 확인할 수 있는 화면입니다.</li>
-</ul>
-</li>
+<li><strong>Zone 유형</strong>에서 <strong>Core</strong>, <strong>Core Zone 유형</strong>에서 <strong>확장</strong>을 선택합니다.</li>
+<li><strong>Zone 상세</strong>에서 Zone 이름(예시 <code>VM-Zone</code>), <strong>IPv4 DNS 1</strong>, <strong>내부 DNS 1</strong>과 필요한 보조 DNS를 입력합니다. <strong>하이퍼바이저</strong>는 <strong>KVM</strong>을 선택합니다. <strong>격리 네트워크의 기본 게스트 CIDR</strong>이 표시되면 기존 관리·스토리지·업무망과 겹치지 않는 계획된 대역을 적용합니다. 이 가이드의 예시는 <code>10.1.1.0/24</code>입니다.</li>
+<li><strong>물리 네트워크</strong>에서 트래픽 유형 옆의 편집 버튼을 열고 <strong>KVM 트래픽 레이블</strong>을 실제 브리지 이름으로 지정합니다. 예시처럼 Management, Public, Guest가 한 브리지를 사용하면 세 항목에 <code>bridge0</code>을 입력합니다. 망을 분리한 경우에는 아래 표처럼 각 브리지를 나눠 지정하고 모든 참여 호스트에서 실제 브리지 이름과 VLAN을 대조합니다.</li>
 </ol>
-<h2 id="3_1">클러스터 구성 준비(3번  호스트)<a class="headerlink" href="#3_1" title="Permanent link">¶</a></h2>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>3번 호스트 구성 방법 입니다. (절차는 2번 호스트와 동일합니다)</p>
-</div>
-<ol>
-<li>
-<p>개요
-   <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-19.png"><img alt="클러스터 구성 준비 개요" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-19.png"/></a></p>
-<ul>
-<li>상단 리본의 <strong>클러스터 구성 준비</strong> 링크를 클릭하면 보이는 화면입니다.</li>
-<li>ABLESTACK VM 구성을 하는데 필요한 정보를 입력 받아 클러스터 구성을 준비하는 마법사 화면입니다.</li>
-<li><strong>다음</strong> 버튼을 눌러 클러스터 구성 준비를 시작합니다.</li>
-</ul>
-</li>
-<li>
-<p>클러스터 종류
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-20.png"><img alt="클러스터 종류" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-20.png"/></a></p>
-<ul>
-<li>클러스터 종류를 설정하는 화면입니다.</li>
-<li><strong>ABLESTACK-VM</strong> 를 선택합니다.</li>
-<li><strong>다음</strong> 버튼을 클릭하여 클러스터 종류를 선택합니다.</li>
-</ul>
-</li>
-<li>
-<p>SSH Key 파일(기존파일사용)
-   <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-21.png"><img alt="SSH Key 파일" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-21.png"/></a></p>
-<ul>
-<li>모든 호스트 및 가상 머신은 동일한 SSH Key 를 공유하고 있어야 구성이 가능합니다.</li>
-<li><strong>SSH Key 준비 방법</strong> 에서 <strong>기존 파일 사용</strong> 을 선택하고 <strong>SSH 개인 Key</strong> 와 <strong>SSH 공개 Key</strong> 를 <strong>파일 선택</strong> 버튼을 눌러 1번 호스트 클러스터 구성 준비 단계에서
-다운로드한 SSH Key 를 등록합니다.</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>SSH 개인 Key 파일 명은 <strong>id_rsa</strong>, SSH 공개 Key 파일명은 <strong>id_rsa.pub</strong> 으로 고정되어 있습니다.
-다운로드한 Key 의 파일 명을 수정할 경우 등록이 불가능 합니다.</p>
-</div>
-</li>
-<li>
-<p>클러스터 구성 파일
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-22.png"><img alt="클러스터 구성 파일" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-22.png"/></a></p>
-<ul>
-<li>클러스터 구성 설정하는 화면입니다. <strong>클러스터 호스트 구분</strong> 을 <strong>신규 클러스터 호스트</strong> 로 선택한다.</li>
-<li><strong>클러스터 구성 파일 준비</strong> 에서 <strong>기존 파일 사용</strong> 을 선택합니다.</li>
-<li><strong>클러스터 구성 파일</strong> 에서 cluster.json 파일을 업로드 클러스터 정보를 자동입력 합니다.</li>
-<li><strong>현재 호스트명</strong> 은 해당 호스트의 이름을 자동으로 불러옵니다.</li>
-<li><strong>구성 호스트 수</strong> 는 기존 파일 사용 선택시 수정 불가능 상태가 됩니다.</li>
-<li><strong>클러스터 구성 프로파일</strong> 정보를 확인합니다.
-<a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-23.png"><img alt="클러스터 구성 파일1" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-23.png"/></a></li>
-<li><strong>CCVM 관리 IP</strong> 정보를 입력 합니다.</li>
-<li><strong>관리 NIC CIDR</strong> 정보를 입력 합니다.</li>
-<li><strong>관리 NIC Gateway</strong> 정보를 입력 합니다.</li>
-<li><strong>관리 NIC DNS</strong> 정보를 입력 합니다.</li>
-<li>위 항목을 입력 및 확인 후에 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>idx 순서에 맞게 호스트 명과 ip 정보를 입력해야 합니다.<br/>
-현재 호스트명을 자동으로 불러오며, 클러스터 구성 프로파일에 현재 호스트명과 동일한 호스트 명이 존재해야 합니다.<br/>
-호스트 파일을 신규로 구성 호스트 수를 선택하면 하단의 호스트 파일에 호스트 수 만큼의 예제 항목이 생성됩니다.<br/></p>
-</div>
-<div class="admonition example">
-<p class="admonition-title">Example</p>
-<ul>
-<li>호스트 프로파일 예제</li>
-</ul>
 <table>
 <thead>
 <tr>
-<th style="text-align: center;">idx</th>
-<th style="text-align: center;">호스트 명</th>
-<th style="text-align: center;">호스트 IP</th>
+<th>트래픽 유형</th>
+<th>브리지 연결 기준</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">ablecube1</td>
-<td style="text-align: center;">10.10.12.1</td>
+<td><strong>MANAGEMENT</strong></td>
+<td>Cube, Mold 및 시스템 VM의 관리망입니다. 예시는 <code>bridge0</code>입니다.</td>
 </tr>
 <tr>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">ablecube2</td>
-<td style="text-align: center;">10.10.12.2</td>
+<td><strong>PUBLIC</strong></td>
+<td>콘솔 프록시 등 시스템 VM이 서비스 트래픽에 사용하는 네트워크입니다. 별도 서비스망이면 해당 브리지를 지정합니다.</td>
 </tr>
 <tr>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">ablecube3</td>
-<td style="text-align: center;">10.10.12.3</td>
+<td><strong>GUEST</strong></td>
+<td>업무 VM 통신을 전달하는 망입니다. 스위치와 브리지에서 설계에 사용한 게스트 VLAN을 전달할 수 있어야 합니다.</td>
+</tr>
+<tr>
+<td><strong>STORAGE</strong></td>
+<td>별도의 템플릿·ISO 전송망을 사용하는 경우 해당 브리지를 지정합니다. 외장 FC 또는 iSCSI LUN은 Cube에서 GFS2로 연결합니다.</td>
 </tr>
 </tbody>
 </table>
-</div>
-<div class="admonition check">
-<p class="admonition-title">스토리지 전용 네트워크 사용할 시</p>
+<p><a class="glightbox" data-gallery="vm-mold-network-light" data-type="image" data-width="min(80vw, 1120px)" href="../../assets/images/getting-started/hci-mold-zone/zone-physical-network.jpg"><img alt="MANAGEMENT·PUBLIC·GUEST 트래픽과 KVM 브리지 레이블 입력 위치" class="cube-capture-light" loading="lazy" src="../../assets/images/getting-started/hci-mold-zone/zone-physical-network.jpg"/></a>
+<a class="glightbox" data-gallery="vm-mold-network-dark" data-type="image" data-width="min(80vw, 1120px)" href="../../assets/images/getting-started/hci-mold-zone/zone-physical-network-dark.jpg"><img alt="MANAGEMENT·PUBLIC·GUEST 트래픽과 KVM 브리지 레이블 입력 위치" class="cube-capture-dark" loading="lazy" src="../../assets/images/getting-started/hci-mold-zone/zone-physical-network-dark.jpg"/></a></p>
+<h3 id="vm">서비스용·시스템 VM·게스트 IP 주소 지정<a class="headerlink" href="#vm" title="Permanent link">¶</a></h3>
 <ol>
-<li>스토리지 전용 네트워크 구성
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-23-1.png"><img alt="클러스터 구성 파일" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-23-1.png"/></a><ul>
-<li>클러스터 구성 설정하는 화면입니다. <strong>클러스터 호스트 구분</strong> 을 <strong>신규 클러스터 호스트</strong> 로 선택한다.</li>
-<li><strong>클러스터 구성 파일 준비</strong> 에서 <strong>기존 파일 사용</strong> 을 선택합니다.</li>
-<li><strong>현재 호스트명</strong> 은 해당 호스트의 이름을 자동으로 불러옵니다.</li>
-<li><strong>iSCSI 스토리지 전용</strong> , <strong>구성 호스트 수</strong> , <strong>클러스터 구성 프로파일</strong> 이 자동으로 활성화 및 입력됩니다.</li>
-</ul>
-</li>
+<li><strong>서비스용 트래픽</strong>에 Public 망의 게이트웨이, 넷마스크와 시작·종료 IP를 입력하고 <strong>추가</strong>를 클릭합니다. 예시는 <code>192.168.0.254</code>, <code>255.255.255.0</code>, <code>192.168.0.4</code>~<code>192.168.0.5</code>입니다. 태그가 필요한 망은 지정된 VLAN/VNI를 함께 입력합니다. Source NAT를 사용하는 격리 게스트망을 만들 경우 시스템 VM이 사용할 범위와 별도로 가상 라우터에 배정할 여유 Public IP를 확보합니다. 예시 사이트는 같은 서비스망에 <code>192.168.0.8</code>~<code>192.168.0.9</code>를 추가로 등록합니다.</li>
+<li><strong>Pod</strong>에서 이름(예시 <code>VM-Pod</code>), <strong>예약된 시스템 게이트웨이</strong>와 <strong>예약된 시스템 넷마스크</strong>에 실제 관리망 값을 입력합니다. <strong>예약된 시스템 시작 IP 주소</strong>와 <strong>예약된 시스템 종료 IP 주소</strong>는 콘솔 프록시 VM과 2차 스토리지 VM의 관리 통신에 사용됩니다. 예시 범위는 <code>192.168.0.6</code>~<code>192.168.0.7</code>입니다. 앞에서 추가한 Public 범위와 겹치지 않는지 확인합니다.</li>
+<li>VLAN으로 격리하는 설계라면 <strong>가상머신용 트래픽</strong>에서 실제로 허용된 게스트 VLAN 시작·끝 번호를 입력합니다. 예시는 <code>201</code>~<code>250</code>입니다. 스위치와 호스트 설정을 대조하고 다음 단계로 이동합니다.</li>
 </ol>
-</div>
-</li>
-<li>
-<p>시간서버
-   <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-24.png"><img alt="Host 파일" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-24.png"/></a></p>
-<ul>
-<li>시간 서버 구성하는 화면입니다.</li>
-<li>클러스터 구성 정보를 토대로 시간 서버 입력값을 기본 세팅합니다.</li>
-<li><strong>외부 시간서버</strong> 가 존재할 경우, 자동으로 기본 셋팅합니다.</li>
-<li>기본적으로 idx1 = Master Server, idx2 = Second Server, idx3 이상 = Other Server로 설정 됩니다.</li>
-</ul>
-</li>
-<li>
-<p>설정확인
-   <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-25.png"><img alt="설정확인" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-25.png"/></a></p>
-<ul>
-<li>구성 준비에 입력값에 대한 설정을 확인하는 화면입니다.</li>
-<li>설정된 값을 확인 후 이상이 없는경우 <strong>완료</strong> 버튼을 클릭합니다.</li>
-</ul>
-</li>
-<li>
-<p>완료
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-26.png"><img alt="진행" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-26.png"/></a></p>
-<ul>
-<li>클러스터 구성 준비 3단계 진행상황을 확인합니다.</li>
-<li>정상적으로 끝날 경우 완료 화면이 호출 됩니다.</li>
-</ul>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-27.png"><img alt="완료" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-27.png"/></a></p>
-<ul>
-<li>3번 호스트의 사전구성 완료 화면입니다.</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>SSH Key 및  클러스터 구성 파일은 1번 호스트에서 다운로드 하셨다면 해당 화면에서 다운로드 하지 않으셔도 됩니다.</p>
-</div>
-</li>
-</ol>
-<h2 id="gfs">GFS 스토리지 구성<a class="headerlink" href="#gfs" title="Permanent link">¶</a></h2>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>GFS 스토리지 구성 전, 반드시 모든 서버에서 외부 스토리지 디스크와의 연결이 되었는지 확인해야 합니다.</p>
-</div>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-gfs-storage-1.png"><img alt="GFS 스토리지 구성" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-gfs-storage-1.png"/></a>
-- GFS 스토리지를 구성하기 위한 화면입니다. 상단 상태 리본의 GFS 스토리지 구성 링크를 클릭합나다.</p>
+<h2 id="vm-zone-first-host"><span class="legacy-heading" id="intel-nic_1" aria-hidden="true"></span><span class="legacy-heading" id="broadcom-nic_1" aria-hidden="true"></span><span class="legacy-heading" id="agent" aria-hidden="true"></span><span class="legacy-heading" id="agent_1" aria-hidden="true"></span><span class="legacy-heading" id="broadcom-nic_2" aria-hidden="true"></span>4. 클러스터와 첫 Cube 호스트 등록<a class="headerlink" href="#vm-zone-first-host" title="Permanent link">¶</a></h2>
 <ol>
-<li>
-<p>개요
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-2.png"><img alt="GFS 스토리지 구성 개요" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-2.png"/></a></p>
-<ul>
-<li>GFS 스토리지 구성 개요 화면입니다. 개요의 내용을 확인 후 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-</li>
-<li>
-<p>외부 스토리지 동기화
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-3.png"><img alt="GFS 스토리지 구성 - 외부 스토리지 동기화" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-3.png"/></a></p>
-<ul>
-<li>GFS 스토리지의 외부 스토리지 동기화 방식을 설정하는 화면입니다.</li>
-<li>이중화를 선택할 경우, 외부 스토리지 동기화 활성화 단계를 진행한 후, 다음 단계를 진행할 수 있습니다.</li>
-<li>외부 스토리지 동기화 활성화 버튼을 클릭합니다.
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-extenel-storage.png"><img alt="외부 스토리지 동기화" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-extenel-storage.png"/></a></li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>이중화 - 외부 스토리지를 SAN 스위치를 통해 두 개 이상의 경로로 서버에 연결하고, 리눅스 커널의 multipath 서비스(MPIO)가 동일 LUN의 여러 경로를 하나의 논리 디스크로 묶어 관리합니다. 한 경로에 장애가 발생해도 다른 경로로 무중단(failover) 전환됩니다. 해당 단계는 외부 스토리지 동기화를 실행한 후, 다음 단계를 진행하셔야 합니다.</p>
-<p>단중화 - 외부 스토리지를 하나의 경로로만 연결하여 사용합니다. 구성은 간단하지만, 경로 장애시 디스크 접근이 즉시 중단될 수 있습니다. 테스트 환경이나 임시 구성에 적합합니다.</p>
-<p>건너뛰기 - 외부 스토리지 방식(이중화 또는 단중화) 구성을 마친 뒤 GFS 대상 디스크를 잘못 선택하셨다면, 외부 스토리지 동기화 단계에서 건너뛰기를 눌러 해당 단계를 건너뛸 수 있습니다.</p>
-</div>
-</li>
-<li>
-<p>GFS 디스크 구성
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-4.png"><img alt="GFS 스토리지 구성 - GFS 디스크 구성" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-4.png"/></a></p>
-<ul>
-<li>GFS 디스크를 구성하는 화면입니다.</li>
-<li><strong>GFS용 디스크 구성 대상 장치</strong> 체크 박스에서 해당 하는 디스크를 선택한 후, <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>디스크 이름, 디스크 상태, 디스크 종류, 용량, 디스크 정보, 디스크 wwn 으로 구분 되어 있습니다.</p>
-</div>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>GFS2 스토리지를 기반으로 가상 머신을 생성하며, 해당 디스크에서 직접 작업을 수행할 수 있습니다. 이를 통해 여러 호스트에서 동시에 접근 가능하며, 안정적이고 효율적인 스토리지 운영이 가능합니다.</p>
-</div>
-</li>
-<li>
-<p>IPMI 정보
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-5.png"><img alt="GFS 스토리지 구성 - IPMI 정보" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-5.png"/></a></p>
-<ul>
-<li><strong>각 IPMI 자격 증명</strong> 에 따라 선택한 후, 해당하는 <strong>IPMI IP</strong> , <strong>아이디</strong> 및 <strong>비밀번호</strong> 를 입력합니다.</li>
-<li><strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>각 IPMI 자격 증명이 다르면 개별 자격 증명을 선택하고, 똑같다면 공통 자격 증명을 선택합니다.</p>
-</div>
-</li>
-<li>
-<p>설정확인
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-6.png"><img alt="설정확인" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-6.png"/></a></p>
-<ul>
-<li>GFS 스토리지 구성전 설정을 확인하는 화면입니다.</li>
-<li>설정정보를 확인 후 <strong>배포</strong> 버튼을 클릭 합니다.</li>
-</ul>
-</li>
-<li>
-<p>구성
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-7.png"><img alt="구성" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-7.png"/></a></p>
-<ul>
-<li>GFS 스토리지 구성 진행상황을 확인 할 수 있는 화면입니다.</li>
-</ul>
-</li>
-<li>
-<p>완료
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-8.png"><img alt="완료" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-gfs-stroage-8.png"/></a></p>
-<ul>
-<li>GFS 디스크 구성이 완료 후 Cube 웹콘솔에서 GFS 리소스 상태 카드 항목에서 <strong>펜스 장치 상태 및 잠금 장치 상태</strong> 가 <strong>Health Ok</strong>,
-  GFS 디스크 상태 카드에서 <strong>마운트 경로</strong> 가 존재하는지 확인하셔야 합니다.</li>
-</ul>
-</li>
+<li><strong>리소스 추가 → 클러스터</strong>에서 클러스터 이름(예시 <code>VM-Cluster</code>)과 호스트 CPU 아키텍처를 지정합니다. x86-64 서버는 <strong>AMD 64 bits (x86_64)</strong>를 선택합니다.</li>
+<li><strong>호스트</strong>에서 첫 호스트의 관리 IP 또는 Mold에서 해석 가능한 이름을 입력합니다. 예시는 <code>192.168.0.1</code>(<code>ablecube1</code>)입니다.</li>
+<li>사용자 이름에는 <code>root</code>를 입력합니다. 인증 방법을 <strong>비밀번호</strong>로 선택했다면 설치 후 변경한 현재 호스트 비밀번호를 입력합니다. 호스트 태그를 사용하는 환경은 배치 정책에 맞게 지정합니다.</li>
+<li><a href="../install-guide-general-virtualization-gfs/#vm-gfs-ready">GFS2 확인</a>에서 이 호스트에 기본 스토리지 경로가 마운트된 것을 확인한 뒤 <strong>다음</strong>을 누릅니다.</li>
 </ol>
-<h2 id="_1">클라우드센터 가상머신 배포<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-29.png"><img alt="클라우드센터 가상머신 배포" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-29.png"/></a>
-- 클라우드센터 가상머신을 배포하기 위한 화면입니다. 상단 상태 리본의 클라우드센터 가상머신 배포 링크를 클릭합나다.</p>
+<h2 id="vm-mold-storage">5. GFS2 기본 스토리지와 NFS 2차 스토리지 등록<a class="headerlink" href="#vm-mold-storage" title="Permanent link">¶</a></h2>
+<p><strong>리소스 추가 → 기본 스토리지</strong>에서 다음 항목을 지정합니다. Mold는 이 공유 경로에 가상머신의 디스크 볼륨을 저장합니다.</p>
+<table>
+<thead>
+<tr>
+<th>입력 항목</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이름</td>
+<td>운영에서 사용할 표시 이름. 예시 <code>Primary Storage Glue GFS2</code></td>
+</tr>
+<tr>
+<td>범위</td>
+<td>이 단계에서 만든 클러스터에 연결합니다. 범위를 선택하는 화면에서는 <strong>클러스터(Cluster)</strong>를 지정합니다.</td>
+</tr>
+<tr>
+<td>제공자</td>
+<td><strong>DefaultPrimary</strong></td>
+</tr>
+<tr>
+<td>프로토콜</td>
+<td><strong>SharedMountPoint</strong></td>
+</tr>
+<tr>
+<td>경로</td>
+<td><strong><code>/mnt/glue-gfs</code></strong>. Cube의 GFS2 기본 마운트 경로이며, 예정 호스트 전체에서 같은 공유 파일시스템을 가리키는지 확인합니다.</td>
+</tr>
+<tr>
+<td>스토리지 태그</td>
+<td>오퍼링에서 태그로 스토리지를 지정하는 환경은 같은 태그를 적용합니다. 예시 <code>gfs2</code></td>
+</tr>
+</tbody>
+</table>
+<p>입력하기 전에 Cube의 <a href="../install-guide-general-virtualization-gfs/#vm-gfs-ready">GFS 디스크 정보</a>에서 <strong>마운트 경로</strong>를 확인합니다. Mold에서 <strong>제공자 → 프로토콜 → 경로</strong> 순서로 지정하고 <strong>다음</strong>을 누릅니다.</p>
+<p><a class="glightbox" data-gallery="vm-install-light" data-type="image" data-width="min(80vw, 1120px)" href="../../assets/images/getting-started/vm-install/mold-primary-light.png"><img alt="Mold 기본 스토리지 입력 예시의 DefaultPrimary, SharedMountPoint와 /mnt/glue-gfs" class="cube-capture-light" loading="lazy" src="../../assets/images/getting-started/vm-install/mold-primary-light.png"/></a>
+<a class="glightbox" data-gallery="vm-install-dark" data-type="image" data-width="min(80vw, 1120px)" href="../../assets/images/getting-started/vm-install/mold-primary-dark.jpg"><img alt="Mold 기본 스토리지 입력 예시의 DefaultPrimary, SharedMountPoint와 /mnt/glue-gfs" class="cube-capture-dark" loading="lazy" src="../../assets/images/getting-started/vm-install/mold-primary-dark.jpg"/></a></p>
+<p><strong>리소스 추가 → 2차 스토리지</strong>에는 템플릿과 ISO를 제공할 저장소를 등록합니다. <strong>제공자</strong>에서 <strong>NFS</strong>를 선택하고 <strong>이름</strong>은 예를 들어 <code>Secondary Storage</code>로 지정합니다. <strong>서버</strong>에는 CCVM 관리 IP 주소(예시 <code>192.168.0.10</code>)를, <strong>경로</strong>에는 CCVM이 제공하는 고정 경로 <strong><code>/nfs/secondary</code></strong>를 입력합니다. 시스템 VM이 사용하는 네트워크에서 이 NFS에 접근할 수 있는지 확인합니다. <strong>다른 스토리지에서 템플릿 복사</strong>가 표시되면 처음 등록하는 환경에서는 기본값을 유지하고 <strong>다음</strong>을 누릅니다.</p>
+<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-light.png"><img alt="CCVM 관리 IP 주소와 /nfs/secondary를 입력한 Mold 2차 스토리지 화면" class="cube-capture-light" loading="lazy" src="../../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-light.png"/></a>
+<a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-dark.png"><img alt="CCVM 관리 IP 주소와 /nfs/secondary를 입력한 Mold 2차 스토리지 화면" class="cube-capture-dark" loading="lazy" src="../../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-dark.png"/></a></p>
+<h2 id="vm-zone-verify">6. Zone 활성화, 나머지 호스트와 시스템 VM 확인<a class="headerlink" href="#vm-zone-verify" title="Permanent link">¶</a></h2>
 <ol>
-<li>
-<p>개요
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-30.png"><img alt="클라우드센터 가상머신 배포 개요" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-30.png"/></a></p>
-<ul>
-<li>클라우드센터 가상머신 배포 개요 화면입니다. 개요의 내용을 확인 후 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-</li>
-<li>
-<p>클라우드센터 가상머신 설정 - 클러스터 민감도
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-31.png"><img alt="클라우드센터 가상머신 설정 - 클러스터 민감도" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-31.png"/></a></p>
-<ul>
-<li>클라우드센터 가상머신의 클러스터 민감도를 설정하는 화면입니다.</li>
-<li><strong>클라스터 민감도(초)</strong> 입력란에 0 ~ 300초 사이에 해당하는 숫자를 입력하세요.</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>클러스터 민감도 - 이는 노드 간 통신 지연, 장애 감지 속도, 장애 시 클러스터의 반응 방식 등을 결정하는 중요한 요소입니다.</p>
-<p>예를 들어, 네트워크 상태가 불안정한 환경에서는 타이머 값을 조정하여 오탐(false positive)을 줄이고, 반대로 빠른 장애 감지가 필요한 경우 보다 민감하게 설정할 수 있습니다.</p>
-<p>최소 0초에서 최대 300초 사이 시간 범위 내에 입력하시길 바랍니다.</p>
-</div>
-</li>
-<li>
-<p>클라우드센터 가상머신 설정 - 컴퓨트
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-32.png"><img alt="클라우드센터 가상머신 설정 - 컴퓨트" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-32.png"/></a></p>
-<ul>
-<li>클라우드센터 가상머신의 컴퓨트 설정하는 화면입니다.</li>
-<li><strong>CPU Core</strong> 선택 박스는 <strong>8 vCore</strong>, <strong>Memory</strong> 선택 박스는 <strong>16 GiB</strong> 를 선택 하고 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>클라우드센터 가상머신의 Compute 자원은 클라우드센터가 관리해야 할 호스트의 수에 따라 탄력적으로 선택합니다.
-가상머신이 컨트롤 할 호스트의 수가 <strong>10개 미만</strong> 이면 <strong>8 vCore</strong> 를, <strong>그 이상</strong> 이면 <strong>16 vCore</strong> 를 선택하십시오.
-메모리는 컨트롤할 호스트의 수가 <strong>10개</strong> 미만이면 <strong>16GiB</strong> 를, <strong>10 ~ 20개</strong> 이면 <strong>32GiB</strong> 를, <strong>21개 이상</strong> 이면 <strong>64GiB</strong> 를 선택해야 합니다.
-ROOT Disk의 크기는 <strong>500GiB</strong> 를 디스크가 <strong>Thin Provisioning</strong> 방식으로 제공됩니다.</p>
-</div>
-</li>
-<li>
-<p>클라우드센터 가상머신 설정 - 네트워크</p>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p><strong>Isolated 네트워크</strong> 를 구성할 때 ABLESTACK에서 Broadcom NIC을 사용한다면, 반드시 Open vSwitch(OVS) 기반으로 설정해야 합니다.
-이는 Broadcom NIC의 드라이버 및 기능 호환성 문제로 인해, Isolated 환경에서 OVS로만 안정적인 구성이 가능하기 때문입니다.
-<strong>※ 기본 L2 네트워크 구성에는 해당되지 않습니다.</strong></p>
-</div>
-<h3 id="intel-nic">Intel NIC 사용 시<a class="headerlink" href="#intel-nic" title="Permanent link">¶</a></h3>
+<li><strong>시작 → Zone 시작</strong>을 누르고 네트워크, Pod, 클러스터, 첫 호스트와 두 저장소의 생성 결과를 확인합니다. <strong>호스트를 추가하는 중</strong>에 시간이 걸릴 수 있습니다. 실패하면 해당 단계의 오류와 Mold 이벤트를 먼저 확인합니다. 첫 호스트의 관리망 접속, 이름 해석, 등록 자격 증명과 GFS2 마운트를 대조합니다. 이미 생성된 자원을 확인한 뒤 실패한 작업을 이어갑니다.</li>
+<li>완료 화면에서 <strong>Zone 활성화</strong>를 누릅니다. 첫 호스트만 구성하는 환경은 <a href="#vm-mold-health">Zone 구성 결과 확인</a>으로 이동합니다. 나머지 호스트가 있으면 아래 절차로 등록합니다.</li>
+</ol>
+<h3 id="vm-mold-add-hosts">나머지 호스트 등록<a class="headerlink" href="#vm-mold-add-hosts" title="Permanent link">¶</a></h3>
 <ol>
-<li>Intel NIC 사용 시
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-33.png"><img alt="클라우드센터 가상머신 설정 - 네트워크" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-33.png"/></a><ul>
-<li>클라우드센터 가상머신의 네트워크 설정하는 화면입니다.</li>
-<li><strong>관리네트워크</strong> 선택 박스에서 <strong>bridge0</strong> 을 선택하고 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-</li>
+<li><strong>인프라스트럭처 → 호스트 → 호스트 추가</strong>에서 대상 <strong>Zone</strong>, <strong>Pod</strong>, <strong>클러스터</strong>를 선택합니다.</li>
+<li><strong>호스트 이름</strong>에 관리 IP 또는 Mold에서 해석되는 호스트명을 입력합니다. <strong>사용자 이름</strong>은 <code>root</code>입니다. <strong>비밀번호</strong> 인증을 선택할 때는 그 호스트의 최초 로그인 이후 변경된 비밀번호를 입력합니다.</li>
+<li><strong>확인</strong>을 누르고 같은 클러스터에 나머지 호스트를 한 대씩 등록합니다. 2대 구성에서는 예시 <code>ablecube2</code>(<code>192.168.0.2</code>)만 추가합니다. 3대 구성의 예시는 <code>ablecube2</code>와 <code>ablecube3</code>(<code>192.168.0.3</code>)입니다.</li>
 </ol>
-<h3 id="broadcom-nic">Broadcom NIC 사용 시<a class="headerlink" href="#broadcom-nic" title="Permanent link">¶</a></h3>
+<h3 id="vm-mold-health">Zone 구성 결과 확인<a class="headerlink" href="#vm-mold-health" title="Permanent link">¶</a></h3>
 <ol>
-<li>Broadcom NIC 사용 시
-    OpenvSwitch로 네트워크를 구성하는 경우, 생성한 OpenvSwitch 브리지를 네트워크 인터페이스로 지정해야 합니다.
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-mold-network-ovs.png"><img alt="가상머신 장치 구성 - 네트워크(OVS)" src="../../assets/images/install-guide-mold-network-ovs.png"/></a><ul>
-<li>클라우드센터 가상머신의 네트워크 설정하는 화면입니다.</li>
-<li><strong>관리네트워크</strong> 선택 박스에서 <strong>ovsbr0</strong> 을 선택합니다.</li>
-</ul>
-</li>
+<li>호스트가 실제 대수만큼 모두 표시되고 <strong>실행 중</strong>이며 리소스 상태가 정상인지 확인합니다. <strong>기본 스토리지</strong>의 GFS2와 <strong>2차 스토리지</strong>의 NFS가 해당 범위에 표시되고 활성 상태인지 확인합니다.</li>
+<li><strong>인프라스트럭처 → 시스템 VM</strong>에서 <strong>콘솔 프록시 VM</strong>과 <strong>2차 스토리지 VM</strong>의 상태와 Agent가 모두 <strong>실행 중</strong>인지 확인합니다. 시간이 지나도 실행되지 않으면 이벤트와 템플릿 등록 상태를 확인하고, NFS 서버의 IP 주소와 공유 경로 및 Pod·Public IP 주소와 브리지를 대조합니다.</li>
 </ol>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>해당 탭이 별도로 표시되는 경우에만 해당 항목만 설정해주시면 됩니다.
-만약 탭이 표시되지 않으면, 이후 설치 과정은 동일한 방식으로 진행하시면 되며
-별도의 추가 설정 없이 다음 단계로 넘어가셔도 됩니다.</p>
-</div>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>관리 네트워크와 서비스 네트워크가 분리되여 있는 경우 그리고 외부에서 클라우드센터 웹콘솔에 접근해야 하는경우에는 <strong>네트워크 구성</strong> 항목에서
-<strong>서비스네트워크</strong> 항목을 체크하신 후에 <strong>서비스네트워크</strong> 선택 박스에서 해당되는 <strong>브릿지</strong> 를 선택하셔야 합니다.</p>
-</div>
-</li>
-<li>
-<p>추가 네트워크 정보
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-35.png"><img alt="추가 네트워크 정보" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-35.png"/></a></p>
-<ul>
-<li>클라우드센터 가상머신 추가 네트워크 정보를 설정하는 화면입니다.</li>
-<li><strong>클러스터 구성 파일 준비</strong> 해당 호스트 파일 사용으로 자동 선택되며, ablecube 호스트 설정 정보를 자동으로 읽어와 클러스터 구성 정보 및 네트워크 IP 정보를 세팅합니다.</li>
-<li><strong>호스트명(CCVM)</strong> 을 입력 및 확인합니다.</li>
-<li><strong>관리 NIC IP</strong> 를 입력 및 확인합니다.</li>
-<li><strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>클라우드센터 가상머신 배포시 ablecube 호스트에서 설정파일 읽어와 일부 정보를 자동세팅되며 입력 정보를 정확히 확인해야 합니다.
-해당 화면의 IP 정보 는 예제 입니다. IP 정보는 사이트 정보에 맞춰서 수정해야 합니다.</p>
-</div>
-</li>
-<li>
-<p>SSH Key 정보
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-37.png"><img alt="SSH Key 정보" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-37.png"/></a></p>
-<ul>
-<li>SSH Key 정보를 확인하는 화면입니다.</li>
-<li>클러스터 구성시 호스트에 등록된 호스트의 키 정보로 자동세팅됩니다.</li>
-</ul>
-</li>
-<li>
-<p>장애조치 클러스터 설정
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-38.png"><img alt="장애조치 클러스터 설정" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-38.png"/></a></p>
-<ul>
-<li>장애조치 클러스터 설정하는 화면 입니다.</li>
-<li><strong>호스트 #1정보</strong>, <strong>호스트 #2정보</strong>, <strong>호스트 #3정보</strong> 에는 <strong>호스트 PN IP <a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/1" title="GitHub Issue: squidfunk/mkdocs-material #1">#1</a></strong>, <strong>호스트 PN IP <a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/2" title="GitHub Issue: squidfunk/mkdocs-material #2">#2</a></strong>, <strong>호스트 PN IP <a class="magiclink magiclink-github magiclink-issue" href="https://github.com/squidfunk/mkdocs-material/issues/3" title="GitHub Issue: squidfunk/mkdocs-material #3">#3</a></strong> 자동으로 세팅이 되며 입력 정보를 정확히 확인하고 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>클라우드센터 장애조치 클러스터는 최대 3개의 호스트를 지정할 수 있습니다.</p>
-</div>
-</li>
-<li>
-<p>설정확인
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-39.png"><img alt="설정확인" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-39.png"/></a></p>
-<ul>
-<li>클라우드센터 가상머신 배포전 설정을 확인하는 화면입니다.</li>
-<li>설정정보를 확인 후 <strong>배포</strong> 버튼을 클릭 합니다.</li>
-</ul>
-</li>
-<li>
-<p>배포
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-40.png"><img alt="배포" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-40.png"/></a></p>
-<ul>
-<li>클라우드센터 가상머신 배포 진행상황을 확인 할 수 있는 화면입니다.</li>
-</ul>
-</li>
-<li>
-<p>완료
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-41.png"><img alt="완료" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-41.png"/></a></p>
-<ul>
-<li>클라우드센터 가상머신 배포가 완료 후 ABLESTACK VM Cube 웹콘솔에서 클라우드센터 클러스터 상태 카드 항목에서 <strong>클러스터 상태</strong> 가 <strong>Health Ok</strong>,
-  클라우드센터 가상머신 상태 카드에서 <strong>가상머신상태</strong> 가 <strong>Running</strong> 인지 확인하셔야 합니다.</li>
-</ul>
-</li>
-</ol>
-<h2 id="_2">클라우드센터 가상머신 웹콘솔 구성<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>클라우드센터 웹콘솔 구성을 하기 위해서는 <strong>Bootstrap</strong> 우선 실행해야 하며 <strong>Bootstrap</strong> 실행 후 클라우드센터 웹콘솔 화면을 이용하여 클라우드센터 구성을 하실수 있습니다.</p>
+<h2 id="vm-existing-mold">기존 Mold에 클러스터 등록<a class="headerlink" href="#vm-existing-mold" title="Permanent link">¶</a></h2>
 <ol>
-<li>
-<p>Bootstrap 실행전
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-42.png"><img alt="Bootstrap 실행전" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-42.png"/></a></p>
-<ul>
-<li>Bootstrap 실행전 화면입니다. 상단의 리본 화면에서 <strong>클라우드 센터에 연결할 수 있도록 클라우드센터 VM Bootstrap 실행 작업을 실행하십시오.</strong> 문구가 보인다면
-클라우드센터 Bootstrap을 실행할 수 있습니다.</li>
-</ul>
-</li>
-<li>
-<p>Bootstrap 실행
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-43.png"><img alt="Bootstrap 실행" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-43.png"/></a></p>
-<ul>
-<li>Bootstrap 실행 화면입니다. 클라우드센터 클러스터 상태 카드에서 메뉴버튼을 클릭하여 <strong>클라우드센터 구성하기</strong> 버튼을 클릭합니다.</li>
-<li><strong>실행</strong> 버튼을 클릭하여 Bootstrap을 실행합니다.</li>
-</ul>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>Bootstrap 은 1개의 호스트에서만 실행 됩니다. 1번 호스트에서 실행이 된경우에는 2번, 3번 호스트에서는 <strong>Bootstrap 실행</strong> 버튼이 사라지게 됩니다.</p>
-</div>
-</li>
-<li>
-<p>Bootstrap 완료
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-44.png"><img alt="Bootstrap 완료" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-44.png"/></a></p>
-<ul>
-<li>Bootstrap 실행 후 완료 화면입니다.</li>
-<li>상단 리본 화면에서 <strong>클라우드센터 연결</strong>, <strong>모니터링센터 구성</strong> 링크가 보인다면 정상적으로 실행된 상태 입니다.</li>
-<li><strong>클라우드센터 연결</strong> 링크를 클릭하여 클라우드센터 웹콘솔에 접속 하실 수 있습나다.</li>
-</ul>
-</li>
+<li><a href="../install-guide-general-virtualization-cube/#vm-cluster-first-host">클러스터 구성 준비</a>에서 <strong>기존 클라우드센터 연결</strong>을 지정했는지 확인합니다. <a href="../install-guide-general-virtualization-gfs/#vm-gfs-ready">이 VM 클러스터의 GFS2</a>가 모든 참여 호스트에서 정상일 때 진행합니다.</li>
+<li>Cube에서 <strong>기존 Mold에 클러스터 등록</strong>을 열고 <strong>기존 클라우드센터 열기</strong>로 승인된 Mold에 로그인합니다. 해당 VM 클러스터를 추가할 기존 <strong>Zone</strong>과 <strong>Pod</strong>를 확인합니다.</li>
+<li>Mold의 <strong>인프라스트럭처 → 클러스터 → 클러스터 추가</strong>에서 대상 <strong>Zone</strong>과 <strong>Pod</strong>를 지정합니다. 새 클러스터 이름과 <strong>KVM</strong> 하이퍼바이저, 호스트에 맞는 CPU 아키텍처를 지정하고 추가합니다.</li>
+<li><a href="#vm-mold-add-hosts">호스트 추가</a>의 입력 기준에 따라 새 클러스터에 이 환경의 호스트를 모두 등록합니다. 기존 Zone의 다른 클러스터와 대상을 구분해 선택합니다.</li>
+<li><strong>인프라스트럭처 → 기본 스토리지 → 기본 스토리지 추가</strong>에서 <strong>클러스터</strong> 범위와 이번에 만든 클러스터를 선택합니다. <a href="#vm-mold-storage">GFS2 기본 스토리지 입력값</a>에 따라 <strong>DefaultPrimary → SharedMountPoint</strong>를 선택하고 <strong>경로</strong>에 <code>/mnt/glue-gfs</code>를 입력합니다. 모든 새 호스트가 이 경로를 마운트하며, 기존 Zone의 <strong>2차 스토리지</strong>와 <strong>시스템 VM</strong>이 정상인지 확인합니다.</li>
+<li>Cube로 돌아와 <strong>기존 Mold에서 이 클러스터의 등록을 확인했습니다.</strong>를 선택하고 <strong>등록 완료</strong>를 누릅니다. 이 VM 클러스터의 <strong>기존 Mold에 클러스터 등록</strong>이 완료로 표시되는지 확인합니다.</li>
 </ol>
-<h2 id="zone">클라우드센터 Zone 구성<a class="headerlink" href="#zone" title="Permanent link">¶</a></h2>
-<p>클라우드센터 웹콘솔을 이용한 Zone 구성 진행 절차에 대하여 가이드하고 있습니다.
-해당 문서에서는 Zone 구성까지만 설명을 하고 있으며 Zone 구성 이후의 클라우드센터 웹콘솔 사용방법은 다른 문서를 참고하시기 바랍니다.</p>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-45.png"><img alt="클라우드센터연결" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-45.png"/></a>
-- Bootstrap 실행 완료 후 상단의 리본 창에서 <strong>클라우드센터 연결</strong> 링크를 클릭합니다.</p>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>Bootstrap을 실행 후, 약 2분 내외로 서비스가 올라오기 때문에 "클라우드센터에 정상적으로 연결되지 않습니다. 클라우드센터 서비스 상태를 확인하거나, 잠시 후에 다시 시도해주십시오." 문구가 나타나면 잠시 대기 했다가 재접속 하시길 바랍니다.</p>
-</div>
-<ol>
-<li>
-<p>클라우드센터 로그인
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-46.png"><img alt="클라우드센터 로그인" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-46.png"/></a></p>
-<ul>
-<li>클라우드 센터 로그인 화면입니다.</li>
-<li><strong>사용자 이름</strong> 에는 <strong>admin</strong>, <strong>비밀번호</strong> 는 <strong>password</strong> 를 입력하고 <strong>로그인</strong> 버튼을 클릭하면 접속할 수 있습니다.</li>
-</ul>
-</li>
-<li>
-<p>클라우드센터 admin 비밀번호 변경
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-47.png"><img alt="클라우드센터 admin 비밀번호 변경" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-47.png"/></a></p>
-<ul>
-<li>관리자 계정의 비밀번호를 변경하는 화면입니다. <strong>새 비밀번호</strong>, <strong>비밀번호 확인 입력</strong> 에 동일한 비밀번호를 입력 후 <strong>확인</strong>
-버튼을 클릭합니다.</li>
-</ul>
-</li>
-<li>
-<p>클라우드센터 Zone 유형 선택
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-48.png"><img alt="클라우드센터 Zone 유형 선택" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-48.png"/></a></p>
-<ul>
-<li><strong>Zone</strong> 의 유형을 선택하는 화면입니다.</li>
-<li><strong>Core</strong> 을 선택한 후에 <strong>다음</strong> 버튼을 클릭합니다.
-<a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-49.png"><img alt="클라우드센터 Zone Type 선택" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-49.png"/></a></li>
-<li><strong>Core Zone</strong> 의 유형을 선택하는 화면입니다.</li>
-<li><strong>확장</strong> 을 선택한 후에 <strong>다음</strong> 버튼을 클릭합니다．</li>
-</ul>
-</li>
-<li>
-<p>클라우드센터 Zone 정보
-   <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-50.png"><img alt="클라우드센터 Zone 정보" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-50.png"/></a></p>
-<ul>
-<li>Zone 에 대한 정보를 입력하는 화면 입니다.</li>
-<li><strong>이름</strong> 에는 <strong>Zone</strong> 을 입력합니다.</li>
-<li><strong>IPv4 DNS1</strong> 에는 <strong>8.8.8.8</strong> 을 입력합니다.</li>
-<li><strong>내부 DNS 1</strong> 에는 <strong>8.8.8.8</strong> 을 입력합니다.</li>
-<li>입력 정보 확인 후에 <strong>다음</strong> 버튼을 클릭 합니다.</li>
-</ul>
-</li>
-<li>
-<p>클라우드센터 Zone 물리 네트워크</p>
-<div class="admonition check">
-<p class="admonition-title">Check</p>
-<p><strong>Isolated 네트워크</strong> 를 구성할 때 ABLESTACK에서 Broadcom NIC을 사용한다면, 반드시 Open vSwitch(OVS) 기반으로 설정해야 합니다.
-이는 Broadcom NIC의 드라이버 및 기능 호환성 문제로 인해, Isolated 환경에서 OVS로만 안정적인 구성이 가능하기 때문입니다.
-<strong>※ 기본 L2 네트워크 구성에는 해당되지 않습니다.</strong></p>
-</div>
-<h3 id="intel-nic_1">Intel NIC 사용 시<a class="headerlink" href="#intel-nic_1" title="Permanent link">¶</a></h3>
-<ol>
-<li>Intel NIC 사용 시
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-51.png"><img alt="클라우드센터 Zone 물리 네트워크" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-51.png"/></a><ul>
-<li>Zone 의 네트워크 정보를 확인하는 화면입니다.</li>
-<li>입력된 정보를 확인 후 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-</li>
-</ol>
-<h3 id="broadcom-nic_1">Broadcom NIC 사용 시<a class="headerlink" href="#broadcom-nic_1" title="Permanent link">¶</a></h3>
-<ol>
-<li>
-<p>Broadcom NIC 사용 시
-    OpenvSwitch로 네트워크를 구성하는 경우, 생성한 OpenvSwitch 브리지를 네트워크 인터페이스로 지정해야 합니다.
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-mold-cloudcenter-ovs-physical-network.png"><img alt="OpenvSwitch 네트워크 구성할 경우 클라우드센터 Zone 물리 네트워크" class="imgCenter imgBorder" src="../../assets/images/install-guide-mold-cloudcenter-ovs-physical-network.png"/></a></p>
-<ul>
-<li><strong>Isolation 메소드</strong> 선택 박스에서 <strong>GRE</strong> 를 선택합니다.</li>
-<li><strong>트래픽 유형</strong> 에서 <strong>bridge0</strong> 를 OpenvSwitch로 구성한 브릿지 네트워크인 <strong>ovsbr0</strong> 로 수정합니다.</li>
-</ul>
-</li>
-</ol>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>해당 탭이 별도로 표시되는 경우에만 해당 항목만 설정해주시면 됩니다.
-만약 탭이 표시되지 않으면, 이후 설치 과정은 동일한 방식으로 진행하시면 되며
-별도의 추가 설정 없이 다음 단계로 넘어가셔도 됩니다.</p>
-</div>
-</li>
-<li>
-<p>클라우드센터 Zone 서비스용 네트워크 정보
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-52.png"><img alt="클라우드센터 Zone 서비스용 네트워크 정보" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-52.png"/></a></p>
-<ul>
-<li>Zone 의 서비스용 네트워크 정보를 입력 하는 화면입니다.</li>
-<li><strong>게이트웨이</strong> 항목에는 <strong>10.10.0.1</strong>, <strong>넷마스크</strong> 항목에는 <strong>255.255.0.0</strong>, <strong>시작 IP 주소</strong> 항목에는 <strong>10.10.12.5</strong> <strong>종료 IP 주소</strong> 항목에는 <strong>10.10.12.6</strong> 을 입력하고 <strong>추가</strong> 버튼을 클릭합니다.</li>
-<li>입력한 정보를 확인 후 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-<div class="admonition check">
-<p class="admonition-title">Check</p>
-<p>여기서 시작, 종료 IP 주소는 Mold의 System VM의 필요한 2개 외부 IP 입니다.</p>
-<p>사용자에 맞게 남은 2개의 IP를 입력하시길 바랍니다.</p>
-</div>
-</li>
-<li>
-<p>클라우드센터 Pod 네트워크 정보
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-53.png"><img alt="클라우드센터 Pod 네트워크 정보" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-53.png"/></a></p>
-<ul>
-<li>Pod 네트워크 정보를 입력하는 화면 입니다.</li>
-<li><strong>Pod 이름</strong> 항목에는 <strong>Pod</strong> 를 입력합니다.</li>
-<li><strong>예약된 시스템 게이트웨이</strong> 항목에는 <strong>10.10.0.1</strong> 을 입력합니다.</li>
-<li><strong>예약된 시스템 넷마스크</strong> 항목에는 <strong>255.255.0.0</strong> 을 입력합니다.</li>
-<li><strong>예약된 시스템 시작 IP 주소</strong> 항목에는 <strong>10.10.12.7</strong> 을 입력합니다.</li>
-<li><strong>예약된 시스템 종료 IP 주소</strong> 항목에는 <strong>10.10.12.8</strong> 을 입력합니다.</li>
-<li>입력한 정보를 확인 후 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-</li>
-<li>
-<p>클라우드센터 가상머신용 네트워크 정보
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-54.png"><img alt="클라우드센터 가상머신용 네트워크 정보" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-54.png"/></a></p>
-<ul>
-<li>가상머신용 네트워크 정보를 입력하는 화면입니다.</li>
-<li><strong>VLAN 범위</strong> 에 <strong>101</strong>, <strong>300</strong> 을 입력합니다.</li>
-<li>입력한 정보를 확인 후 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>VLAN을 사용 하지 않는다면, 범위에 1 - 1 을 넣으셔도 무방합니다.</p>
-</div>
-</li>
-<li>
-<p>클라우드센터 클러스터 정보
-   <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-55.png"><img alt="클라우드센터 클러스터 정보" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-55.png"/></a></p>
-<ul>
-<li>클라우드센터 클러스터 정보를 입력하는 화면입니다.</li>
-<li><strong>클러스터 이름</strong> 항목에 <strong>Cluster</strong> 를 입력합니다.</li>
-<li><strong>CPU 아키텍처</strong> 란에 <strong>AMD 64 bits (x84_64)</strong> 서버 사양에 맞게 선택합니다.</li>
-<li>입력한 정보를 확인 후 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-</li>
-<li>
-<p>클라우드센터 호스트 추가
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-56.png"><img alt="클라우드센터 호스트 추가" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-56.png"/></a></p>
-<ul>
-<li>클라우드센터에 호스트를 추가하는 화면 입니다.</li>
-<li><strong>호스트 이름</strong> 항목에는 <strong>10.10.12.1</strong> 을 입력합니다.</li>
-<li><strong>사용자 이름</strong> 항목에는 <strong>root</strong> 를 입력합니다.</li>
-<li><strong>비밀번호</strong> 항목에는 <strong>비밀번호</strong> 를 입력합니다.</li>
-<li><strong>태그</strong> 항목에는 <strong>ablecube1</strong> 을 입력합니다.</li>
-<li>입력한 정보를 확인 후 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-</li>
-<li>
-<p>클라우드센터 기본스토리지 추가
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-57.png"><img alt="클라우드센터 기본스토리지 추가" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-57.png"/></a></p>
-<ul>
-<li>기본 스토리지 추가하는 화면입니다.</li>
-<li><strong>이름</strong> 항목에는 <strong>Primary</strong> 를 입력합니다.</li>
-<li><strong>범위</strong> 선택 박스에는 <strong>cluster</strong> 을 선택합니다.</li>
-<li><strong>제공자</strong> 선택 박스에는 <strong>DefaultPrimary</strong> 를 선택합니다.</li>
-<li><strong>프로토콜</strong> 선택 박스에는 <strong>SharedMountPoint</strong> 를 선택합니다.</li>
-<li><strong>경로</strong> 항목에는 <strong>/mnt/glue-gfs</strong> 를 입력합니다.</li>
-</ul>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>경로 항목을 확인 할려면 ABLESTACK VM Cube 대시보드 화면에서 GFS 디스크 상태에서 마운트 경로를 확인하시면 됩니다.
-<a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-58.png"><img alt="경로 확인" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-58.png"/></a>
-상세 정보 확인은 해당 경로를 클릭하면 확인할 수 있습니다.</p>
-</div>
-<ul>
-<li><strong>스토리지 태그</strong> 항목에는 <strong>glue-gfs</strong> 를 입력합니다.</li>
-</ul>
-</li>
-<li>
-<p>클라우드센터 2차 스토리지 추가
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-59.png"><img alt="클라우드센터 2차 스토리지 추가" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-59.png"/></a></p>
-<ul>
-<li>2차 스토리지를 추가하는 화면입니다.</li>
-<li><strong>제공자</strong> 선택 박스에서 <strong>NFS</strong> 를 선택 합니다.</li>
-<li><strong>이름</strong> 항목에는 <strong>Secondary</strong> 를 입력합니다.</li>
-<li><strong>서버</strong> 항목에는 <strong>10.10.12.10</strong> (ccvm mngt ip) 를 입력합니다.</li>
-<li><strong>경로</strong> 항목에는 <strong>/nfs/secondary</strong> 를 입력합니다.</li>
-<li>입력한 정보를 확인 후 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-</li>
-<li>
-<p>클라우드센터 Zone 추가중
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-60.png"><img alt="클라우드센터 Zone 추가중" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-60.png"/></a></p>
-<ul>
-<li>zone 추가 중 화면 입니다.</li>
-</ul>
-</li>
-<li>
-<p>ablecube2 호스트 추가
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-61.png"><img alt="호스트 추가" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-61.png"/></a></p>
-<ul>
-<li>클라우드센터 ablecube2 호스트를 추가하는 화면 입니다.</li>
-<li><strong>Zone 이름</strong> 항목에는 <strong>Zone</strong> 을 선택합니다.</li>
-<li><strong>Pod 이름</strong> 항목에는 <strong>Pod</strong> 을 선택합니다.</li>
-<li><strong>클러스터</strong> 항목에는 <strong>Cluster</strong> 를 선택합니다.</li>
-<li><strong>호스트 이름</strong> 항목에는 <strong>ablecloud2</strong> 를 입력합니다.</li>
-<li><strong>사용자 이름</strong> 항목에는 <strong>root</strong> 를 입력합니다.</li>
-<li><strong>비밀번호</strong> 항목에는 <strong>비밀번호</strong> 를 입력합니다.</li>
-<li><strong>호스트 태그</strong> 항목에는 <strong>ablecube2</strong> 를 입력합니다.</li>
-<li>입력한 정보를 확인 후 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-</li>
-<li>
-<p>ablecube3 호스트 추가
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-62.png"><img alt="호스트 추가" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-62.png"/></a></p>
-<ul>
-<li>클라우드센터 ablecube3 호스트를 추가하는 화면 입니다.</li>
-<li><strong>Zone 이름</strong> 항목에는 <strong>Zone</strong> 을 선택합니다.</li>
-<li><strong>Pod 이름</strong> 항목에는 <strong>Pod</strong> 을 선택합니다.</li>
-<li><strong>클러스터</strong> 항목에는 <strong>Cluster</strong> 를 선택합니다.</li>
-<li><strong>호스트 이름</strong> 항목에는 <strong>ablecloud3</strong> 를 입력합니다.</li>
-<li><strong>사용자 이름</strong> 항목에는 <strong>root</strong> 를 입력합니다.</li>
-<li><strong>비밀번호</strong> 항목에는 <strong>비밀번호</strong> 를 입력합니다.</li>
-<li><strong>호스트 태그</strong> 항목에는 <strong>ablecube3</strong> 를 입력합니다.</li>
-<li>입력한 정보를 확인 후 <strong>다음</strong> 버튼을 클릭합니다.</li>
-</ul>
-</li>
-<li>
-<p>호스트 라이선스 확인
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-mold-check-license.png"><img alt="호스트 라이선스 확인" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-mold-check-license.png"/></a></p>
-<ul>
-<li>해당 하는 호스트 이름을 클릭하여 라이선스 유효기간을 확인할 수 있습니다.</li>
-</ul>
-</li>
-</ol>
-<h2 id="agent">호스트 agent 구성<a class="headerlink" href="#agent" title="Permanent link">¶</a></h2>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>ABLESTACK구성 시 필요한 최소 1식의 x86 호스트 서버가 준비되어 있어야 하며, 클라우드센터 가상머신은 총 1대입니다.</p>
-<p>클라우드센터 가상머신의 성능 안정화를 위해 <strong>클라우드센터 가상머신(최소 16GB) + 여유 용량 (A)</strong> 가 필요합니다.</p>
-</div>
-<h3 id="_3">호스트 고정 메모리 할당<a class="headerlink" href="#_3" title="Permanent link">¶</a></h3>
-<ol>
-<li>
-<p>호스트 agent 구성파일
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-general-virtualization-host-memory-add.png"><img alt="호스트 설정파일" class="imgCenter imgBorder" src="../../assets/images/install-guide-general-virtualization-host-memory-add.png"/></a></p>
-<ul>
-<li>호스트 Cube 터미널 화면입니다.</li>
-<li>터미널 명령어 <strong>vi /etc/cloudstack/agent/agent.properties</strong> 입력하고 Enter를 누릅니다.</li>
-<li><strong>host.reserved.mem.mb=25600</strong> 라인을 추가하고 <strong>:wq</strong> 명령어로 저장합니다.</li>
-</ul>
-<div class="admonition check">
-<p class="admonition-title">Check</p>
-<p>각 호스트에서 명령어를 실행해야 합니다.</p>
-</div>
-</li>
-<li>
-<p>호스트 cloudstack-agent 서비스 시작
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-host-memory-add-1.png"><img alt="호스트 클라우드 서비스" class="imgCenter imgBorder" src="../../assets/images/install-guide-host-memory-add-1.png"/></a></p>
-<ul>
-<li>터미널 명령어 <strong>systemctl restart cloudstack-agent.service</strong> 를 실행합니다.</li>
-</ul>
-</li>
-</ol>
-<h3 id="agent_1">호스트 agent 파일 수정<a class="headerlink" href="#agent_1" title="Permanent link">¶</a></h3>
-<div class="admonition check">
-<p class="admonition-title">Check</p>
-<p>각 호스트에서 명령어를 실행해야 합니다.</p>
-</div>
-<h4 id="broadcom-nic_2">Broadcom NIC 사용 시<a class="headerlink" href="#broadcom-nic_2" title="Permanent link">¶</a></h4>
-<div class="admonition check">
-<p class="admonition-title">Check</p>
-<p><strong>Isolated 네트워크</strong> 를 구성할 때 ABLESTACK에서 Broadcom NIC을 사용한다면, 반드시 Open vSwitch(OVS) 기반으로 설정해야 합니다.
-이는 Broadcom NIC의 드라이버 및 기능 호환성 문제로 인해, Isolated 환경에서 OVS로만 안정적인 구성이 가능하기 때문입니다.
-<strong>※ 기본 L2 네트워크 구성에는 해당되지 않습니다.</strong></p>
-</div>
-<ol>
-<li>
-<p>호스트 agent 구성파일
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-host-ovs-add.png"><img alt="호스트 설정파일" class="imgCenter imgBorder" src="../../assets/images/install-guide-host-ovs-add.png"/></a></p>
-<ul>
-<li>호스트 Cube 터미널 화면입니다.</li>
-<li>터미널 명령어 <strong>vi /etc/cloudstack/agent/agent.properties</strong> 입력하고 Enter를 누릅니다.</li>
-<li><strong>libvirt.vif.driver=com.cloud.hypervisor.kvm.resource.OvsVifDriver</strong> , <strong>network.bridge.type=openvswitch</strong> 라인을 추가하고 <strong>:wq</strong> 명령어로 저장합니다.</li>
-</ul>
-</li>
-<li>
-<p>호스트 cloudstack-agent 서비스 시작
-    <a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-host-memory-add-1.png"><img alt="호스트 클라우드 서비스" class="imgCenter imgBorder" src="../../assets/images/install-guide-host-memory-add-1.png"/></a></p>
-<ul>
-<li>터미널 명령어 <strong>systemctl restart cloudstack-agent.service</strong> 를 실행합니다.</li>
-</ul>
-</li>
-</ol>
-<div class="cover-brand">ABLESTACK Online Docs</div>
-<p></p>
+<p>새 Mold를 배포한 환경은 <a href="../install-guide-general-virtualization-wall/#vm-wall-setup">VM용 Wall 모니터링센터 구성</a>, 기존 Mold를 사용하는 환경은 <a href="../install-guide-general-virtualization-wall/#vm-shared-wall">공용 Wall 연결</a>로 이동합니다.</p>
+
 </article>
 </div>
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>

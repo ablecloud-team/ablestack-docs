@@ -3,8 +3,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="ABLECLOUD Co. Ltd" name="author"/>
-<link href="../install-guide-wall/" rel="prev"/>
-<link href="../install-guide-add-host/" rel="next"/>
+<link href="../install-guide-general-virtualization-gfs-disk-management/" rel="prev"/>
+<link href="../../gui-guide/" rel="next"/>
 <link href="../../assets/favicon.png" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.6.2" name="generator"/>
 <title>Genie 설치 가이드 - ABLESTACK Online Docs</title>
@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CCutive+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
 <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"Cutive Mono"}</style>
 <link href="../../assets/css/basic.css" rel="stylesheet"/>
+<link href="../guide.css" rel="stylesheet"/>
 <link href="../../assets/css/video-guide.css" rel="stylesheet"/>
 <link href="../../assets/css/api-guide.css" rel="stylesheet"/>
 <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -33,7 +34,7 @@
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#ablestack-genie">
+<a class="md-skip" href="#genie">
           Skip to content
         </a>
 </div>
@@ -161,7 +162,7 @@
         </a>
 </li>
 <li class="md-tabs__item md-tabs__item--active">
-<a class="md-tabs__link" href="../getting-started-overview/">
+<a class="md-tabs__link" href="../">
           
   
   시작하기
@@ -1393,40 +1394,48 @@
             시작하기
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item md-nav__item--active md-nav__item--nested">
-<input checked="" class="md-nav__toggle md-toggle" id="__nav_5_1" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../">
 <span class="md-ellipsis">
-    ABLESTACK HCI 설치 가이드
+    ABLESTACK 제품 타입 선택
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+<span class="md-ellipsis">
+    HCI 설치 가이드
     
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="true" aria-labelledby="__nav_5_1_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_5_1">
+<nav aria-expanded="false" aria-labelledby="__nav_5_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_2">
 <span class="md-nav__icon md-icon"></span>
-            ABLESTACK HCI 설치 가이드
+            HCI 설치 가이드
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
 <a class="md-nav__link" href="../getting-started-overview/">
 <span class="md-ellipsis">
-    설치전 준비사항
+    설치 전 준비사항
     
   </span>
 </a>
 </li>
-<li class="md-nav__item md-nav__item--active md-nav__item--nested">
-<input checked="" class="md-nav__toggle md-toggle" id="__nav_5_1_2" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_1_2" id="__nav_5_1_2_label" tabindex="0">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_2_2" id="__nav_5_2_2_label" tabindex="0">
 <span class="md-ellipsis">
     구성요소별 설치 가이드
     
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="true" aria-labelledby="__nav_5_1_2_label" class="md-nav" data-md-level="3">
-<label class="md-nav__title" for="__nav_5_1_2">
+<nav aria-expanded="false" aria-labelledby="__nav_5_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_2_2">
 <span class="md-nav__icon md-icon"></span>
             구성요소별 설치 가이드
           </label>
@@ -1434,7 +1443,47 @@
 <li class="md-nav__item">
 <a class="md-nav__link" href="../install-guide-cube/">
 <span class="md-ellipsis">
-    Cube 설치 가이드
+    Cube 설치 개요
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-cube-ipmi/">
+<span class="md-ellipsis">
+    1. IPMI 원격 콘솔과 ISO 부팅
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-cube-os/">
+<span class="md-ellipsis">
+    2. Cube OS 설치
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-cube-network/">
+<span class="md-ellipsis">
+    3. Cube 설치 후 네트워크 설정
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-cube-license/">
+<span class="md-ellipsis">
+    4. HCI 라이선스 등록
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-cube-cluster/">
+<span class="md-ellipsis">
+    5. 클러스터 구성 준비
     
   </span>
 </a>
@@ -1442,7 +1491,7 @@
 <li class="md-nav__item">
 <a class="md-nav__link" href="../install-guide-glue/">
 <span class="md-ellipsis">
-    Glue 설치 가이드
+    6. Glue 설치와 스토리지센터 구성
     
   </span>
 </a>
@@ -1450,7 +1499,7 @@
 <li class="md-nav__item">
 <a class="md-nav__link" href="../install-guide-mold/">
 <span class="md-ellipsis">
-    Mold 설치 가이드
+    7. Mold 설치와 Zone 구성
     
   </span>
 </a>
@@ -1458,10 +1507,333 @@
 <li class="md-nav__item">
 <a class="md-nav__link" href="../install-guide-wall/">
 <span class="md-ellipsis">
-    Wall 설치 가이드
+    8. Wall 모니터링센터 구성
     
   </span>
 </a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+<span class="md-ellipsis">
+    VM 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_3">
+<span class="md-nav__icon md-icon"></span>
+            VM 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-overview/">
+<span class="md-ellipsis">
+    설치 전 준비사항
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_3_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_3_2" id="__nav_5_3_2_label" tabindex="0">
+<span class="md-ellipsis">
+    구성요소별 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_3_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_3_2">
+<span class="md-nav__icon md-icon"></span>
+            구성요소별 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-ipmi/">
+<span class="md-ellipsis">
+    1. IPMI 원격 콘솔과 ISO 부팅
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-os/">
+<span class="md-ellipsis">
+    2. Cube OS 설치
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-cube/">
+<span class="md-ellipsis">
+    3. Cube 설치 후 설정
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-gfs/">
+<span class="md-ellipsis">
+    4. GFS2 공유 스토리지 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-mold/">
+<span class="md-ellipsis">
+    5. Mold 설치와 Zone 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-wall/">
+<span class="md-ellipsis">
+    6. Wall 모니터링센터 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-verify/">
+<span class="md-ellipsis">
+    7. 설치 완료 확인과 시험 VM
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+<span class="md-ellipsis">
+    Standalone 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_4">
+<span class="md-nav__icon md-icon"></span>
+            Standalone 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-standalone-overview/">
+<span class="md-ellipsis">
+    설치 전 준비사항
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_4_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
+<span class="md-ellipsis">
+    구성요소별 설치 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_4_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_4_2">
+<span class="md-nav__icon md-icon"></span>
+            구성요소별 설치 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-standalone-ipmi/">
+<span class="md-ellipsis">
+    1. IPMI 원격 콘솔과 ISO 부팅
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-standalone-os/">
+<span class="md-ellipsis">
+    2. Cube OS 설치
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-standalone-cube/">
+<span class="md-ellipsis">
+    3. Cube 설치 후 설정
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-standalone-storage/">
+<span class="md-ellipsis">
+    4. 로컬 스토리지 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-standalone-mold/">
+<span class="md-ellipsis">
+    5. Mold 설치와 Zone 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-standalone-wall/">
+<span class="md-ellipsis">
+    6. Wall 모니터링센터 구성
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-standalone-verify/">
+<span class="md-ellipsis">
+    7. 설치 완료 확인과 시험 VM
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_5_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+<span class="md-ellipsis">
+    설치 후 구성 및 운영
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_5_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_5_5">
+<span class="md-nav__icon md-icon"></span>
+            설치 후 구성 및 운영
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_5_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_5_1" id="__nav_5_5_1_label" tabindex="0">
+<span class="md-ellipsis">
+    설치 검증
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_5_1_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_5_1">
+<span class="md-nav__icon md-icon"></span>
+            설치 검증
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../checklist/">
+<span class="md-ellipsis">
+    ABLESTACK 구성 체크리스트
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../admin-guide/mold/quick-guide-mold/">
+<span class="md-ellipsis">
+    Mold 시험 VM 배포 가이드
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_5_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_5_2" id="__nav_5_5_2_label" tabindex="0">
+<span class="md-ellipsis">
+    호스트 추가 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_5_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_5_2">
+<span class="md-nav__icon md-icon"></span>
+            호스트 추가 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-add-host/">
+<span class="md-ellipsis">
+    HCI 호스트 추가
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-host-add/">
+<span class="md-ellipsis">
+    VM 호스트 추가
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_5_5_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_5_5_3" id="__nav_5_5_3_label" tabindex="0">
+<span class="md-ellipsis">
+    VM 관리 가이드
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_5_5_3_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_5_5_3">
+<span class="md-nav__icon md-icon"></span>
+            VM 관리 가이드
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-clvm-disk-management/">
+<span class="md-ellipsis">
+    CLVM 디스크 관리
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../install-guide-general-virtualization-gfs-disk-management/">
+<span class="md-ellipsis">
+    GFS2 디스크 관리
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
 </li>
 <li class="md-nav__item md-nav__item--active">
 <input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
@@ -1485,356 +1857,21 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#mold">
-<span class="md-ellipsis">
-      Mold 에서의 오토메이션 서비스 배포
-    </span>
-</a>
-<nav aria-label="Mold 에서의 오토메이션 서비스 배포" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#mold_1">
-<span class="md-ellipsis">
-      Mold 글로벌 설정 변경
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
 <a class="md-nav__link" href="#_1">
 <span class="md-ellipsis">
-      오토메이션 컨트롤러 템플릿 생성
+      배포 전에 확인
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#_2">
+<a class="md-nav__link" href="#mold">
 <span class="md-ellipsis">
-      오토메이션 컨트롤러 배포
+      Mold에서 컨트롤러 준비
     </span>
 </a>
 </li>
 </ul>
 </nav>
-</li>
-</ul>
-</nav>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_1_3" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_1_3" id="__nav_5_1_3_label" tabindex="0">
-<span class="md-ellipsis">
-    ABLESTACK HCI 구성관리
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_1_3_label" class="md-nav" data-md-level="3">
-<label class="md-nav__title" for="__nav_5_1_3">
-<span class="md-nav__icon md-icon"></span>
-            ABLESTACK HCI 구성관리
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-add-host/">
-<span class="md-ellipsis">
-    호스트 추가 가이드
-    
-  </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_2" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
-<span class="md-ellipsis">
-    ABLESTACK VM 설치 가이드
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_2_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_5_2">
-<span class="md-nav__icon md-icon"></span>
-            ABLESTACK VM 설치 가이드
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-general-virtualization-overview/">
-<span class="md-ellipsis">
-    설치전 준비사항
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_2_2" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_2_2" id="__nav_5_2_2_label" tabindex="0">
-<span class="md-ellipsis">
-    구성요소별 설치 가이드
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_2_2_label" class="md-nav" data-md-level="3">
-<label class="md-nav__title" for="__nav_5_2_2">
-<span class="md-nav__icon md-icon"></span>
-            구성요소별 설치 가이드
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-general-virtualization-cube/">
-<span class="md-ellipsis">
-    Cube 설치 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-general-virtualization-mold/">
-<span class="md-ellipsis">
-    Mold 설치 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-general-virtualization-wall/">
-<span class="md-ellipsis">
-    Wall 설치 가이드
-    
-  </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_2_3" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_2_3" id="__nav_5_2_3_label" tabindex="0">
-<span class="md-ellipsis">
-    ABLESTACK VM 구성관리
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_2_3_label" class="md-nav" data-md-level="3">
-<label class="md-nav__title" for="__nav_5_2_3">
-<span class="md-nav__icon md-icon"></span>
-            ABLESTACK VM 구성관리
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-general-virtualization-host-add/">
-<span class="md-ellipsis">
-    호스트 추가 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-general-virtualization-clvm-disk-management/">
-<span class="md-ellipsis">
-    CLVM 관리 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-general-virtualization-gfs-disk-management/">
-<span class="md-ellipsis">
-    GFS 관리 가이드
-    
-  </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_3" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
-<span class="md-ellipsis">
-    ABLESTACK STANALONE 설치 가이드
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_3_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_5_3">
-<span class="md-nav__icon md-icon"></span>
-            ABLESTACK STANALONE 설치 가이드
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-standalone-overview/">
-<span class="md-ellipsis">
-    설치전 준비사항
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_3_2" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_3_2" id="__nav_5_3_2_label" tabindex="0">
-<span class="md-ellipsis">
-    구성요소별 설치 가이드
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_3_2_label" class="md-nav" data-md-level="3">
-<label class="md-nav__title" for="__nav_5_3_2">
-<span class="md-nav__icon md-icon"></span>
-            구성요소별 설치 가이드
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-standalone-cube/">
-<span class="md-ellipsis">
-    Cube 설치 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-standalone-mold/">
-<span class="md-ellipsis">
-    Mold 설치 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-standalone-wall/">
-<span class="md-ellipsis">
-    Wall 설치 가이드
-    
-  </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_4" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
-<span class="md-ellipsis">
-    ABLESTACK HCI Filesystem 설치 가이드
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_4_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_5_4">
-<span class="md-nav__icon md-icon"></span>
-            ABLESTACK HCI Filesystem 설치 가이드
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-hci-filesystem-overview/">
-<span class="md-ellipsis">
-    설치전 준비사항
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_4_2" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
-<span class="md-ellipsis">
-    구성요소별 설치 가이드
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_4_2_label" class="md-nav" data-md-level="3">
-<label class="md-nav__title" for="__nav_5_4_2">
-<span class="md-nav__icon md-icon"></span>
-            구성요소별 설치 가이드
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-hci-filesystem-cube/">
-<span class="md-ellipsis">
-    Cube 설치 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-hci-filesystem-glue/">
-<span class="md-ellipsis">
-    Glue 설치 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-hci-filesystem-mold/">
-<span class="md-ellipsis">
-    Mold 설치 가이드
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../install-guide-hci-filesystem-wall/">
-<span class="md-ellipsis">
-    Wall 설치 가이드
-    
-  </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../checklist/">
-<span class="md-ellipsis">
-    구성 확인
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_5_6" type="checkbox"/>
-<label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
-<span class="md-ellipsis">
-    퀵 가이드
-    
-  </span>
-<span class="md-nav__icon md-icon"></span>
-</label>
-<nav aria-expanded="false" aria-labelledby="__nav_5_6_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_5_6">
-<span class="md-nav__icon md-icon"></span>
-            퀵 가이드
-          </label>
-<ul class="md-nav__list" data-md-scrollfix="">
-<li class="md-nav__item">
-<a class="md-nav__link" href="../../admin-guide/mold/quick-guide-mold/">
-<span class="md-ellipsis">
-    Mold 퀵 가이드
-    
-  </span>
-</a>
 </li>
 </ul>
 </nav>
@@ -4541,36 +4578,18 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#mold">
-<span class="md-ellipsis">
-      Mold 에서의 오토메이션 서비스 배포
-    </span>
-</a>
-<nav aria-label="Mold 에서의 오토메이션 서비스 배포" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#mold_1">
-<span class="md-ellipsis">
-      Mold 글로벌 설정 변경
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
 <a class="md-nav__link" href="#_1">
 <span class="md-ellipsis">
-      오토메이션 컨트롤러 템플릿 생성
+      배포 전에 확인
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#_2">
+<a class="md-nav__link" href="#mold">
 <span class="md-ellipsis">
-      오토메이션 컨트롤러 배포
+      Mold에서 컨트롤러 준비
     </span>
 </a>
-</li>
-</ul>
-</nav>
 </li>
 </ul>
 </nav>
@@ -4580,115 +4599,47 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset"><a class="md-content__button md-icon" download="Genie 설치 가이드.pdf" href="index.pdf" title="Download as PDF"><html><body><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m14 2 6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm4 18V9h-5V4H6v16zm-6-1-4-4h2.5v-3h3v3H16z"></path></svg></body></html></a><a class="md-content__button md-icon" href="index.pdf" target="_blank" title="View as PDF"><html><body><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 .41.12.8.34 1.12.07.11.16.21.25.29.36.37.86.59 1.41.59h7.53c-.53-.58-.92-1.25-1.18-2H6V4h7v5h5v3c.7 0 1.37.12 2 .34V8zm4 21 5-4.5-3-2.7-2-1.8v3h-4v3h4z"></path></svg></body></html></a>
 
-<h1 id="ablestack-genie">ABLESTACK Genie 구성진행<a class="headerlink" href="#ablestack-genie" title="Permanent link">¶</a></h1>
-<div class="admonition danger">
-<p class="admonition-title">Danger</p>
-<p>이 문서는 기술지원 용도의 문서입니다. 기술지원 엔지니어가 아닌 사용자가 조작할 때 시스템에 문제가 발생할 수 있습니다.</p>
-</div>
-<p>ABLESTACK Genie 설치 진행 가이드 입니다.
-ABLESTACK Mold 의 <strong>오토메이션</strong> 을 이용하여 진행이 되며 <strong>오토메이션</strong> 메뉴는 <strong>Mold &gt; 구성 &gt; 글로벌 설정</strong> 에서 <strong>cloud.automation.service.enabled</strong> 항목을 <strong>true</strong> 로 값을 변경 하고 ABLESTACK Mold 를 재시작 하면 <strong>오토메이션</strong> 메뉴가 활성화 됩니다.</p>
-<h2 id="mold">Mold 에서의 오토메이션 서비스 배포<a class="headerlink" href="#mold" title="Permanent link">¶</a></h2>
-<h3 id="mold_1">Mold 글로벌 설정 변경<a class="headerlink" href="#mold_1" title="Permanent link">¶</a></h3>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-genie-01.png"><img alt="Genie 글로벌 설정 변경전" class="imgCenter imgBorder" src="../../assets/images/install-guide-genie-01.png"/></a></p>
-<ul>
-<li>구성 &gt; 글로벌 설정 화면에서 <strong>cloud.automation.service.enabled</strong> 검색하여나오는 항목의 값을 false 에서 true 로 변경합니다.</li>
-</ul>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-genie-01-01.png"><img alt="Genie 글로벌 설정 변경전" class="imgCenter imgBorder" src="../../assets/images/install-guide-genie-01-01.png"/></a></p>
-<ul>
-<li>상기 글로벌 설정을 적용하기 위해 ABLECLOUD Mold의 관리 서비스를 재시작해야 합니다. 이를 위해 ABLESTACK VM Cube의 Cockpit에 접속합니다. "ABLESTACK 플러그인 &gt; 클라우드센터 가상머신 상태 드롭다운 메뉴 &gt; Mold 서비스 제어"를 순서대로 클릭합니다.</li>
-</ul>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-genie-01-02.png"><img alt="Genie 글로벌 설정 변경전" class="imgCenter imgBorder" src="../../assets/images/install-guide-genie-01-02.png"/></a></p>
-<ul>
-<li>제어명령을 "재시작"으로 선택한 후 클릭하여 실행합니다.</li>
-</ul>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-genie-02.png"><img alt="Genie 글로벌 설정 변경후 Mold 재시작" class="imgCenter imgBorder" src="../../assets/images/install-guide-genie-02.png"/></a></p>
-<ul>
-<li>Mold의 관리 서비스가 재시작된 후, 오토메이션 서비스 메뉴가 활성화 된 것을 확인할 수 있습니다.</li>
-</ul>
-<h3 id="_1">오토메이션 컨트롤러 템플릿 생성<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-genie-03.png"><img alt="Genie 컨트롤러 템플릿 생성1" class="imgCenter imgBorder" src="../../assets/images/install-guide-genie-03.png"/></a></p>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-genie-04.png"><img alt="Genie 컨트롤러 템플릿 생성2" class="imgCenter imgBorder" src="../../assets/images/install-guide-genie-04.png"/></a></p>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>오토메이션 컨트롤러 템플릿 생성은 관리자 계정으로만 가능합니다.</p>
-</div>
-<ul>
-<li><strong>이름</strong> 입력창에는 컨트롤러 템플릿 이름을 입력합니다.</li>
-<li><strong>설명</strong> 입력창에는 컨트롤러 템플릿 설명을 입력합니다.</li>
-<li><strong>버전</strong> 입력창에는 컨트롤러 템플릿 버전을 입력합니다.</li>
-<li><strong>업로드 유형</strong> 선택창에서는 템플릿 또는 URL을 선택합니다.<ul>
-<li><strong>템플릿</strong> 선택은 기존에 Mold 에 등록된 템플릿에서 컨트롤러 템플릿을 선택할 수 있습니다.<ul>
-<li><strong>Genie 템플릿</strong> 선택창에서는 Mold에서 등록된 Genie용 템플릿을 선택할 수 있습니다.</li>
-</ul>
-</li>
-<li><strong>URL</strong> 선택은 웹에서 컨트롤러 템플릿을 다운로드 하여 등록할 수 있습니다.<ul>
-<li><strong>Zone</strong> 선택은 Mold 인프라스트럭쳐에서 구성된 Zone을 선택할 수 있습니다.</li>
-<li><strong>하이퍼바이저</strong> 선택은 Mold 인프라스트럭쳐에서 구성된 Zone의 하이퍼 바이저를 선택할 수 있습니다.</li>
-<li><strong>형식</strong> 등록하는 템플릿의 형식을 선택할 수 있습니다.</li>
-<li><strong>URL</strong> 입력창에는 Genie용 템플릿 다운로드 URL을 입력할 수 있습니다.</li>
-<li><strong>OS 유형</strong> 선택창은 Genie용 템플릿의 OS 타입을 선택할 수 있습니다.<ul>
-<li><strong>Other PV (64-bit)</strong> 를 선택합니다.</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-<li>입력 및 선택 항목을 확인 후 에 <strong>다음</strong> 버튼을 클릭하여 컨트롤러 템플릿을 등록합니다.</li>
-</ul>
-<h3 id="_2">오토메이션 컨트롤러 배포<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
-<p><a class="glightbox" data-desc-position="bottom" data-height="auto" data-type="image" data-width="80%" href="../../assets/images/install-guide-genie-05.png"><img alt="Genie 오토메이션 컨트롤러 배포" class="imgCenter imgBorder" src="../../assets/images/install-guide-genie-05.png"/></a></p>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>오토메이션 컨트롤러는 하나의 계정당 하나만 생성 가능합니다.</p>
-</div>
-<ul>
-<li><strong>이름</strong> 입력창에는 배포할 오토메이션 컨트롤러의 이름을 입력합니다.</li>
-<li><strong>설명</strong> 입력창에는 배포할 오토메이션 컨트롤러의 설명을 입력합니다.</li>
-<li><strong>컨트롤러 템플릿 버전</strong> 선택창에는 컨트롤러 템플릿 메뉴에서 등록한 템플릿을 선택합니다.</li>
-<li><strong>컴퓨트 오퍼링</strong> 선택창에는 배포할 컨트롤러의 오퍼링을 선택합니다.</li>
-</ul>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>오토메이션 컨트롤러가 동작하기 위한 VM의 <strong>최소 오퍼링</strong> 은 CPU(4Core), Memory(8GB)입니다.</p>
-</div>
-<ul>
-<li><strong>네트워크</strong> 선택창에는 컨트롤러와 연결할 네트워크를 선택합니다.</li>
-</ul>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>오토메이션 컨트롤러 생성 시 네트워크 조건:</p>
-<ul>
-<li>하나의 오토메이션 컨트롤러에 한 개의 네트워크에만 할당할 수 있습니다. (여러 개의 오토메이션 컨트롤러 생성 가능)</li>
-<li>네트워크 상태는 <strong>Allocated</strong> 여야 합니다.</li>
-<li>오토메이션 컨트롤러는 <strong>isolated</strong> 네트워크로만 배포가 가능하며 해당 네트워크의 <strong>송신 규칙</strong> 은 제거된 상태여야 합니다.</li>
-<li>오토메이션 컨트롤러는 <strong>Source-Nat</strong> 방식의 Public IP에 할당되어 배포됩니다.</li>
-</ul>
-</div>
-<ul>
-<li><strong>오토메이션 컨트롤러 IP</strong> 입력창에는 오토메이션 컨트롤러의 IP를 입력합니다. 선택 사항입니다.</li>
-</ul>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>오토메이션 컨트롤러의 IP는 위에서 선택한 네트워크 선택창에서 선택한 네트워크의 <strong>CIDR</strong> 의 범위안에 IP를 입력해야 합니다.
-입력하지 않을 경우, IP 주소가 자동으로 할당됩니다.</p>
-</div>
-<ul>
-<li>입력 및 선택 항목을 확인 후에 <strong>다음</strong> 버튼을 클릭하여 오토메이션 컨트롤러 배포를 진행합니다.</li>
-</ul>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>오토메이션 컨트롤러가 생성되고 Genie 대시보드에 접속하기 위해서는 약 2분정도의 시간이 소요됩니다.</p>
-</div>
+<h1 class="getting-started-guide" id="genie"><span class="legacy-heading" id="ablestack-genie" aria-hidden="true"></span>Genie 자동화 컨트롤러 배포<a class="headerlink" href="#genie" title="Permanent link">¶</a></h1>
+<p>Genie는 Mold에 등록한 인프라에서 승인된 작업을 반복 실행할 때 사용합니다. 첫 설정은 시험 컨트롤러와 읽기 전용 작업으로 검증한 뒤 운영 대상에 적용합니다.</p>
+<h2 id="_1">배포 전에 확인<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>확인 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mold</td>
+<td>대상 Zone에서 VM, 저장소와 게스트 네트워크가 정상이며 컨트롤러를 관리할 권한이 있습니다.</td>
+</tr>
+<tr>
+<td>템플릿</td>
+<td>사용할 버전의 컨트롤러 이미지와 해당 Zone에 등록할 방법을 확보했습니다.</td>
+</tr>
+<tr>
+<td>네트워크</td>
+<td>배포할 Zone에서 Source NAT 주소를 제공하는 격리 네트워크를 준비합니다. 다른 컨트롤러가 사용 중인 네트워크는 선택할 수 없습니다. 고정 IP를 지정할 때는 해당 네트워크의 주소 범위에서 사용하지 않는 주소를 선택합니다. 컨트롤러에서 관리 대상까지 통신할 수 있는지도 확인합니다.</td>
+</tr>
+<tr>
+<td>오퍼링</td>
+<td>이미지와 예상 작업 규모에 맞는 CPU와 메모리, 디스크 규격을 준비했습니다.</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>오토메이션 컨트롤러의 SSH Key로 생성된 SSH 키 쌍은 <code>"[오토메이션_컨트롤러_이름]-genie"</code> 라는 이름으로 생성됩니다. 생성된 <strong>SSH 키 쌍</strong> 이 <strong>삭제</strong> 되면 오토메이션 컨트롤러가 VM을 정상적으로 배포할 수 없습니다.</p>
+<p class="admonition-title">컨트롤러 VM과 SSH 키 쌍 보호</p>
+<p>Mold가 컨트롤러를 관리하는 데 사용하는 VM이나 SSH 키 쌍을 직접 변경하거나 삭제하면 연결이 끊길 수 있습니다. 컨트롤러를 제거할 때는 실행 중인 작업과 예약을 중단하고 필요한 구성과 이력을 보관한 뒤 Mold의 <strong>오토메이션</strong> 메뉴에서 컨트롤러를 삭제합니다.</p>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>오토메이션 컨트롤러의 VM은 <code>"[오토메이션_컨트롤러_이름]-genie"</code> 라는 이름으로 생성되며 Mold의 "컴퓨트 -&gt; 가상머신" 메뉴에서 확인 할 수 있습니다. 하지만 정상적 서비스 사용을 위해 정지, 삭제, 재시작 등은 "오토메이션 -&gt; 오토메이션 컨트롤러" 메뉴를 통해 제어되어야 합니다.</p>
-</div>
-<p>다음 설치 작업을 진행합니다.</p>
+<h2 id="mold"><span class="legacy-heading" id="mold_1" aria-hidden="true"></span><span class="legacy-heading" id="_2" aria-hidden="true"></span>Mold에서 컨트롤러 준비<a class="headerlink" href="#mold" title="Permanent link">¶</a></h2>
+<ol>
+<li><strong>Mold → 오토메이션</strong>이 표시되는지 확인합니다. 메뉴가 없으면 관리자와 함께 오토메이션 활성화 설정 및 역할 권한을 확인합니다. 설정 변경에 서비스 재시작이 필요한 경우에는 정비 시간에 반영합니다.</li>
+<li><a href="../../admin-guide/mold/mold-admin-guide-automation-controller-templates/">컨트롤러 템플릿</a>에서 이미지를 등록하고, 배포할 Zone에서 사용할 수 있는 상태인지 확인합니다.</li>
+<li><a href="../../admin-guide/mold/mold-admin-guide-automation-controller/">오토메이션 컨트롤러</a>에서 템플릿 버전과 오퍼링, 대상 네트워크를 선택해 배포합니다.</li>
+<li>게스트 VM 전원뿐 아니라 컨트롤러가 <strong>실행 중</strong>으로 표시되는지 확인합니다. 화면에 나온 접속 경로를 사용해 로그인하고 조직의 계정 정책을 적용합니다.</li>
+</ol>
+<p><a href="../../administration/genie/quick-start/">Genie 조회 작업 한 번 실행하기</a>에 따라 시험 대상에서 출력과 작업 이력을 확인합니다. 대상이나 권한이 예상과 다르면 운영 자동화를 시작하기 전에 수정합니다.</p>
 
 </article>
 </div>
