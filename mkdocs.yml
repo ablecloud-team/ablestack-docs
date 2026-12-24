@@ -330,8 +330,8 @@ nav:
     - 호환성 확인:
       - 이전 키와 대체 설정: settings/retired.md
   - 시작하기:
-    - 설치 방식 선택: getting-started/index.md
-    - ABLESTACK HCI 설치 가이드:
+    - ABLESTACK 제품 타입 선택: getting-started/index.md
+    - HCI 설치 가이드:
       - 설치 전 준비사항: getting-started/getting-started-overview.md
       - 구성요소별 설치 가이드:
         - Cube 설치 개요: getting-started/install-guide-cube.md
@@ -343,7 +343,7 @@ nav:
         - 6. Glue 설치와 스토리지센터 구성: getting-started/install-guide-glue.md
         - 7. Mold 설치와 Zone 구성: getting-started/install-guide-mold.md
         - 8. Wall 모니터링센터 구성: getting-started/install-guide-wall.md
-    - ABLESTACK VM 설치 가이드:
+    - VM 설치 가이드:
       - 설치 전 준비사항: getting-started/install-guide-general-virtualization-overview.md
       - 구성요소별 설치 가이드:
         - 1. IPMI 원격 콘솔과 ISO 부팅: getting-started/install-guide-general-virtualization-ipmi.md
@@ -353,7 +353,7 @@ nav:
         - 5. Mold 설치와 Zone 구성: getting-started/install-guide-general-virtualization-mold.md
         - 6. Wall 모니터링센터 구성: getting-started/install-guide-general-virtualization-wall.md
         - 7. 설치 완료 확인과 시험 VM: getting-started/install-guide-general-virtualization-verify.md
-    - ABLESTACK Standalone 설치 가이드:
+    - Standalone 설치 가이드:
       - 설치 전 준비사항: getting-started/install-guide-standalone-overview.md
       - 구성요소별 설치 가이드:
         - 1. IPMI 원격 콘솔과 ISO 부팅: getting-started/install-guide-standalone-ipmi.md

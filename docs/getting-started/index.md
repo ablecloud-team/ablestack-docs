@@ -2,13 +2,13 @@
 
 새 데이터센터에 ABLESTACK을 배포하는 인프라 관리자용 가이드입니다. 먼저 업무 VM이 사용할 저장소와 장애 대응 범위를 정하세요. 그 결정에 따라 필요한 호스트와 Cube의 구성 마법사에서 선택할 유형이 달라집니다.
 
-## 설치 방식 선택
+## ABLESTACK 제품 타입 선택 { #_1 }
 
-| 설치 방식 | 선택 기준 |
+| 제품 타입 | 선택 기준 |
 | --- | --- |
-| [HCI](getting-started-overview.md) | 서버 3대 이상의 내장 디스크를 Glue로 묶어 연산과 저장 공간을 함께 확장합니다. |
-| [VM](install-guide-general-virtualization-overview.md) | 호스트 한 대 이상에 외장 스토리지의 LUN을 연결하고 GFS2 공유 스토리지를 구성합니다. |
-| [Standalone](install-guide-standalone-overview.md) | 서버 한 대에 로컬 스토리지로 가상화 환경을 구성합니다. |
+| [HCI 설치 가이드](getting-started-overview.md) | 서버 3대 이상의 내장 디스크를 Glue로 묶어 연산과 저장 공간을 함께 확장합니다. |
+| [VM 설치 가이드](install-guide-general-virtualization-overview.md) | 호스트 한 대 이상에 외장 스토리지의 LUN을 연결하고 GFS2 공유 스토리지를 구성합니다. |
+| [Standalone 설치 가이드](install-guide-standalone-overview.md) | 서버 한 대에 로컬 스토리지로 가상화 환경을 구성합니다. |
 
 ## 설치 진행 순서
 
