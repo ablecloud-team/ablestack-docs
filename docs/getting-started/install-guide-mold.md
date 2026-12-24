@@ -9,8 +9,8 @@ ABLESTACK 4.10 Europa의 HCI 클러스터에 새 클라우드센터를 배포합
 ### 배포 전 확인 { #ccvm-prerequisites }
 
 - Cube의 **ABLESTACK 설치 및 구성 단계**에서 **스토리지센터 구성**과 **스토리지 클러스터 상세 구성**이 모두 **완료**인지 확인합니다. [스토리지 구성 완료 확인](install-guide-glue.md#glue-storage-ready)에서 Glue 상태와 `rbd` 풀을 확인합니다. CCVM의 루트 디스크는 이 풀에 배치됩니다.
-- [클러스터 구성 준비](install-guide-cube-cluster.md)에서 **이 클러스터에 클라우드센터 배포**로 준비한 프로파일을 확인합니다. 작업표에서 CCVM에 예약한 관리 IP, 접두 길이, 게이트웨이와 DNS를 확인하고, Cube 및 SCVM에 이미 배정한 주소와 겹치지 않는지 대조합니다.
-- CCVM을 실행할 호스트에서 [관리 네트워크 브리지](install-guide-cube-network.md#management-bridge)가 연결되어 있는지 확인합니다. 별도 서비스망으로도 Mold에 접속하는 구성이라면 해당 브리지와 서비스 NIC의 주소도 준비합니다.
+- [클러스터 구성 준비](install-guide-cube-cluster.md)에서 **이 클러스터에 클라우드센터 배포**로 준비한 프로파일을 확인합니다. 작업표에서 CCVM에 예약한 관리 IP, 접두 길이, 게이트웨이와 DNS를 확인하고, Cube 및 SCVM에 이미 배정한 IP 주소와 겹치지 않는지 대조합니다.
+- CCVM을 실행할 호스트에서 [관리 네트워크 브리지](install-guide-cube-network.md#management-bridge)가 연결되어 있는지 확인합니다. 별도 서비스망으로도 Mold에 접속하는 구성이라면 해당 브리지와 서비스 NIC의 IP 주소도 준비합니다.
 
 ### 1. CCVM 배포 마법사 열기 { #ccvm-wizard }
 
@@ -18,7 +18,7 @@ ABLESTACK 4.10 Europa의 HCI 클러스터에 새 클라우드센터를 배포합
 2. **구성 및 배포 단계**에서 **클라우드센터 가상머신 배포**가 **다음 단계**로 표시되면 해당 항목을 누릅니다.
 3. 마법사의 **개요**에서 필요한 정보를 확인하고 **다음**을 누릅니다. 클라우드센터의 장애조치(HA)는 프로파일의 **호스트 PN IP**를 기준으로 자동 구성됩니다.
 
-이 단계에서 배포 방식을 바꾸려면 **개요 → 기존 클라우드센터 연결**에서 운영 환경의 주소를 입력하고 [기존 Mold 등록](#hci-existing-mold)으로 이동합니다.
+이 단계에서 배포 방식을 바꾸려면 **개요 → 기존 클라우드센터 연결**에서 운영 중인 Mold의 HTTPS 접속 URL을 입력하고 [기존 Mold 등록](#hci-existing-mold)으로 이동합니다.
 
 ### 2. 컴퓨트 자원 지정 { #ccvm-compute }
 
@@ -44,16 +44,16 @@ ABLESTACK 4.10 Europa의 HCI 클러스터에 새 클라우드센터를 배포합
 [![관리네트워크의 bridge0과 선택 해제된 서비스네트워크 항목](../assets/images/getting-started/hci-ccvm-deploy/ccvm-network-light.png){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-ccvm-deploy/ccvm-network-light.png){ .glightbox data-type="image" data-width="min(80vw, 1015px)" data-gallery="hci-ccvm-cube-light" }
 [![관리네트워크의 bridge0과 선택 해제된 서비스네트워크 항목](../assets/images/getting-started/hci-ccvm-deploy/ccvm-network-dark.jpg){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-ccvm-deploy/ccvm-network-dark.jpg){ .glightbox data-type="image" data-width="min(80vw, 1015px)" data-gallery="hci-ccvm-cube-dark" }
 
-### 4. 클러스터 프로파일과 CCVM 주소 대조 { #ccvm-profile }
+### 4. 클러스터 프로파일과 CCVM IP 주소 대조 { #ccvm-profile }
 
 **클러스터 및 네트워크 정보**에서 Cube에 저장된 `cluster.json` 프로파일과 자동으로 채워진 CCVM 관리망 정보를 확인합니다.
 
 1. **클러스터 구성 프로파일**의 호스트 수와 행 순서를 확인합니다. 각 행의 **호스트명**, **호스트 IP**, **SCVM MNGT IP**, **호스트 PN IP**, **SCVM PN IP**, **SCVM CN IP**를 작업표와 대조합니다. 장애조치가 통신에 사용하는 **호스트 PN IP** 열을 특히 확인합니다.
-2. **호스트명(CCVM)**, **관리 NIC IP**, **관리 NIC Gateway**, **관리 NIC DNS**를 확인합니다. 관리 NIC IP는 IP와 접두 길이를 합친 CIDR 형식입니다. 문서 예시 `192.168.0.10/24`처럼 사이트에 예약한 실제 주소와 접두 길이를 사용합니다. 관리망 입력값이 잠겨 있고 작업표와 다르면 배포를 시작하기 전에 [클러스터 구성 준비](install-guide-cube-cluster.md)에서 저장한 프로파일을 확인합니다.
-3. 서비스네트워크를 선택했다면 **서비스 NIC IP**에 주소와 접두 길이, **서비스 NIC Gateway**에 서비스망 게이트웨이, **서비스 NIC DNS**에는 설계에 따라 DNS를 입력합니다. 프로파일과 네트워크 값의 대조를 마친 뒤 **다음**을 누릅니다.
+2. **호스트명(CCVM)**, **관리 NIC IP**, **관리 NIC Gateway**, **관리 NIC DNS**를 확인합니다. 관리 NIC IP는 IP 주소와 접두 길이를 합친 CIDR 형식입니다. 문서 예시 `192.168.0.10/24`처럼 사이트에 예약한 실제 IP 주소와 접두 길이를 사용합니다. 관리망 입력값이 잠겨 있고 작업표와 다르면 배포를 시작하기 전에 [클러스터 구성 준비](install-guide-cube-cluster.md)에서 저장한 프로파일을 확인합니다.
+3. 서비스네트워크를 선택했다면 **서비스 NIC IP**에 IP 주소와 접두 길이, **서비스 NIC Gateway**에 서비스망 게이트웨이, **서비스 NIC DNS**에는 설계에 따라 DNS를 입력합니다. 프로파일과 네트워크 값의 대조를 마친 뒤 **다음**을 누릅니다.
 
-[![클러스터 구성 프로파일의 호스트별 주소 열과 CCVM 관리 NIC 항목](../assets/images/getting-started/hci-ccvm-deploy/ccvm-profile-light.png){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-ccvm-deploy/ccvm-profile-light.png){ .glightbox data-type="image" data-width="min(80vw, 1400px)" data-gallery="hci-ccvm-cube-light" }
-[![클러스터 구성 프로파일의 호스트별 주소 열과 CCVM 관리 NIC 항목](../assets/images/getting-started/hci-ccvm-deploy/ccvm-profile-dark.png){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-ccvm-deploy/ccvm-profile-dark.png){ .glightbox data-type="image" data-width="min(80vw, 1400px)" data-gallery="hci-ccvm-cube-dark" }
+[![클러스터 구성 프로파일의 호스트별 IP 주소 열과 CCVM 관리 NIC 항목](../assets/images/getting-started/hci-ccvm-deploy/ccvm-profile-light.png){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-ccvm-deploy/ccvm-profile-light.png){ .glightbox data-type="image" data-width="min(80vw, 1400px)" data-gallery="hci-ccvm-cube-light" }
+[![클러스터 구성 프로파일의 호스트별 IP 주소 열과 CCVM 관리 NIC 항목](../assets/images/getting-started/hci-ccvm-deploy/ccvm-profile-dark.png){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-ccvm-deploy/ccvm-profile-dark.png){ .glightbox data-type="image" data-width="min(80vw, 1400px)" data-gallery="hci-ccvm-cube-dark" }
 
 ### 5. 설정 검토와 배포 실행 { #ccvm-run-deploy }
 
@@ -90,7 +90,7 @@ OS 이미지를 Glue의 `rbd` 풀에 적재하고 가상머신을 시작하는 �
 !!! note "구성 완료 직후 접속이 지연되는 경우"
     **클라우드센터 구성**이 **완료**로 표시된 후에도 서버 및 네트워크 성능에 따라 웹 서비스가 응답하기까지 시간이 걸릴 수 있습니다. 바로가기를 눌렀을 때 **클라우드센터 웹 서비스에 연결할 수 없습니다**라는 안내가 나오면 잠시 기다린 뒤 바로가기를 다시 선택합니다.
 
-    지연이 계속되면 Cube의 **클라우드센터 가상머신 상태**에서 가상머신과 **MOLD 서비스**의 상태를 확인합니다. 관리 단말에서 접속할 수 있는 망인지 확인하고, 예약한 CCVM 주소와 브리지 설정을 대조합니다.
+    지연이 계속되면 Cube의 **클라우드센터 가상머신 상태**에서 가상머신과 **MOLD 서비스**의 상태를 확인합니다. 관리 단말에서 접속할 수 있는 망인지 확인하고, 예약한 CCVM IP 주소와 브리지 설정을 대조합니다.
 
 [![클라우드센터 구성 완료와 관리 페이지 바로가기 및 접속 지연 안내](../assets/images/getting-started/hci-ccvm-deploy/ccvm-mold-link-light.png){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-ccvm-deploy/ccvm-mold-link-light.png){ .glightbox data-type="image" data-width="min(80vw, 1569px)" data-gallery="hci-ccvm-cube-light" }
 [![클라우드센터 구성 완료와 관리 페이지 바로가기 및 접속 지연 안내](../assets/images/getting-started/hci-ccvm-deploy/ccvm-mold-link-dark.jpg){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-ccvm-deploy/ccvm-mold-link-dark.jpg){ .glightbox data-type="image" data-width="min(80vw, 1569px)" data-gallery="hci-ccvm-cube-dark" }
@@ -103,7 +103,7 @@ ABLESTACK 4.10 Europa에서 새 HCI 환경을 Mold에 등록합니다. Zone은 �
 
 - Cube에서 [클라우드센터 구성](#configure-cloud-center)이 **완료**이고 **관리 페이지 바로가기 → 클라우드센터**로 Mold의 로그인 화면을 열 수 있는지 확인합니다.
 - [Glue의 스토리지 구성](install-guide-glue.md#glue-storage-ready)이 정상인지 확인합니다. 생성한 `rbd` 풀, Glue 모니터 이름, Cube 호스트의 현재 관리자 로그인 정보를 준비합니다.
-- [HCI 주소 작업표](getting-started-overview.md#network-plan)에 호스트별 관리 주소, CCVM 관리 주소, 브리지와 VLAN, DNS와 게이트웨이를 기록합니다. **서비스용 IP 범위**와 **Pod의 시스템 VM 관리 IP 범위**를 구분해 예약합니다. 이미 사용 중인 호스트·SCVM·CCVM 주소, 게이트웨이와 DHCP 범위가 예약 구간과 겹치지 않는지 확인합니다.
+- [HCI IP 주소 작업표](getting-started-overview.md#network-plan)에 호스트별 관리 IP 주소, CCVM 관리 IP 주소, 브리지와 VLAN, DNS와 게이트웨이를 기록합니다. **서비스용 IP 범위**와 **Pod의 시스템 VM 관리 IP 범위**를 구분해 예약합니다. 이미 사용 중인 호스트·SCVM·CCVM IP 주소, 게이트웨이와 DHCP 범위가 예약 구간과 겹치지 않는지 확인합니다.
 
 이 가이드의 예시 관리망은 `192.168.0.0/24`이고 넷마스크는 `255.255.255.0`입니다. 접두 길이와 넷마스크는 설치 환경마다 달라질 수 있으므로 실제로 배정된 값을 사용합니다. 호스트·DNS·게이트웨이와 서비스용·Pod용 IP 범위는 작업표에서 확인합니다. 서비스망을 분리했다면 서비스용 트래픽에는 그 망의 넷마스크와 게이트웨이를 적용합니다.
 
@@ -155,18 +155,18 @@ ABLESTACK 4.10 Europa에서 새 HCI 환경을 Mold에 등록합니다. Zone은 �
 
 ### 4. 서비스용 IP 범위 등록 { #mold-zone-public-traffic }
 
-1. **네트워크 → 서비스용 트래픽**에서 서비스망의 **게이트웨이**, **넷마스크**, **시작 IP 주소**, **종료 IP 주소**를 입력합니다. 태그가 필요한 경우 승인된 **VLAN/VNI**를 입력합니다. 서비스망을 태그 없이 연결하는 구성에서는 이 항목을 비워 둡니다. 이 단계의 Public 서비스 주소 범위는 [CCVM 서비스 NIC](#ccvm-network)의 주소 설정과 용도가 다릅니다.
-2. 문서 예시는 게이트웨이 `192.168.0.254`, 넷마스크 `255.255.255.0`, 범위 `192.168.0.4`~`192.168.0.5`입니다. 범위의 양 끝이 서비스망에 속하고 다른 장비에 배정한 주소와 겹치지 않는지 확인합니다.
-3. **추가**를 눌러 목록에 범위를 등록합니다. Source NAT를 쓰는 격리 게스트망을 만들 경우 가상 라우터가 사용할 Public 주소도 등록합니다. 추가 예시 범위는 `192.168.0.8`~`192.168.0.9`입니다. 목록의 게이트웨이와 예약 범위를 확인한 뒤 **다음**을 누릅니다.
+1. **네트워크 → 서비스용 트래픽**에서 서비스망의 **게이트웨이**, **넷마스크**, **시작 IP 주소**, **종료 IP 주소**를 입력합니다. 태그가 필요한 경우 승인된 **VLAN/VNI**를 입력합니다. 서비스망을 태그 없이 연결하는 구성에서는 이 항목을 비워 둡니다. 이 단계의 Public 서비스용 IP 주소 범위는 [CCVM 서비스 NIC](#ccvm-network)의 IP 주소 설정과 용도가 다릅니다.
+2. 문서 예시는 게이트웨이 `192.168.0.254`, 넷마스크 `255.255.255.0`, 범위 `192.168.0.4`~`192.168.0.5`입니다. 범위의 양 끝이 서비스망에 속하고 다른 장비에 배정한 IP 주소와 겹치지 않는지 확인합니다.
+3. **추가**를 눌러 목록에 범위를 등록합니다. Source NAT를 쓰는 격리 게스트망을 만들 경우 가상 라우터가 사용할 Public IP 주소도 등록합니다. 추가 예시 범위는 `192.168.0.8`~`192.168.0.9`입니다. 목록의 게이트웨이와 예약 범위를 확인한 뒤 **다음**을 누릅니다.
 
 [![서비스용 게이트웨이와 넷마스크 및 IP 범위를 등록하는 화면](../assets/images/getting-started/hci-mold-zone/zone-public-traffic.jpg){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-public-traffic.jpg){ .glightbox data-type="image" data-width="min(80vw, 1038px)" data-gallery="hci-mold-zone-light" }
 [![서비스용 게이트웨이와 넷마스크 및 IP 범위를 등록하는 화면](../assets/images/getting-started/hci-mold-zone/zone-public-traffic-dark.jpg){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-public-traffic-dark.jpg){ .glightbox data-type="image" data-width="min(80vw, 1123px)" data-gallery="hci-mold-zone-dark" }
 
-### 5. Pod의 시스템 VM 관리 주소 예약 { #mold-zone-pod }
+### 5. Pod의 시스템 VM 관리 IP 주소 예약 { #mold-zone-pod }
 
 1. **네트워크 → Pod**에서 **Pod 이름**에 화면의 `Pod`처럼 사용할 이름을 입력합니다.
 2. **예약된 시스템 게이트웨이**와 **예약된 시스템 넷마스크**에는 호스트 관리망의 실제 값을 입력합니다. 예시처럼 관리망 접두 길이가 `/24`이면 넷마스크는 `255.255.255.0`입니다.
-3. **예약된 시스템 시작 IP 주소**와 **예약된 시스템 종료 IP 주소**에는 2차 스토리지 VM(SSVM)과 콘솔 프록시 VM(CPVM)이 관리 통신에 사용할 범위를 입력합니다. 문서 예시는 `192.168.0.6`~`192.168.0.7`입니다. 두 시스템 VM에 각각 IP를 배정할 수 있어야 하며, 이 범위는 앞서 등록한 Public 서비스 주소 범위와 겹치지 않아야 합니다. 입력값을 확인한 뒤 **다음**을 누릅니다.
+3. **예약된 시스템 시작 IP 주소**와 **예약된 시스템 종료 IP 주소**에는 2차 스토리지 VM(SSVM)과 콘솔 프록시 VM(CPVM)이 관리 통신에 사용할 범위를 입력합니다. 문서 예시는 `192.168.0.6`~`192.168.0.7`입니다. 두 시스템 VM에 각각 IP를 배정할 수 있어야 하며, 이 범위는 앞서 등록한 Public 서비스용 IP 주소 범위와 겹치지 않아야 합니다. 입력값을 확인한 뒤 **다음**을 누릅니다.
 
 [![Pod 이름과 예약된 시스템 게이트웨이, 넷마스크 및 관리 IP 범위 입력 화면](../assets/images/getting-started/hci-mold-zone/zone-pod.jpg){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-pod.jpg){ .glightbox data-type="image" data-width="min(80vw, 1040px)" data-gallery="hci-mold-zone-light" }
 [![Pod 이름과 예약된 시스템 게이트웨이, 넷마스크 및 관리 IP 범위 입력 화면](../assets/images/getting-started/hci-mold-zone/zone-pod-dark.jpg){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-pod-dark.jpg){ .glightbox data-type="image" data-width="min(80vw, 1123px)" data-gallery="hci-mold-zone-dark" }
@@ -187,8 +187,8 @@ ABLESTACK 4.10 Europa에서 새 HCI 환경을 Mold에 등록합니다. Zone은 �
 
 마법사에서는 첫 호스트를 등록합니다. Zone 구성을 마친 뒤 이미 준비한 나머지 Cube 호스트를 [같은 클러스터에 등록](#mold-zone-remaining-hosts)합니다.
 
-[![첫 Cube 호스트의 주소와 관리자 인증을 입력하는 화면](../assets/images/getting-started/hci-mold-zone/zone-first-host.jpg){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-first-host.jpg){ .glightbox data-type="image" data-width="min(80vw, 1040px)" data-gallery="hci-mold-zone-light" }
-[![첫 Cube 호스트의 주소와 관리자 인증을 입력하는 화면](../assets/images/getting-started/hci-mold-zone/zone-first-host-dark.jpg){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-first-host-dark.jpg){ .glightbox data-type="image" data-width="min(80vw, 1123px)" data-gallery="hci-mold-zone-dark" }
+[![첫 Cube 호스트의 호스트명과 관리자 인증 정보을 입력하는 화면](../assets/images/getting-started/hci-mold-zone/zone-first-host.jpg){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-first-host.jpg){ .glightbox data-type="image" data-width="min(80vw, 1040px)" data-gallery="hci-mold-zone-light" }
+[![첫 Cube 호스트의 호스트명과 관리자 인증 정보을 입력하는 화면](../assets/images/getting-started/hci-mold-zone/zone-first-host-dark.jpg){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-first-host-dark.jpg){ .glightbox data-type="image" data-width="min(80vw, 1123px)" data-gallery="hci-mold-zone-dark" }
 
 ### 8. Glue Block 기본 스토리지 등록 { #mold-zone-primary-storage }
 
@@ -219,7 +219,7 @@ glue auth get-key client.admin
 
 1. **리소스 추가 → 2차 스토리지**에서 **제공자**를 **NFS**로 선택합니다. **이름**에 `Secondary Storage`처럼 저장소를 구분할 이름을 입력합니다.
 2. **서버**에는 [CCVM의 관리 NIC IP](#ccvm-profile)를 입력합니다. 화면의 예시는 `192.168.0.10`입니다. **경로**는 CCVM이 NFS로 제공하는 **`/nfs/secondary`**로 고정합니다.
-3. 시스템 VM에서 CCVM의 관리 주소와 NFS 경로에 접근할 수 있는지 네트워크 및 방화벽 설계와 대조합니다. **다른 스토리지에서 템플릿 복사**가 표시되면 처음 등록하는 환경에서는 기본값을 유지하고 **다음**을 누릅니다.
+3. 시스템 VM에서 CCVM의 관리 IP 주소와 NFS 경로에 접근할 수 있는지 네트워크 및 방화벽 설계와 대조합니다. **다른 스토리지에서 템플릿 복사**가 표시되면 처음 등록하는 환경에서는 기본값을 유지하고 **다음**을 누릅니다.
 
 [![NFS 제공자와 CCVM 서버 및 /nfs/secondary 경로 입력 화면](../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-light.png){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-light.png){ .glightbox data-type="image" data-width="min(80vw, 1045px)" data-gallery="hci-mold-zone-light" }
 [![NFS 제공자와 CCVM 서버 및 /nfs/secondary 경로 입력 화면](../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-dark.png){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-dark.png){ .glightbox data-type="image" data-width="min(80vw, 1123px)" data-gallery="hci-mold-zone-dark" }
@@ -237,7 +237,7 @@ glue auth get-key client.admin
 
 1. **인프라스트럭처 → 시스템 VM**에서 해당 Zone에 **2차 스토리지 VM**(`secondarystoragevm`)과 **콘솔 프록시 VM**(`consoleproxy`)이 모두 만들어졌는지 확인합니다.
 2. 두 VM의 **상태**와 **Agent 상태**가 모두 **실행 중**인지 확인합니다. 각 항목의 **콘솔 보기**를 열어 콘솔이 표시되는지 확인할 수 있습니다.
-3. Zone 활성화 직후에는 시스템 VM이 실행되기까지 시간이 걸릴 수 있습니다. 상태가 계속 바뀌지 않으면 이벤트에서 해당 VM의 오류를 확인하고, 템플릿 상태와 CCVM의 NFS 연결, Pod·서비스용 주소 범위와 브리지를 대조합니다.
+3. Zone 활성화 직후에는 시스템 VM이 실행되기까지 시간이 걸릴 수 있습니다. 상태가 계속 바뀌지 않으면 이벤트에서 해당 VM의 오류를 확인하고, 템플릿 상태와 CCVM의 NFS 연결, Pod·서비스용 IP 주소 범위와 브리지를 대조합니다.
 
 [![콘솔 프록시와 2차 스토리지 VM의 상태 및 Agent 상태가 모두 실행 중인 화면](../assets/images/getting-started/hci-mold-zone/zone-system-vms-light.png){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-system-vms-light.png){ .glightbox data-type="image" data-width="min(80vw, 1200px)" data-gallery="hci-mold-zone-light" }
 [![콘솔 프록시와 2차 스토리지 VM의 상태 및 Agent 상태가 모두 실행 중인 화면](../assets/images/getting-started/hci-mold-zone/zone-system-vms-dark.png){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-system-vms-dark.png){ .glightbox data-type="image" data-width="min(80vw, 1200px)" data-gallery="hci-mold-zone-dark" }

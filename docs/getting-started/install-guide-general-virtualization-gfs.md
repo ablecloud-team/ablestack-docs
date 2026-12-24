@@ -14,7 +14,7 @@
 
 === "iSCSI"
 
-    1. 각 Cube 터미널의 `/etc/iscsi/initiatorname.iscsi`에서 호스트별 이니시에이터 IQN을 확인합니다. 스토리지에서 해당 IQN을 허용하고 같은 공유 LUN을 매핑합니다. 대상 IQN, 경로별 포털 주소와 포트, CHAP 사용 여부를 기록합니다.
+    1. 각 Cube 터미널의 `/etc/iscsi/initiatorname.iscsi`에서 호스트별 이니시에이터 IQN을 확인합니다. 스토리지에서 해당 IQN을 허용하고 같은 공유 LUN을 매핑합니다. 대상 IQN, 경로별 포털의 IP 주소와 포트, CHAP 사용 여부를 기록합니다.
     2. 스토리지 NIC 또는 본드에 계획한 IP와 VLAN을 구성합니다. 각 경로에서 해당 포털의 TCP 포트에 접근할 수 있는지 확인합니다. 아래 예시의 `<포털 IP>:3260`과 `<대상 IQN>`을 스토리지에서 확인한 값으로 바꿉니다. CHAP을 쓰면 검색·로그인 전에 조직의 인증 설정을 적용합니다.
     3. 각 호스트의 Cube 터미널에서 할당된 포털을 검색하고 지정된 대상에 로그인합니다. 로그인한 대상은 부팅 시 자동 재연결하도록 설정합니다. 이중화 환경에서는 각 포털과 대상의 조합에 반복합니다.
 
@@ -81,15 +81,15 @@ multipath -ll
 
 ## 4. IPMI 펜싱 설정 및 GFS2 배포 { #vm-gfs-fencing }
 
-1. **IPMI 정보**에서 모든 호스트의 BMC 주소와 자격 증명을 확인합니다. 펜싱(STONITH)은 문제가 생긴 호스트의 공유 스토리지 쓰기를 차단하기 위해 해당 호스트의 전원을 제어합니다.
-2. 모든 BMC에 같은 계정을 사용하면 **공통 자격 증명**을 선택해 공통 사용자와 비밀번호를 입력합니다. 호스트별 계정이 다르면 **개별 자격 증명**을 선택합니다. 어느 방식이든 각 호스트 행에 해당 서버의 BMC 주소를 지정합니다.
-3. 각 호스트의 BMC 주소, 사용자와 비밀번호를 [작업표](install-guide-general-virtualization-overview.md#vm-network-plan)와 대조하고 **다음**을 누릅니다. Cube 호스트에서 대상 BMC의 IPMI 네트워크 포트(기본 UDP 623)에 닿고, 해당 계정으로 전원 상태 조회와 전원 제어가 가능한지 확인합니다. 여러 호스트의 BMC 주소는 각각 달라야 합니다.
-4. **설정확인**에서 외부 스토리지 연결 방식, 공유 LUN의 식별자와 호스트별 IPMI 주소를 다시 확인합니다. **구성**을 누른 뒤 **GFS 스토리지 구성 진행 → 실행**을 선택합니다.
+1. **IPMI 정보**에서 모든 호스트의 BMC IP 주소와 자격 증명을 확인합니다. 펜싱(STONITH)은 문제가 생긴 호스트의 공유 스토리지 쓰기를 차단하기 위해 해당 호스트의 전원을 제어합니다.
+2. 모든 BMC에 같은 계정을 사용하면 **공통 자격 증명**을 선택해 공통 사용자와 비밀번호를 입력합니다. 호스트별 계정이 다르면 **개별 자격 증명**을 선택합니다. 어느 방식이든 각 호스트 행에 해당 서버의 BMC IP 주소를 지정합니다.
+3. 각 호스트의 BMC IP 주소, 사용자와 비밀번호를 [작업표](install-guide-general-virtualization-overview.md#vm-network-plan)와 대조하고 **다음**을 누릅니다. Cube 호스트에서 대상 BMC의 IPMI 네트워크 포트(기본 UDP 623)에 닿고, 해당 계정으로 전원 상태 조회와 전원 제어가 가능한지 확인합니다. 여러 호스트의 BMC IP 주소는 각각 달라야 합니다.
+4. **설정확인**에서 외부 스토리지 연결 방식, 공유 LUN의 식별자와 호스트별 BMC IP 주소를 다시 확인합니다. **구성**을 누른 뒤 **GFS 스토리지 구성 진행 → 실행**을 선택합니다.
 5. **구성**에서 **Pacemaker 클러스터 시작 및 호스트 상태 확인**, **호스트별 IPMI 펜싱 구성 및 검증**, **Shared VG/LV, GFS2 및 Filesystem clone 리소스 생성**, **PCS 알림 파일 및 alert 구성**, **전체 호스트 GFS 설정 적용**이 완료될 때까지 기다립니다. 진행 중에는 **로그 보기**에서 현재 작업을 확인할 수 있습니다.
 6. **PCS 클러스터와 IPMI STONITH 및 GFS 디스크 구성이 완료되었습니다.**가 표시되면 **완료**를 누르고 다음 단계에서 상태를 확인합니다. 오류가 발생하면 실패 단계와 대상 호스트를 확인합니다. 공유 LUN이나 클러스터에 일부 설정이 적용됐을 수 있으므로 오류 원인과 적용 상태를 확인한 뒤 **다시 구성**을 선택합니다.
 
-[![공통 자격 증명 방식과 호스트별 IPMI 주소 입력란](../assets/images/getting-started/vm-install/gfs-ipmi-light.png){ .cube-capture-light loading=lazy }](../assets/images/getting-started/vm-install/gfs-ipmi-light.png){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="vm-install-light" }
-[![공통 자격 증명 방식과 호스트별 IPMI 주소 입력란](../assets/images/getting-started/vm-install/gfs-ipmi-dark.png){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/vm-install/gfs-ipmi-dark.png){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="vm-install-dark" }
+[![공통 자격 증명 방식과 호스트별 BMC IP 주소 입력란](../assets/images/getting-started/vm-install/gfs-ipmi-light.png){ .cube-capture-light loading=lazy }](../assets/images/getting-started/vm-install/gfs-ipmi-light.png){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="vm-install-light" }
+[![공통 자격 증명 방식과 호스트별 BMC IP 주소 입력란](../assets/images/getting-started/vm-install/gfs-ipmi-dark.png){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/vm-install/gfs-ipmi-dark.png){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="vm-install-dark" }
 
 ## 5. 펜스·잠금·공유 마운트 확인 { #vm-gfs-ready }
 

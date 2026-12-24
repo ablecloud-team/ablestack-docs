@@ -6,14 +6,14 @@ Standalone으로 설치할 서버의 관리 포트에 접속해 Cube 설치 매�
 
 | 항목 | 준비할 내용 |
 | --- | --- |
-| 대상 서버 | 설치할 장비의 자산 번호나 랙 위치, [IPMI 주소](install-guide-standalone-overview.md#standalone-network-plan)와 [OS용 디스크 식별자](install-guide-standalone-overview.md#standalone-hardware-plan)를 장비 목록과 대조합니다. |
+| 대상 서버 | 설치할 장비의 자산 번호나 랙 위치, [IPMI 관리 IP 주소](install-guide-standalone-overview.md#standalone-network-plan)와 [OS용 디스크 식별자](install-guide-standalone-overview.md#standalone-hardware-plan)를 장비 목록과 대조합니다. |
 | 설치 매체 | 승인된 Europa ISO를 준비합니다. 배포처가 체크섬을 제공하면 ISO의 해시를 대조합니다. |
 | 콘솔 접근 | 관리 단말에서 대상 서버의 BMC 관리망에 접속할 수 있고, 원격 콘솔과 전원을 제어할 권한이 있어야 합니다. |
 | 작업 영향 | 새 서버 또는 재설치를 승인한 장비인지 확인합니다. 서비스가 실행 중인 서버는 먼저 정비 절차를 적용합니다. |
 
 ## IPMI로 원격 콘솔 열기
 
-1. 관리 단말의 브라우저에서 작업표에 지정된 **IPMI 주소**를 엽니다. 이 주소는 설치 완료 뒤 Cube를 열 때 쓰는 **호스트 관리 IP**와 용도가 다릅니다.
+1. 관리 단말의 브라우저에 작업표의 **IPMI 관리 IP 주소**를 입력해 접속합니다. Cube 설치를 마친 뒤에는 **호스트 관리 IP**로 Cube 웹 콘솔에 접속합니다.
 2. XClarity Controller 로그인 화면에 장비 관리 계정으로 로그인합니다. 로그인 후 장비 모델과 일련번호 또는 자산 번호를 대조해 작업 대상이 맞는지 확인합니다.
 3. **Home → Remote Console Preview**에서 콘솔 실행 아이콘을 누릅니다. 새 콘솔에서 화면을 볼 수 있고 키보드 입력이 전달되는지 확인합니다.
 

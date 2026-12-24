@@ -14,7 +14,7 @@ HCI, VM 또는 Standalone의 설치를 마친 뒤 Cube, 스토리지, Mold와 Wa
 
 | 점검 위치 | 완료 기준 |
 | --- | --- |
-| Cube | 예정 호스트가 모두 준비됐고 관리 주소와 이름 해석이 맞습니다. [HCI](install-guide-cube-cluster.md#verify-hci-time-sync), [VM](install-guide-general-virtualization-cube.md#verify-vm-time-sync), [Standalone](install-guide-standalone-cube.md#standalone-time-verify)의 시간 동기화와 각 호스트의 라이선스를 확인합니다. |
+| Cube | 예정 호스트가 모두 준비됐고 관리 IP 주소와 이름 해석이 맞습니다. [HCI](install-guide-cube-cluster.md#verify-hci-time-sync), [VM](install-guide-general-virtualization-cube.md#verify-vm-time-sync), [Standalone](install-guide-standalone-cube.md#standalone-time-verify)의 시간 동기화와 각 호스트의 라이선스를 확인합니다. |
 | Mold | Zone·Pod·클러스터에 예정 호스트가 속하고 기본·2차 스토리지가 연결됩니다. 새 CCVM의 NFS 경로는 `/nfs/secondary`입니다. 기존 Mold에 등록했다면 해당 Zone의 기존 2차 스토리지 상태를 확인합니다. |
 | 시스템 VM | 콘솔 프록시 VM과 2차 스토리지 VM이 실행 중입니다. 가상 라우터를 사용하는 게스트망은 시험 VM을 배치한 뒤 라우터의 상태도 확인합니다. |
 | HA·펜싱 | 설계에 포함된 HA 및 호스트 펜싱이 정상입니다. 장애 시험은 업무 영향을 승인한 범위에서 진행합니다. |

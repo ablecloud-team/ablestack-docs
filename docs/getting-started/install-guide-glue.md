@@ -9,7 +9,7 @@ ABLESTACK 4.10 Europa에서 Cube 호스트마다 **스토리지센터 가상머�
 | Cube 호스트 | 예정된 모든 호스트에서 [클러스터 구성 준비 완료 확인](install-guide-cube-cluster.md#verify-cluster-setup)을 마쳤습니다. Cube의 **ABLESTACK 설치 및 구성 단계**에 **스토리지센터 가상머신 배포**가 **다음 단계**로 표시됩니다. |
 | 호스트 시간 | 모든 Cube에서 [시간 동기화 상태](install-guide-cube-cluster.md#verify-hci-time-sync)를 확인했습니다. |
 | 스토리지 디바이스 | 호스트별로 Glue에 제공할 디스크 또는 PCI 장치의 모델과 식별자를 기록했습니다. Cube 부팅 디스크, 운영 중인 VM 디스크, 데이터를 보존해야 할 디스크는 작업 대상에서 제외합니다. |
-| 주소와 포트 | [HCI 주소 작업표](getting-started-overview.md#network-plan)에 SCVM 관리·PN·CN 주소, 물리 NIC 또는 브리지, 스위치 포트와 MTU를 기록했습니다. |
+| IP 주소와 포트 | [HCI IP 주소 작업표](getting-started-overview.md#network-plan)에 SCVM 관리·PN·CN IP 주소, 물리 NIC 또는 브리지, 스위치 포트와 MTU를 기록했습니다. |
 | 컴퓨트 자원 | SCVM에 할당할 CPU와 메모리, SCVM의 ROOT Disk를 저장할 호스트 공간을 확인했습니다. |
 
 ## 1. 배포 마법사를 열고 컴퓨트 자원 지정 { #scvm-compute }
@@ -94,7 +94,7 @@ ABLESTACK 4.10 Europa에서 Cube 호스트마다 **스토리지센터 가상머�
     2. **PN 네트워크 NIC 1번·2번**에 PN용 포트 두 개를 선택합니다. **CN 네트워크 NIC 1번·2번**에는 CN용 포트 두 개를 선택합니다. 관리 브리지나 Cube의 HPN에 사용 중인 물리 포트는 SCVM에 직접 할당하는 대상에서 제외합니다.
     3. PN 쪽 **본딩 설정**을 엽니다. **멤버 NIC**가 맞는지 확인하고 **본드 이름**(예: `bond-pn`), **본딩 모드**, **링크 모니터링**, **MTU**를 현장 설계에 맞춰 설정한 뒤 **저장**을 누릅니다.
     4. CN 쪽 **본딩 설정**에서도 CN 전용 멤버 두 개를 확인합니다. PN과 다른 본드 이름(예: `bond-cn`)을 지정하고 **저장**을 누릅니다.
-    5. 네 포트와 두 본드가 화면에 표시되는지 확인하고 **다음**을 누릅니다. 이후 화면에서는 PN·CN 주소가 각각 **PN 네트워크 본드 IP**, **CN 네트워크 본드 IP**로 표시됩니다.
+    5. 네 포트와 두 본드가 화면에 표시되는지 확인하고 **다음**을 누릅니다. 이후 화면에서는 PN·CN IP 주소가 각각 **PN 네트워크 본드 IP**, **CN 네트워크 본드 IP**로 표시됩니다.
 
     | 본딩 설정 | 적용 기준 |
     | --- | --- |
@@ -116,13 +116,13 @@ ABLESTACK 4.10 Europa에서 Cube 호스트마다 **스토리지센터 가상머�
     1. [Cube 스토리지망 구성](install-guide-cube-network.md#storage-network)에서 PN용 NIC와 CN용 NIC를 별도 본드·브리지로 구성합니다. 예시는 `bond-pn → bridge-PN`, `bond-cn → bridge-CN`입니다.
     2. SCVM 배포 마법사에서 **Bridge 네트워크 구성**을 선택합니다. **PN 네트워크**에는 `bridge-PN`, **CN 네트워크**에는 `bridge-CN`을 지정합니다. 실제 설치에서는 호스트에서 생성한 서로 다른 두 브리지의 이름을 선택합니다.
     3. 호스트 HPN을 분리한 설계에서는 두 브리지의 호스트 IPv4·IPv6를 **사용 안 함**으로 둡니다. HPN과 PN을 공유하는 설계에서는 `bridge-PN`에만 호스트 HPN IPv4가 있습니다. `bridge-CN`의 호스트 IPv4·IPv6는 **사용 안 함** 상태를 확인합니다.
-    4. 관리 브리지, PN 브리지, CN 브리지가 계획과 맞는지 확인하고 **다음**을 누릅니다. SCVM의 PN·CN 주소는 아래 단계에서 확인합니다.
+    4. 관리 브리지, PN 브리지, CN 브리지가 계획과 맞는지 확인하고 **다음**을 누릅니다. SCVM의 PN·CN IP 주소는 아래 단계에서 확인합니다.
 
     [![관리용 Bridge와 서로 다른 PN·CN 호스트 브리지를 선택한 예시 화면](../assets/images/getting-started/hci-scvm-deploy/scvm-network-bridge-light.jpg){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-scvm-deploy/scvm-network-bridge-light.jpg){ .glightbox data-type="image" data-width="min(80vw, 1040px)" data-gallery="hci-scvm-light-scvm-network-bridge" }
 
     [![관리용 Bridge와 서로 다른 PN·CN 호스트 브리지를 선택한 예시 화면](../assets/images/getting-started/hci-scvm-deploy/scvm-network-bridge-dark.jpg){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-scvm-deploy/scvm-network-bridge-dark.jpg){ .glightbox data-type="image" data-width="min(80vw, 1040px)" data-gallery="hci-scvm-dark-scvm-network-bridge" }
 
-## 5. 클러스터 프로파일과 SCVM 주소 대조 { #scvm-profile }
+## 5. 클러스터 프로파일과 SCVM IP 주소 대조 { #scvm-profile }
 
 **클러스터 및 네트워크 정보**는 [클러스터 구성 준비](install-guide-cube-cluster.md#create-cluster-profile) 때 저장한 `cluster.json`에서 호스트별 프로파일을 불러옵니다. 현재 호스트명이 목록의 행과 일치하는지 먼저 확인하고, 아래의 조회 전용 값이 그 행과 같은지 대조합니다. 다른 호스트의 값이 표시되거나 필요한 값이 비어 있으면 배포를 멈추고 현재 Cube 호스트명과 적용한 프로파일을 확인합니다.
 
@@ -131,17 +131,17 @@ ABLESTACK 4.10 Europa에서 Cube 호스트마다 **스토리지센터 가상머�
 | 호스트명(SCVM) | 현재 호스트의 프로파일 순번을 사용합니다. 예를 들어 `ablecube1`의 SCVM 이름은 `scvm1`입니다. |
 | 관리 NIC IP | 현재 호스트 행의 **SCVM MNGT IP**가 표시됩니다. 접두 길이가 함께 표시되면 관리망 작업표와 대조합니다. |
 | 관리 NIC Gateway·DNS | 관리망에서 사용할 게이트웨이와 DNS가 계획과 같습니다. |
-| PN 네트워크 NIC IP 또는 본드 IP | 현재 호스트 행의 **SCVM PN IP**를 사용합니다. Cube 호스트의 HPN IP와는 별도로 배정된 주소입니다. |
+| PN 네트워크 NIC IP 또는 본드 IP | 현재 호스트 행의 **SCVM PN IP**를 사용합니다. Cube 호스트의 HPN IP와는 별도로 배정된 IP 주소입니다. |
 | CN 네트워크 NIC IP 또는 본드 IP | 현재 호스트 행의 **SCVM CN IP**를 사용합니다. |
 | CCVM 관리 IP | 새 클라우드센터를 배포하는 경우 해당 CCVM에 예약한 관리 IP를 확인합니다. |
 
 ## 6. 배포 실행 및 호스트별 완료 확인 { #scvm-deploy }
 
-1. **다음 → 설정확인**에서 CPU·Memory, 디스크 할당 방식과 장치, 관리 브리지, PN·CN 포트 또는 브리지, SCVM 주소를 작업표와 대조합니다. 이중화 방식은 두 본드의 이름·모드·MTU도 확인합니다. 수정할 항목이 있으면 해당 단계로 돌아갑니다.
+1. **다음 → 설정확인**에서 CPU·Memory, 디스크 할당 방식과 장치, 관리 브리지, PN·CN 포트 또는 브리지, SCVM IP 주소를 작업표와 대조합니다. 이중화 방식은 두 본드의 이름·모드·MTU도 확인합니다. 수정할 항목이 있으면 해당 단계로 돌아갑니다.
 2. **구성**을 누르고 **스토리지센터 가상머신 배포 진행** 창에서 **실행**을 선택합니다.
 3. 구성 화면에서 **스토리지센터 가상머신 초기화 작업**, **가상머신 초기 설정 이미지 생성**, **스토리지센터 가상머신 구성**, **스토리지센터 가상머신 배포**가 모두 **완료**가 될 때까지 기다립니다. 실패가 표시되면 해당 단계의 상세 로그를 확인합니다.
 4. **완료** 화면의 안내를 읽고 마법사를 닫습니다. 대상 호스트의 **Cube → 가상 머신**에서 새 SCVM이 실행 중인지 확인합니다.
-5. 나머지 모든 HCI 호스트에서 위 절차를 반복합니다. 각 호스트에서 그 서버에 배정된 디스크와 물리 포트의 이름, SCVM 주소를 확인합니다.
+5. 나머지 모든 HCI 호스트에서 위 절차를 반복합니다. 각 호스트에서 그 서버에 배정된 디스크와 물리 포트의 이름, SCVM IP 주소를 확인합니다.
 
 모든 호스트에서 배포를 마치면 Cube의 **ABLESTACK 설치 및 구성 단계**에 **스토리지센터 가상머신 배포**가 **완료**, **스토리지센터 구성**이 **다음 단계**로 표시됩니다. 배포 직후 **배포 상태 확인 중**이 보이면 상태가 갱신될 때까지 기다립니다.
 
@@ -152,7 +152,7 @@ ABLESTACK 4.10 Europa에서 Cube 호스트마다 **스토리지센터 가상머�
 
 ### 1. Cube에서 스토리지센터 초기 구성 { #bootstrap-storage-center }
 
-1. [SCVM 배포](#scvm-deploy)를 마친 모든 Cube 호스트에서 SCVM이 실행 중인지 확인합니다. SCVM의 관리·PN·CN 주소와 연결이 [HCI 주소 작업표](getting-started-overview.md#network-plan)와 일치하는지 대조합니다.
+1. [SCVM 배포](#scvm-deploy)를 마친 모든 Cube 호스트에서 SCVM이 실행 중인지 확인합니다. SCVM의 관리·PN·CN IP 주소와 연결이 [HCI IP 주소 작업표](getting-started-overview.md#network-plan)와 일치하는지 대조합니다.
 2. 초기 구성을 진행할 Cube 호스트의 웹 콘솔에서 **ABLESTACK**을 엽니다. **ABLESTACK 설치 및 구성 단계**에서 **스토리지센터 구성**을 선택하고 확인 창에서 **구성**을 누릅니다. 이 작업은 클러스터당 한 번 실행합니다.
 3. **스토리지센터 구성이 완료되었습니다.**가 표시되면 **닫기**를 누릅니다. 구성에 실패하면 작업 화면에 표시된 오류와 SCVM 연결 상태를 확인합니다.
 4. Cube의 **관리 페이지 바로가기 → 스토리지센터**에서 Glue 대시보드를 엽니다. 설치 및 구성 단계에 표시된 **스토리지 클러스터 상세 구성**으로도 대시보드를 열 수 있습니다.

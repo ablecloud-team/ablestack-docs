@@ -7,8 +7,8 @@ Cube에서 GFS2 공유 스토리지를 준비한 뒤 Mold를 구성합니다. �
 ### 배포 전 확인
 
 - [GFS2 공유 스토리지](install-guide-general-virtualization-gfs.md#vm-gfs-ready)에서 모든 예정 호스트의 펜스·잠금·마운트 상태와 `/mnt/glue-gfs`의 여유 공간을 확인합니다. CCVM의 루트 디스크는 이 공유 경로에 배치됩니다.
-- 첫 호스트의 [클러스터 구성 파일](install-guide-general-virtualization-cube.md#vm-cluster-first-host)에서 **이 클러스터에 클라우드센터 배포**를 선택했는지 확인합니다. 작업표에서 CCVM의 관리망 IP·접두 길이·게이트웨이·DNS를 확인하고 다른 장비 주소와 겹치지 않는지 대조합니다.
-- CCVM을 실행할 호스트에서 [관리 브리지](install-guide-general-virtualization-cube.md#vm-cube-network)가 활성 상태인지 확인합니다. 별도 서비스망으로 클라우드센터에 접속하는 경우 서비스 브리지와 주소도 준비합니다.
+- 첫 호스트의 [클러스터 구성 파일](install-guide-general-virtualization-cube.md#vm-cluster-first-host)에서 **이 클러스터에 클라우드센터 배포**를 선택했는지 확인합니다. 작업표에서 CCVM의 관리망 IP·접두 길이·게이트웨이·DNS를 확인하고 다른 장비 IP 주소와 겹치지 않는지 대조합니다.
+- CCVM을 실행할 호스트에서 [관리 브리지](install-guide-general-virtualization-cube.md#vm-cube-network)가 활성 상태인지 확인합니다. 별도 서비스망으로 클라우드센터에 접속하는 경우 서비스 브리지와 IP 주소도 준비합니다.
 
 ### 마법사 열기와 클러스터 민감도 지정
 
@@ -32,23 +32,23 @@ Cube에서 GFS2 공유 스토리지를 준비한 뒤 Mold를 구성합니다. �
 2. 별도 서비스망을 통해 Mold에 접속할 경우 **서비스네트워크**를 활성화하고 해당 망의 브리지를 선택합니다. 관리망으로만 접속할 경우 **서비스네트워크**는 선택 해제 상태로 둡니다.
 3. 브리지가 선택 목록에 없으면 [VM 호스트 네트워크](install-guide-general-virtualization-cube.md#vm-cube-network)에서 브리지와 업링크의 상태를 확인한 뒤 목록을 다시 엽니다.
 
-### 호스트 프로파일과 CCVM 주소 확인
+### 호스트 프로파일과 CCVM IP 주소 확인 { #ccvm }
 
 **클러스터 및 네트워크 정보**에서 Cube가 `cluster.json`을 불러온 결과를 확인합니다. 표의 호스트 수가 실제 대수와 일치하는지 확인합니다. 아래 화면은 `ablecube1`~`ablecube3`을 사용하는 3대 예시입니다. 각 호스트의 이름과 관리 IP를 [작업표](install-guide-general-virtualization-overview.md#vm-network-plan)와 대조합니다.
 
 | 화면 항목 | 확인할 값 |
 | --- | --- |
 | 호스트명(CCVM) | 예시 `ccvm` |
-| 관리 NIC IP | 예시 `192.168.0.10/24`. 호스트, 예약 주소 및 DHCP 범위와 겹치지 않는 실제 CCVM 주소를 사용합니다. |
+| 관리 NIC IP | 예시 `192.168.0.10/24`. 호스트, 예약 IP 주소 및 DHCP 범위와 겹치지 않는 실제 CCVM IP 주소를 사용합니다. |
 | 관리 NIC Gateway / DNS | 예시 `192.168.0.254` / `192.168.0.53`. 작업표와 같은지 확인합니다. |
-| 서비스 NIC IP / Gateway / DNS | 별도 서비스망을 선택한 경우 해당 망의 주소 계획을 적용합니다. |
+| 서비스 NIC IP / Gateway / DNS | 별도 서비스망을 선택한 경우 해당 망의 IP 주소 계획을 적용합니다. |
 
 [![Cube 호스트 프로파일 세 행과 CCVM 관리 IP·게이트웨이·DNS](../assets/images/getting-started/vm-install/ccvm-profile-light.png){ .cube-capture-light loading=lazy }](../assets/images/getting-started/vm-install/ccvm-profile-light.png){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="vm-install-light" }
 [![Cube 호스트 프로파일 세 행과 CCVM 관리 IP·게이트웨이·DNS](../assets/images/getting-started/vm-install/ccvm-profile-dark.png){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/vm-install/ccvm-profile-dark.png){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="vm-install-dark" }
 
 ### 배포 실행과 완료 확인
 
-1. **설정확인**에서 민감도, CPU·메모리, 관리 브리지, 호스트 프로파일과 CCVM 주소를 대조합니다. 잘못된 값이 있으면 해당 단계로 돌아가 수정합니다.
+1. **설정확인**에서 민감도, CPU·메모리, 관리 브리지, 호스트 프로파일과 CCVM IP 주소를 대조합니다. 잘못된 값이 있으면 해당 단계로 돌아가 수정합니다.
 2. **배포**를 누르고 확인 창에서 실행합니다. **구성**에서 **호스트 상태 체크**, **클라우드센터 초기화**, **가상머신 초기 설정 이미지 생성**, **클라우드센터 가상머신 생성**, **OS 이미지 적재 및 가상머신 시작**, **가상머신 초기 설정 확인 및 라이선스 등록**을 확인합니다.
 3. 이미지 복제와 최초 부팅에는 시간이 걸릴 수 있습니다. **로그 보기**에서 복제 진행률이나 현재 작업을 확인합니다. 라이선스 등록에서만 실패하고 **라이선스 다시 등록**이 표시되면 대상 호스트 라이선스와 CCVM 접속 상태를 확인한 뒤 해당 단계부터 이어서 진행합니다.
 4. **클라우드센터 가상머신 배포가 완료되었습니다.**라는 완료 안내와 각 항목의 **완료** 상태를 확인하고 **완료**를 누릅니다. Cube의 **클라우드센터 가상머신 상태**에서 CCVM이 실행 중인지 확인합니다.
@@ -63,9 +63,9 @@ Cube에서 GFS2 공유 스토리지를 준비한 뒤 Mold를 구성합니다. �
 ![Mold의 초기 설치 마법사에서 설치 계속을 선택하는 화면](../assets/images/getting-started/hci-mold-zone/zone-setup-wizard.jpg){ .cube-capture-light loading=lazy }
 ![Mold의 초기 설치 마법사에서 설치 계속을 선택하는 화면](../assets/images/getting-started/hci-mold-zone/zone-setup-wizard-dark.jpg){ .cube-capture-dark loading=lazy }
 
-## 3. Zone 유형, 물리 네트워크와 주소 범위 구성 { #vm-mold-zone-network }
+## 3. Zone 유형, 물리 네트워크와 IP 주소 범위 구성 { #vm-mold-zone-network }
 
-아래 단계는 **Core → 확장** Zone을 구성하는 예시입니다. 실제로 승인받은 DNS, 게이트웨이, 서브넷과 브리지 이름은 [주소 작업표](install-guide-general-virtualization-overview.md#vm-network-plan)에서 확인합니다.
+아래 단계는 **Core → 확장** Zone을 구성하는 예시입니다. 실제로 승인받은 DNS, 게이트웨이, 서브넷과 브리지 이름은 [IP 주소 작업표](install-guide-general-virtualization-overview.md#vm-network-plan)에서 확인합니다.
 
 1. **Zone 유형**에서 **Core**, **Core Zone 유형**에서 **확장**을 선택합니다.
 2. **Zone 상세**에서 Zone 이름(예시 `VM-Zone`), **IPv4 DNS 1**, **내부 DNS 1**과 필요한 보조 DNS를 입력합니다. **하이퍼바이저**는 **KVM**을 선택합니다. **격리 네트워크의 기본 게스트 CIDR**이 표시되면 기존 관리·스토리지·업무망과 겹치지 않는 계획된 대역을 적용합니다. 이 가이드의 예시는 `10.1.1.0/24`입니다.
@@ -81,7 +81,7 @@ Cube에서 GFS2 공유 스토리지를 준비한 뒤 Mold를 구성합니다. �
 [![MANAGEMENT·PUBLIC·GUEST 트래픽과 KVM 브리지 레이블 입력 위치](../assets/images/getting-started/hci-mold-zone/zone-physical-network.jpg){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-physical-network.jpg){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="vm-mold-network-light" }
 [![MANAGEMENT·PUBLIC·GUEST 트래픽과 KVM 브리지 레이블 입력 위치](../assets/images/getting-started/hci-mold-zone/zone-physical-network-dark.jpg){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-physical-network-dark.jpg){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="vm-mold-network-dark" }
 
-### 서비스용·시스템 VM·게스트 주소 지정
+### 서비스용·시스템 VM·게스트 IP 주소 지정 { #vm }
 
 1. **서비스용 트래픽**에 Public 망의 게이트웨이, 넷마스크와 시작·종료 IP를 입력하고 **추가**를 클릭합니다. 예시는 `192.168.0.254`, `255.255.255.0`, `192.168.0.4`~`192.168.0.5`입니다. 태그가 필요한 망은 지정된 VLAN/VNI를 함께 입력합니다. Source NAT를 사용하는 격리 게스트망을 만들 경우 시스템 VM이 사용할 범위와 별도로 가상 라우터에 배정할 여유 Public IP를 확보합니다. 예시 사이트는 같은 서비스망에 `192.168.0.8`~`192.168.0.9`를 추가로 등록합니다.
 2. **Pod**에서 이름(예시 `VM-Pod`), **예약된 시스템 게이트웨이**와 **예약된 시스템 넷마스크**에 실제 관리망 값을 입력합니다. **예약된 시스템 시작 IP 주소**와 **예약된 시스템 종료 IP 주소**는 콘솔 프록시 VM과 2차 스토리지 VM의 관리 통신에 사용됩니다. 예시 범위는 `192.168.0.6`~`192.168.0.7`입니다. 앞에서 추가한 Public 범위와 겹치지 않는지 확인합니다.
@@ -112,10 +112,10 @@ Cube에서 GFS2 공유 스토리지를 준비한 뒤 Mold를 구성합니다. �
 [![Mold 기본 스토리지 입력 예시의 DefaultPrimary, SharedMountPoint와 /mnt/glue-gfs](../assets/images/getting-started/vm-install/mold-primary-light.png){ .cube-capture-light loading=lazy }](../assets/images/getting-started/vm-install/mold-primary-light.png){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="vm-install-light" }
 [![Mold 기본 스토리지 입력 예시의 DefaultPrimary, SharedMountPoint와 /mnt/glue-gfs](../assets/images/getting-started/vm-install/mold-primary-dark.jpg){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/vm-install/mold-primary-dark.jpg){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="vm-install-dark" }
 
-**리소스 추가 → 2차 스토리지**에는 템플릿과 ISO를 제공할 저장소를 등록합니다. **제공자**에서 **NFS**를 선택하고 **이름**은 예를 들어 `Secondary Storage`로 지정합니다. **서버**에는 CCVM 관리 주소(예시 `192.168.0.10`)를, **경로**에는 CCVM이 제공하는 고정 경로 **`/nfs/secondary`**를 입력합니다. 시스템 VM이 사용하는 네트워크에서 이 NFS에 접근할 수 있는지 확인합니다. **다른 스토리지에서 템플릿 복사**가 표시되면 처음 등록하는 환경에서는 기본값을 유지하고 **다음**을 누릅니다.
+**리소스 추가 → 2차 스토리지**에는 템플릿과 ISO를 제공할 저장소를 등록합니다. **제공자**에서 **NFS**를 선택하고 **이름**은 예를 들어 `Secondary Storage`로 지정합니다. **서버**에는 CCVM 관리 IP 주소(예시 `192.168.0.10`)를, **경로**에는 CCVM이 제공하는 고정 경로 **`/nfs/secondary`**를 입력합니다. 시스템 VM이 사용하는 네트워크에서 이 NFS에 접근할 수 있는지 확인합니다. **다른 스토리지에서 템플릿 복사**가 표시되면 처음 등록하는 환경에서는 기본값을 유지하고 **다음**을 누릅니다.
 
-![CCVM 관리 주소와 /nfs/secondary를 입력한 Mold 2차 스토리지 화면](../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-light.png){ .cube-capture-light loading=lazy }
-![CCVM 관리 주소와 /nfs/secondary를 입력한 Mold 2차 스토리지 화면](../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-dark.png){ .cube-capture-dark loading=lazy }
+![CCVM 관리 IP 주소와 /nfs/secondary를 입력한 Mold 2차 스토리지 화면](../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-light.png){ .cube-capture-light loading=lazy }
+![CCVM 관리 IP 주소와 /nfs/secondary를 입력한 Mold 2차 스토리지 화면](../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-dark.png){ .cube-capture-dark loading=lazy }
 
 ## 6. Zone 활성화, 나머지 호스트와 시스템 VM 확인 { #vm-zone-verify }
 
@@ -131,7 +131,7 @@ Cube에서 GFS2 공유 스토리지를 준비한 뒤 Mold를 구성합니다. �
 ### Zone 구성 결과 확인 { #vm-mold-health }
 
 1. 호스트가 실제 대수만큼 모두 표시되고 **실행 중**이며 리소스 상태가 정상인지 확인합니다. **기본 스토리지**의 GFS2와 **2차 스토리지**의 NFS가 해당 범위에 표시되고 활성 상태인지 확인합니다.
-2. **인프라스트럭처 → 시스템 VM**에서 **콘솔 프록시 VM**과 **2차 스토리지 VM**의 상태와 Agent가 모두 **실행 중**인지 확인합니다. 시간이 지나도 실행되지 않으면 이벤트와 템플릿 등록 상태를 확인하고, NFS 주소·경로 및 Pod·Public 주소와 브리지를 대조합니다.
+2. **인프라스트럭처 → 시스템 VM**에서 **콘솔 프록시 VM**과 **2차 스토리지 VM**의 상태와 Agent가 모두 **실행 중**인지 확인합니다. 시간이 지나도 실행되지 않으면 이벤트와 템플릿 등록 상태를 확인하고, NFS 서버의 IP 주소와 공유 경로 및 Pod·Public IP 주소와 브리지를 대조합니다.
 
 ## 기존 Mold에 클러스터 등록 { #vm-existing-mold }
 

@@ -14,11 +14,11 @@ Mold Zone 구성을 마친 뒤 Cube에서 Wall 모니터링센터를 구성합�
 
 ### 2. 모니터링 대상 IP 확인
 
-**모니터링 대상 IP 설정**에서 Cube는 앞서 저장한 `cluster.json`의 호스트 수와 관리 IP를 불러옵니다. **cluster.json의 모니터링 대상 IP를 자동으로 적용했습니다.**가 표시되면 값이 실제 구성과 일치하는지 확인합니다. 자동 불러오기에 실패했거나 값이 비어 있으면 [HCI 주소 작업표](getting-started-overview.md#network-plan)를 기준으로 직접 입력합니다.
+**모니터링 대상 IP 설정**에서 Cube는 앞서 저장한 `cluster.json`의 호스트 수와 관리 IP를 불러옵니다. **cluster.json의 모니터링 대상 IP를 자동으로 적용했습니다.**가 표시되면 값이 실제 구성과 일치하는지 확인합니다. 자동 불러오기에 실패했거나 값이 비어 있으면 [HCI IP 주소 작업표](getting-started-overview.md#network-plan)를 기준으로 직접 입력합니다.
 
 1. **호스트 수**를 확인합니다. 아래 예시는 Cube 호스트 **3대**입니다. 호스트 수를 변경하면 Cube와 SCVM의 입력 행도 바뀌므로 변경 후 각 행의 값을 다시 확인합니다.
 2. **클라우드센터 VM**에 Mold를 배포한 CCVM의 관리 IP를 입력합니다. 예시에서는 `192.168.0.10`입니다.
-3. **Cube 호스트**와 **스토리지센터 VM**에서 동일한 순번에 해당 호스트와 그 호스트에 배포한 SCVM의 관리 IP를 입력합니다. SCVM 값은 **관리 IP**를 사용합니다. PN·CN·HPN은 앞선 [스토리지 네트워크 구성](install-guide-cube-network.md#storage-network)에 사용한 주소입니다.
+3. **Cube 호스트**와 **스토리지센터 VM**에서 동일한 순번에 해당 호스트와 그 호스트에 배포한 SCVM의 관리 IP를 입력합니다. SCVM 값은 **관리 IP**를 사용합니다. PN·CN·HPN은 앞선 [스토리지 네트워크 구성](install-guide-cube-network.md#storage-network)에 사용한 IP 주소입니다.
 
 | 순서 | Cube 호스트명 | Cube 관리 IP | SCVM 관리 IP |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Mold Zone 구성을 마친 뒤 Cube에서 Wall 모니터링센터를 구성합�
 | 2 | `ablecube2` | `192.168.0.2` | `192.168.0.12` |
 | 3 | `ablecube3` | `192.168.0.3` | `192.168.0.13` |
 
-아래로 스크롤해 **Cube 호스트**와 **스토리지센터 VM**의 주소가 같은 순번으로 배정됐는지 확인합니다. 관리 IP 입력란에는 `192.168.0.10`처럼 IPv4 주소만 입력합니다. 각 주소를 확인한 뒤 **다음**을 클릭합니다.
+아래로 스크롤해 **Cube 호스트**와 **스토리지센터 VM**의 IP 주소가 같은 순번으로 배정됐는지 확인합니다. 관리 IP 입력란에는 `192.168.0.10`처럼 IPv4 주소만 입력합니다. 각 IP 주소를 확인한 뒤 **다음**을 클릭합니다.
 
 [![Cube와 각 호스트에 대응하는 SCVM 관리 IP](../assets/images/getting-started/hci-wall-setup/target-scvm-light.png){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-wall-setup/target-scvm-light.png){ .glightbox data-type="image" data-width="min(80vw, 1040px)" data-gallery="hci-wall-light" }
 [![Cube와 각 호스트에 대응하는 SCVM 관리 IP](../assets/images/getting-started/hci-wall-setup/target-scvm-dark.png){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-wall-setup/target-scvm-dark.png){ .glightbox data-type="image" data-width="min(80vw, 1040px)" data-gallery="hci-wall-dark" }

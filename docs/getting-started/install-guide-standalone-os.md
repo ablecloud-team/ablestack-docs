@@ -18,7 +18,7 @@
 1. **Network & Host Name**을 엽니다. 하단 **Host Name**에 이 호스트에 배정한 이름을 입력하고 **Apply**를 누릅니다. **Current host name**이 바뀌었는지 확인합니다.
 2. 왼쪽에서 관리망 케이블에 연결한 NIC를 선택합니다. 장치명은 서버에 따라 다릅니다. 화면의 예시는 `ens1f0`입니다. 목록에서 포트와 하드웨어 주소를 작업표와 대조한 뒤 **Configure…**를 누릅니다.
 3. **General**에서 **Connect automatically with priority**를 켭니다. 다른 연결의 우선순위를 별도로 설계하지 않았다면 기본값 **0**을 사용합니다.
-4. **IPv4 Settings → Method → Manual**을 선택합니다. **Add**로 주소 행을 추가하고, 아래 표를 참고해 실제 관리 주소·넷마스크·게이트웨이·DNS를 입력합니다.
+4. **IPv4 Settings → Method → Manual**을 선택합니다. **Add**로 IP 주소를 입력할 행을 추가하고, 아래 표를 참고해 실제 관리 IP 주소·넷마스크·게이트웨이·DNS를 입력합니다.
 
 | 입력 칸 | 예시와 실제 입력 기준 |
 | --- | --- |
@@ -28,7 +28,7 @@
 | Gateway | 예시: `192.168.0.254`. 관리망의 실제 기본 게이트웨이를 입력합니다. |
 | DNS servers | 예시: `192.168.0.53`. 관리망에서 연결 가능한 조직의 실제 DNS를 입력합니다. |
 
-예시 값은 [Standalone 주소 작업표](install-guide-standalone-overview.md#standalone-network-plan)에서 확인합니다. 설치할 호스트에 예약한 실제 이름과 주소를 입력합니다.
+예시 값은 [Standalone IP 주소 작업표](install-guide-standalone-overview.md#standalone-network-plan)에서 확인합니다. 설치할 호스트에 예약한 실제 이름과 IP 주소를 입력합니다.
 
 ![설치기의 IPv4 Manual 설정에서 Address, Netmask, Gateway, DNS 입력 위치](../assets/images/getting-started/hci-cube-install/installer-ipv4-manual.jpg){ loading=lazy }
 
@@ -79,7 +79,7 @@
 설치가 끝나면 **Cube 호스트가 자동으로 재부팅**합니다. 설치가 진행되는 동안에는 가상 ISO나 부팅 USB를 분리하지 않습니다. 재부팅이 시작되면 필요한 경우 설치 매체를 분리해 설치한 OS 디스크로 부팅합니다.
 
 1. IPMI 원격 콘솔에서 **ABLESTACK Europa v4.10.0**, 커널 정보와 **login:** 프롬프트가 나타나는지 확인합니다. 이 화면이 보이면 설치한 Cube가 로그인 대기 상태까지 부팅된 것입니다.
-2. **Web console:** 줄에서 해당 호스트의 접속 주소를 확인합니다. 이름으로 접속하려면 관리 단말에서 호스트명이 해석되어야 합니다. IP로 접속할 때는 콘솔에 표시된 주소와 포트를 그대로 사용합니다. 예를 들어 관리 IP가 `192.168.0.1`이고 콘솔에 포트 `19090`이 표시되면 `https://192.168.0.1:19090/`에 접속합니다.
+2. **Web console:** 줄에서 해당 호스트의 웹 콘솔 URL을 확인합니다. 이름으로 접속하려면 관리 단말에서 호스트명이 해석되어야 합니다. IP로 접속할 때는 콘솔에 표시된 IP 주소와 포트를 그대로 사용합니다. 예를 들어 관리 IP가 `192.168.0.1`이고 콘솔에 포트 `19090`이 표시되면 `https://192.168.0.1:19090/`에 접속합니다.
 3. 호스트 이름과 관리 IP가 설치 작업표와 일치하는지 확인하고, 관리 단말에서 웹 콘솔에 접속할 수 있는지 확인합니다.
 
 ![자동 재부팅 후 Cube 버전, 웹 콘솔 안내와 로그인 프롬프트가 표시된 최초 부팅 화면](../assets/images/getting-started/hci-cube-install/first-boot-console.png){ loading=lazy }

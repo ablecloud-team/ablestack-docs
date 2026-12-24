@@ -12,7 +12,7 @@ Cube는 각 물리 서버에서 가상머신을 실행하고 네트워크와 디
 | [4. HCI 라이선스 등록](install-guide-cube-license.md) | 클러스터에 참여할 모든 호스트에 라이선스가 적용됐습니다. |
 | [5. 클러스터 구성 준비](install-guide-cube-cluster.md) | 첫 호스트에서 공통 프로파일을 만들고 나머지 호스트에서 해당 파일과 호스트별 통신 등록을 완료합니다. |
 
-클러스터 준비와 프로파일 확인을 마치면 [Glue 설치](install-guide-glue.md#before-scvm-deploy)에서 스토리지센터 가상머신을 배포합니다. HCI 장비 및 주소 계획은 [설치 전 준비사항](getting-started-overview.md)에서 먼저 확인하세요.
+클러스터 준비와 프로파일 확인을 마치면 [Glue 설치](install-guide-glue.md#before-scvm-deploy)에서 스토리지센터 가상머신을 배포합니다. HCI 장비 및 IP 주소 계획은 [설치 전 준비사항](getting-started-overview.md)에서 먼저 확인하세요.
 
 ## 제품 공통 OS 설치 순서
 

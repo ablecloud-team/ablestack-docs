@@ -6,7 +6,7 @@ Cube가 처음 부팅되면 초기 비밀번호를 변경하고 관리망과 라
 
 설치할 호스트에서 [ISO 부팅](install-guide-standalone-ipmi.md)과 [Cube OS 설치](install-guide-standalone-os.md)를 완료한 뒤 진행합니다.
 
-1. 자동 재부팅이 끝나면 IPMI 콘솔의 **Web console:** 줄에 표시된 관리 주소와 포트를 브라우저에서 엽니다. 호스트의 예시 주소는 `https://192.168.0.1:19090/`입니다.
+1. 자동 재부팅이 끝나면 IPMI 콘솔의 **Web console:** 줄에 표시된 접속 URL을 브라우저에서 엽니다. 호스트의 예시 주소는 `https://192.168.0.1:19090/`입니다.
 2. **사용자 이름**에 `root`, **비밀번호**에 초기 비밀번호 `password`를 넣고 로그인합니다. 최초 로그인 시 표시되는 화면에서 **Current password**에 초기 비밀번호를 입력하고, **New password**와 **Retype new password**에 새 비밀번호를 같은 값으로 입력합니다.
 3. 변경한 비밀번호로 로그인해 **시스템 → 개요**에서 호스트명과 버전을 확인합니다. **네트워킹 → 연결장치**에서 OS를 설치할 때 관리 IP를 지정한 NIC를 찾습니다. 이후 Cube 로그인과 Mold의 호스트 등록에는 변경한 비밀번호를 사용합니다.
 4. 접속이 되지 않으면 IPMI 콘솔에서 `ip -br addr`과 `ip route`로 현재 관리 IP와 기본 경로를 확인합니다. 관리 단말에서 Cube 웹 콘솔 포트(`19090`)에 연결할 수 있는지 대조합니다.
@@ -30,7 +30,7 @@ Cube가 처음 부팅되면 초기 비밀번호를 변경하고 관리망과 라
 ### 관리 브리지에 IP 설정
 
 1. **네트워킹 → 연결장치 → 브릿지 추가**를 선택합니다. **이름**에 `bridge0`을 넣고 **포트**에 `bond0`을 지정한 뒤 **추가**를 클릭합니다.
-2. `bridge0`을 열어 포트가 `bond0`인지 확인합니다. **IPv4 → 편집**에서 설치 때 사용한 실제 관리 IP와 접두 길이, 게이트웨이, DNS를 확인합니다. 자동으로 옮겨오지 않은 값은 작업표에서 확인해 입력합니다. 이전 NIC나 본드에 같은 주소와 기본 경로가 중복으로 남아 있으면 IPMI 콘솔에서 해당 프로파일을 정리합니다.
+2. `bridge0`을 열어 포트가 `bond0`인지 확인합니다. **IPv4 → 편집**에서 설치 때 사용한 실제 관리 IP와 접두 길이, 게이트웨이, DNS를 확인합니다. 자동으로 옮겨오지 않은 값은 작업표에서 확인해 입력합니다. 이전 NIC나 본드에 같은 IP 주소와 기본 경로가 중복으로 남아 있으면 IPMI 콘솔에서 해당 프로파일을 정리합니다.
 3. IPv4 전용 환경은 **IPv6 → 편집 → 사용 안 함**으로 지정합니다. IPv6 관리망을 사용하는 환경은 승인된 설정을 입력합니다.
 4. 별도 브라우저 탭에서 관리 IP로 다시 접속해 기본 경로, DNS 조회와 NTP 접근을 확인합니다. 이중화 구성은 두 포트의 링크 상태를 확인하고, 승인된 점검 시간에 한쪽 링크가 끊겨도 관리 접속이 유지되는지 확인합니다.
 5. IPMI 콘솔 또는 Cube 터미널에서 `ip -br addr`과 `ip route show default`를 실행합니다. 예시에서는 관리 IP `192.168.0.1/24`가 `bridge0`에 있고 기본 경로가 `via 192.168.0.254 dev bridge0`입니다. 변경한 프로파일이 활성 상태이고 호스트의 관리 IP와 기본 경로가 각각 한 번씩만 표시되는지 확인합니다.
@@ -40,7 +40,7 @@ Cube가 처음 부팅되면 초기 비밀번호를 변경하고 관리망과 라
 
 ### Mold 서비스망과 게스트망 확인
 
-Public 또는 게스트 트래픽을 분리한다면 호스트의 각 브리지에 대응하는 업링크를 연결하고 스위치가 필요한 VLAN을 전달하는지 확인합니다. Mold에서 쓸 KVM 트래픽 레이블에 실제 브리지 이름을 입력할 수 있도록 [주소 작업표](install-guide-standalone-overview.md#standalone-network-plan)에 기록합니다. Broadcom NIC로 격리 게스트망을 구성하는 환경은 사이트의 Open vSwitch(OVS) 브리지 구성을 적용합니다. OVS를 쓰는 호스트는 승인된 업링크와 실제 브리지 이름을 확인합니다. 예를 들어 `ovsbr0`가 관리 브리지라면 CCVM의 **관리네트워크**와 Mold의 **MANAGEMENT** 트래픽 레이블에 그 이름을 사용합니다. Mold에 호스트를 추가하기 전에 [OVS용 호스트 에이전트](install-guide-standalone-mold.md#standalone-ovs-agent)도 설정합니다.
+Public 또는 게스트 트래픽을 분리한다면 호스트의 각 브리지에 대응하는 업링크를 연결하고 스위치가 필요한 VLAN을 전달하는지 확인합니다. Mold에서 쓸 KVM 트래픽 레이블에 실제 브리지 이름을 입력할 수 있도록 [IP 주소 작업표](install-guide-standalone-overview.md#standalone-network-plan)에 기록합니다. Broadcom NIC로 격리 게스트망을 구성하는 환경은 사이트의 Open vSwitch(OVS) 브리지 구성을 적용합니다. OVS를 쓰는 호스트는 승인된 업링크와 실제 브리지 이름을 확인합니다. 예를 들어 `ovsbr0`가 관리 브리지라면 CCVM의 **관리네트워크**와 Mold의 **MANAGEMENT** 트래픽 레이블에 그 이름을 사용합니다. Mold에 호스트를 추가하기 전에 [OVS용 호스트 에이전트](install-guide-standalone-mold.md#standalone-ovs-agent)도 설정합니다.
 
 ## 3. 호스트 라이선스 등록 { #standalone-license }
 
@@ -64,21 +64,21 @@ Cube 호스트에서 관리망 연결을 확인한 뒤 제조사 **ABLECLOUD가 
 
 3. **클러스터 구성 파일**에서 **클러스터 호스트 구분 → 신규 클러스터 호스트**, **구성 파일 준비 방식 → 신규 생성**을 선택합니다. **현재 호스트**가 Cube의 실제 이름과 같은지 확인합니다.
 4. **클러스터 구성 호스트 수**가 **1대**인지 확인합니다. 호스트 행에 현재 Cube의 호스트명과 관리 IP를 지정합니다. 예시는 `ablecube1`, `192.168.0.1`입니다.
-5. **CCVM 관리 IP**, **관리 NIC CIDR**, **관리 NIC Gateway**, **관리 NIC DNS**에 [주소 작업표](install-guide-standalone-overview.md#standalone-network-plan)의 실제 값을 입력합니다. 예시는 각각 `192.168.0.10`, `24`, `192.168.0.254`, `192.168.0.53`입니다. CCVM IP와 Cube IP는 서로 달라야 합니다.
+5. **CCVM 관리 IP**, **관리 NIC CIDR**, **관리 NIC Gateway**, **관리 NIC DNS**에 [IP 주소 작업표](install-guide-standalone-overview.md#standalone-network-plan)의 실제 값을 입력합니다. 예시는 각각 `192.168.0.10`, `24`, `192.168.0.254`, `192.168.0.53`입니다. CCVM IP와 Cube IP는 서로 달라야 합니다.
 
 ### 시간서버 지정 { #standalone-cluster-time }
 
 1. **시간서버** 화면에서 **현재 Host → Other Server**를 선택합니다.
-2. **외부 시간서버**와 필수 입력인 **시간서버 #1**에 같은 주 NTP 호스트명 또는 IP를 지정합니다. 외부 연결이 허용된 사이트는 승인된 외부 NTP를, 폐쇄망은 [별도로 준비한 내부 NTP](install-guide-standalone-overview.md#standalone-ntp-plan)를 사용합니다. 내부 NTP 예시는 두 칸 모두 `192.168.0.54`입니다. Cube 자신의 관리 IP가 자동 입력됐다면 주 NTP 주소로 교체합니다.
+2. **외부 시간서버**와 필수 입력인 **시간서버 #1**에 같은 주 NTP 호스트명 또는 IP를 지정합니다. 외부 연결이 허용된 사이트는 승인된 외부 NTP를, 폐쇄망은 [별도로 준비한 내부 NTP](install-guide-standalone-overview.md#standalone-ntp-plan)를 사용합니다. 내부 NTP 예시는 두 칸 모두 `192.168.0.54`입니다. Cube 자신의 관리 IP가 자동 입력됐다면 주 NTP 서버의 호스트명 또는 IP 주소로 교체합니다.
 3. **시간서버 #2**는 승인된 보조 NTP가 있을 때만 입력합니다. 보조 서버가 없으면 자동 입력값을 지워 빈 칸으로 둡니다.
 
-![호스트 한 대에서 Other Server와 별도 NTP 주소를 지정한 화면](../assets/images/getting-started/standalone-install/time-server-light.png){ .cube-capture-light loading=lazy }
-![호스트 한 대에서 Other Server와 별도 NTP 주소를 지정한 화면](../assets/images/getting-started/standalone-install/time-server-dark.png){ .cube-capture-dark loading=lazy }
+![호스트 한 대에서 Other Server와 별도 NTP 서버의 IP 주소를 지정한 화면](../assets/images/getting-started/standalone-install/time-server-light.png){ .cube-capture-light loading=lazy }
+![호스트 한 대에서 Other Server와 별도 NTP 서버의 IP 주소를 지정한 화면](../assets/images/getting-started/standalone-install/time-server-dark.png){ .cube-capture-dark loading=lazy }
 
 ### 구성 실행과 파일 보관
 
-1. **설정확인**에서 제품 유형, 호스트명과 주소, CCVM 네트워크, 시간서버와 역할을 대조한 뒤 **구성**을 누릅니다. SSH KEY, 호스트 프로파일과 시간서버 설정이 완료될 때까지 기다립니다.
-2. **완료** 화면에서 **SSH KEY 파일**(`ssh-key.dat`)과 **클러스터 구성 프로파일**(`cluster.json`)을 내려받아 접근이 제한된 곳에 보관합니다. 이후 Cube의 CCVM과 Wall 마법사는 호스트에 적용한 프로파일의 주소를 불러옵니다.
+1. **설정확인**에서 제품 유형, 호스트명과 IP 주소, CCVM 네트워크, 시간서버와 역할을 대조한 뒤 **구성**을 누릅니다. SSH KEY, 호스트 프로파일과 시간서버 설정이 완료될 때까지 기다립니다.
+2. **완료** 화면에서 **SSH KEY 파일**(`ssh-key.dat`)과 **클러스터 구성 프로파일**(`cluster.json`)을 내려받아 접근이 제한된 곳에 보관합니다. 이후 Cube의 CCVM과 Wall 마법사는 호스트에 적용한 프로파일의 IP 주소를 불러옵니다.
 3. Cube에서 **클러스터 구성 준비**가 **완료**이고 **로컬 스토리지 구성**이 다음 단계인지 확인합니다.
 
 ## 5. 시간 동기화 확인 { #standalone-time-verify }
@@ -92,6 +92,6 @@ chronyc tracking
 date -u '+%F %T UTC'
 ```
 
-`chronyd`가 `active`이고, `sources -v`에 `^*`로 표시되는 서버가 작업표의 주 또는 보조 NTP인지 확인합니다. 시스템 시각이 사이트 기준과 일치하는지도 확인합니다. `Leap status`가 `Not synchronised`이거나 `^?` 표시가 지속되면 NTP 주소, DNS 해석, UDP 123 연결과 시간서버 자체의 상태를 확인합니다. [chronyc 상태 필드 설명](https://chrony-project.org/doc/4.6/chronyc.html)
+`chronyd`가 `active`이고, `sources -v`에 `^*`로 표시되는 서버가 작업표의 주 또는 보조 NTP인지 확인합니다. 시스템 시각이 사이트 기준과 일치하는지도 확인합니다. `Leap status`가 `Not synchronised`이거나 `^?` 표시가 지속되면 NTP 서버의 호스트명 또는 IP 주소, DNS 해석, UDP 123 연결과 시간서버 자체의 상태를 확인합니다. [chronyc 상태 필드 설명](https://chrony-project.org/doc/4.6/chronyc.html)
 
 시간 동기화가 확인되면 [로컬 스토리지 구성](install-guide-standalone-storage.md)으로 이동합니다.
