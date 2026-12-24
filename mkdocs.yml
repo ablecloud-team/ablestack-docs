@@ -334,13 +334,12 @@ nav:
     - ABLESTACK HCI 설치 가이드:
       - 설치 전 준비사항: getting-started/getting-started-overview.md
       - 구성요소별 설치 가이드:
-        - Cube 설치 가이드:
-          - Cube 설치 개요: getting-started/install-guide-cube.md
-          - 1. IPMI 원격 콘솔과 ISO 부팅: getting-started/install-guide-cube-ipmi.md
-          - 2. Cube OS 설치: getting-started/install-guide-cube-os.md
-          - 3. Cube 설치 후 네트워크 설정: getting-started/install-guide-cube-network.md
-          - 4. HCI 라이선스 등록: getting-started/install-guide-cube-license.md
-          - 5. 클러스터 구성 준비: getting-started/install-guide-cube-cluster.md
+        - Cube 설치 개요: getting-started/install-guide-cube.md
+        - 1. IPMI 원격 콘솔과 ISO 부팅: getting-started/install-guide-cube-ipmi.md
+        - 2. Cube OS 설치: getting-started/install-guide-cube-os.md
+        - 3. Cube 설치 후 네트워크 설정: getting-started/install-guide-cube-network.md
+        - 4. HCI 라이선스 등록: getting-started/install-guide-cube-license.md
+        - 5. 클러스터 구성 준비: getting-started/install-guide-cube-cluster.md
         - 6. Glue 설치와 스토리지센터 구성: getting-started/install-guide-glue.md
         - 7. Mold 설치와 Zone 구성: getting-started/install-guide-mold.md
         - 8. Wall 모니터링센터 구성: getting-started/install-guide-wall.md
