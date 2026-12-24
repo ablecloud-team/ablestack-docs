@@ -1,400 +1,115 @@
+# Standalone용 Mold 설치와 Zone 구성 { .getting-started-guide }
 
-# ABLESTACK STANDALONE Mold 설치진행
-
-!!! danger
-    이 문서는 기술지원 용도의 문서입니다. 기술지원 엔지니어가 아닌 사용자가 조작할 때 시스템에 문제가 발생할 수 있습니다.
-    해당 설치과정에 사용되는 IP 및 입력 정보는 예시이며, 현장에 맞게 수정하시기 바랍니다.
-
-ABLESTACK STANDALONE Mold 설치 진행 가이드 입니다.
-이 문서에서는 ABLESTACK STANDALONE Mold 용 가상머신 생성 및 Mold 웹콘솔을 이용하여 Zone 구성까지 가이드 하고 있습니다.
-ABLESTACK STANDALONE Cube 의 웹콘솔과 ABLESTACK STANDALONE Mold 웹콘솔을 이용하여 진행이 되며 웹 접속 IP는 별도의 표시를 하지 않고 진행됩니다.
-기존에 구성된 IP 정보에 맞게 웹콘솔을 접속 하시면 됩니다.
-
-## ABLESTACK 메인 화면
-![ABLESTACK 메인 화면](../assets/images/install-guide-general-virtualization-mold-01.png){ .imgCenter .imgBorder }
-- 왼쪽 ABLESTACK 메뉴 클릭시 보이는 화면입니다.
-
-!!! note
-    ABLESTACK STANDALONE는 1식 호스트로 구성되어야 합니다.
-
-
-## 라이선스 관리(1번 호스트)
-!!! check
-    라이선스를 등록하기 위해서는 ABLECLOUD로부터 발급된 라이선스 파일이 필요합니다.
-    라이선스 관련 문의 사항은 ABLECLOUD 고객 지원 번호 및 이메일로 문의해 주시기 바랍니다.
-
-1. 라이선스 등록
-    ![라이선스 등록](../assets/images/install-guide-general-virtualization-mold-license1-01.png){ .imgCenter .imgBorder }
-    - 시스템 구축 전, 발급받은 **트라이얼 또는 정식 라이선스 파일** 을 등록해주시기 바랍니다.
-
-2. 라이선스 확인
-    ![라이선스 확인](../assets/images/install-guide-general-virtualization-mold-license1-02.png){ .imgCenter .imgBorder }
-    - 등록된 라이선스 정보를 확인할 수 있는 화면입니다.
-
-## 클러스터 구성 준비(1번 호스트)
-
-1. 개요
-    ![클러스터 구성 준비 개요](../assets/images/install-guide-standalone-mold-cluster-ready-01.png){ .imgCenter .imgBorder }
-    - 상단 리본의 **클러스터 구성 준비** 링크를 클릭하면 보이는 화면입니다.
-    - ABLESTACK STANDALONE를 구성을 하는데 필요한 정보를 입력 받아 클러스터 구성을 준비하는 마법사 화면입니다.
-    - **다음** 버튼을 눌러 클러스터 구성 준비를 시작합니다.
-
-2. 클러스터 종류
-    ![클러스터 종류](../assets/images/install-guide-standalone-mold-cluster-ready-02.png){ .imgCenter .imgBorder }
-    - 클러스터 종류를 설정하는 화면입니다.
-    - **ABLESTACK-STANDALONE** 를 선택합니다.
-    - **다음** 버튼을 클릭하여 클러스터 종류를 선택합니다.
-
-3. SSH Key 파일(신규생성)
-    ![SSH Key 파일](../assets/images/install-guide-standalone-mold-cluster-ready-03.png){ .imgCenter .imgBorder }
-    - 모든 호스트 및 가상 머신은 동일한 SSH Key 를 공유하고 있어야 구성이 가능합니다.
-    - **SSH Key 준비 방법** 에서 **신규 생성** 을 선택하고 **다음** 버튼을 클릭하여 신규 SSH Key 를 생성합니다.
-
-4. 클러스터 구성 파일
-    ![클러스터 구성 파일](../assets/images/install-guide-standalone-mold-cluster-ready-04.png){ .imgCenter .imgBorder }
-    - 클러스터 구성 설정하는 화면입니다. **클러스터 호스트 구분** 을 **신규 클러스터 호스트** 로 선택한다.
-    - **클러스터 구성 파일 준비** 에서 **신규 생성** 을 선택합니다.
-    - **현재 호스트명** 은 해당 호스트의 이름을 자동으로 불러옵니다.
-    - **클러스터 구성 프로파일** 호스트 명 및 IP 정보를 한번 더 확인합니다.
-    ![클러스터 구성 파일1](../assets/images/install-guide-standalone-mold-cluster-ready-04-1.png){ .imgCenter .imgBorder }
-    - **CCVM 관리 IP** 정보를 입력 합니다.
-    - **관리 NIC CIDR** 정보를 입력 합니다.
-    - **관리 NIC Gateway** 정보를 입력 합니다.
-    - **관리 NIC DNS** 정보를 입력 합니다.
-    - 위 항목을 입력 및 확인 후에 **다음** 버튼을 클릭합니다.
-
-    !!! info
-        ABLESTACK STANDALONE의 경우 클러스터 구성 파일의 호스트명과 호스트 IP는 자동으로 입력됩니다.
-
-        호스트명 및 호스트 IP를 한 번 더 확인해 주시기 바랍니다.
-
-    !!! example
-        - 호스트 프로파일 예제
-
-        idx | 호스트 명 | 호스트 IP |
-        :---: | :-------: | :-------:
-        1 | ablecube1 | 10.10.12.1
-
-5. 시간서버
-
-    !!! info
-        ABLESTACK STANDALONE 시간서버는 매우 중요한 역할을 합니다. </br>
-        시간동기화가 맞지 않으면 스토리지 데이터들의 무결성 확보에 치명적일 수 있습니다.</br>
-        따라서 시간서버는 반드시 구성해야합니다.</br>
-        인터넷등 외부 통신이 가능한 환경이어서 외부 공인된 시간서버(NTP)에 접속이 가능하거나 내부에 별도의 시간서버(NTP)가 존재하는 경우에는 "외부 시간 서버"를 입력하여 진행하고, 없으시면 "다음" 으로 넘어가시면 됩니다.</br>
-        폐쇄적인 네트워크 환경으로 외부 공인된 시간서버와 통신이 불가하고 내부에 별도의 시간서버가 없을 경우에는 ABLESTACK STANDALONE애서 자체적으로 시간서버를 구성합니다.
-
-    ![시간 서비](../assets/images/install-guide-standalone-mold-cluster-ready-05.png){ .imgCenter .imgBorder }
-
-    - 시간 서버 구성하는 화면입니다.
-    - 클러스터 구성 정보를 토대로 시간 서버 입력값을 기본 세팅합니다.
-    - 기본적으로 idx1 = Master Server, idx2 = Second Server, idx3 이상 = Other Server로 설정 됩니다.
-    - **외부 시간서버** 가 존재하는 경우에는 입력 하고, 존재하지 않을 경우에는 빈칸으로 남겨두고 넘어 갑니다.
-
-6. 설정확인
-    ![설정확인](../assets/images/install-guide-standalone-mold-cluster-ready-06.png){ .imgCenter .imgBorder }
-    - 구성 준비에 입력값에 대한 설정을 확인하는 화면입니다.
-    - 설정된 값을 확인 후 이상이 없는 경우 **완료** 버튼을 클릭합니다.
-
-7. 완료
-    ![진행](../assets/images/install-guide-standalone-mold-cluster-ready-07.png){ .imgCenter .imgBorder }
-    - 클러스터 구성 준비 3단계 진행상황을 확인합니다.
-    - 정상적으로 끝날 경우 완료 화면이 호출 됩니다.
-
-    ![완료](../assets/images/install-guide-standalone-mold-cluster-ready-08.png){ .imgCenter .imgBorder }
-    - 1번 호스트의 사전구성 완료 화면입니다.
-
-## 로컬 스토리지 구성
-!!! warning
-    로컬 스토리지 구성을 진행하기 전에, 해당 서버의 BIOS에서 사전에 협의된 RAID 정책으로 디스크가 구성되어 있어야 합니다.
-
-![로컬 스토리지 구성](../assets/images/install-guide-standalone-mold-local-storage-1.png){ .imgCenter .imgBorder }
-- 로컬 스토리지를 구성하기 위한 화면입니다. 상단 상태 리본의 로컬 스토리지 구성 링크를 클릭합나다.
-
-1. 개요
-    ![로컬 스토리지 구성 개요](../assets/images/install-guide-standalone-mold-local-storage-2.png){ .imgCenter .imgBorder }
-    - 로컬 스토리지 구성 개요 화면입니다. 개요의 내용을 확인 후 **다음** 버튼을 클릭합니다.
-
-2. 로컬 디스크 구성
-    ![로컬 스토리지 구성 - 로컬 디스크 구성](../assets/images/install-guide-standalone-mold-local-storage-3.png){ .imgCenter .imgBorder }
-    - 로컬 디스크를 구성하는 화면입니다.
-    - **로컬용 디스크 구성 대상 장치** 체크 박스에서 해당 하는 디스크를 선택한 후, **다음** 버튼을 클릭합니다.
-
-    !!! tip
-        디스크 이름, 디스크 상태, 디스크 종류, 용량, 디스크 정보, 디스크 wwn 으로 구분 되어 있습니다.
-
-3. 설정확인
-    ![설정확인](../assets/images/install-guide-standalone-mold-local-storage-4.png){ .imgCenter .imgBorder }
-    - 로컬 스토리지 구성전 설정을 확인하는 화면입니다.
-    - 설정정보를 확인 후 **배포** 버튼을 클릭 합니다.
-
-4. 구성
-    ![구성](../assets/images/install-guide-standalone-mold-local-storage-5.png){ .imgCenter .imgBorder }
-    - 로컬 스토리지 구성 진행상황을 확인 할 수 있는 화면입니다.
-
-5. 완료
-    ![완료](../assets/images/install-guide-standalone-mold-local-storage-6.png){ .imgCenter .imgBorder }
-    - 로컬 디스크 구성이 완료 후 Cube 웹콘솔에서 로컬 디스크 상태 카드 항목에서 **디스크 마운트 상태** 가 **Health Ok**, **마운트 경로, 물리볼륨, 볼륨 그룹, 디스크 크기** 를 확인한 후, 다음 단계로 진행하시길 바랍니다.
-
-## 클라우드센터 가상머신 배포
-!!! important
-    해당 클라우드센터 가상머신은 로컬 스토리지 기반으로 운영됩니다.
-
-![클라우드센터 가상머신 배포](../assets/images/install-guide-standalone-mold-vm-1.png){ .imgCenter .imgBorder }
-- 클라우드센터 가상머신을 배포하기 위한 화면입니다. 상단 상태 리본의 클라우드센터 가상머신 배포 링크를 클릭합나다.
-
-1. 개요
-    ![클라우드센터 가상머신 배포 개요](../assets/images/install-guide-standalone-mold-vm-2.png){ .imgCenter .imgBorder }
-    - 클라우드센터 가상머신 배포 개요 화면입니다. 개요의 내용을 확인 후 **다음** 버튼을 클릭합니다.
-
-2. 클라우드센터 가상머신 설정 - 컴퓨트
-    ![클라우드센터 가상머신 설정 - 컴퓨트](../assets/images/install-guide-standalone-mold-vm-3.png){ .imgCenter .imgBorder }
-    - 클라우드센터 가상머신의 컴퓨트 설정하는 화면입니다.
-    - **CPU Core** 선택 박스는 **8 vCore**, **Memory** 선택 박스는 **16 GiB** 를 선택 하고 **다음** 버튼을 클릭합니다.
-
-    !!! tip
-        클라우드센터 가상머신의 Compute 자원은 클라우드센터가 관리해야 할 호스트의 수에 따라 탄력적으로 선택합니다.
-        가상머신이 컨트롤 할 호스트의 수가 **10개 미만** 이면 **8 vCore** 를, **그 이상** 이면 **16 vCore** 를 선택하십시오.
-        메모리는 컨트롤할 호스트의 수가 **10개** 미만이면 **16GiB** 를, **10 ~ 20개** 이면 **32GiB** 를, **21개 이상** 이면 **64GiB** 를 선택해야 합니다.
-        ROOT Disk의 크기는 **500GiB** 를 디스크가 **Thin Provisioning** 방식으로 제공됩니다.
-
-3. 클라우드센터 가상머신 설정 - 네트워크
-
-    !!! check
-        **Isolated 네트워크** 를 구성할 때 ABLESTACK에서 Broadcom NIC을 사용한다면, 반드시 Open vSwitch(OVS) 기반으로 설정해야 합니다.
-        이는 Broadcom NIC의 드라이버 및 기능 호환성 문제로 인해, Isolated 환경에서 OVS로만 안정적인 구성이 가능하기 때문입니다.
-        **※ 기본 L2 네트워크 구성에는 해당되지 않습니다.**
-
-    ### Intel NIC 사용 시
-    1. Intel NIC 사용 시
-        ![클라우드센터 가상머신 설정 - 네트워크](../assets/images/install-guide-standalone-mold-vm-4.png){ .imgCenter .imgBorder }
-        - 클라우드센터 가상머신의 네트워크 설정하는 화면입니다.
-        - **관리네트워크** 선택 박스에서 **bridge0** 을 선택하고 **다음** 버튼을 클릭합니다.
-
-    ### Broadcom NIC 사용 시
-    1. Broadcom NIC 사용 시
-        OpenvSwitch로 네트워크를 구성하는 경우, 생성한 OpenvSwitch 브리지를 네트워크 인터페이스로 지정해야 합니다.
-        ![가상머신 장치 구성 - 네트워크(OVS)](../assets/images/install-guide-mold-network-ovs.png)
-        - 클라우드센터 가상머신의 네트워크 설정하는 화면입니다.
-        - **관리네트워크** 선택 박스에서 **ovsbr0** 을 선택합니다.
-
-    !!! info
-        해당 탭이 별도로 표시되는 경우에만 해당 항목만 설정해주시면 됩니다.
-        만약 탭이 표시되지 않으면, 이후 설치 과정은 동일한 방식으로 진행하시면 되며
-        별도의 추가 설정 없이 다음 단계로 넘어가셔도 됩니다.
-
-    !!! info
-        관리 네트워크와 서비스 네트워크가 분리되여 있는 경우 그리고 외부에서 클라우드센터 웹콘솔에 접근해야 하는경우에는 **네트워크 구성** 항목에서
-        **서비스네트워크** 항목을 체크하신 후에 **서비스네트워크** 선택 박스에서 해당되는 **브릿지** 를 선택하셔야 합니다.
-
-
-4. 추가 네트워크 정보
-    ![추가 네트워크 정보](../assets/images/install-guide-standalone-mold-vm-5.png){ .imgCenter .imgBorder }
-    - 클라우드센터 가상머신 추가 네트워크 정보를 설정하는 화면입니다.
-    - **클러스터 구성 파일 준비** 해당 호스트 파일 사용으로 자동 선택되며, ablecube 호스트 설정 정보를 자동으로 읽어와 클러스터 구성 정보 및 네트워크 IP 정보를 세팅합니다.
-    - **호스트명(CCVM)** 을 입력 및 확인합니다.
-    - **관리 NIC IP** 를 입력 및 확인합니다.
-    - **다음** 버튼을 클릭합니다.
-
-    !!! info
-        클라우드센터 가상머신 배포시 ablecube 호스트에서 설정파일 읽어와 일부 정보를 자동세팅되며 입력 정보를 정확히 확인해야 합니다.
-        해당 화면의 IP 정보 는 예제 입니다. IP 정보는 사이트 정보에 맞춰서 수정해야 합니다.
-
-
-5. SSH Key 정보
-    ![SSH Key 정보](../assets/images/install-guide-standalone-mold-vm-6.png){ .imgCenter .imgBorder }
-    - SSH Key 정보를 확인하는 화면입니다.
-    - 클러스터 구성시 호스트에 등록된 호스트의 키 정보로 자동세팅됩니다.
-
-6. 설정확인
-    ![설정확인](../assets/images/install-guide-standalone-mold-vm-7.png){ .imgCenter .imgBorder }
-    - 클라우드센터 가상머신 배포전 설정을 확인하는 화면입니다.
-    - 설정정보를 확인 후 **배포** 버튼을 클릭 합니다.
-
-7. 배포
-    ![배포](../assets/images/install-guide-standalone-mold-vm-8.png){ .imgCenter .imgBorder }
-    - 클라우드센터 가상머신 배포 진행상황을 확인 할 수 있는 화면입니다.
-
-8. 완료
-    ![완료](../assets/images/install-guide-standalone-mold-vm-9.png){ .imgCenter .imgBorder }
-    - 클라우드센터 가상머신 배포가 완료 후 ABLESTACK STANDALONE Cube 웹콘솔에서 클라우드센터 클러스터 상태 카드 항목에서 **클러스터 상태** 가 **Health Ok**,
-      클라우드센터 가상머신 상태 카드에서 **가상머신상태** 가 **Running** 인지 확인하셔야 합니다.
-
-## 클라우드센터 가상머신 웹콘솔 구성
-클라우드센터 웹콘솔 구성을 하기 위해서는 **Bootstrap** 우선 실행해야 하며 **Bootstrap** 실행 후 클라우드센터 웹콘솔 화면을 이용하여 클라우드센터 구성을 하실수 있습니다.
-
-1. Bootstrap 실행전
-    ![Bootstrap 실행전](../assets/images/install-guide-standalone-mold-vm-10.png){ .imgCenter .imgBorder }
-    - Bootstrap 실행전 화면입니다. 상단의 리본 화면에서 **클라우드 센터에 연결할 수 있도록 클라우드센터 구성하기 작업을 실행하십시오.** 문구가 보인다면
-    클라우드센터 Bootstrap을 실행할 수 있습니다.
-
-2. Bootstrap 실행
-    ![Bootstrap 실행](../assets/images/install-guide-standalone-mold-vm-11.png){ .imgCenter .imgBorder }
-    - Bootstrap 실행 화면입니다. 클라우드센터 클러스터 상태 카드에서 메뉴버튼을 클릭하여 **클라우드센터 구성하기** 버튼을 클릭합니다.
-    - **실행** 버튼을 클릭하여 Bootstrap을 실행합니다.
-
-3. Bootstrap 완료
-    ![Bootstrap 완료](../assets/images/install-guide-standalone-mold-vm-12.png){ .imgCenter .imgBorder }
-    - Bootstrap 실행 후 완료 화면입니다.
-    - 상단 리본 화면에서 **클라우드센터 연결**, **모니터링센터 구성** 링크가 보인다면 정상적으로 실행된 상태 입니다.
-    - **클라우드센터 연결** 링크를 클릭하여 클라우드센터 웹콘솔에 접속 하실 수 있습나다.
-
-## 클라우드센터 Zone 구성
-클라우드센터 웹콘솔을 이용한 Zone 구성 진행 절차에 대하여 가이드하고 있습니다.
-해당 문서에서는 Zone 구성까지만 설명을 하고 있으며 Zone 구성 이후의 클라우드센터 웹콘솔 사용방법은 다른 문서를 참고하시기 바랍니다.
-
-![클라우드센터연결](../assets/images/install-guide-standalone-mold-vm-12.png){ .imgCenter .imgBorder }
-- Bootstrap 실행 완료 후 상단의 리본 창에서 **클라우드센터 연결** 링크를 클릭합니다.
-
-!!! info
-    Bootstrap을 실행 후, 약 2분 내외로 서비스가 올라오기 때문에 "클라우드센터에 정상적으로 연결되지 않습니다. 클라우드센터 서비스 상태를 확인하거나, 잠시 후에 다시 시도해주십시오." 문구가 나타나면 잠시 대기 했다가 재접속 하시길 바랍니다.
-
-1. 클라우드센터 로그인
-    ![클라우드센터 로그인](../assets/images/install-guide-standalone-mold-01.png){ .imgCenter .imgBorder }
-    - 클라우드 센터 로그인 화면입니다.
-    - **사용자 이름** 에는 **admin**, **비밀번호** 는 **password** 를 입력하고 **로그인** 버튼을 클릭하면 접속할 수 있습니다.
-
-2. 클라우드센터 admin 비밀번호 변경
-    ![클라우드센터 admin 비밀번호 변경](../assets/images/install-guide-standalone-mold-02.png){ .imgCenter .imgBorder }
-    - 관리자 계정의 비밀번호를 변경하는 화면입니다. **새 비밀번호**, **비밀번호 확인 입력** 에 동일한 비밀번호를 입력 후 **확인**
-    버튼을 클릭합니다.
-
-3. 클라우드센터 Zone 유형 선택
-    ![클라우드센터 Zone 유형 선택](../assets/images/install-guide-standalone-mold-03.png){ .imgCenter .imgBorder }
-    - **Zone** 의 유형을 선택하는 화면입니다.
-    - **Core** 을 선택한 후에 **다음** 버튼을 클릭합니다.
-    ![클라우드센터 Zone Type 선택](../assets/images/install-guide-standalone-mold-04.png){ .imgCenter .imgBorder }
-    - **Core Zone** 의 유형을 선택하는 화면입니다.
-    - **확장** 을 선택한 후에 **다음** 버튼을 클릭합니다．
-
-4. 클라우드센터 Zone 정보
-   ![클라우드센터 Zone 정보](../assets/images/install-guide-standalone-mold-05.png){ .imgCenter .imgBorder }
-    - Zone 에 대한 정보를 입력하는 화면 입니다.
-    - **이름** 에는 **Zone** 을 입력합니다.
-    - **IPv4 DNS1** 에는 **8.8.8.8** 을 입력합니다.
-    - **내부 DNS 1** 에는 **8.8.8.8** 을 입력합니다.
-    - 입력 정보 확인 후에 **다음** 버튼을 클릭 합니다.
-
-5. 클라우드센터 Zone 물리 네트워크
-
-    !!! check
-        **Isolated 네트워크** 를 구성할 때 ABLESTACK에서 Broadcom NIC을 사용한다면, 반드시 Open vSwitch(OVS) 기반으로 설정해야 합니다.
-        이는 Broadcom NIC의 드라이버 및 기능 호환성 문제로 인해, Isolated 환경에서 OVS로만 안정적인 구성이 가능하기 때문입니다.
-        **※ 기본 L2 네트워크 구성에는 해당되지 않습니다.**
-
-    ### Intel NIC 사용 시
-    1. Intel NIC 사용 시
-        ![클라우드센터 Zone 물리 네트워크](../assets/images/install-guide-standalone-mold-06.png){ .imgCenter .imgBorder }
-        - Zone 의 네트워크 정보를 확인하는 화면입니다.
-        - 입력된 정보를 확인 후 **다음** 버튼을 클릭합니다.
-
-    ### Broadcom NIC 사용 시
-    1. Broadcom NIC 사용 시
-        OpenvSwitch로 네트워크를 구성하는 경우, 생성한 OpenvSwitch 브리지를 네트워크 인터페이스로 지정해야 합니다.
-        ![OpenvSwitch 네트워크 구성할 경우 클라우드센터 Zone 물리 네트워크](../assets/images/install-guide-mold-cloudcenter-ovs-physical-network.png){ .imgCenter .imgBorder }
-
-        - **Isolation 메소드** 선택 박스에서 **GRE** 를 선택합니다.
-        - **트래픽 유형** 에서 **bridge0** 를 OpenvSwitch로 구성한 브릿지 네트워크인 **ovsbr0** 로 수정합니다.
-
-    !!! info
-        해당 탭이 별도로 표시되는 경우에만 해당 항목만 설정해주시면 됩니다.
-        만약 탭이 표시되지 않으면, 이후 설치 과정은 동일한 방식으로 진행하시면 되며
-        별도의 추가 설정 없이 다음 단계로 넘어가셔도 됩니다.
-
-6. 클라우드센터 Zone 서비스용 네트워크 정보
-    ![클라우드센터 Zone 서비스용 네트워크 정보](../assets/images/install-guide-standalone-mold-07.png){ .imgCenter .imgBorder }
-    - Zone 의 서비스용 네트워크 정보를 입력 하는 화면입니다.
-    - **게이트웨이** 항목에는 **10.10.0.1**, **넷마스크** 항목에는 **255.255.0.0**, **시작 IP 주소** 항목에는 **10.10.12.5** **종료 IP 주소** 항목에는 **10.10.12.6** 을 입력하고 **추가** 버튼을 클릭합니다.
-    - 입력한 정보를 확인 후 **다음** 버튼을 클릭합니다.
-
-    !!! check
-        여기서 시작, 종료 IP 주소는 Mold의 System VM의 필요한 2개 외부 IP 입니다.
-
-        사용자에 맞게 남은 2개의 IP를 입력하시길 바랍니다.
-
-7. 클라우드센터 Pod 네트워크 정보
-    ![클라우드센터 Pod 네트워크 정보](../assets/images/install-guide-standalone-mold-08.png){ .imgCenter .imgBorder }
-    - Pod 네트워크 정보를 입력하는 화면 입니다.
-    - **Pod 이름** 항목에는 **Pod** 를 입력합니다.
-    - **예약된 시스템 게이트웨이** 항목에는 **10.10.0.1** 을 입력합니다.
-    - **예약된 시스템 넷마스크** 항목에는 **255.255.0.0** 을 입력합니다.
-    - **예약된 시스템 시작 IP 주소** 항목에는 **10.10.12.7** 을 입력합니다.
-    - **예약된 시스템 종료 IP 주소** 항목에는 **10.10.12.8** 을 입력합니다.
-    - 입력한 정보를 확인 후 **다음** 버튼을 클릭합니다.
-
-8. 클라우드센터 가상머신용 네트워크 정보
-    ![클라우드센터 가상머신용 네트워크 정보](../assets/images/install-guide-standalone-mold-09.png){ .imgCenter .imgBorder }
-    - 가상머신용 네트워크 정보를 입력하는 화면입니다.
-    - **VLAN 범위** 에 **101**, **300** 을 입력합니다.
-    - 입력한 정보를 확인 후 **다음** 버튼을 클릭합니다.
-
-    !!! tip
-        해당 VLAN 범위는 예시입니다. 환경에 맞게 설정하시길 바랍니다.
-
-        VLAN을 사용 하지 않는다면, 범위에 1 - 1 을 넣으셔도 무방합니다.
-
-9. 클라우드센터 클러스터 정보
-   ![클라우드센터 클러스터 정보](../assets/images/install-guide-standalone-mold-10.png){ .imgCenter .imgBorder }
-    - 클라우드센터 클러스터 정보를 입력하는 화면입니다.
-    - **클러스터 이름** 항목에 **Cluster** 를 입력합니다.
-    - **CPU 아키텍처** 란에 **AMD 64 bits (x84_64)** 서버 사양에 맞게 선택합니다.
-    - 입력한 정보를 확인 후 **다음** 버튼을 클릭합니다.
-
-10. 클라우드센터 호스트 추가
-    ![클라우드센터 호스트 추가](../assets/images/install-guide-standalone-mold-11.png){ .imgCenter .imgBorder }
-    - 클라우드센터에 호스트를 추가하는 화면 입니다.
-    - **호스트 이름** 항목에는 **10.10.12.1** 을 입력합니다.
-    - **사용자 이름** 항목에는 **root** 를 입력합니다.
-    - **비밀번호** 항목에는 **비밀번호** 를 입력합니다.
-    - **태그** 항목에는 **ablecube1** 을 입력합니다.
-    - 입력한 정보를 확인 후 **다음** 버튼을 클릭합니다.
-
-11. 클라우드센터 기본스토리지 추가
-    ![클라우드센터 기본스토리지 추가](../assets/images/install-guide-standalone-mold-12.png){ .imgCenter .imgBorder }
-    - 기본 스토리지 추가하는 화면입니다.
-    - **이름** 항목에는 **Primary** 를 입력합니다.
-    - **범위** 선택 박스에는 **cluster** 을 선택합니다.
-    - **제공자** 선택 박스에는 **DefaultPrimary** 를 선택합니다.
-    - **프로토콜** 선택 박스에는 **SharedMountPoint** 를 선택합니다.
-    - **경로** 항목에는 **/mnt/glue** 를 입력합니다.
-    - **스토리지 태그** 항목에는 **glue** 를 입력합니다.
-
-    !!! tip
-        경로 항목을 확인 할려면 ABLESTACK STANDALONE Cube 대시보드 화면에서 로컬 디스크 상태에서 마운트 경로를 확인하시면 됩니다.
-        ![경로 확인](../assets/images/install-guide-standalone-mold-13.png){ .imgCenter .imgBorder }
-
-12. 클라우드센터 2차 스토리지 추가
-    ![클라우드센터 2차 스토리지 추가](../assets/images/install-guide-standalone-mold-14.png){ .imgCenter .imgBorder }
-    - 2차 스토리지를 추가하는 화면입니다.
-    - **제공자** 선택 박스에서 **NFS** 를 선택 합니다.
-    - **이름** 항목에는 **Secondary** 를 입력합니다.
-    - **서버** 항목에는 **10.10.12.10** (ccvm mngt ip) 를 입력합니다.
-    - **경로** 항목에는 **/nfs/secondary** 를 입력합니다.
-    - 입력한 정보를 확인 후 **다음** 버튼을 클릭합니다.
-
-13. 클라우드센터 Zone 추가중
-    ![클라우드센터 Zone 추가중](../assets/images/install-guide-standalone-mold-15.png){ .imgCenter .imgBorder }
-    - zone 추가 중 화면 입니다.
-
-15. 호스트 라이선스 확인
-    ![호스트 라이선스 확인](../assets/images/install-guide-standalone-mold-check-license.png){ .imgCenter .imgBorder }
-    - 해당 하는 호스트 이름을 클릭하여 라이선스 유효기간을 확인할 수 있습니다.
-
-## 호스트 agent 파일 수정
-
-### Broadcom NIC 사용 시
-
-!!! check
-    **Isolated 네트워크** 를 구성할 때 ABLESTACK에서 Broadcom NIC을 사용한다면, 반드시 Open vSwitch(OVS) 기반으로 설정해야 합니다.
-    이는 Broadcom NIC의 드라이버 및 기능 호환성 문제로 인해, Isolated 환경에서 OVS로만 안정적인 구성이 가능하기 때문입니다.
-    **※ 기본 L2 네트워크 구성에는 해당되지 않습니다.**
-
-1. 호스트 agent 구성파일
-    ![호스트 설정파일](../assets/images/install-guide-host-ovs-add.png){ .imgCenter .imgBorder }
-    - 호스트 Cube 터미널 화면입니다.
-    - 터미널 명령어 **vi /etc/cloudstack/agent/agent.properties** 입력하고 Enter를 누릅니다.
-    - **libvirt.vif.driver=com.cloud.hypervisor.kvm.resource.OvsVifDriver** , **network.bridge.type=openvswitch** 라인을 추가하고 **:wq** 명령어로 저장합니다.
-
-2. 호스트 cloudstack-agent 서비스 시작
-    ![호스트 클라우드 서비스](../assets/images/install-guide-host-memory-add-1.png){ .imgCenter .imgBorder }
-    - 터미널 명령어 **systemctl restart cloudstack-agent.service** 를 실행합니다.
+[로컬 스토리지 `/mnt/glue`](install-guide-standalone-storage.md#standalone-storage-ready)를 준비한 뒤 같은 Cube에서 클라우드센터 가상머신(CCVM)을 배포합니다. 이어 Mold에 로그인해 Cube 호스트와 스토리지를 Zone에 등록합니다.
+
+## 1. 클라우드센터 가상머신 배포 { #standalone-ccvm-deploy }
+
+1. Cube에서 `/mnt/glue` 마운트와 가용 공간, 관리 브리지 상태를 확인합니다. [IP 주소 작업표](install-guide-standalone-overview.md#standalone-network-plan)의 CCVM IP 주소를 사용하고 다른 장비에 할당되지 않았는지 대조합니다.
+2. **ABLESTACK 설치 및 구성 단계 → 클라우드센터 가상머신 배포**를 열고 개요에서 **다음**을 누릅니다.
+3. **컴퓨트**에서 호스트 한 대 기준으로 **CPU 8 vCore**, **Memory 16 GiB**를 선택합니다. **ROOT Disk**는 **650 GiB (THIN Provisioning)**로 표시됩니다. CCVM 루트 디스크는 `/mnt/glue/ccvm.qcow2`에 배치됩니다. 초기 이미지 복사와 운영 중 디스크 사용량을 감당할 여유 공간을 확인합니다.
+4. **네트워크 → 관리네트워크**에서 [Cube에서 구성한 관리 브리지](install-guide-standalone-cube.md#standalone-cube-network)를 선택합니다. 예시는 `bridge0`입니다. 별도 서비스망에서 Mold에 접속하도록 설계한 경우 **서비스네트워크**를 켜고 해당 망의 브리지를 선택합니다.
+
+### 프로파일과 관리 IP 주소 확인 { #_1 }
+
+**클러스터 및 네트워크 정보**에서 `cluster.json`으로부터 불러온 값을 대조합니다.
+
+| 화면 항목 | Standalone 입력 예시 |
+| --- | --- |
+| Cube 호스트 | `ablecube1` 한 행, 관리 IP `192.168.0.1` |
+| 호스트명(CCVM) | `ccvm` |
+| 관리 NIC IP | `192.168.0.10/24`. CCVM 마법사는 IP 주소와 접두 길이를 한 칸에 표시합니다. |
+| 관리 NIC Gateway·DNS | `192.168.0.254`와 `192.168.0.53` |
+| 서비스 NIC | 서비스네트워크를 켠 경우 해당 망에서 예약한 IP, 접두 길이, 게이트웨이, DNS를 입력합니다. |
+
+![Standalone CCVM 프로파일에 Cube 호스트 한 대와 CCVM 관리 IP 주소를 표시한 화면](../assets/images/getting-started/standalone-install/ccvm-profile-light.png){ .cube-capture-light loading=lazy }
+![Standalone CCVM 프로파일에 Cube 호스트 한 대와 CCVM 관리 IP 주소를 표시한 화면](../assets/images/getting-started/standalone-install/ccvm-profile-dark.png){ .cube-capture-dark loading=lazy }
+
+### 배포를 실행하고 결과 확인
+
+1. **설정확인**에서 CPU·메모리, 브리지, 호스트와 CCVM IP 주소를 확인합니다. **배포**를 누르고 확인 창에서 실행합니다.
+2. **구성** 화면에서 **호스트 상태 체크**, **클라우드센터 초기화**, **가상머신 초기 설정 이미지 생성**, **클라우드센터 가상머신 생성**, **OS 이미지 적재 및 가상머신 시작**, **가상머신 초기 설정 확인 및 라이선스 등록**을 확인합니다.
+3. 이미지 복제와 최초 부팅이 지연되면 **로그 보기**에서 진행률과 마지막 작업을 확인합니다. 라이선스 단계에서 실패해 **라이선스 다시 등록**이 표시되면 Cube의 라이선스 상태와 CCVM 관리망 연결을 확인한 뒤 해당 단계부터 진행합니다.
+4. **클라우드센터 가상머신 배포가 완료되었습니다.**가 표시되면 **완료**를 누릅니다. Cube에서 CCVM이 실행 중이고 **클라우드센터 구성**이 다음 단계인지 확인합니다.
+
+## 2. 클라우드센터 구성과 최초 로그인 { #standalone-mold-login }
+
+1. Cube의 **ABLESTACK 설치 및 구성 단계 → 클라우드센터 구성**을 열고 확인 창에서 **구성**을 누릅니다. 진행 로그에서 데이터베이스 초기화, Mold 서비스 시작 및 시스템 가상머신 템플릿 등록을 확인합니다. **클라우드센터 구성이 완료되었습니다.**가 표시되면 **닫기**를 누릅니다.
+2. **관리 페이지 바로가기 → 클라우드센터**로 접속합니다. 예시 주소는 `https://192.168.0.10:18443/`입니다. 구성 완료 직후에도 서버와 네트워크 성능에 따라 웹 서비스가 응답하기까지 시간이 걸릴 수 있습니다. 접속 안내가 나타나면 잠시 기다렸다가 다시 열고, 계속 지연되면 CCVM이 실행 중인지, 관리 IP와 브리지가 프로파일과 일치하는지, 관리 단말에서 CCVM의 `18443` 포트로 연결할 수 있는지 확인합니다.
+3. **포털 로그인**에서 사용자 이름 `ablestack`과 초기 비밀번호 `password`를 입력합니다. **도메인**은 비워 둡니다. 최초 로그인 시 표시되는 변경 화면에서 새 비밀번호를 두 번 입력한 뒤 변경된 비밀번호로 다시 로그인합니다.
+4. **ABLESTACK 마법사**가 표시되면 **설치 계속**을 누릅니다. 대시보드가 바로 열리면 **인프라스트럭처 → Zone → Zone 추가**를 선택합니다.
+
+![Mold의 초기 설치 마법사에서 설치 계속을 선택하는 화면](../assets/images/getting-started/hci-mold-zone/zone-setup-wizard.jpg){ .cube-capture-light loading=lazy }
+![Mold의 초기 설치 마법사에서 설치 계속을 선택하는 화면](../assets/images/getting-started/hci-mold-zone/zone-setup-wizard-dark.jpg){ .cube-capture-dark loading=lazy }
+
+## 3. Zone 유형, 물리 네트워크와 IP 주소 범위 구성 { #standalone-zone-network }
+
+아래 단계는 **Core → 확장** Zone을 구성하는 예시입니다. 실제로 승인받은 DNS, 게이트웨이, 서브넷과 브리지 이름은 [IP 주소 작업표](install-guide-standalone-overview.md#standalone-network-plan)에서 확인합니다.
+
+1. **Zone 유형**에서 **Core**, **Core Zone 유형**에서 **확장**을 선택합니다.
+2. **Zone 상세**에서 Zone 이름(예시 `Standalone-Zone`)을 입력합니다. **IPv4 DNS 1**에는 게스트가 사용할 DNS를, **내부 DNS 1**에는 시스템 VM의 관리망에서 접근할 DNS를 입력합니다. 이 예시는 두 항목 모두 `192.168.0.53`을 사용합니다. **하이퍼바이저**는 **KVM**을 선택합니다. **격리 네트워크의 기본 게스트 CIDR**이 표시되면 기존 망과 겹치지 않는 값(예시 `10.1.1.0/24`)을 입력합니다. 클러스터 범위의 **SharedMountPoint**에 VM 디스크를 배치할 수 있도록 **사용자 VM에 로컬 스토리지 사용**과 **시스템 VM용 로컬 스토리지**는 선택 해제 상태로 둡니다. **공용 Zone**을 끈 환경은 다음 단계에서 시험 계정이 Zone을 사용할 수 있도록 대상 도메인을 지정합니다.
+3. **물리 네트워크**에서 트래픽 유형 옆의 편집 버튼을 열고 **KVM 트래픽 레이블**을 실제 브리지 이름으로 지정합니다. 예시처럼 Management, Public, Guest가 한 브리지를 사용하면 세 항목에 `bridge0`을 입력합니다. 망을 분리한 경우 아래 표에 따라 각 브리지를 지정하고 Cube의 실제 브리지 이름과 스위치 VLAN을 대조합니다.
+
+| 트래픽 유형 | 브리지 연결 기준 |
+| --- | --- |
+| **MANAGEMENT** | Cube, Mold 및 시스템 VM의 관리망입니다. 예시는 `bridge0`입니다. |
+| **PUBLIC** | 콘솔 프록시 등 시스템 VM이 서비스 트래픽에 사용하는 네트워크입니다. 별도 서비스망이면 해당 브리지를 지정합니다. |
+| **GUEST** | 업무 VM 통신을 전달하는 망입니다. 스위치와 브리지에서 설계에 사용한 게스트 VLAN을 전달할 수 있어야 합니다. |
+| **STORAGE** | 별도의 템플릿·ISO 전송망을 사용하는 경우 해당 브리지를 지정합니다. |
+
+[![MANAGEMENT·PUBLIC·GUEST 트래픽과 KVM 브리지 레이블 입력 위치](../assets/images/getting-started/hci-mold-zone/zone-physical-network.jpg){ .cube-capture-light loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-physical-network.jpg){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="standalone-mold-network-light" }
+[![MANAGEMENT·PUBLIC·GUEST 트래픽과 KVM 브리지 레이블 입력 위치](../assets/images/getting-started/hci-mold-zone/zone-physical-network-dark.jpg){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/hci-mold-zone/zone-physical-network-dark.jpg){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="standalone-mold-network-dark" }
+
+### 서비스용·시스템 VM·게스트 IP 주소 지정 { #standalone-zone-ip-ranges }
+
+1. **서비스용 트래픽**에 Public 망의 게이트웨이, 넷마스크와 시작·종료 IP를 입력하고 **추가**를 클릭합니다. 예시는 `192.168.0.254`, `255.255.255.0`, `192.168.0.4`~`192.168.0.5`입니다. Public 망을 태그 없이 연결한 예시에서는 VLAN/VNI를 비워 둡니다. 태그가 필요한 사이트는 지정된 VLAN/VNI를 넣습니다. Source NAT를 사용하는 격리 게스트망을 만들 경우 시스템 VM이 사용할 범위와 별도로 가상 라우터에 배정할 여유 Public IP를 확보합니다. 예시 사이트는 같은 서비스망에 `192.168.0.8`~`192.168.0.9`를 추가로 등록합니다.
+2. **Pod**에서 이름(예시 `Standalone-Pod`), **예약된 시스템 게이트웨이**와 **예약된 시스템 넷마스크**에 실제 관리망 값을 입력합니다. **예약된 시스템 시작 IP 주소**와 **예약된 시스템 종료 IP 주소**는 콘솔 프록시 VM과 2차 스토리지 VM의 관리 통신에 사용됩니다. 예시 범위는 `192.168.0.6`~`192.168.0.7`입니다. 앞에서 추가한 Public 범위와 겹치지 않는지 확인합니다.
+3. **가상머신용 트래픽**의 VLAN 범위는 게스트 네트워크 설계에 맞게 지정합니다. 태그를 쓰는 경우 스위치와 브리지에서 허용한 범위(예시 `201`~`250`)를 입력합니다. 태그를 할당하지 않는 L2 구성은 시험용 게스트망을 만들 때 사이트에서 확인한 물리 네트워크와 태그 미사용 설정을 적용합니다. Zone에서 VLAN 범위 입력이 필수이면 해당 물리 네트워크에 승인된 범위를 지정합니다.
+
+## 4. 클러스터와 Cube 호스트 등록 { #standalone-zone-host }
+
+### OVS를 사용하는 호스트의 에이전트 설정 { #standalone-ovs-agent }
+
+사이트에서 OVS 브리지를 사용하도록 구성한 경우, 호스트를 등록하기 전에 Cube 터미널에서 에이전트 설정을 적용합니다. `/etc/mold/agent/agent.properties` 또는 설치 환경의 `/etc/cloudstack/agent/agent.properties` 중 실제 파일을 확인해 백업한 뒤 아래 값을 적용합니다. 같은 키가 이미 있으면 기존 항목을 수정합니다. [KVM 호스트 등록 전 OVS 설정](https://docs.cloudstack.apache.org/en/4.22.2.0/installguide/configuration.html#adding-a-host)
+
+```properties
+network.bridge.type=openvswitch
+libvirt.vif.driver=com.cloud.hypervisor.kvm.resource.OvsVifDriver
+```
+
+`ovs-vsctl show`로 실제 브리지와 포트를 확인하고, 에이전트가 이미 실행 중이면 `systemctl restart mold-agent.service`로 설정을 적용합니다. 설치된 서비스 이름이 `cloudstack-agent.service`인 서버는 그 이름으로 재시작합니다. Mold의 KVM 트래픽 레이블은 승인된 OVS 브리지 이름과 일치해야 합니다. Linux 브리지를 쓰는 예시 환경은 아래 호스트 등록부터 진행합니다.
+
+### 호스트 등록
+
+1. **리소스 추가 → 클러스터**에서 클러스터 이름(예시 `Standalone-Cluster`)과 호스트 CPU 아키텍처를 지정합니다. x86-64 서버는 **AMD 64 bits (x86_64)**를 선택합니다.
+2. **호스트**에서 Cube 호스트의 관리 IP 또는 Mold에서 해석 가능한 이름을 입력합니다. 예시는 `192.168.0.1`(`ablecube1`)입니다.
+3. 예시의 호스트 등록은 **인증 방법 → 비밀번호**를 선택하고, 사용자 이름 `root`와 [Cube 첫 로그인에서 변경한 호스트 비밀번호](install-guide-standalone-cube.md#standalone-cube-login)를 사용합니다. CCVM에서 이 호스트의 관리 IP로 SSH가 도달해야 합니다. 호스트 태그를 사용하는 환경은 배치 정책과 오퍼링의 태그를 대조합니다.
+4. [로컬 스토리지 상태](install-guide-standalone-storage.md#standalone-storage-ready)에서 `/mnt/glue`가 마운트된 것을 확인한 뒤 **다음**을 누릅니다.
+
+## 5. 기본 스토리지와 NFS 2차 스토리지 등록 { #standalone-zone-storage }
+
+**리소스 추가 → 기본 스토리지**에 Cube의 로컬 파일시스템을 아래와 같이 등록합니다. Mold는 이 저장소에 가상머신 루트와 데이터 볼륨을 배치합니다.
+
+| 항목 | 입력값 |
+| --- | --- |
+| 이름 | 예시 `Primary Storage Local` |
+| 범위 | **클러스터(Cluster)** |
+| 제공자 | **DefaultPrimary** |
+| 프로토콜 | **SharedMountPoint** |
+| 경로 | **`/mnt/glue`**. Cube에 마운트된 Standalone 로컬 스토리지 경로입니다. |
+| 스토리지 태그 | 오퍼링에서 태그로 이 저장소를 선택하는 경우만 같은 태그를 입력합니다. 예시는 `glue`입니다. |
+
+Mold에 입력한 경로를 [Cube에서 확인한 마운트 지점](install-guide-standalone-storage.md#standalone-storage-ready)과 대조하고 **다음**을 누릅니다. 이 프로토콜은 Cube에 이미 마운트된 경로를 사용합니다. [SharedMountPoint의 동작 방식](https://docs.cloudstack.apache.org/en/4.22.2.0/installguide/configuration.html#add-primary-storage)
+
+**리소스 추가 → 2차 스토리지**에서 **제공자**는 **NFS**, **이름**은 예를 들어 `Secondary Storage`를 지정합니다. **서버**에는 CCVM의 관리 IP(예시 `192.168.0.10`), **경로**에는 CCVM이 제공하는 고정 경로 **`/nfs/secondary`**를 입력합니다. Cube와 시스템 VM이 사용하는 망에서 이 NFS에 접근할 수 있어야 합니다. **다른 스토리지에서 템플릿 복사**가 표시되면 기본값을 유지합니다. 첫 Zone에서는 복사할 기존 저장소가 없으므로 [시험 VM용 이미지](install-guide-standalone-verify.md#standalone-test-image)는 Zone 활성화 후 별도로 등록합니다. 입력을 확인하고 **다음**을 누릅니다.
+
+![CCVM 관리 IP 주소와 /nfs/secondary를 입력한 Mold 2차 스토리지 화면](../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-light.png){ .cube-capture-light loading=lazy }
+![CCVM 관리 IP 주소와 /nfs/secondary를 입력한 Mold 2차 스토리지 화면](../assets/images/getting-started/hci-mold-zone/zone-secondary-storage-dark.png){ .cube-capture-dark loading=lazy }
+
+## 6. Zone 활성화와 시스템 VM 확인 { #standalone-zone-verify }
+
+1. **시작 → Zone 시작**을 누릅니다. 네트워크, Pod, 클러스터, 호스트와 두 저장소의 생성 결과를 확인합니다. 호스트 등록이 지연되거나 실패하면 Mold의 이벤트에서 실패 지점을 확인하고, Cube의 관리망 접속, 변경한 `root` 비밀번호와 `/mnt/glue` 마운트를 대조합니다. 다시 진행하기 전에 이미 생성된 자원을 확인합니다.
+2. 완료 화면에서 **Zone 활성화**를 누릅니다. **인프라스트럭처 → Zone**에서 대상 Zone이 활성 상태인지 확인합니다. 이어 **인프라스트럭처 → 호스트**에서 이 Zone의 Pod·클러스터에 Cube 호스트 `ablecube1` 한 대가 등록됐고 **실행 중**인지 확인합니다. 호스트 상세에서 리소스와 라이선스 상태를 확인합니다.
+3. **인프라스트럭처 → 기본 스토리지**에서 클러스터에 등록한 `SharedMountPoint`가 연결됐는지, **2차 스토리지**에서 CCVM NFS가 등록됐는지 확인합니다.
+4. **인프라스트럭처 → 시스템 VM**에서 **콘솔 프록시 VM**과 **2차 스토리지 VM**이 **실행 중**이며 Agent가 연결됐는지 확인합니다. 기동이 계속 지연되면 시스템 VM 이벤트, 시스템 템플릿 등록 상태, NFS 서버의 IP 주소와 공유 경로, Public·Pod 예약 IP 주소와 브리지 연결을 확인합니다.
+
+Mold에서 Zone과 시스템 VM을 확인했으면 [Wall 모니터링센터 구성](install-guide-standalone-wall.md)으로 이동합니다.

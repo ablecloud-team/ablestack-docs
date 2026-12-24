@@ -150,6 +150,7 @@ extra:
 
 extra_css:
   - assets/css/basic.css
+  - getting-started/guide.css
   - assets/css/video-guide.css
   - assets/css/api-guide.css
 
@@ -329,42 +330,50 @@ nav:
     - 호환성 확인:
       - 이전 키와 대체 설정: settings/retired.md
   - 시작하기:
-    - ABLESTACK HCI 설치 가이드:
-      - 설치전 준비사항: getting-started/getting-started-overview.md
+    - ABLESTACK 제품 타입 선택: getting-started/index.md
+    - HCI 설치 가이드:
+      - 설치 전 준비사항: getting-started/getting-started-overview.md
       - 구성요소별 설치 가이드:
-        - Cube 설치 가이드: getting-started/install-guide-cube.md
-        - Glue 설치 가이드: getting-started/install-guide-glue.md
-        - Mold 설치 가이드: getting-started/install-guide-mold.md
-        - Wall 설치 가이드: getting-started/install-guide-wall.md
-        - Genie 설치 가이드: getting-started/install-guide-genie.md
-      - ABLESTACK HCI 구성관리:
-        - 호스트 추가 가이드: getting-started/install-guide-add-host.md
-    - ABLESTACK VM 설치 가이드:
-      - 설치전 준비사항: getting-started/install-guide-general-virtualization-overview.md
+        - Cube 설치 개요: getting-started/install-guide-cube.md
+        - 1. IPMI 원격 콘솔과 ISO 부팅: getting-started/install-guide-cube-ipmi.md
+        - 2. Cube OS 설치: getting-started/install-guide-cube-os.md
+        - 3. Cube 설치 후 네트워크 설정: getting-started/install-guide-cube-network.md
+        - 4. HCI 라이선스 등록: getting-started/install-guide-cube-license.md
+        - 5. 클러스터 구성 준비: getting-started/install-guide-cube-cluster.md
+        - 6. Glue 설치와 스토리지센터 구성: getting-started/install-guide-glue.md
+        - 7. Mold 설치와 Zone 구성: getting-started/install-guide-mold.md
+        - 8. Wall 모니터링센터 구성: getting-started/install-guide-wall.md
+    - VM 설치 가이드:
+      - 설치 전 준비사항: getting-started/install-guide-general-virtualization-overview.md
       - 구성요소별 설치 가이드:
-        - Cube 설치 가이드: getting-started/install-guide-general-virtualization-cube.md
-        - Mold 설치 가이드: getting-started/install-guide-general-virtualization-mold.md
-        - Wall 설치 가이드: getting-started/install-guide-general-virtualization-wall.md
-      - ABLESTACK VM 구성관리:
-        - 호스트 추가 가이드 : getting-started/install-guide-general-virtualization-host-add.md
-        - CLVM 관리 가이드: getting-started/install-guide-general-virtualization-clvm-disk-management.md
-        - GFS 관리 가이드: getting-started/install-guide-general-virtualization-gfs-disk-management.md
-    - ABLESTACK STANALONE 설치 가이드:
-      - 설치전 준비사항: getting-started/install-guide-standalone-overview.md
+        - 1. IPMI 원격 콘솔과 ISO 부팅: getting-started/install-guide-general-virtualization-ipmi.md
+        - 2. Cube OS 설치: getting-started/install-guide-general-virtualization-os.md
+        - 3. Cube 설치 후 설정: getting-started/install-guide-general-virtualization-cube.md
+        - 4. GFS2 공유 스토리지 구성: getting-started/install-guide-general-virtualization-gfs.md
+        - 5. Mold 설치와 Zone 구성: getting-started/install-guide-general-virtualization-mold.md
+        - 6. Wall 모니터링센터 구성: getting-started/install-guide-general-virtualization-wall.md
+        - 7. 설치 완료 확인과 시험 VM: getting-started/install-guide-general-virtualization-verify.md
+    - Standalone 설치 가이드:
+      - 설치 전 준비사항: getting-started/install-guide-standalone-overview.md
       - 구성요소별 설치 가이드:
-        - Cube 설치 가이드: getting-started/install-guide-standalone-cube.md
-        - Mold 설치 가이드: getting-started/install-guide-standalone-mold.md
-        - Wall 설치 가이드: getting-started/install-guide-standalone-wall.md
-    - ABLESTACK HCI Filesystem 설치 가이드:
-      - 설치전 준비사항: getting-started/install-guide-hci-filesystem-overview.md
-      - 구성요소별 설치 가이드:
-        - Cube 설치 가이드: getting-started/install-guide-hci-filesystem-cube.md
-        - Glue 설치 가이드: getting-started/install-guide-hci-filesystem-glue.md
-        - Mold 설치 가이드: getting-started/install-guide-hci-filesystem-mold.md
-        - Wall 설치 가이드: getting-started/install-guide-hci-filesystem-wall.md
-    - 구성 확인: getting-started/checklist.md
-    - 퀵 가이드:
-      - Mold 퀵 가이드: admin-guide/mold/quick-guide-mold.md
+        - 1. IPMI 원격 콘솔과 ISO 부팅: getting-started/install-guide-standalone-ipmi.md
+        - 2. Cube OS 설치: getting-started/install-guide-standalone-os.md
+        - 3. Cube 설치 후 설정: getting-started/install-guide-standalone-cube.md
+        - 4. 로컬 스토리지 구성: getting-started/install-guide-standalone-storage.md
+        - 5. Mold 설치와 Zone 구성: getting-started/install-guide-standalone-mold.md
+        - 6. Wall 모니터링센터 구성: getting-started/install-guide-standalone-wall.md
+        - 7. 설치 완료 확인과 시험 VM: getting-started/install-guide-standalone-verify.md
+    - 설치 후 구성 및 운영:
+      - 설치 검증:
+        - ABLESTACK 구성 체크리스트: getting-started/checklist.md
+        - Mold 시험 VM 배포 가이드: admin-guide/mold/quick-guide-mold.md
+      - 호스트 추가 가이드:
+        - HCI 호스트 추가: getting-started/install-guide-add-host.md
+        - VM 호스트 추가: getting-started/install-guide-general-virtualization-host-add.md
+      - VM 관리 가이드:
+        - CLVM 디스크 관리: getting-started/install-guide-general-virtualization-clvm-disk-management.md
+        - GFS2 디스크 관리: getting-started/install-guide-general-virtualization-gfs-disk-management.md
+      - Genie 설치 가이드: getting-started/install-guide-genie.md
   - GUI 가이드:
     - 화면과 업무 찾기: gui-guide/index.md
     - Cube:

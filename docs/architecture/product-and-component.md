@@ -33,6 +33,6 @@
 
 - **VM** — [설치 전 준비사항](../getting-started/install-guide-general-virtualization-overview.md)에서 외장 스토리지와 호스트 요건을 확인합니다.
 - **HCI** — [설치 전 준비사항](../getting-started/getting-started-overview.md)에서 스토리지용 장치와 망 구성을 확인합니다.
-- **별도 설치 형태** — [단독 구성](../getting-started/install-guide-standalone-overview.md)과 [HCI 파일시스템 구성](../getting-started/install-guide-hci-filesystem-overview.md)은 해당 가이드에서 요구하는 저장 방식과 장애 대응 조건을 기준으로 검토합니다.
+- **Standalone** — [설치 전 준비사항](../getting-started/install-guide-standalone-overview.md)에서 단일 호스트와 로컬 스토리지 요건을 확인합니다.
 
 제품을 선택한 뒤에는 [논리 구조와 11개 구성요소](ablestack-basic-structure.md)에서 전산팀이 관리할 자원과 그 자원을 연결하는 구성요소를 확인할 수 있습니다.
