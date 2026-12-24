@@ -1,0 +1,115 @@
+/* Only the Getting Started pages use these table and capture styles. */
+.md-typeset:has(> h1.getting-started-guide) {
+    --guide-table-heading-bg: #e0eafa;
+    --guide-table-heading-fg: #152842;
+    --guide-table-row-bg: #ffffff;
+    --guide-table-stripe-bg: #f0f4fa;
+    --guide-table-fg: #18263a;
+    --guide-table-link: #16548b;
+}
+
+[data-md-color-scheme="slate"] .md-typeset:has(> h1.getting-started-guide) {
+    --guide-table-heading-bg: #374c69;
+    --guide-table-heading-fg: #f5f8ff;
+    --guide-table-row-bg: #222d3e;
+    --guide-table-stripe-bg: #29374b;
+    --guide-table-fg: #eef3fb;
+    --guide-table-link: #a6d6ff;
+}
+
+.md-typeset:has(> h1.getting-started-guide) .glightbox:has(> img) {
+    display: block;
+}
+
+.md-typeset:has(> h1.getting-started-guide) img {
+    display: block;
+    width: 75%;
+    max-width: 75%;
+    height: auto;
+    margin: 1em auto;
+    border: 0;
+    box-shadow: none;
+}
+
+.md-typeset:has(> h1.getting-started-guide) img.capture-native-size {
+    width: auto;
+}
+
+/* Follow the documentation theme, including a manual override of the system theme. */
+.md-typeset:has(> h1.getting-started-guide) :is(.cube-capture-dark, .glightbox:has(> .cube-capture-dark)),
+[data-md-color-scheme="slate"] .md-typeset:has(> h1.getting-started-guide) :is(.cube-capture-light, .glightbox:has(> .cube-capture-light)) {
+    display: none;
+}
+
+[data-md-color-scheme="slate"] .md-typeset:has(> h1.getting-started-guide) :is(.cube-capture-dark, .glightbox:has(> .cube-capture-dark)) {
+    display: block;
+}
+
+.md-typeset:has(> h1.getting-started-guide) :is(.md-typeset__scrollwrap, .md-typeset__table) {
+    display: block;
+    width: 100%;
+    margin-inline: 0;
+    padding-inline: 0;
+}
+
+.md-typeset:has(> h1.getting-started-guide) table {
+    display: table;
+    width: 75%;
+    max-width: 75%;
+    margin-inline: auto;
+    table-layout: fixed;
+    border: 0;
+    border-collapse: collapse;
+    box-shadow: none;
+    font-size: .8rem;
+    line-height: 1.6;
+    color: var(--guide-table-fg);
+}
+
+.md-typeset:has(> h1.getting-started-guide) table :is(th, td) {
+    min-width: 0;
+    padding: .65em .85em;
+    border: 0;
+    text-align: left;
+    vertical-align: top;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.md-typeset:has(> h1.getting-started-guide) table tr > :first-child {
+    width: 29%;
+}
+
+.md-typeset:has(> h1.getting-started-guide) table th {
+    color: var(--guide-table-heading-fg);
+    background-color: var(--guide-table-heading-bg);
+    font-weight: 700;
+}
+
+.md-typeset:has(> h1.getting-started-guide) table tbody td {
+    background-color: var(--guide-table-row-bg);
+}
+
+.md-typeset:has(> h1.getting-started-guide) table tbody tr:nth-child(even) > td {
+    background-color: var(--guide-table-stripe-bg);
+}
+
+.md-typeset:has(> h1.getting-started-guide) table tbody td:first-child {
+    font-weight: 600;
+}
+
+.md-typeset:has(> h1.getting-started-guide) table a {
+    color: var(--guide-table-link);
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+@media screen and (max-width: 640px) {
+    .md-typeset:has(> h1.getting-started-guide) table :is(th, td) {
+        padding: .55em .5em;
+    }
+
+    .md-typeset:has(> h1.getting-started-guide) table tr > :first-child {
+        width: 34%;
+    }
+}

@@ -1,72 +1,26 @@
+# Mold 시험 VM 배포 가이드 { .getting-started-guide }
 
-# Mold 퀵 가이드
+설치한 ABLESTACK에서 가상머신(VM)을 한 대 배포해 호스트, 스토리지와 네트워크 연결을 확인합니다. [ABLESTACK 구성 체크리스트](../../getting-started/checklist.md#operational-handover)의 인수 항목을 확인한 뒤 시험 자원을 생성할 권한이 있는 계정으로 진행합니다.
 
-## 목적 및 개요
+## 배포 전에 고를 항목
 
-이 문서는 Zone 구성이 완료된 Mold 환경에서 가상머신을 생성하기 위해 필요한 기본 준비 항목과 생성 절차를 빠르게 확인하기 위한 퀵 가이드입니다.
+| 항목 | 선택 기준 |
+| --- | --- |
+| Zone | 시험할 호스트와 기본 스토리지가 연결된 영역을 선택합니다. |
+| 컴퓨트 오퍼링 | 게스트가 부팅하는 데 필요한 CPU와 메모리를 제공합니다. [컴퓨트 오퍼링](mold-admin-guide-offerings-compute-offerings.md)에서 규격을 확인합니다. |
+| 디스크 오퍼링 | 추가 데이터 볼륨이 필요한 경우 대상 기본 스토리지와 호환되는 규격을 선택합니다. |
+| 부팅 이미지 | 이미 준비된 [템플릿](mold-admin-guide-image-template.md)을 사용하거나 [ISO](mold-admin-guide-image-iso.md)로 게스트 운영체제를 설치합니다. 선택한 이미지가 대상 Zone에서 배포 가능한 상태여야 합니다. |
+| 네트워크 | 승인된 [시험용 게스트망](mold-admin-guide-network-guest-networks.md)을 선택합니다. 필요한 접근 범위를 시험 단말로 한정합니다. |
 
-가상머신 생성 흐름은 컴퓨트 오퍼링, 디스크 오퍼링, 네트워크 오퍼링, 가상머신용 네트워크, 템플릿 또는 ISO를 준비한 뒤 가상머신을 생성하고 시작하는 순서로 진행합니다. 생성 이후에는 콘솔 접속, 전원 관리, 리소스 확장, 데이터 볼륨 연결 등 기본 운영 작업을 확인합니다.
+## 가상머신 생성
 
-## 목차
-1. 컴퓨트 오퍼링
-2. 디스크 오퍼링
-3. 가상머신용 네트워크
-4. 템플릿
-5. ISO
-6. 가상머신 생성 및 콘솔확인
+1. **Mold → 컴퓨트 → 가상머신 → 가상머신 추가**를 엽니다. 시험할 Zone과 계정을 선택하고 이름(예시 `hci-install-test`)과 수량 `1`을 지정합니다. 바로 부팅하려면 **가상머신 생성 후 바로 시작**을 켭니다.
+2. 대상 Zone에서 준비된 템플릿 또는 ISO와 컴퓨트 오퍼링을 선택합니다. ISO로 설치할 경우 게스트 OS를 설치할 루트 디스크를 지정합니다. 선택한 오퍼링이 대상 기본 스토리지의 유형과 태그 조건을 충족하는지 확인합니다.
+3. 시험용 게스트망을 선택하고 검토 화면에서 Zone, 이미지, 오퍼링, 디스크와 NIC를 확인합니다. **가상머신 생성**을 누릅니다. 바로 시작을 끈 경우 생성 완료 후 **작업 → 시작**을 누릅니다.
+4. VM 상세에서 **실행 중** 상태와 배치 호스트를 확인합니다. 루트 볼륨 상세에서 의도한 기본 스토리지를 사용하는지 확인하고 가상 NIC의 주소를 대조합니다.
 
-## 사전 확인
+## 결과 확인
 
-- Mold Zone 구성이 완료되어 있어야 합니다.
-- 사용할 기본 스토리지, 물리 네트워크, VLAN, IP 대역, 게이트웨이, DNS 정보를 확인합니다.
-- 가상머신 배포에 사용할 템플릿 또는 ISO 이미지를 준비합니다.
+**콘솔 보기**에서 게스트가 부팅되고 로그인할 수 있는지 확인합니다. ISO로 부팅한 경우 운영체제를 설치하고 설치 ISO를 분리한 뒤 가상 디스크로 재부팅합니다. 승인된 시험 단말에서 게스트 주소까지 통신이 되는지 확인하고, 실패하면 가상 NIC의 주소, 연결한 네트워크와 접근 정책의 순서로 확인합니다.
 
-## 진행 순서
-
-1. 컴퓨트 오퍼링을 준비합니다.
-2. 디스크 오퍼링을 준비합니다.
-4. 가상머신용 네트워크를 생성합니다.
-5. 템플릿 또는 ISO를 준비합니다.
-6. 가상머신을 생성하고 시작합니다.
-7. 생성된 가상머신의 기본 운영 항목을 확인합니다.
-
-## 1. 컴퓨트 오퍼링 {: data-break-before="page" }
-
---8<-- "docs/admin-guide/mold/mold-admin-guide-offerings-compute-offerings.md:3:50"
-
-## 2. 디스크 오퍼링 {: data-break-before="page" }
-
---8<-- "docs/admin-guide/mold/mold-admin-guide-offerings-disk-offerings.md:3:46"
-
-## 3. 가상머신용 네트워크 {: data-break-before="page" }
-
---8<-- "docs/admin-guide/mold/mold-admin-guide-network-guest-networks.md:4:46"
-
-## 4. 템플릿 {: data-break-before="page" }
-
---8<-- "docs/admin-guide/mold/mold-admin-guide-image-template.md:4:45"
-
-## 5. ISO {: data-break-before="page" }
-
---8<-- "docs/admin-guide/mold/mold-admin-guide-image-iso.md:4:62"
-
-## 6. 가상머신 생성 및 콘솔확인 {: data-break-before="page" }
-
---8<-- "docs/admin-guide/mold/mold-admin-guide-compute-vm.md:4:109,139:166"
-
-## 참조 {: data-break-before="page" }
-
-이 퀵 가이드에 나오는 자세한 내용은 아래 링크를 클릭하여 확인가능합니다.
-
-- [컴퓨트 오퍼링](mold-admin-guide-offerings-compute-offerings.md)
-- [디스크 오퍼링](mold-admin-guide-offerings-disk-offerings.md)
-- [네트워크 오퍼링](mold-admin-guide-offerings-network-offerings.md)
-- [가상머신용 네트워크](mold-admin-guide-network-guest-networks.md)
-- [템플릿](mold-admin-guide-image-template.md)
-- [ISO](mold-admin-guide-image-iso.md)
-- [가상머신](mold-admin-guide-compute-vm.md)
-- [볼륨](mold-admin-guide-storage-volume.md)
-
-!!! info
-    본 문서를 통해 Mold 환경에서 가상머신 생성에 필요한 주요 준비 항목과 기본 운영 절차를 빠르게 확인할 수 있습니다. 이상으로 퀵 가이드를 마치겠습니다.
-
+배포가 성공하면 인수 기록에 VM 이름, Zone, 호스트, 스토리지와 확인 시각을 남깁니다. [가상머신 화면과 작업 메뉴](mold-admin-guide-compute-vm.md)에서 상세 항목을 확인할 수 있습니다.
