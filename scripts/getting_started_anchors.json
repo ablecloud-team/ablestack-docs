@@ -1,0 +1,374 @@
+{
+  "getting-started/getting-started-overview.md": {
+    "_1": [
+      "_3",
+      "_4"
+    ]
+  },
+  "getting-started/install-guide-cube.md": {
+    "cube": [
+      "ablestack-hci-cube"
+    ],
+    "os": [
+      "ablestack-hci-cube_1"
+    ],
+    "hci-cube": [
+      "ablestack-hci-cube-network",
+      "intel-nic",
+      "broadcom-nic",
+      "openvswitch",
+      "openvswitch-nic",
+      "openvswitch-nic_1",
+      "_1"
+    ]
+  },
+  "getting-started/install-guide-glue.md": {
+    "hci-glue": [
+      "ablestack-glue"
+    ],
+    "before-scvm-deploy": [
+      "ablestack",
+      "1",
+      "1_1",
+      "2",
+      "2_1",
+      "3",
+      "3_1"
+    ],
+    "scvm-compute": [
+      "1_2",
+      "2_2",
+      "3_2"
+    ],
+    "scvm-network-mode": [
+      "intel-nic",
+      "broadcom-nic",
+      "intel-nic_1",
+      "broadcom-nic_1",
+      "intel-nic_2",
+      "broadcom-nic_2"
+    ],
+    "configure-storage-center": [
+      "_1"
+    ]
+  },
+  "getting-started/install-guide-mold.md": {
+    "hci-mold-zone": [
+      "ablestack-mold"
+    ],
+    "deploy-ccvm": [
+      "_1"
+    ],
+    "ccvm-network": [
+      "intel-nic",
+      "broadcom-nic"
+    ],
+    "ccvm-bootstrap": [
+      "_2"
+    ],
+    "register-mold-infrastructure": [
+      "zone"
+    ],
+    "mold-zone-physical-network": [
+      "intel-nic_1",
+      "broadcom-nic_1"
+    ],
+    "mold-zone-first-host": [
+      "agent",
+      "_3",
+      "agent_1",
+      "broadcom-nic_2"
+    ]
+  },
+  "getting-started/install-guide-wall.md": {
+    "hci-wall": [
+      "ablestack-wall"
+    ],
+    "configure-wall": [
+      "wall"
+    ]
+  },
+  "getting-started/install-guide-general-virtualization-overview.md": {
+    "ablestack-vm": [
+      "_1"
+    ],
+    "vm-requirements": [
+      "_2",
+      "_3",
+      "_4"
+    ]
+  },
+  "getting-started/install-guide-general-virtualization-cube.md": {
+    "vm": [
+      "ablestack-vm-cube"
+    ],
+    "vm-cube-os": [
+      "ablestack-vm-cube_1"
+    ],
+    "vm-cube-network": [
+      "ablestack-vm-cube-network",
+      "intel-nic",
+      "broadcom-nic",
+      "openvswitch"
+    ],
+    "ip": [
+      "openvswitch-nic"
+    ],
+    "nic": [
+      "openvswitch-nic_1"
+    ]
+  },
+  "getting-started/install-guide-general-virtualization-mold.md": {
+    "vm-mold-zone": [
+      "ablestack-vm-mold"
+    ],
+    "_1": [
+      "ablestack",
+      "1",
+      "1_1",
+      "2",
+      "2_1",
+      "3",
+      "3_1",
+      "gfs"
+    ],
+    "cpu": [
+      "intel-nic",
+      "broadcom-nic"
+    ],
+    "vm-mold-zone-network": [
+      "zone"
+    ],
+    "vm-zone-first-host": [
+      "intel-nic_1",
+      "broadcom-nic_1",
+      "agent",
+      "agent_1",
+      "broadcom-nic_2"
+    ]
+  },
+  "getting-started/install-guide-general-virtualization-wall.md": {
+    "vm-wall": [
+      "ablestack-vm-wall"
+    ],
+    "vm-wall-setup": [
+      "wall"
+    ]
+  },
+  "getting-started/install-guide-standalone-overview.md": {
+    "ablestack-standalone": [
+      "_1"
+    ],
+    "standalone-hardware-plan": [
+      "_2",
+      "_3",
+      "_4"
+    ]
+  },
+  "getting-started/install-guide-standalone-cube.md": {
+    "standalone": [
+      "ablestack-standalone-cube"
+    ],
+    "standalone-cube-login": [
+      "ablestack-standalone-cube_1"
+    ],
+    "standalone-cube-network": [
+      "ablestack-standalone-cube-network",
+      "intel-nic",
+      "broadcom-nic",
+      "openvswitch"
+    ],
+    "ip": [
+      "openvswitch-nic"
+    ],
+    "nic": [
+      "openvswitch-nic_1"
+    ]
+  },
+  "getting-started/install-guide-standalone-mold.md": {
+    "standalone-mold-zone": [
+      "ablestack-standalone-mold"
+    ],
+    "standalone-ccvm-deploy": [
+      "ablestack",
+      "1",
+      "1_1"
+    ],
+    "_1": [
+      "intel-nic",
+      "broadcom-nic"
+    ],
+    "standalone-zone-network": [
+      "zone"
+    ],
+    "standalone-ovs-agent": [
+      "intel-nic_1",
+      "broadcom-nic_1"
+    ],
+    "_3": [
+      "agent",
+      "broadcom-nic_2"
+    ]
+  },
+  "getting-started/install-guide-standalone-wall.md": {
+    "standalone-wall": [
+      "ablestack-standalone-wall"
+    ],
+    "standalone-wall-setup": [
+      "wall"
+    ]
+  },
+  "getting-started/checklist.md": {
+    "operational-handover": [
+      "mold",
+      "zone",
+      "_2",
+      "_3",
+      "vm",
+      "_4",
+      "2",
+      "ha",
+      "_13",
+      "1-cube",
+      "2-mold",
+      "3-wall"
+    ],
+    "_1": [
+      "cube",
+      "ablestack-hci",
+      "_5",
+      "_6",
+      "_7",
+      "_8",
+      "ablestack-vm",
+      "gfs",
+      "gfs_1",
+      "_9",
+      "_10",
+      "ablestack-standalone",
+      "_11",
+      "_12"
+    ],
+    "test-vm": [
+      "4"
+    ]
+  },
+  "admin-guide/mold/quick-guide-mold.md": {
+    "mold-vm": [
+      "mold"
+    ],
+    "_1": [
+      "_4",
+      "1",
+      "_5",
+      "_6",
+      "_7",
+      "_8",
+      "_9",
+      "2",
+      "_10",
+      "_11",
+      "_12",
+      "_13",
+      "_14",
+      "3",
+      "_15",
+      "_16",
+      "l2",
+      "_17",
+      "4",
+      "_18",
+      "url",
+      "_19",
+      "url_1",
+      "5-iso",
+      "_20",
+      "iso",
+      "_21",
+      "iso_1",
+      "_22"
+    ],
+    "_2": [
+      "6",
+      "_23",
+      "_24",
+      "_25"
+    ],
+    "_3": [
+      "_26",
+      "_27",
+      "_28",
+      "_29",
+      "_30",
+      "_31",
+      "_32",
+      "_33"
+    ]
+  },
+  "getting-started/install-guide-add-host.md": {
+    "hci": [
+      "ablestack-hci"
+    ],
+    "_1": [
+      "ablestack-cube",
+      "_2"
+    ],
+    "glue-mold": [
+      "_3",
+      "glue",
+      "mold",
+      "_4"
+    ]
+  },
+  "getting-started/install-guide-general-virtualization-host-add.md": {
+    "vm": [
+      "ablestack-vm"
+    ],
+    "_1": [
+      "ablestack-cube",
+      "_3",
+      "_4",
+      "_5"
+    ],
+    "_2": [
+      "mold",
+      "_6"
+    ]
+  },
+  "getting-started/install-guide-general-virtualization-clvm-disk-management.md": {
+    "vm-clvm": [
+      "ablestack-vm-clvm"
+    ],
+    "_1": [
+      "ablestack-vm-cube",
+      "ablestack-vm-clvm_1",
+      "clvm_2"
+    ],
+    "_2": [
+      "clvm",
+      "clvm_1"
+    ]
+  },
+  "getting-started/install-guide-general-virtualization-gfs-disk-management.md": {
+    "vm-gfs2": [
+      "ablestack-vm-gfs"
+    ],
+    "cube-gfs": [
+      "ablestack-vm-cube",
+      "ablestack-vm-gfs_1",
+      "gfs",
+      "gfs_1",
+      "gfs_2",
+      "gfs_3"
+    ]
+  },
+  "getting-started/install-guide-genie.md": {
+    "genie": [
+      "ablestack-genie"
+    ],
+    "mold": [
+      "mold_1",
+      "_2"
+    ]
+  }
+}

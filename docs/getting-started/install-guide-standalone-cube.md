@@ -69,8 +69,8 @@ Cube 호스트에서 관리망 연결을 확인한 뒤 제조사 **ABLECLOUD가 
 ### 시간서버 지정 { #standalone-cluster-time }
 
 1. **시간서버** 화면에서 **현재 Host → Other Server**를 선택합니다.
-2. **외부 시간서버**와 필수 입력인 **시간서버 #1**에 같은 주 NTP 호스트명 또는 IP를 지정합니다. 외부 연결이 허용된 사이트는 승인된 외부 NTP를, 폐쇄망은 [별도로 준비한 내부 NTP](install-guide-standalone-overview.md#standalone-ntp-plan)를 사용합니다. 내부 NTP 예시는 두 칸 모두 `192.168.0.54`입니다. Cube 자신의 관리 IP가 자동 입력됐다면 주 NTP 서버의 호스트명 또는 IP 주소로 교체합니다.
-3. **시간서버 #2**는 승인된 보조 NTP가 있을 때만 입력합니다. 보조 서버가 없으면 자동 입력값을 지워 빈 칸으로 둡니다.
+2. **외부 시간서버**와 필수 입력인 `시간서버 #1`에 같은 주 NTP 호스트명 또는 IP를 지정합니다. 외부 연결이 허용된 사이트는 승인된 외부 NTP를, 폐쇄망은 [별도로 준비한 내부 NTP](install-guide-standalone-overview.md#standalone-ntp-plan)를 사용합니다. 내부 NTP 예시는 두 칸 모두 `192.168.0.54`입니다. Cube 자신의 관리 IP가 자동 입력됐다면 주 NTP 서버의 호스트명 또는 IP 주소로 교체합니다.
+3. `시간서버 #2`는 승인된 보조 NTP가 있을 때만 입력합니다. 보조 서버가 없으면 자동 입력값을 지워 빈 칸으로 둡니다.
 
 ![호스트 한 대에서 Other Server와 별도 NTP 서버의 IP 주소를 지정한 화면](../assets/images/getting-started/standalone-install/time-server-light.png){ .cube-capture-light loading=lazy }
 ![호스트 한 대에서 Other Server와 별도 NTP 서버의 IP 주소를 지정한 화면](../assets/images/getting-started/standalone-install/time-server-dark.png){ .cube-capture-dark loading=lazy }
