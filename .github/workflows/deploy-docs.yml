@@ -267,6 +267,14 @@ jobs:
                   f.write(f'{key}={value}\n')
           PY
 
+      - name: Check out the packaging helper from the build commit
+        if: steps.config.outputs.image_enabled == 'true' && steps.config.outputs.image_archive == 'true'
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/docs_release_assets.py
+          sparse-checkout-cone-mode: false
+
       - name: Download the image archive built by this run
         if: steps.config.outputs.image_enabled == 'true' && steps.config.outputs.image_archive == 'true'
         uses: actions/download-artifact@v4
@@ -304,37 +312,24 @@ jobs:
           } > release-notes.md
 
           if [ "$IMAGE_ENABLED" = "true" ] && [ "$IMAGE_ARCHIVE" = "true" ]; then
-            {
-              echo
-              echo "## 컨테이너 이미지"
-              echo
-              echo "- 첨부 파일: ${IMAGE_ARCHIVE_NAME}"
-              echo "- 이미지 태그: ${IMAGE_REFS}"
-              echo
-              echo '```bash'
-              echo "docker load -i ${IMAGE_ARCHIVE_NAME}"
-              echo "docker run -d --name ablestack-docs --restart unless-stopped -p 8090:80 ${IMAGE_REFS%% *}"
-              echo '```'
-            } >> release-notes.md
+            read -ra refs <<< "$IMAGE_REFS"
+            python3 scripts/docs_release_assets.py prepare "$IMAGE_ARCHIVE_NAME" release-notes.md "${refs[@]}"
           fi
 
-      - name: Prepare a draft GitHub release
+      - name: Prepare the draft and verify its assets
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_ID: ${{ steps.config.outputs.release_id }}
-          IMAGE_ARCHIVE_NAME: ${{ needs.build.outputs.archive_name }}
-          IMAGE_ENABLED: ${{ steps.config.outputs.image_enabled }}
-          IMAGE_ARCHIVE: ${{ steps.config.outputs.image_archive }}
         run: |
           set -euo pipefail
-          assets=()
-          if [ "$IMAGE_ENABLED" = "true" ] && [ "$IMAGE_ARCHIVE" = "true" ]; then
-            test -s "$IMAGE_ARCHIVE_NAME"
-            assets+=("$IMAGE_ARCHIVE_NAME")
+          if ! gh release view "$RELEASE_ID" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$RELEASE_ID" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "$RELEASE_ID" \
+              --notes-file release-notes.md \
+              --draft
           fi
-          gh release create "$RELEASE_ID" \
-            --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
-            --title "$RELEASE_ID" \
-            --notes-file release-notes.md \
-            --draft "${assets[@]}"
+          if [ -d release-assets ]; then
+            python3 scripts/docs_release_assets.py upload "$GITHUB_REPOSITORY" "$RELEASE_ID" "$GITHUB_SHA"
+          fi
