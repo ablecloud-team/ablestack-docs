@@ -2,12 +2,14 @@
 
 GFS2(Global File System 2)는 여러 호스트가 같은 파일시스템에 접근할 수 있도록 잠금과 펜싱을 사용합니다. 용량을 추가하거나 디스크를 제거하기 전에 공유 장치와 파일시스템의 사용처를 식별합니다.
 
-## Cube의 GFS 디스크 작업
+## Cube의 GFS2 디스크 관리 { #cube-gfs }
 
 Cube **ABLESTACK → VM 스토리지(GFS2)**에서 펜스, 잠금과 마운트를 확인합니다. 변경 중인 스토리지 경로나 장애 상태의 노드가 있다면 작업 전에 복구합니다.
 
 ![Cube의 GFS2 펜스·잠금·마운트 상태 예시](../assets/images/getting-started/cube-gfs-light.jpg){ .cube-capture-light data-gallery="cube-gfs-light" loading=lazy }
 ![Cube의 GFS2 펜스·잠금·마운트 상태 예시](../assets/images/getting-started/cube-gfs-dark.jpg){ .cube-capture-dark data-gallery="cube-gfs-dark" loading=lazy }
+
+Cube의 **GFS 디스크 추가** 화면에서는 여러 항목을 선택해도 한 번에 디스크 하나만 생성됩니다. 대상 LUN 하나를 선택하고 생성 결과와 마운트 상태를 확인한 뒤 다음 LUN을 처리합니다.
 
 | 작업 | 확인 순서 |
 | --- | --- |

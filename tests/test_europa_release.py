@@ -1,6 +1,7 @@
 """Release-scope checks without a running Mold or an external network."""
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 import unittest
 
 from markdown import Markdown
@@ -8,7 +9,7 @@ from mkdocs.structure.files import File, Files
 from types import SimpleNamespace
 import yaml
 
-from scripts.europa_scope import menu_pages, on_files
+from scripts.europa_scope import ANCHORS, menu_pages, on_files, on_post_build, on_post_page
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +18,46 @@ CONFIG = yaml.load((ROOT / "mkdocs.yml").read_text("utf8"), Loader=yaml.BaseLoad
 
 
 class EuropaReleaseTests(unittest.TestCase):
+    def test_getting_started_bookmarks(self):
+        self.assertTrue(ANCHORS.keys() <= set(menu_pages(CONFIG["nav"])))
+        for name, groups in ANCHORS.items():
+            with self.subTest(page=name):
+                page = SimpleNamespace(file=SimpleNamespace(src_uri=name))
+                headings = "".join(f'<h2 id="{key}">Section</h2>' for key in groups)
+                output = on_post_page(headings, page)
+                ids = re.findall(r'\bid="([^"]+)"', output)
+                self.assertEqual(len(ids), len(set(ids)))
+                self.assertEqual(set(ids), set(groups).union(*groups.values()))
+                with self.assertRaises(ValueError):
+                    on_post_page("", page)
+
+    def test_mike_selector_is_only_removed_from_print_copy(self):
+        html = '<script id="__config" type="application/json">{"version":{"provider":"mike"},"base":".."}</script>'
+        page = SimpleNamespace(file=SimpleNamespace(src_uri="index.md"), formats={"pdf": {}}, html=html)
+        self.assertEqual(on_post_page(html, page), html)
+        self.assertNotIn("mike", page.html)
+        self.assertIn('"base": ".."', page.html)
+
+    def test_retired_filesystem_pages_explain_storage_change(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "getting-started"
+            root.mkdir()
+            (root / "index.html").write_text("start")
+            on_post_build({"site_dir": tmp})
+            for name in ("overview", "cube", "glue", "mold", "wall"):
+                html = (root / f"install-guide-hci-filesystem-{name}/index.html").read_text("utf8")
+                self.assertIn("noindex", html)
+                self.assertIn("Glue RBD", html)
+                self.assertIn('href="../"', html)
+                self.assertNotIn("http-equiv", html)
+
+    def test_time_server_labels_are_not_issue_numbers(self):
+        for name in ("cube-cluster", "general-virtualization-cube", "standalone-cube"):
+            source = (DOCS / f"getting-started/install-guide-{name}.md").read_text("utf8")
+            html = Markdown(extensions=["pymdownx.magiclink"]).convert(source)
+            self.assertNotRegex(html, r'/issues/[12]"')
+            self.assertIn("<code>시간서버 #1</code>", html)
+
     def test_publish_only_menu_pages_and_referenced_images(self):
         config = SimpleNamespace(nav=[{"Docs": [{"Home": "index.md"}]}])
         files = Files([])

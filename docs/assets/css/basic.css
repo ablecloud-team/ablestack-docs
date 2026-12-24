@@ -152,6 +152,11 @@ article.md-typeset:has(> h1.getting-started-guide) img {
     filter: brightness(.92);
 }
 
+.legacy-heading {
+    position: absolute;
+    scroll-margin-block-start: 6rem;
+}
+
 /* Align captures inside numbered steps with the article, including on narrow screens. */
 @media screen {
     article.md-typeset:has(> h1.getting-started-guide) > ol > li > p > a.glightbox:has(> img) {

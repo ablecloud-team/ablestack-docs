@@ -36,7 +36,7 @@ lsblk -o NAME,TYPE,SIZE,WWN,MOUNTPOINTS
 multipath -ll
 ```
 
-호스트 간 WWID나 용량이 다르거나, 설계한 경로 중 일부가 실패 상태라면 스토리지 매핑과 연결부터 확인합니다. [모든 VM 호스트의 라이선스와 클러스터 구성 준비](install-guide-general-virtualization-cube.md#vm-cluster-other-hosts)가 끝나면 각 호스트에서 [시간 동기화 상태](install-guide-general-virtualization-cube.md#verify-vm-time-sync)를 확인한 뒤 GFS 스토리지 구성을 시작합니다.
+호스트 간 WWID나 용량이 다르거나, 설계한 경로 중 일부가 실패 상태라면 스토리지 매핑과 연결부터 확인합니다. [모든 VM 호스트의 라이선스와 클러스터 구성 준비](install-guide-general-virtualization-cube.md#vm-cluster-other-hosts)가 끝나면 각 호스트에서 [시간 동기화 상태](install-guide-general-virtualization-cube.md#verify-vm-time-sync)를 확인한 뒤 GFS2 스토리지 구성을 시작합니다.
 
 ## 2. Cube에서 외부 스토리지 확인 { #vm-gfs-paths }
 
@@ -59,7 +59,7 @@ multipath -ll
 [![외부 스토리지 확인의 다중 경로와 동기화 실행 버튼](../assets/images/getting-started/vm-install/gfs-multipath-light.png){ .cube-capture-light loading=lazy }](../assets/images/getting-started/vm-install/gfs-multipath-light.png){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="vm-install-light" }
 [![외부 스토리지 확인의 다중 경로와 동기화 실행 버튼](../assets/images/getting-started/vm-install/gfs-multipath-dark.png){ .cube-capture-dark loading=lazy }](../assets/images/getting-started/vm-install/gfs-multipath-dark.png){ .glightbox data-type="image" data-width="min(80vw, 1120px)" data-gallery="vm-install-dark" }
 
-## 3. GFS용 공유 LUN 선택 { #vm-gfs-disks }
+## 3. GFS2용 공유 LUN 선택 { #vm-gfs-disks }
 
 **GFS 디스크 구성**의 **GFS용 디스크 구성 대상 장치**에서 스토리지 담당자가 할당한 LUN을 찾습니다. 대상 WWID, 용량과 장치 정보를 작업표와 비교하고, 다중 경로 환경에서는 개별 물리 경로 대신 다중 경로로 묶인 공유 장치를 선택합니다.
 

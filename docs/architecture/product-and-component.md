@@ -2,6 +2,8 @@
 
 기업이 기존 서버를 가상화할 때는 업무 데이터를 어디에 저장할지 먼저 결정해야 합니다. 기존 외장 스토리지를 계속 활용하려면 **ABLESTACK VM**을, 서버의 내장 디스크를 통합해 저장소를 구성하려면 **ABLESTACK HCI**를 검토합니다. 두 제품의 차이는 장비를 증설하거나 장애가 발생했을 때 더 분명하게 나타납니다.
 
+서버 한 대의 로컬 디스크에 관리 서비스와 업무 VM을 함께 배치한다면 [Standalone 설치 전 준비사항](../getting-started/install-guide-standalone-overview.md)을 먼저 확인합니다. 이 구성에서는 서버 정비 시 두 서비스가 함께 중단될 수 있습니다. 여러 호스트가 저장소를 공유해야 한다면 아래 그림과 표에서 VM과 HCI의 저장소 배치와 장애 대응 방식을 비교합니다.
+
 ![VM과 HCI의 저장소 배치](../assets/images/architecture/europa/products.svg){ .architecture-figure }
 
 | 설계 항목 | ABLESTACK VM | ABLESTACK HCI |
