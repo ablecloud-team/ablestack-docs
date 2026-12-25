@@ -152,6 +152,20 @@ ablestack-docs-nginx-4.10-Europa-20261215-143015.tar.gz
 
 업스트림 `master`에 변경 사항을 병합하면 이미지 파일을 첨부한 GitHub Release 초안이 생성됩니다. 운영자는 내부 배포 결과와 초안의 커밋을 대조한 뒤 공개합니다. 이미 공개한 릴리즈는 자동으로 덮어쓰지 않습니다.
 
+GitHub Release에서 받을 때는 같은 릴리즈의 이미지 파일과 `SHA256SUMS`를 모두 빈 디렉터리에 저장합니다. 압축 파일이 2 GiB 미만이면 단일 파일로 제공하고, 2 GiB 이상이면 1,800 MiB 단위로 나눕니다. 마지막 조각은 더 작을 수 있습니다. 분할본은 릴리즈 본문에 표시된 순서대로 합칩니다. 아래는 두 조각인 경우의 예입니다.
+
+```bash
+(
+  set -eu
+  image=ablestack-docs-nginx-4.10-Europa-20261224-225108.tar.gz
+  cat "$image.part01" "$image.part02" > "$image"
+  sha256sum -c SHA256SUMS
+  docker load -i "$image"
+)
+```
+
+단일 파일은 결합 단계를 생략합니다. 분할본은 각 조각과 합친 파일 모두 검증을 통과해야 합니다. 실패한 업로드를 재시도하면 같은 커밋의 초안에서 크기와 SHA-256이 일치하는 파일은 유지하고 빠진 파일만 추가합니다. 기존 파일이 다르면 덮어쓰지 않고 중단합니다.
+
 GitHub Actions 화면에서 artifact를 다운로드하면 zip 파일로 내려받아질 수 있습니다. 이 경우 먼저 압축을 풀어 내부의 tar.gz 파일을 꺼냅니다.
 
 ```bash
