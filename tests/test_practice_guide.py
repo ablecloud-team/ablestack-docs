@@ -23,6 +23,22 @@ class PracticeGuideTests(unittest.TestCase):
         for number, topic in enumerate(topics, 1):
             for order, entry in enumerate(next(iter(topic.values())), 1):
                 title, path = next(iter(entry.items()))
+                if (number, order) == (2, 4):
+                    self.assertEqual(title, "02.4 골든 이미지 관리")
+                    landing, *families = path
+                    title, path = next(iter(landing.items()))
+                    catalog = (DOCS / path).read_text("utf8")
+                    pages = [next(iter(item.values())) for family in families
+                             for item in next(iter(family.values()))]
+                    self.assertEqual(len(pages), 41)
+                    self.assertEqual(len(set(pages)), 41)
+                    for page in pages:
+                        self.assertIn(f"](golden/{Path(page).name})", catalog)
+                        guide = (DOCS / page).read_text("utf8")
+                        for term in ("#build", "#deploy", "#verify", "검증 범위", "QCOW2 SHA-256"):
+                            self.assertIn(term, guide)
+                        self.assertEqual(guide.count('```') % 2, 0)
+                        self.assertNotRegex(guide, r"10\.10\.(?:21|22|31|32)\.|192\.168\.1\.110")
                 self.assertEqual(path, f"practice/{number:02}-{order}.md")
                 self.assertIn(f"]({Path(path).name})", index)
                 seen.add(path)
@@ -44,7 +60,7 @@ class PracticeGuideTests(unittest.TestCase):
                         if not ref.startswith("https://"):
                             target = (DOCS / path).parent / ref.split("#")[0]
                             self.assertTrue(target.is_file(), ref)
-        self.assertEqual(len(seen), 44)
+        self.assertEqual(len(seen), 45)
         self.assertIn(f"{len(seen)}개 실습", index)
 
     def test_rac_continuity(self):
