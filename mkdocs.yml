@@ -580,6 +580,55 @@ nav:
       - Linux ISO로 표준 템플릿 만들기: practice/02-1.md
       - Windows Server 설치 후 표준 이미지 만들기: practice/02-2.md
       - SSH 키와 사용자 데이터로 초기 설정 자동화하기: practice/02-3.md
+      - 02.4 골든 이미지 관리:
+        - 골든 이미지 만들고 관리하기: practice/02-4.md
+        - Linux 클라우드 이미지:
+          - AlmaLinux 10.3: practice/golden/almalinux-10-3.md
+          - AlmaLinux 8.10: practice/golden/almalinux-8-10.md
+          - AlmaLinux 9.9: practice/golden/almalinux-9-9.md
+          - CentOS Stream 10: practice/golden/centos-stream-10.md
+          - CentOS Stream 9: practice/golden/centos-stream-9.md
+          - Debian 12: practice/golden/debian-12.md
+          - Debian 13: practice/golden/debian-13.md
+          - Fedora 44: practice/golden/fedora-44.md
+          - Fedora 45: practice/golden/fedora-45.md
+          - Oracle Linux 10.3: practice/golden/oracle-linux-10-3.md
+          - Oracle Linux 8.10: practice/golden/oracle-linux-8-10.md
+          - Oracle Linux 9.9: practice/golden/oracle-linux-9-9.md
+          - Rocky Linux 10.3: practice/golden/rocky-linux-10-3.md
+          - Rocky Linux 8.10: practice/golden/rocky-linux-8-10.md
+          - Rocky Linux 9.9: practice/golden/rocky-linux-9-9.md
+          - Ubuntu Server 22.04 LTS: practice/golden/ubuntu-server-22-04-lts.md
+          - Ubuntu Server 24.04 LTS: practice/golden/ubuntu-server-24-04-lts.md
+          - Ubuntu Server 26.04 LTS: practice/golden/ubuntu-server-26-04-lts.md
+        - Linux 설치 DVD:
+          - RHEL 10.3: practice/golden/rhel-10-3.md
+          - RHEL 8.10: practice/golden/rhel-8-10.md
+          - RHEL 9.9: practice/golden/rhel-9-9.md
+          - SLES 15 SP7: practice/golden/sles-15-sp7.md
+          - SLES 16.0: practice/golden/sles-16-0.md
+          - SLES 16.1: practice/golden/sles-16-1.md
+        - Windows:
+          - Windows 11 26H2 Enterprise 평가판: practice/golden/windows-11-26h2-enterprise-evaluation.md
+          - Windows Server 2019 Standard 평가판 데스크톱: practice/golden/windows-server-2019-standard-evaluation-desktop.md
+          - Windows Server 2022 Standard 평가판 데스크톱: practice/golden/windows-server-2022-standard-evaluation-desktop.md
+          - Windows Server 2025 Standard 평가판 데스크톱: practice/golden/windows-server-2025-standard-evaluation-desktop.md
+        - BSD:
+          - FreeBSD 14.5: practice/golden/freebsd-14-5.md
+          - FreeBSD 15.2: practice/golden/freebsd-15-2.md
+          - NetBSD 10.2: practice/golden/netbsd-10-2.md
+          - NetBSD 11.1: practice/golden/netbsd-11-1.md
+          - OpenBSD 7.9: practice/golden/openbsd-7-9.md
+          - OpenBSD 8.0: practice/golden/openbsd-8-0.md
+        - Solaris와 OmniOS:
+          - OmniOS r151054r: practice/golden/omnios-r151054r.md
+          - OmniOS r151058: practice/golden/omnios-r151058.md
+          - OmniOS r151060: practice/golden/omnios-r151060.md
+          - Solaris 10 1/13: practice/golden/solaris-10-1-13.md
+          - Solaris 11.4.90 CBE: practice/golden/solaris-11-4-90-cbe.md
+        - 레거시 UNIX:
+          - OpenServer 6: practice/golden/openserver-6.md
+          - UnixWare 7: practice/golden/unixware-7.md
     - 03. 사내 통신과 접근 제어:
       - 서비스용 격리망에 웹 서버 배치하기: practice/03-1.md
       - VNF와 보안 그룹으로 업무 경로 제한하기: practice/03-2.md
