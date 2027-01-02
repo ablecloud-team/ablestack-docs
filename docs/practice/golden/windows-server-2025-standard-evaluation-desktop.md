@@ -2,6 +2,8 @@
 
 평가판에서 VirtIO 드라이버와 Cloudbase-Init을 준비하고 Sysprep으로 일반화합니다. 사용 조건을 확인한 뒤 허용된 비공개 시험에만 사용합니다. 이미 승인된 QCOW2를 받았다면 [배포 및 최초 접속](#deploy)으로 이동합니다.
 
+[Europa 게스트 호환성에서 장치와 Mold 기능 확인하기](../../releaseNote/guest-compatibility.md#windows)
+
 ## 시작 전 확인
 
 Mold에서 **Windows Server 2025** 유형을 선택할 수 있는지 확인합니다. 해당 항목이 없으면 [공통 준비 절차](../02-4.md#compatibility)에 따라 OS 목록과 KVM 매핑을 확인합니다. 이름이 비슷한 다른 유형으로 대체하면 펌웨어나 장치 구성이 달라질 수 있습니다.
