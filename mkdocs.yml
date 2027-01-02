@@ -249,7 +249,10 @@ nav:
       - Over · DR, FT, 백업: architecture/book-of-over.md
       - Silo · 오브젝트 스토리지와 SharedFS: architecture/book-of-silo.md
   - 릴리즈 노트:
-    - 4.10 Europa 주요 변경 사항: releaseNote/release-europa.md
+    - 4.10 Europa:
+      - 주요 변경 사항: releaseNote/release-europa.md
+      - 호환성 정보:
+        - 게스트 운영체제 호환성: releaseNote/guest-compatibility.md
     - 4.0 Diplo 전체 기능: releaseNote/release-diplo.md
     - Cerato: releaseNote/release-cerato.md
     - Bronto: releaseNote/release-note.md

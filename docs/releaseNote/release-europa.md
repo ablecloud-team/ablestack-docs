@@ -1,6 +1,8 @@
-# ABLESTACK VM/HCI 4.10 Europa { .release-note }
+# ABLESTACK VM/HCI 4.10 Europa 주요 변경 사항 { .release-note #ablestack-vmhci-410-europa }
 
 4.10 Europa에서는 기업 전산팀이 Mold에서 **가상머신(VM)의 IP와 프로세스 상태를 확인하고, 부서별로 GPU 자원을 배정하며, 업무에 맞는 장애 보호 방식을 선택**할 수 있습니다. VMware와 Nutanix에서 운영하던 업무는 증분 이관으로 전환 시점의 중단 시간을 줄일 수 있습니다. Kubernetes 환경에서는 ABLESTACK의 스토리지와 네트워크를 연동하고 노드의 역할에 따라 연산 자원을 배정할 수 있습니다.
+
+도입할 OS가 정해졌다면 [게스트 운영체제 호환성](guest-compatibility.md)에서 부팅 조건과 Mold 기능별 지원 범위를 먼저 확인합니다.
 
 ## Diplo에서 달라진 주요 기능 { #changes }
 
